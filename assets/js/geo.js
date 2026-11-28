@@ -2259,16 +2259,28 @@ export function autoReason(problem, results, claim, upto) {
       if (problem.allowed.includes(rid) && CHECKS[rid](claim, [], problem).ok) return { reason: rid, refs: [] };
     }
   }
-  const pool = results.slice(0, upto).filter((r) => r.ok && r.parsed.ok && (r.parsed.claim.type === 'eq' || r.parsed.claim.type === 'ineq'));
-  if (!pool.length) return null;
-  const follows = (idx) => algebraFollows(claim, idx.map((i) => pool[i].parsed.claim));
-  let keep = pool.map((_, i) => i);
-  if (!follows(keep)) return null;
-  for (const i of [...keep].reverse()) {
-    const trial = keep.filter((x) => x !== i);
+  const pool = results.slice(0, upto)
+    .filter((r) => r.ok && r.parsed.ok && (r.parsed.claim.type === 'eq' || r.parsed.claim.type === 'ineq'))
+    .map((r) => ({ n: r.n, claim: r.parsed.claim }));
+  if (!problem.allowed.includes('algebra')) return null;
+  // Use the manual inequality checker here as well: a positive angle and a cited
+  // angle sum can justify a strict bound. Prefer the student's latest sufficient row.
+  const follows = (refs) => claim.type === 'ineq'
+    ? CHECKS.algebra(claim, refs, problem).ok
+    : algebraFollows(claim, refs.map((r) => r.claim));
+  const newestFirst = [...pool].reverse();
+  if (claim.type === 'ineq') {
+    if (follows([])) return { reason: 'algebra', refs: [] };
+    const single = newestFirst.find((r) => follows([r]));
+    if (single) return { reason: 'algebra', refs: [single.n] };
+  }
+  let keep = pool;
+  if (!keep.length || !follows(keep)) return null;
+  for (const row of newestFirst) {
+    const trial = keep.filter((r) => r !== row);
     if (follows(trial)) keep = trial;
   }
-  return { reason: 'algebra', refs: keep.map((x) => pool[x].n) };
+  return { reason: 'algebra', refs: keep.map((r) => r.n) };
 }
 
 // "Ask for a reason": a reason the student may use, with the fewest earlier correct rows, that

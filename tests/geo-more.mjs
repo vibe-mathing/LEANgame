@@ -4,7 +4,7 @@
 // Each case is a small problem and proof rows. A case says which rows must pass, and that the goal is
 // reached or not. Wrong rows (missing a cited row, a wrong value) must be refused.
 
-import { prepareProblem, checkProof, parseClaim, fmtClaim, claimKey, liveFormat, leanTheorem } from '../assets/js/geo.js';
+import { prepareProblem, checkProof, parseClaim, fmtClaim, claimKey, liveFormat, leanTheorem, autoReason } from '../assets/js/geo.js';
 import { leanOfClaim, problemToLean } from '../assets/js/leanconv.js';
 import { REASONS } from '../assets/js/data.js';
 import { buildReview } from '../assets/js/qparse.js';
@@ -268,6 +268,30 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   proof('a right angle is the largest angle', p, [...G, R('∢ABC < ∢CAB', 'algebra', [1, 2]), R('BC > AC', 'angle_side', [3])], { rows: [true, true, true, true], solved: true });
   proof('the other acute angle is less than 90°', p, [...G, R('∢ABC < 90°', 'algebra', [1, 2])], { rows: [true, true, true] });
   proof('positivity proves nothing false', p, [...G, R('∢ABC < 30°', 'algebra', [1, 2]), R('∢ABC > ∢CAB', 'algebra', [1, 2]), R('AB > BC', 'algebra', [1, 2])], { rows: [true, true, false, false, false] });
+}
+
+// The original Bagrut drawing uses alternate names DBC and BCE for the acute angles.
+{
+  const p = problem({
+    points: { A: [0, 0], B: [1, 0], C: [0, 1.27], D: [-1, 0], E: [0, -1.27] },
+    segments: ['BD', 'CE', 'BC', 'CD', 'BE'],
+    givens: ['∢CAB = 90°', 'AB = 1', 'AD = AB', 'AE = AC'], goal: 'BC > AC',
+  });
+  const rows = [...p.givens.map((g) => R(g.claim, 'given')),
+    R('∢CAB + ∢DBC + ∢BCE = 180°', 'tri_sum'), R('∢DBC + ∢BCE = 90°', 'algebra', [1, 5])];
+  const results = checkProof(p, rows).results;
+  const suggest = (text, upto = rows.length) => autoReason(p, results, parseClaim(text, p).claim, upto);
+  for (const text of ['∢DBC < 90°', '∢ACB < 90°']) {
+    const step = suggest(text);
+    check(`automatic acute bound cites the sum: ${text}`, step?.reason === 'algebra'
+      && step.refs.length === 1 && step.refs[0] === 6 && checkProof(p, [...rows, { text, ...step }]).results.at(-1).ok);
+  }
+  check('automatic bound needs the angle sum', !suggest('∢DBC < 90°', 4));
+  check('automatic bound rejects a stronger inequality', !suggest('∢DBC < 30°'));
+  const text = '∢DBC < ∢CAB';
+  const step = suggest(text);
+  check('automatic angle comparison supports the longer opposite side', step?.reason === 'algebra'
+    && checkProof(p, [...rows, { text, ...step }, R('BC > AC', 'angle_side', [7])]).solvedAt === 7);
 }
 
 console.log(`${passed} passed, ${failed} failed`);
