@@ -371,7 +371,7 @@ export const PROBLEMS_L04_L11 = {
       hints: [
         H('כתבו את שלושת האורכים.', 'Write the three lengths.'),
         H('בדקו בחישוב: $AC² + BC² = AB²$, כי $144 + 25 = 169$.', 'Check by calculation: $AC² + BC² = AB²$, since $144 + 25 = 169$.'),
-        H('לפי המשפט ההפוך לפיתגורס, הזווית שמול $AB$ ישרה: $∢ACB = 90°$.', 'By the converse of Pythagoras, the angle opposite $AB$ is right: $∢ACB = 90°$.'),
+        H('לפי משפט פיתגורס ההפוך, הזווית שמול $AB$ ישרה: $∢ACB = 90°$.', 'By the converse of Pythagoras, the angle opposite $AB$ is right: $∢ACB = 90°$.'),
       ],
     },
   ],

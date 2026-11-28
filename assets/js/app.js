@@ -220,15 +220,16 @@ onToolsChange(() => { if (currentRoute().name === 'topic' && toolSig() !== lastT
 
 // ---------------------------------------------------------------- helpers
 
-// A reason as a label: its full name, or, when that is longer than four words, the first three
-// words and "…"; pointing at it shows the full name and the full statement.
+// A reason as a label: its full name, or, when that is longer than four words (names in the
+// Ministry's wording are whole sentences), its short name, else the first three words and "…";
+// pointing at it shows the full name and the full statement.
 const plainMath = (s) => String(s || '').replace(/\$([^$]*)\$/g, '$1');
 const reasonLabel = (id) => {
   const r = REASONS[id];
   if (!r) return '';
   const name = L(r.name);
   const words = name.trim().split(/\s+/);
-  const shown = words.length > 4 ? `${words.slice(0, 3).join(' ')}…` : name;
+  const shown = words.length > 4 ? (r.short && L(r.short)) || `${words.slice(0, 3).join(' ')}…` : name;
   const full = plainMath(r.statement && L(r.statement));
   return `<span class="rname" title="${esc(full ? `${name}: ${full}` : name)}">${esc(shown)}</span>`;
 };
