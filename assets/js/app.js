@@ -6,7 +6,7 @@ import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClai
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
 import { icon, glyph, LOGO } from './icons.js';
-import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
+import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
   onToolsChange, realAdmin, viewAs, setViewAs, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
@@ -1653,12 +1653,20 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     renderConclusions();
   }
 
-  // Under the proof: the corresponding sides and angles of each congruence row, ready to add.
+  // Under the proof: congruences the rows already give every condition for (tools.js congCandidates),
+  // and the corresponding sides and angles of each congruence row, ready to add.
   let conclusions = [];
+  let congs = [];
   function renderConclusions() {
-    conclusions = toolOpen('cpctList', solvedNow) && result.solvedAt < 0 ? congConclusions(p, result.results) : [];
-    cpctPanel.hidden = !conclusions.length;
-    cpctPanel.innerHTML = conclusions.map((g, gi) => `
+    const open = toolOpen('cpctList', solvedNow) && result.solvedAt < 0;
+    conclusions = open ? congConclusions(p, result.results) : [];
+    congs = open ? congCandidates(p, result.results, state.rows) : [];
+    cpctPanel.hidden = !conclusions.length && !congs.length;
+    cpctPanel.innerHTML = (congs.length ? `
+      <div class="cpct-group">
+        <p class="cpct-head">${icon(TOOLS.cpctList.icon)} <span>${t('tool.cpctList.congHead')}</span></p>
+        <div class="cpct-chips">${congs.map((c, ci) => `<button type="button" class="cpct-chip" data-c="${ci}" title="${esc(t('tool.cpctList.congHint'))}">${mathSpan(c.text)} <small>(${reasonShort(c.reason)})</small></button>`).join('')}</div>
+      </div>` : '') + conclusions.map((g, gi) => `
       <div class="cpct-group">
         <p class="cpct-head">${icon(TOOLS.cpctList.icon)} <span>${t('tool.cpctList.head', { n: g.n })}</span> ${mathSpan(fmtClaim(g.claim))}</p>
         <div class="cpct-chips">${g.items.map((it, ii) => `<button type="button" class="cpct-chip" data-g="${gi}" data-i="${ii}" title="${esc(t('tool.cpctList.hint'))}">${mathSpan(it.text)}</button>`).join('')}</div>
@@ -1759,6 +1767,15 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
   cpctPanel.addEventListener('click', (e) => {
     const b = e.target.closest('.cpct-chip');
     if (!b) return;
+    if (b.dataset.c != null) {
+      // a congruence: its shared side or angle first (if any), then the congruence row citing it
+      const c = congs[+b.dataset.c];
+      if (!c) return;
+      for (const x of c.extra) state.rows.push({ ...x, filled: true });
+      state.rows.push({ text: c.text, reason: c.reason, refs: c.refs, filled: true });
+      renderRows();
+      return;
+    }
     const it = conclusions[+b.dataset.g] && conclusions[+b.dataset.g].items[+b.dataset.i];
     if (!it) return;
     state.rows.push({ text: it.text, reason: it.reason, refs: it.refs, filled: true });

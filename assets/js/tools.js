@@ -8,7 +8,7 @@
 // tracks.default), and the settings for the student's track (tracks['3'], …).
 
 import { STAGES, PROBLEMS, REASONS, stageNumber, progressKey } from './data.js';
-import { parseClaim, claimKey, fmtClaim, checkProof, termKey } from './geo.js';
+import { parseClaim, claimKey, fmtClaim, checkProof, termKey, segKey, angKey } from './geo.js';
 import { t, L, esc } from './i18n.js';
 
 // ---------------------------------------------------------------- the tools
@@ -249,6 +249,119 @@ export function congConclusions(p, results) {
     }).map((it) => ({ ...it, refs: [i + 1] }));
     if (items.length) out.push({ n: i + 1, claim: r.parsed.claim, items });
   });
+  return out;
+}
+
+// Congruences the proof can state now, for the same panel: two triangles drawn in the figure and a
+// correspondence for which correct rows already give every equality one congruence theorem needs
+// (SAS, ASA, SSS or SSA, whichever the question allows). A side or an angle the two triangles share
+// counts too; its "common side" row is added first. Each candidate is checked by the checker before
+// it is offered. [{ text, reason, refs, extra: [rows to add before it] }], at most `max`.
+const CONG_RULES = ['SAS', 'ASA', 'SSS', 'SSA'];
+function drawnTriangles(p) {
+  const P = p.points;
+  const names = Object.keys(P);
+  const inside = (a, b, x) => {
+    const [A, B, X] = [P[a], P[b], P[x]];
+    const ux = B[0] - A[0]; const uy = B[1] - A[1];
+    const L2 = ux * ux + uy * uy;
+    if (!L2) return false;
+    const t = ((X[0] - A[0]) * ux + (X[1] - A[1]) * uy) / L2;
+    return Math.abs((X[0] - A[0]) * uy - (X[1] - A[1]) * ux) <= 1e-6 * L2 && t > 1e-9 && t < 1 - 1e-9;
+  };
+  const pair = (x, y) => (x < y ? `${x}|${y}` : `${y}|${x}`);
+  const joined = new Set();
+  for (const sg of p.segments || []) {
+    const [a, b] = sg.split('');
+    if (!P[a] || !P[b]) continue;
+    const chain = [a, b, ...names.filter((x) => x !== a && x !== b && inside(a, b, x))];
+    for (let i = 0; i < chain.length; i++) for (let j = i + 1; j < chain.length; j++) joined.add(pair(chain[i], chain[j]));
+  }
+  const out = [];
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      if (!joined.has(pair(names[i], names[j]))) continue;
+      for (let k = j + 1; k < names.length; k++) {
+        const [A, B, C] = [names[i], names[j], names[k]];
+        if (!joined.has(pair(A, C)) || !joined.has(pair(B, C))) continue;
+        const area = (P[B][0] - P[A][0]) * (P[C][1] - P[A][1]) - (P[C][0] - P[A][0]) * (P[B][1] - P[A][1]);
+        if (Math.abs(area) > 1e-6) out.push([A, B, C]);
+      }
+    }
+  }
+  return out;
+}
+export function congCandidates(p, results, rows, { max = 4 } = {}) {
+  const rules = CONG_RULES.filter((r) => p.allowed.includes(r));
+  if (!rules.length || !p.rays) return [];
+  const have = new Set(results.filter((r) => r.parsed.ok).map((r) => claimKey(r.parsed.claim)));
+  // equal sides and angles the correct rows state: "key|key" → row number
+  const eqRow = new Map();
+  results.forEach((r, i) => {
+    const c = r.ok && r.parsed.ok ? r.parsed.claim : null;
+    if (!c || c.type !== 'eq' || !c.left || !c.right || c.left.kind !== c.right.kind || !['seg', 'ang'].includes(c.left.kind)) return;
+    const [k1, k2] = [termKey(c.left), termKey(c.right)];
+    if (!eqRow.has(`${k1}|${k2}`)) { eqRow.set(`${k1}|${k2}`, i + 1); eqRow.set(`${k2}|${k1}`, i + 1); }
+  });
+  const S = (a, b) => ({ kind: 'seg', key: segKey(a, b), text: a + b });
+  const A = (x, v, y) => ({ kind: 'ang', key: angKey(x, v, y, p.rays), text: `∢${x}${v}${y}` });
+  // a correspondence's equality: a row number, 'same' (shared by both triangles), or 0
+  const known = (s, t) => (s.key === t.key ? 'same' : eqRow.get(`${s.key}|${t.key}`) || 0);
+  const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  const tris = drawnTriangles(p);
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; i < tris.length && out.length < max; i++) {
+    for (let j = i + 1; j < tris.length && out.length < max; j++) {
+      for (const perm of perms) {
+        if (out.length >= max) break;
+        const [a, b, c] = tris[i];
+        const [d, e, f] = perm.map((k) => tris[j][k]);
+        if (a === d && b === e && c === f) continue;
+        const sides = [[S(a, b), S(d, e)], [S(b, c), S(e, f)], [S(a, c), S(d, f)]];
+        const angs = [[A(b, a, c), A(e, d, f)], [A(a, b, c), A(d, e, f)], [A(a, c, b), A(d, f, e)]];
+        const sk = sides.map(([s, t]) => known(s, t));
+        const ak = angs.map(([s, t]) => known(s, t));
+        // which equalities each rule would cite: indexes into sides (s) and angles (g)
+        const sets = {
+          SAS: [[[0, 2], [0]], [[0, 1], [1]], [[1, 2], [2]]],
+          ASA: [[[0], [0, 1]], [[1], [1, 2]], [[2], [0, 2]]],
+          SSS: [[[0, 1, 2], []]],
+          SSA: [[[0, 1], [0]], [[0, 1], [2]], [[1, 2], [0]], [[1, 2], [1]], [[0, 2], [1]], [[0, 2], [2]]],
+        };
+        let found = null;
+        for (const rid of rules) {
+          for (const [si, gi] of sets[rid]) {
+            if (!si.every((x) => sk[x]) || !gi.every((x) => ak[x])) continue;
+            const text = `△${a}${b}${c} ≅ △${d}${e}${f}`;
+            const parsed = parseClaim(text, p);
+            if (!parsed.ok) continue;
+            const key = claimKey(parsed.claim);
+            if (have.has(key) || seen.has(key)) continue;
+            // the rows to cite; a shared side or angle gets its own row first
+            const extra = [];
+            const refs = [];
+            const use = (pairOf, k) => {
+              if (k !== 'same') { refs.push(k); return true; }
+              const rid2 = pairOf[0].kind === 'seg' ? 'common_side' : 'common_angle';
+              if (!p.allowed.includes(rid2)) return false;
+              extra.push({ text: `${pairOf[0].text} = ${pairOf[1].text}`, reason: rid2, refs: [] });
+              refs.push(rows.length + extra.length);
+              return true;
+            };
+            if (!si.every((x) => use(sides[x], sk[x])) || !gi.every((x) => use(angs[x], ak[x]))) continue;
+            const row = { text, reason: rid, refs: [...new Set(refs)].sort((m, n) => m - n) };
+            const check = checkProof(p, [...rows, ...extra, row]).results.slice(rows.length);
+            if (!check.every((r) => r.ok)) continue;
+            found = { ...row, extra, key };
+            break;
+          }
+          if (found) break;
+        }
+        if (found) { seen.add(found.key); out.push(found); }
+      }
+    }
+  }
   return out;
 }
 
