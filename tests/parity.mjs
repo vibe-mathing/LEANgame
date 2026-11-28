@@ -30,6 +30,19 @@ const [P1, P2, P3] = PROBLEMS.L02;
 const R = (text, reason, refs = []) => ({ text, reason, refs });
 
 const CASES = [
+  ['Bagrut product formulas use the included angle', geo.prepareProblem({
+    points: { A: [0, 0], B: [4, 0], C: [1, 3] }, segments: ['AB', 'AC', 'BC'],
+    config: [], givens: [], goal: 'S△ABC = AB*AC*sin∢BAC/2',
+  }, 'L11'), [R('BC² = AB² + AC² − 2AB*AC*cos∢BAC', 'law_cosines'),
+    R('S△ABC = AB*AC*sin∢BAC/2', 'tri_area'),
+    R('BC² = AB² + AC² − 2AB*AC*cos∢ABC', 'law_cosines'),
+    R('S△ABC = AB*AC*sin∢ABC/2', 'tri_area')]],
+  ['Bagrut similar triangles have a squared area scale', geo.prepareProblem({
+    points: { A: [0, 0], B: [4, 0], C: [0, 3], D: [10, 0], E: [16, 0], F: [10, 4.5] },
+    segments: ['AB', 'BC', 'CA', 'DE', 'EF', 'FD'], config: [],
+    givens: [{ claim: '△ABC ∼ △DEF' }, { claim: 'DF = 1.5AC' }], goal: 'S△DEF = 2.25S△ABC',
+  }, 'L11'), [R('△ABC ∼ △DEF', 'given'), R('DF = 1.5AC', 'given'),
+    R('S△DEF = 2.25S△ABC', 'sim_area', [1, 2]), R('S△DEF = 1.5S△ABC', 'sim_area', [1, 2])]],
   ['Bagrut sine quotients use the side opposite the angle', geo.prepareProblem({
     points: { O: [0, 0], A: [5, 0], B: [-3, 4], C: [0, -5] }, segments: ['OA', 'AB', 'AC', 'BC'],
     config: [{ type: 'circle', o: 'O', on: ['A', 'B', 'C'] }], givens: [], goal: 'AB/sin∢ACB = 2OA',
