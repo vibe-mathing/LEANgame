@@ -903,15 +903,39 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
   ppEl.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
   dg.el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') dg.markPick(dg.pick(e.clientX, e.clientY)); });
   dg.el.addEventListener('pointerleave', () => dg.markPick(null));
+  // A tap inside a triangle gives the smallest drawn triangle there (diagram.js). The next tap, if it is
+  // again inside the same triangles while that name is still just before the caret, swaps it for the
+  // next bigger one (△ABD, then △ABC, then back): the name goes out here and the tap inserts the next.
+  // Same triangles, not the same pixel: focusing the claim may scroll the page under the pointer.
+  let triTap = null;
+  function nextTriangle(hit) {
+    if (!hit || hit.kind !== 'tri') { triTap = null; return hit; }
+    const caret = input.selectionStart ?? input.value.length;
+    const key = hit.list.map((t) => t.join('')).join();
+    const again = triTap && triTap.key === key && input.value.slice(0, caret).endsWith(triTap.text);
+    if (!again) { triTap = { key, i: 0, text: hit.text }; return hit; }
+    const i = (triTap.i + 1) % hit.list.length;
+    const at = caret - triTap.text.length;
+    input.value = input.value.slice(0, at) + input.value.slice(caret);
+    try { input.setSelectionRange(at, at); } catch { /* ignore */ }
+    const p = hit.list[i];
+    triTap = { ...triTap, i, text: '△' + p.join('') };
+    return { ...hit, p, text: triTap.text };
+  }
   dg.el.addEventListener('click', (e) => {
     const touch = lastPointer !== 'mouse';
-    const hit = dg.pick(e.clientX, e.clientY, touch);
+    const hit = nextTriangle(dg.pick(e.clientX, e.clientY, touch));
     if (!hit) return;
     const r = insertPick(input.value, input.selectionStart ?? input.value.length, hit);
     input.value = liveFormat(r.value);
     showMsg('');
     updatePreview();
     dg.markPick(hit, true);
+    if (hit.kind === 'tri' && hit.list.length > 1) {
+      const next = hit.list[(hit.list.findIndex((t) => t.join('') === hit.p.join('')) + 1) % hit.list.length];
+      const say = esc(PX('triMore', { next: '\u0000' })).replace('\u0000', `<b dir="ltr">△${esc(next.join(''))}</b>`);
+      showMsg(`${icon('info')} <span>${say}</span>`);
+    }
     if (!touch) input.focus();
     try { input.setSelectionRange(r.caret, r.caret); } catch { /* ignore */ }
   });
@@ -962,6 +986,11 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     if (b.sym === '∢' && !b.letters) {
       const hit = dg.pick(e.clientX, e.clientY, touch);
       if (hit && hit.kind === 'ang') return;
+    }
+    // and a lone "△" (or "S△") and a tap inside a triangle: that triangle takes its place
+    if (b.sym === '△' && !b.letters) {
+      const hit = dg.pick(e.clientX, e.clientY, touch);
+      if (hit && hit.kind === 'tri') return;
     }
     e.stopImmediatePropagation();
     const hit = dg.pick(e.clientX, e.clientY, touch, { snap: true });

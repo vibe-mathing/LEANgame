@@ -14,7 +14,7 @@ import { getLang } from './i18n.js';
 
 const TXT = {
   he: {
-    tip: 'לחצו על נקודה, צלע או זווית בשרטוט, והיא תיכנס לטענה.',
+    tip: 'לחצו על נקודה, צלע, זווית או משולש (בתוכו) בשרטוט, והם ייכנסו לטענה.',
     pin: 'השרטוט נשאר למעלה בזמן הכתיבה. לחיצה משחררת אותו.',
     unpin: 'הצמדת השרטוט למעלה בזמן הכתיבה',
     newTag: 'חדש',
@@ -34,6 +34,7 @@ const TXT = {
     tri0: 'לחצו על קודקודי המשולש',
     tri1: 'עוד שני קודקודים',
     tri2: 'ועוד קודקוד אחד',
+    triMore: 'לחיצה נוספת באותו מקום תחליף אותו ב-{next}.',
     buildCancel: 'ביטול',
     backspace: 'מחיקת התו האחרון',
     digits: 'ספרות',
@@ -41,7 +42,7 @@ const TXT = {
     addDone: 'התוכנה הוסיפה את העובדה מהשרטוט: {steps}.',
   },
   en: {
-    tip: 'Tap a point, side or angle in the diagram to add it to the claim.',
+    tip: 'Tap a point, side, angle or triangle (inside it) in the diagram to add it to the claim.',
     pin: 'The diagram stays on top while you write. Tap to let it scroll.',
     unpin: 'Keep the diagram on top while you write',
     newTag: 'new',
@@ -61,6 +62,7 @@ const TXT = {
     tri0: 'Tap the triangle’s vertices',
     tri1: 'Two more vertices',
     tri2: 'One more vertex',
+    triMore: 'Tap the same spot again to swap it for {next}.',
     buildCancel: 'Cancel',
     backspace: 'Delete the last character',
     digits: 'Digits',
@@ -95,6 +97,8 @@ export function insertPick(value, caret, hit) {
   let head;
   if (hit.kind === 'pt') head = before;
   else if (hit.kind === 'ang' && /∢$/.test(b)) head = b.slice(0, -1);
+  else if (hit.kind === 'tri' && /△$/.test(b)) head = b.slice(0, -1); // "△" or "S△" then a tap inside a triangle
+  else if (hit.kind === 'tri' && /△[A-Z]{3}$/.test(b)) head = b + ' ≅ ';
   else if (!b) head = '';
   else if (/[△(]$/.test(b)) head = b;
   else if (OP_END.test(b)) head = b + (SPACED_OP.test(b) ? ' ' : '');

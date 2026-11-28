@@ -160,7 +160,7 @@ function draw(problem, { width = 420, height = 320, pad = 50 } = {}) {
   };
 }
 
-// ---- picking: the point, segment or angle under a click or tap (app.js inserts it into the claim)
+// ---- picking: the point, segment, angle or triangle under a click or tap (app.js inserts it into the claim)
 // Segments are cut at every point lying on them, so a tap between B and D on BC gives BD. An angle
 // is the sector between two neighbouring arms at a vertex; each arm is named by the far end of its
 // drawn segment (∢ABC rather than ∢ABD when D lies on BC). Sectors of 180° or more are not angles.
@@ -198,8 +198,49 @@ function pickModel(problem, P) {
     chain.forEach((V, i) => { if (i > 0) addArm(V, a); if (i < chain.length - 1) addArm(V, b); });
   }
   for (const V of Object.keys(arms)) arms[V].sort((m, n) => m.a - n.a);
-  return { names, pieces, arms };
+  // Triangles drawn in the figure: three points, each two of them on one drawn segment (a point lying on
+  // a segment counts, so with D on BC both △ABD and △ABC are there). Named in the problem's point order.
+  const joined = new Set();
+  const pair = (x, y) => (x < y ? x + '|' + y : y + '|' + x);
+  for (const sg of problem.segments || []) {
+    const [a, b] = sg.split('');
+    if (!P[a] || !P[b]) continue;
+    const chain = [a, b, ...names.filter((x) => x !== a && x !== b && along(a, b, x) != null)];
+    for (let i = 0; i < chain.length; i++) for (let j = i + 1; j < chain.length; j++) joined.add(pair(chain[i], chain[j]));
+  }
+  const tris = [];
+  const drawn = names.filter((x) => P[x]);
+  for (let i = 0; i < drawn.length; i++) {
+    for (let j = i + 1; j < drawn.length; j++) {
+      if (!joined.has(pair(drawn[i], drawn[j]))) continue;
+      for (let k = j + 1; k < drawn.length; k++) {
+        const [X, Y, Z] = [drawn[i], drawn[j], drawn[k]];
+        if (!joined.has(pair(X, Z)) || !joined.has(pair(Y, Z))) continue;
+        const area = Math.abs((P[Y][0] - P[X][0]) * (P[Z][1] - P[X][1]) - (P[Z][0] - P[X][0]) * (P[Y][1] - P[X][1])) / 2;
+        if (area > 4) tris.push({ p: [X, Y, Z], area });
+      }
+    }
+  }
+  tris.sort((s, t) => s.area - t.area);
+  return { names, pieces, arms, tris };
 }
+
+// The drawn triangles that contain T, smallest first, each with how deep inside T is: the least of its
+// barycentric coordinates (1/3 at the centre, 0 on a side).
+function trianglesAt(model, P, T) {
+  const out = [];
+  for (const tri of model.tris) {
+    const [A, B, C] = tri.p.map((x) => P[x]);
+    const det = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]);
+    const u = ((B[0] - T[0]) * (C[1] - T[1]) - (C[0] - T[0]) * (B[1] - T[1])) / det;
+    const v = ((C[0] - T[0]) * (A[1] - T[1]) - (A[0] - T[0]) * (C[1] - T[1])) / det;
+    const w = 1 - u - v;
+    const depth = Math.min(u, v, w);
+    if (depth > 0) out.push({ p: tri.p, depth });
+  }
+  return out;
+}
+const triPick = (list) => ({ kind: 'tri', p: list[0].p, text: '△' + list[0].p.join(''), list: list.map((t) => t.p) });
 
 function pickAt(model, P, T, tol) {
   const near = (X) => dist(P[X], T);
@@ -207,6 +248,18 @@ function pickAt(model, P, T, tol) {
   let best = null;
   for (const X of model.names) { const d = near(X); if (d <= tol.pt && (!best || d < best.d)) best = { d, X }; }
   if (best) return { kind: 'pt', p: [best.X], text: best.X };
+  // Well inside a triangle (every barycentric coordinate at least TRI_DEEP), away from its sides, the
+  // triangle wins over the angles at its corners: the smallest one there, with the bigger ones that
+  // also contain the tap in `list` (app.js swaps to the next one on another tap at the same spot).
+  const inTris = trianglesAt(model, P, T);
+  const onSide = model.pieces.some(([a, b]) => {
+    const A = P[a]; const B = P[b];
+    const ux = B[0] - A[0]; const uy = B[1] - A[1];
+    const L2 = ux * ux + uy * uy;
+    const t = L2 ? ((T[0] - A[0]) * ux + (T[1] - A[1]) * uy) / L2 : -1;
+    return t > 0 && t < 1 && Math.abs((T[0] - A[0]) * uy - (T[1] - A[1]) * ux) / Math.sqrt(L2) <= tol.seg;
+  });
+  if (inTris.length && inTris[0].depth >= TRI_DEEP && !onSide) return triPick(inTris);
   // Inside the middle of an angle's wedge, the angle wins over its own arms: a finger inside a narrow
   // angle near its vertex is closer than tol.seg to an arm, and used to get that side instead.
   const wedge = angleAt(model, P, T, tol);
@@ -224,8 +277,10 @@ function pickAt(model, P, T, tol) {
   }
   if (seg) return { kind: 'seg', p: [seg.a, seg.b], text: seg.a + seg.b };
   if (wedge) return { kind: 'ang', p: wedge.p, text: '∢' + wedge.p.join('') };
+  if (inTris.length) return triPick(inTris);
   return null;
 }
+const TRI_DEEP = 0.2;
 
 // The angle under T: the sector at the nearest vertex that contains it, { d, p, mid } or null. `mid`:
 // T lies in the middle 60% of the sector (by direction) and is not on any drawn segment through
@@ -310,7 +365,8 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
     drawProven();
   }
 
-  // What is under the pointer: { kind: 'pt' | 'seg' | 'ang', p, text } or null. Tolerances are in
+  // What is under the pointer: { kind: 'pt' | 'seg' | 'ang' | 'tri', p, text } or null; a triangle also
+  // has `list`, every drawn triangle containing the tap, smallest first. Tolerances are in
   // screen pixels (wider for a finger), so the diagram picks the same way at any size.
   // { snap: true }: only points, the nearest within a wide reach (naming an angle by its points).
   function pick(clientX, clientY, touch = false, { snap = false } = {}) {
