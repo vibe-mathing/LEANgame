@@ -12,7 +12,7 @@ import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, init
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js';
 import { mountConstructions } from './constructions-ui.js';
-import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition } from './play-extras.js';
+import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge } from './play-extras.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
 import { currentUser } from './auth.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
@@ -1333,7 +1333,8 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}|${theorem || ''}|${theorem ? refs.join() : ''}`;
     if (addMemo.key !== key) {
       let val = null;
-      try { val = theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v); } catch (e) { console.warn('[addition]', e); }
+      // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge)
+      try { val = theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v); } catch (e) { console.warn('[addition]', e); }
       addMemo = { key, val };
     }
     return addMemo.val;
@@ -1353,7 +1354,7 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     }
     return { rows: [...ad.rows.slice(0, -1), last] };
   }
-  const applyAddition = (ad) => applySkip(additionRows(ad), 'addDone');
+  const applyAddition = (ad) => applySkip(additionRows(ad), ad.done || 'addDone');
   // "row 2: ∢AOC + ∢COB = 180° (adjacent angles), then row 3: algebra (1, 2)"
   function skipStepsHTML(sk, first) {
     return sk.rows.map((r, i) => {
@@ -1377,7 +1378,7 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     line.hidden = (!auto && !sk && !ad) || !!reasonInput.value.trim();
     line.classList.toggle('is-skip', !!(sk || ad));
     if (auto) line.innerHTML = `${icon('spark')} ${t('pp.autoNote', { r: `<b>${reasonShort(auto.reason)}</b>${refsText(auto.refs)}` })}`;
-    else if (ad) line.innerHTML = `${icon('spark')} <span>${PX('addLine', { steps: skipStepsHTML(additionRows(ad), upto() + 1) })}</span>`;
+    else if (ad) line.innerHTML = `${icon('spark')} <span>${PX(ad.line || 'addLine', { steps: skipStepsHTML(additionRows(ad), upto() + 1) })}</span>`;
     else if (sk) line.innerHTML = `${icon('spark')} <span>${PX('skipLine', { steps: skipStepsHTML(sk, upto() + 1) })}</span>`;
   }
 

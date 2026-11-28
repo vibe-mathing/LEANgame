@@ -5,6 +5,8 @@
 //   - findSkip: "skip steps", a tool that is closed unless the admin opens it (tools.js, skipSteps).
 //     The student writes a conclusion in one row; the game finds the theorem row in between and the
 //     calculation, adds them as rows of their own and says so.
+//   - findCalcBridge: a theorem that cites one row (∢EGB = ∢GHD for AB ∥ CD), when the student cited
+//     rows that give it by calculation (∢GHD = 60°, ∢EGB = 60°): the game writes that row first.
 // Its words are kept here, in Hebrew and English, apart from i18n.js.
 
 import { REASONS } from './data.js';
@@ -40,6 +42,8 @@ const TXT = {
     digits: 'ספרות',
     addLine: 'צריך גם עובדה מהשרטוט, והתוכנה תוסיף אותה: {steps}.',
     addDone: 'התוכנה הוסיפה את העובדה מהשרטוט: {steps}.',
+    bridgeLine: 'המשפט מצטט שורה אחת שאומרת את זה, והתוכנה תכתוב אותה כחשבון מהשורות שסימנתם: {steps}.',
+    bridgeDone: 'התוכנה כתבה את השורה שהמשפט צריך, כחשבון מהשורות שסימנתם: {steps}.',
   },
   en: {
     tip: 'Tap a point, side, angle or triangle (inside it) in the diagram to add it to the claim.',
@@ -68,6 +72,8 @@ const TXT = {
     digits: 'Digits',
     addLine: 'This also needs a fact from the diagram, which the game adds: {steps}.',
     addDone: 'The game added the fact from the diagram: {steps}.',
+    bridgeLine: 'The theorem cites one row that says this, so the game writes it as a calculation from the rows you marked: {steps}.',
+    bridgeDone: 'The game wrote the row the theorem needs, as a calculation from the rows you marked: {steps}.',
   },
 };
 
@@ -471,4 +477,46 @@ export function findTheoremAddition(p, rows, upto, text, rid, refs = []) {
     return null;
   };
   return search(parsed.claim, []);
+}
+
+// ---------------------------------------------------------------- a theorem's one row, given in two
+// The test for parallels cites one row with two angles: AB ∥ CD from ∢EGB = ∢GHD. A student who cites
+// ∢GHD = 60° and ∢EGB = 60° instead has said the same thing in two rows. The game writes the row the
+// theorem needs as a calculation from the rows they cited, and the theorem row cites it. Both rows
+// pass checkProof, so the checker and Lean are unchanged and nothing false gets in.
+//   rid, refs: the student's reason and cited rows. { rows, theorem: true, line, done }, or null when
+//   the row passes as written, the theorem doesn't cite one row, or no such row makes it pass.
+export function findCalcBridge(p, rows, upto, text, rid, refs = []) {
+  const R = REASONS[rid];
+  if (!R || R.refs !== 1 || !refs.length || NO_MERGE.has(rid) || rid.startsWith('cons_')) return null;
+  if (!parseClaim(text, p).ok) return null;
+  const before = rows.slice(0, upto);
+  const mine = { text, reason: rid, refs: [...refs].sort((a, b) => a - b) };
+  if (checkProof(p, [...before, mine]).results[upto].ok) return null;
+  const res = checkProof(p, before).results;
+  const cited = mine.refs.map((k) => res[k - 1]);
+  if (!cited.every((r) => r && r.ok && r.parsed.ok)) return null;
+  const angs = new Map();
+  const segs = new Map();
+  for (const r of cited) {
+    const m = new Map();
+    atomsOf(r.parsed.claim, m);
+    for (const [k, t] of m) (t.kind === 'ang' ? angs : segs).set(k, t);
+  }
+  const A = [...angs.values()].slice(0, MAX_ATOMS).map(termText);
+  const S = [...segs.values()].slice(0, MAX_ATOMS).map(termText);
+  const cands = [];
+  for (const [x, y] of pairs(A)) cands.push(`${x} = ${y}`, `${x} + ${y} = 180°`);
+  for (const [x, y] of pairs(S)) cands.push(`${x} = ${y}`);
+  for (const cand of cands) {
+    const c = parseClaim(cand, p);
+    if (!c.ok || !eqVec(c.claim).size) continue; // the same thing twice
+    // a calculation from the cited rows only
+    const a = autoReason(p, cited, c.claim, cited.length);
+    if (!a || a.reason !== 'algebra' || !a.refs.length) continue;
+    const out = [{ text: cand, reason: 'algebra', refs: a.refs, auto: true }, { ...mine, refs: [upto + 1] }];
+    const check = checkProof(p, [...before, ...out]).results.slice(upto);
+    if (check.every((r) => r.ok)) return { rows: out, theorem: true, line: 'bridgeLine', done: 'bridgeDone' };
+  }
+  return null;
 }
