@@ -260,5 +260,15 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   }
 }
 
+// ---- "חשבון" knows the figure's angles and sides are positive (035571 summer B 2026 Q1ד (1)):
+// in a right triangle the hypotenuse is the longest side, by the angle sum and the larger angle
+{
+  const p = problem({ points: { A: [0, 0], B: [1, 0], C: [0, 1.272] }, segments: ['AB', 'AC', 'BC'], givens: ['∢CAB = 90°'], goal: 'BC > AC' });
+  const G = [R('∢CAB = 90°', 'given'), R('∢CAB + ∢ABC + ∢BCA = 180°', 'tri_sum')];
+  proof('a right angle is the largest angle', p, [...G, R('∢ABC < ∢CAB', 'algebra', [1, 2]), R('BC > AC', 'angle_side', [3])], { rows: [true, true, true, true], solved: true });
+  proof('the other acute angle is less than 90°', p, [...G, R('∢ABC < 90°', 'algebra', [1, 2])], { rows: [true, true, true] });
+  proof('positivity proves nothing false', p, [...G, R('∢ABC < 30°', 'algebra', [1, 2]), R('∢ABC > ∢CAB', 'algebra', [1, 2]), R('AB > BC', 'algebra', [1, 2])], { rows: [true, true, false, false, false] });
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

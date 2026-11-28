@@ -6,7 +6,7 @@
 // geo.js calls install() once, at the end of its module body, with its CHECKS table and helpers.
 // Nothing here imports geo.js, so there is no import cycle. New reasons go into REASONS (data.js)
 // from here too, so data.js and geo.js only carry the two hook lines.
-import { addTo, factorsOf, keyOf, mulKeys, follows as algFollows } from './algebra.js';
+import { addTo, factorsOf, keyOf, mulKeys, follows as algFollows, followsIneq } from './algebra.js';
 //
 // Lean: every new reason has a Lean name (`lean`); the statements are in ~/LeanGame (built 2026-11-27;
 // scripts/check_axioms.py: 0 counterexamples). The checker's Catalog does not map these ids yet:
@@ -1107,11 +1107,44 @@ export function install(api) {
 
   // "חשבון": when the linear check says no, try the numeric check (browser-only, see above), and in
   // a question with `rounding: { min: m }` a rounded answer (see roundedFollows).
+  // An inequality by "חשבון" may also use that the figure's angles and sides are positive: an angle at
+  // three points not on one line is more than 0°, a side more than 0. A student writes "∢ABC < ∢CAB,
+  // since ∢CAB = 90° and the angles add up to 180°" without citing ∢BCA > 0. Only the angles and sides
+  // the claim and its cited rows name count, those not in the claim first (followsIneq tries six).
+  const positives = (claim, refRows, problem) => {
+    const atoms = new Map();
+    const inClaim = new Set();
+    const visit = (c, own) => {
+      if (!c || !c.L || !c.R) return;
+      for (const side of [c.L, c.R]) {
+        for (const { t } of side.terms) {
+          if (t.kind !== 'ang' && t.kind !== 'seg') continue;
+          const k = t.kind + t.p.join('');
+          if (own) inClaim.add(k);
+          if (!atoms.has(k)) atoms.set(k, t);
+        }
+      }
+    };
+    visit(claim, true);
+    refRows.forEach((r) => visit(r.claim, false));
+    const out = [];
+    for (const [k, t] of [...atoms].sort(([a], [b]) => inClaim.has(a) - inClaim.has(b))) {
+      if (t.kind === 'ang' && (t.p.length !== 3 || degenerate(problem, t.p))) continue;
+      const c = parseClaim(t.kind === 'ang' ? `∢${t.p.join('')} > 0` : `${t.p.join('')} > 0`, problem);
+      if (c.ok && k) out.push(eqVec(c.claim));
+    }
+    return out;
+  };
   const linear = CHECKS.algebra;
   if (linear) {
     CHECKS.algebra = (claim, refRows, problem, decimals) => {
       const out = linear(claim, refRows, problem);
       if (!out.ok && claim.type === 'ineq' && ratioIneq(claim, refRows, eqVec)) return { ok: true, proof: out.proof.replace('linarith', 'nlinarith') };
+      if (!out.ok && claim.type === 'ineq') {
+        const eqs = refRows.filter((r) => r.claim.type === 'eq').map((r) => eqVec(r.claim));
+        const gts = [...refRows.filter((r) => r.claim.type === 'ineq').map((r) => eqVec(r.claim)), ...positives(claim, refRows, problem)];
+        if (followsIneq(eqs, gts, eqVec(claim))) return { ok: true, proof: out.proof, positive: true };
+      }
       if (out.ok || claim.type !== 'eq' || !refRows.length) return out;
       const polys = refRows.filter((r) => r.claim.type === 'eq').map((r) => eqVec(r.claim));
       if (!polys.length) return out;
