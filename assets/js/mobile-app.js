@@ -1,16 +1,15 @@
-// LEANgame for Android: the download strip on the home page and a footer link.
+// Android download on the home page and update notice on every route of an older app.
 //
 // The app (android-app/, next to this repo; not in it) is a WebView shell around this site, so new
 // questions reach it without a new APK. Its user agent ends with "LEANgameApp/<versionCode>".
-// Inside the app the strip and the link are hidden; the strip becomes an "update available" notice
-// only when the installed app is older than APP_CODE. Nothing is fetched for that check.
+// The app can reopen directly in a saved exercise. Its user agent identifies the installed build.
 
 import { getLang } from './i18n.js';
 
 // Keep in step with VERSION_CODE / VERSION_NAME in android-app/build.sh.
 export const APP_CODE = 3;
 export const APP_VERSION = '2.0';
-const APP_FILE = 'downloads/LEANgame.apk';
+const APP_FILE = `downloads/LEANgame.apk?v=${APP_VERSION}`;
 
 const ua = /\bLEANgameApp\/(\d+)/.exec(navigator.userAgent || '');
 export const IN_APP = !!ua;
@@ -59,8 +58,7 @@ const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const PHONE = svg('<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.6 18.4h2.8"/>');
 const DOWN = `<span class="ic">${svg('<path d="M12 4v10.5M7.2 10l4.8 4.8 4.8-4.8M5 19.5h14"/>')}</span>`;
 
-// Home page, right after the hero.
-export function appStrip() {
+export function appStrip(isHome = true) {
   if (IN_APP) {
     if (installed >= APP_CODE) return '';
     return `<div class="wrap"><div class="app-update paper" role="status">
@@ -68,6 +66,7 @@ export function appStrip() {
       <a class="btn btn-primary btn-small" href="${APP_FILE}" download="LEANgame.apk">${DOWN} ${tt('updBtn')}</a>
     </div></div>`;
   }
+  if (!isHome) return '';
   return `<section class="app-strip-sec" id="getapp" aria-label="${tt('aria')}">
     <div class="wrap">
       <div class="app-strip paper">

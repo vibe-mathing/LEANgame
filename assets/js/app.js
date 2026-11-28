@@ -11,7 +11,7 @@ import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congCo
   onToolsChange, realAdmin, viewAs, setViewAs, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
-import { appStrip, appFootLink } from './mobile-app.js';
+import { appStrip, appFootLink } from './mobile-app.js?v=2.0';
 import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
@@ -46,11 +46,14 @@ function saveProgress(stage, n, data, key = pkey(stage, n)) {
 // ---------------------------------------------------------------- chrome
 
 const app = $('#app');
+const androidDownload = document.createElement('div');
+app.before(androidDownload);
 let cleanup = null;
 let pendingScroll = null;
 
 function renderChrome() {
   const route = currentRoute();
+  androidDownload.innerHTML = appStrip(route.name === 'home');
   $('#topbar').innerHTML = `
     <a class="skip" href="#app">${t('nav.skip')}</a>
     <div class="wrap topbar-in">
@@ -359,8 +362,6 @@ function viewHome() {
       </div>
     </div>
   </section>
-
-  ${appStrip()}
 
   <section class="section" id="how">
     <div class="wrap">
