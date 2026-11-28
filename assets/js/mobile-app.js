@@ -8,8 +8,8 @@
 import { getLang } from './i18n.js';
 
 // Keep in step with VERSION_CODE / VERSION_NAME in android-app/build.sh.
-export const APP_CODE = 2;
-export const APP_VERSION = '1.1';
+export const APP_CODE = 3;
+export const APP_VERSION = '2.0';
 const APP_FILE = 'downloads/LEANgame.apk';
 
 const ua = /\bLEANgameApp\/(\d+)/.exec(navigator.userAgent || '');
@@ -20,14 +20,14 @@ const S = {
   he: {
     aria: 'אפליקציית LEANgame לאנדרואיד',
     title: 'LEANgame לאנדרואיד',
-    sub: 'אותו משחק, מהטלפון. נכנסים כאורח או נרשמים, ומתחברים עם אותו חשבון כמו באתר.',
+    sub: 'מתרגלים גאומטריה בטלפון. עוברים מהשרטוט לכתיבת טענה ונימוק, ובודקים את שורות ההוכחה.',
     btn: 'הורדת האפליקציה',
     meta: 'גרסה {v} · קובץ APK',
     how: 'איך מתקינים?',
     s1: 'בטלפון האנדרואיד, לוחצים על "הורדת האפליקציה".',
     s2: 'פותחים את הקובץ LEANgame.apk מההתראה או מתיקיית ההורדות.',
-    s3: 'אם הטלפון שואל, מאשרים התקנה מהדפדפן הזה (״התקנת אפליקציות לא מוכרות״). אם Play Protect מזהיר, בוחרים ״פרטים נוספים״ ואז ״להתקין בכל זאת״.',
-    s4: 'פותחים את LEANgame ובוחרים: כניסה כאורח, הרשמה או התחברות.',
+    s3: 'אם הטלפון מבקש הרשאה להתקנה מהדפדפן, פותחים את הגדרת ״התקנת אפליקציות לא מוכרות״ עבור הדפדפן שממנו הורד הקובץ.',
+    s4: 'פותחים את LEANgame ובוחרים שאלה לתרגול. אפשר גם להירשם או להתחבר לחשבון מהאתר.',
     foot: 'אפליקציה לאנדרואיד',
     upd: 'יש גרסה חדשה של האפליקציה ({v}).',
     updBtn: 'עדכון',
@@ -35,14 +35,14 @@ const S = {
   en: {
     aria: 'LEANgame app for Android',
     title: 'LEANgame for Android',
-    sub: 'The same game, on your phone. Continue as a guest or sign up, and log in with the same account as on the site.',
+    sub: 'Practise geometry on your phone. Move between the diagram, your claim and reason, and the checked proof.',
     btn: 'Download the app',
     meta: 'Version {v} · APK file',
     how: 'How to install',
     s1: 'On your Android phone, tap “Download the app”.',
     s2: 'Open LEANgame.apk from the notification or your Downloads folder.',
-    s3: 'If the phone asks, allow installs from this browser (“Install unknown apps”). If Play Protect warns, choose “More details”, then “Install anyway”.',
-    s4: 'Open LEANgame and choose: continue as a guest, sign up, or log in.',
+    s3: 'If Android asks for permission to install from your browser, open “Install unknown apps” for the browser you used to download the file.',
+    s4: 'Open LEANgame and choose a question. You can also sign up or log in with your website account.',
     foot: 'Android app',
     upd: 'A new version of the app is available ({v}).',
     updBtn: 'Update',
