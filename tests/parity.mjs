@@ -30,6 +30,11 @@ const [P1, P2, P3] = PROBLEMS.L02;
 const R = (text, reason, refs = []) => ({ text, reason, refs });
 
 const CASES = [
+  ['Bagrut sine quotients use the side opposite the angle', geo.prepareProblem({
+    points: { O: [0, 0], A: [5, 0], B: [-3, 4], C: [0, -5] }, segments: ['OA', 'AB', 'AC', 'BC'],
+    config: [{ type: 'circle', o: 'O', on: ['A', 'B', 'C'] }], givens: [], goal: 'AB/sin∢ACB = 2OA',
+  }, 'L11'), [R('AB/sin∢ACB = AC/sin∢ABC', 'law_sines'), R('AB/sin∢ACB = 2OA', 'law_sines_2r'),
+    R('AC/sin∢ACB = 2OA', 'law_sines_2r')]],
   ['Bagrut rectangle area using the next two sides', geo.prepareProblem({
     points: { A: [0, 0], B: [6, 0], C: [6, 4], D: [0, 4] }, segments: ['AB', 'BC', 'CD', 'DA'],
     config: [], givens: [{ claim: 'ABCD מלבן' }], goal: 'S□ABCD = BC*CD',
