@@ -13,7 +13,7 @@ import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, init
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js';
 import { mountConstructions } from './constructions-ui.js';
-import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge } from './play-extras.js';
+import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
 import { currentUser } from './auth.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
@@ -1334,8 +1334,9 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}|${theorem || ''}|${theorem ? refs.join() : ''}`;
     if (addMemo.key !== key) {
       let val = null;
-      // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge)
-      try { val = theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v); } catch (e) { console.warn('[addition]', e); }
+      // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge),
+      // or angles that fill a straight angle, with no reason or "straight angle" (findStraightSum)
+      try { val = (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v)) || findStraightSum(p, state.rows, upto(), v, state.reason); } catch (e) { console.warn('[addition]', e); }
       addMemo = { key, val };
     }
     return addMemo.val;
@@ -1542,6 +1543,22 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
   // A sign key or the angle button doesn't take the focus from the claim, so an open keyboard stays open.
   for (const el of [...$$('.symkeys', root), angleBtn]) el.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
   $('#cancelEdit', root).addEventListener('click', () => { resetComposer(); renderRows(); });
+
+  // Enter on a solved proof goes to the next question (the solved box's button), unless the key
+  // belongs to something else: a button, a link, another field, or a claim or reason being written.
+  const enterAbort = new AbortController();
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing || e.repeat || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+    const next = result.solvedAt >= 0 && !$('#solved', root).hidden ? $('#solved .cta-row a.btn-primary', root) : null;
+    if (!next) return;
+    const el = e.target instanceof Element ? e.target : null;
+    if (el && el.closest('button, a, summary, select, textarea, [contenteditable="true"]')) return;
+    if (el === input || el === reasonInput) { if (input.value.trim() || reasonInput.value.trim()) return; }
+    else if (el && el.tagName === 'INPUT') return;
+    e.preventDefault();
+    e.stopPropagation();
+    next.click();
+  }, { capture: true, signal: enterAbort.signal });
 
   // Skip steps: the rows go in where the claim was going; later rows move down, and their references
   // to the edited row or after it move with them. The student is told which rows the game wrote.
@@ -1852,6 +1869,7 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     fitWatch.disconnect();
     if (resetArmed) clearTimeout(resetArmed);
     document.removeEventListener('pointerdown', outside);
+    enterAbort.abort();
     toolsAbort.abort();
     clearTimeout(tryTimer);
     offTools();

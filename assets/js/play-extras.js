@@ -7,6 +7,8 @@
 //     calculation, adds them as rows of their own and says so.
 //   - findCalcBridge: a theorem that cites one row (∢EGB = ∢GHD for AB ∥ CD), when the student cited
 //     rows that give it by calculation (∢GHD = 60°, ∢EGB = 60°): the game writes that row first.
+//   - findStraightSum: angles at one vertex that fill a straight angle (∢BAD + ∢BAC + ∢CAE = 180°),
+//     taken in one go with no reason or "straight angle"; the game writes the rows Lean checks.
 // Its words are kept here, in Hebrew and English, apart from i18n.js.
 
 import { REASONS } from './data.js';
@@ -44,6 +46,8 @@ const TXT = {
     addDone: 'התוכנה הוסיפה את העובדה מהשרטוט: {steps}.',
     bridgeLine: 'המשפט מצטט שורה אחת שאומרת את זה, והתוכנה תכתוב אותה כחשבון מהשורות שסימנתם: {steps}.',
     bridgeDone: 'התוכנה כתבה את השורה שהמשפט צריך, כחשבון מהשורות שסימנתם: {steps}.',
+    straightLine: 'הזוויות ממלאות יחד זווית שטוחה. התוכנה תכתוב את זה בשורות ש-Lean בודק: {steps}.',
+    straightDone: 'הזוויות ממלאות יחד זווית שטוחה. התוכנה כתבה את זה בשורות ש-Lean בודק: {steps}.',
   },
   en: {
     tip: 'Tap a point, side, angle or triangle (inside it) in the diagram to add it to the claim.',
@@ -74,6 +78,8 @@ const TXT = {
     addDone: 'The game added the fact from the diagram: {steps}.',
     bridgeLine: 'The theorem cites one row that says this, so the game writes it as a calculation from the rows you marked: {steps}.',
     bridgeDone: 'The game wrote the row the theorem needs, as a calculation from the rows you marked: {steps}.',
+    straightLine: 'Together the angles fill a straight angle. The game writes this in rows Lean checks: {steps}.',
+    straightDone: 'Together the angles fill a straight angle. The game wrote this in rows Lean checks: {steps}.',
   },
 };
 
@@ -519,4 +525,29 @@ export function findCalcBridge(p, rows, upto, text, rid, refs = []) {
     if (check.every((r) => r.ok)) return { rows: out, theorem: true, line: 'bridgeLine', done: 'bridgeDone' };
   }
   return null;
+}
+
+// ---------------------------------------------------------------- angles that fill a straight angle
+// ∢BAD + ∢BAC + ∢CAE = 180° (a parallel through a vertex): angles side by side at one vertex that
+// together fill a straight angle. A school proof writes it in one row. The game takes it in one go,
+// with no reason or with "straight angle", and writes the rows Lean checks: the angle addition read
+// off the diagram, adjacent angles, then the claim as a calculation (findTheoremAddition). Two angles
+// are adjacent angles, one row. Every row passes checkProof, so the checker and Lean are unchanged.
+//   rid: the student's reason (none, "algebra" or "straight angle"). { rows, theorem: true, line, done }, or null.
+const STRAIGHT_FROM = new Set([null, 'algebra', 'straight_angle']);
+
+export function findStraightSum(p, rows, upto, text, rid = null) {
+  if (!STRAIGHT_FROM.has(rid || null) || !p.allowed.includes('adj_angles')) return null;
+  const parsed = parseClaim(text, p);
+  if (!parsed.ok || parsed.claim.type !== 'eq' || parsed.claim.of !== 'ang') return null;
+  const v = eqVec(parsed.claim);
+  const angs = [...v.keys()].filter((k) => k.startsWith('a:'));
+  const c = v.get(angs[0]);
+  if (angs.length < 2 || v.size !== angs.length + 1 || angs.some((k) => Math.abs(v.get(k) - c) > 1e-9)
+    || Math.abs((v.get('1') || 0) + 180 * c) > 1e-6) return null;
+  const say = { theorem: true, line: 'straightLine', done: 'straightDone' };
+  const one = { text, reason: 'adj_angles', refs: [], auto: true };
+  if (checkProof(p, [...rows.slice(0, upto), one]).results[upto].ok) return { rows: [one], ...say };
+  const r = findTheoremAddition(p, rows, upto, text, 'adj_angles', []);
+  return r ? { rows: r.rows.map((x) => (x.reason === 'adj_angles' ? { ...x, auto: true } : x)), ...say } : null;
 }
