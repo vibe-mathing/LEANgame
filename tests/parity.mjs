@@ -30,6 +30,13 @@ const [P1, P2, P3] = PROBLEMS.L02;
 const R = (text, reason, refs = []) => ({ text, reason, refs });
 
 const CASES = [
+  ['Bagrut acute angles are smaller than the right angle', geo.prepareProblem({
+    points: { A: [0, 0], B: [1, 0], C: [0, 2] }, segments: ['AB', 'AC', 'BC'],
+    config: [], givens: [{ claim: '∢CAB = 90°' }], goal: 'BC > AC',
+  }, 'L11'), [R('∢CAB = 90°', 'given'), R('∢CAB + ∢ABC + ∢BCA = 180°', 'tri_sum'),
+    R('∢BCA < ∢CAB', 'algebra', [1, 2]), R('BC > AB', 'angle_side', [3]),
+    R('∢ABC < ∢CAB', 'algebra', [1, 2]), R('BC > AC', 'angle_side', [5]),
+    R('∢BCA > ∢CAB', 'algebra', [1, 2])]],
   ['Bagrut product formulas use the included angle', geo.prepareProblem({
     points: { A: [0, 0], B: [4, 0], C: [1, 3] }, segments: ['AB', 'AC', 'BC'],
     config: [], givens: [], goal: 'S△ABC = AB*AC*sin∢BAC/2',
