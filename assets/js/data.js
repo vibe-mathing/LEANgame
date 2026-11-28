@@ -4,6 +4,7 @@
 
 import { PROBLEMS_L04_L11 } from './problems-l04-l11.js';
 import { PROBLEMS_L01_L03_MORE } from './problems-l01-l03-more.js';
+import { TRIG_QUESTIONS } from './trig-questions.js';
 
 export const TRACKS = [
   { id: 'hs', status: 'open', name: { he: 'תיכון', en: 'High school' } },
@@ -22,7 +23,7 @@ export const TOPICS = [
   // The other topics follow the Ministry's new curriculum; the levels that study each one are
   // in curriculum.js (TOPIC_LEVELS).
   {
-    id: 'trigonometry', track: 'hs', status: 'next', glyph: 'trig',
+    id: 'trigonometry', track: 'hs', status: 'open', glyph: 'trig',
     name: { he: 'טריגונומטריה', en: 'Trigonometry' },
     blurb: { he: 'במשולש ישר זווית בכל הרמות. משפט הסינוסים ושטח בעזרת סינוס ב-4 וב-5 יח"ל. משפט הקוסינוסים, זהויות ומשוואות ב-5 יח"ל.', en: 'Right triangles at every level. The law of sines and the sine area formula at 4 and 5 units. The law of cosines, identities and equations at 5 units.' },
   },
@@ -478,6 +479,7 @@ export const PROBLEMS = {
   ],
   // stages 4–11 live in problems-l04-l11.js
   ...PROBLEMS_L04_L11,
+  L11: [...PROBLEMS_L04_L11.L11, ...TRIG_QUESTIONS],
 };
 
 // More problems for stages 1–3 (problems-l01-l03-more.js). Each has a fixed number of its own

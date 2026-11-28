@@ -12,6 +12,7 @@ import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congCo
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js';
+import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
@@ -56,7 +57,8 @@ function renderChrome() {
       <a class="brand" href="#/" aria-label="LEANgame">${LOGO}<span class="wordmark"><b>LEAN</b>game</span><span class="brand-tag">${t('brand.tag')}</span></a>
       <nav class="mainnav" aria-label="${t('nav.home')}">
         <a href="#/" ${route.name === 'home' ? 'aria-current="page"' : ''}>${t('nav.home')}</a>
-        <a href="#/hs/geometry" ${route.name === 'topic' || route.name === 'problem' ? 'aria-current="page"' : ''}>${t('nav.geometry')}</a>
+        <a href="#/hs/geometry" ${route.name === 'topic' || (route.name === 'problem' && !route.trig) ? 'aria-current="page"' : ''}>${t('nav.geometry')}</a>
+        <a href="${trigRoot}" ${route.name === 'trigonometry' || route.trig ? 'aria-current="page"' : ''}>${t('nav.trigonometry')}</a>
         <a href="#/bank" ${route.name === 'author' || route.name === 'tq' ? 'aria-current="page"' : ''}>${t('nav.bank')}</a>
         <button type="button" class="navlink" data-scroll="topics">${t('nav.topics')}</button>
         <button type="button" class="navlink" data-scroll="how">${t('nav.how')}</button>
@@ -78,6 +80,7 @@ function renderChrome() {
       <div class="foot-col">
         <h4>${t('footer.game')}</h4>
         <a href="#/hs/geometry">${t('footer.map')}</a>
+        <a href="${trigRoot}">${t('nav.trigonometry')}</a>
         <a href="#/hs/geometry/L01/1">${t('footer.first')}</a>
         <a href="#/hs/geometry" data-scroll="toolbox">${t('footer.toolbox')}</a>
         <a href="#/bank">${t('nav.bank')}</a>
@@ -130,6 +133,7 @@ function bankLink(route) {
 
 function currentRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (parts[0] === 'hs' && parts[1] === 'trigonometry') return trigRoute(parts);
   if (parts[0] === 'hs' && parts[1] === 'geometry') {
     if (parts.length >= 4) {
       const stage = parts[2].toUpperCase();
@@ -154,6 +158,7 @@ function render() {
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
   else if (route.name === 'topic') { app.innerHTML = viewTopic(); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
+  else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
   else if (route.name === 'acct') { app.innerHTML = viewAccount(route); after = (root) => bindAccount(root, route); document.title = accountTitle(route); }
   else if (route.name === 'author') { app.innerHTML = ''; after = (root) => mountAuthor(root, route); } // teacher question bank
   else if (route.name === 'tq') { app.innerHTML = '<div class="wrap" style="padding-block:48px"><div class="acct-wait" aria-busy="true"></div></div>'; after = (root) => mountBankProblem(root, route); }
@@ -315,7 +320,7 @@ function viewHome() {
       <h3>${L(tp.name)}</h3>
       ${TOPIC_LEVELS[tp.id] ? `<p class="tc-levels">${levelChips(TOPIC_LEVELS[tp.id])}<span>${t('cur.unitsWord')}</span></p>` : ''}
       <p>${rich(L(tp.blurb))}</p>
-      ${open ? `<div class="tc-foot"><span>${t('topic.levels', { n: tp.levels })}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
+      ${open ? `<div class="tc-foot"><span>${tp.id === 'trigonometry' ? t('tp.problems', { n: trigList().length }) : t('topic.levels', { n: tp.levels })}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
       ${tp === featured ? featuredArt() : ''}
     </${tag}>`;
   };
@@ -432,7 +437,7 @@ function viewHome() {
       <p class="kicker">${t('road.kicker')}</p>
       <h2 class="h2">${t('road.title')}</h2>
       <ol class="road">
-        ${[[1, 'now'], [2, 'next'], [3, 'later'], [4, 'later']].map(([i, s]) => `
+        ${[[1, 'now'], [2, 'now'], [3, 'later'], [4, 'later']].map(([i, s]) => `
           <li class="road-item r-${s}">
             <span class="road-dot"></span>
             <span class="road-when">${t('road.' + s)}</span>
@@ -678,12 +683,14 @@ function bindTopic(root) {
 
 // ---------------------------------------------------------------- problem
 
-function viewProblem({ stage, n, problem: p, bank }) {
-  const list = bank ? [p] : PROBLEMS[stage]; // a teacher bank question stands alone
+function viewProblem({ stage, n, problem: p, bank, trig, level }) {
+  const list = bank ? [p] : trig ? trigList(level) : PROBLEMS[stage];
+  const index = list.indexOf(p);
+  const href = q => trig ? trigHref(level, q) : `#/hs/geometry/${stage}/${q.n}`;
   const sNum = stageNumber(stage);
   const st = STAGES.find((s) => s.id === stage);
-  const prev = list.find((x) => x.n === n - 1);
-  const next = list.find((x) => x.n === n + 1);
+  const prev = list[index - 1];
+  const next = list[index + 1];
   const renamed = renamedAngles(p);
   // "How to write a proof" shows only in the game's first question (stage 1, question 1).
   const firstQuestion = !bank && stage === STAGES[0].id && n === 1;
@@ -692,12 +699,12 @@ function viewProblem({ stage, n, problem: p, bank }) {
   <div class="pp">
     <div class="wrap">
       <div class="pp-bar">
-        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : `<a href="#/hs/geometry">${t('nav.geometry')}</a>`}<span>/</span><span>${t('tp.stage', { n: sNum })} · ${L(st.name)}</span></nav>
+        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : trig ? `<a href="${trigMap(level)}">${t('nav.trigonometry')}</a>` : `<a href="#/hs/geometry">${t('nav.geometry')}</a>`}<span>/</span><span>${trig ? L(p.title) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</span></nav>
         ${bank ? `<span class="badge">${esc(bank.badge)}</span>` : ''}
         <div class="pager"${bank ? ' hidden' : ''}>
-          ${prev ? `<a class="pager-btn" href="#/hs/geometry/${stage}/${prev.n}" aria-label="${t('pp.prev')}">${icon('chevron', 'dir back')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
-          <span>${t('pp.problemOf', { n, m: list.length })}</span>
-          ${next ? `<a class="pager-btn" href="#/hs/geometry/${stage}/${next.n}" aria-label="${t('pp.next')}">${icon('chevron', 'dir')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
+          ${prev ? `<a class="pager-btn" href="${href(prev)}" aria-label="${t('pp.prev')}">${icon('chevron', 'dir back')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
+          <span>${t('pp.problemOf', { n: trig ? index + 1 : n, m: list.length })}</span>
+          ${next ? `<a class="pager-btn" href="${href(next)}" aria-label="${t('pp.next')}">${icon('chevron', 'dir')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
         </div>
         <span class="proto-badge" id="protoBadge">${icon('info')} ${t('pp.proto')}</span>
       </div>
@@ -705,7 +712,7 @@ function viewProblem({ stage, n, problem: p, bank }) {
       <div class="pp-grid">
         <section class="pp-problem">
           <header class="pp-head">
-            <p class="kicker">${t('tp.stage', { n: sNum })} · ${L(st.name)}</p>
+            <p class="kicker">${trig ? t('nav.trigonometry') + ' · ' + t('cur.units', { n: p.units.join(' · ') }) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</p>
             <h1>${L(p.title)}</h1>
             <p class="intro">${rich(L(p.intro))}</p>
           </header>
@@ -732,6 +739,7 @@ function viewProblem({ stage, n, problem: p, bank }) {
             <summary>${icon('code')} ${t('pp.inLean')}</summary>
             ${leanPanel(p, (pic) => leanHTML(leanTheorem(p, undefined, undefined, pic)))}
           </details>
+          ${p.source && p.solution && !bank ? trigSolution(p, id => L(REASONS[id].short)) : ''}
         </section>
 
         <section class="pp-proof" aria-labelledby="proofTitle">
@@ -839,7 +847,7 @@ function exactReason(query, allowed) {
     && [REASONS[id].short.he, REASONS[id].short.en, REASONS[id].name.he, REASONS[id].name.en].some((nm) => squash(nm) === q));
 }
 
-function bindProblem(root, { stage, n, problem: p, bank }) {
+function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // A theorem the student proves in its own problem stays out of their toolbox until then (tools.js).
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
   p.allowedAll = p.allowedAll || p.allowed;
@@ -1128,18 +1136,21 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
     if (!wasSolved) { toolNews = toolsOpenedNow(); theoremNews = !!p.proves && !solvedHere() && !fullAccess(); syncTools(); }
     const all = problemList();
     const idx = all.findIndex((x) => x.stage === stage && x.n === n);
-    const nxt = bank ? null : all[idx + 1];
+    const scoped = trig ? trigList(level) : [];
+    const nextTrig = trig && scoped[scoped.indexOf(p) + 1];
+    const nxt = bank || trig ? null : all[idx + 1];
+    const nextHref = nextTrig ? trigHref(level, nextTrig) : nxt ? `#/hs/geometry/${nxt.stage}/${nxt.n}` : '';
     box.innerHTML = `
       <div class="stamp${wasSolved ? ' on still' : ''}"><span>${t('pp.solved.stamp')}</span></div>
       <div class="solved-copy">
         <h3>${t('pp.solved.t')}</h3>
         <p>${t('pp.solved.p')}</p>
-        ${nxt || bank ? '' : `<p class="muted">${t('pp.solved.last')}</p>`}
+        ${nextHref || bank || trig ? '' : `<p class="muted">${t('pp.solved.last')}</p>`}
         ${theoremNews ? `<p class="tool-news">${icon('spark')}<span><b>${t('tool.theoremNew', { name: reasonShort(p.proves) })}</b> ${t('tool.theoremNewP')}</span></p>` : ''}
         ${toolNews.map((id) => `<p class="tool-news">${icon(TOOLS[id].icon)}<span><b>${t('tool.new', { name: t('tool.' + id) })}</b> ${t('tool.' + id + '.new')}</span></p>`).join('')}
         <div class="cta-row">
-          ${nxt ? `<a class="btn btn-primary" href="#/hs/geometry/${nxt.stage}/${nxt.n}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
-          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="#/hs/geometry">${icon('map')} ${t('pp.solved.map')}</a>`}
+          ${nextHref ? `<a class="btn btn-primary" href="${nextHref}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
+          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? trigMap(level) : '#/hs/geometry'}">${icon('map')} ${trig ? t('nav.trigonometry') : t('pp.solved.map')}</a>`}
         </div>
         <details class="lean-peek">
           <summary>${icon('code')} ${t('pp.solved.code')}</summary>

@@ -85,4 +85,16 @@ export const PICTURES = {
   '10aalix030g': [], // L11/8
   '17sgzzpzdsr': [], // L11/9
   '2cxdimzb2lw': [], // L11/10
+  'igi4e18cab': [], // L11/11
+  '25cdjbozt01': [], // L11/12
+  '1jt0l2m611a': [], // L11/13
+  '19m6bbjvgz2': [], // L11/14
+  '3q2shyfyvb': [], // L11/15
+  '1fq7ca1ifi8': [], // L11/16
+  '2ajs1r9fg3x': [], // L11/17
+  '1s8wl52ppdc': [], // L11/18
+  'ht3z92irkw': [], // L11/19
+  '26shcpw7745': [], // L11/20
+  '6rinq62ixg': [], // L11/21
+  'k9qpe3wd7x': [], // L11/22
 };

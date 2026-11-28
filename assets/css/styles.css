@@ -577,6 +577,14 @@ a.pager-btn:hover { border-color: var(--pen); color: var(--pen); }
 .lean-peek summary::after { content: '+'; margin-inline-start: auto; font-size: 1.1rem; color: var(--muted); }
 .lean-peek[open] summary::after { content: '–'; }
 .lean-peek pre.lean { border-radius: 0 0 11px 11px; font-size: .8rem; }
+.trig-levels { flex-wrap: wrap; border-radius: 16px; }
+.trig-levels .tab[aria-current="page"] { background: var(--ink); color: var(--paper); }
+[data-trig-theorems] { display: grid; gap: 8px; margin-top: 20px; }
+[data-trig-theorems] .catalog, .trig-worked { padding: 12px; }
+[data-trig-theorems] code { overflow-wrap: anywhere; }
+.trig-worked { overflow-x: auto; }
+.trig-worked table { width: 100%; border-collapse: collapse; text-align: start; }
+.trig-worked th, .trig-worked td { padding: 6px; border-bottom: 1px solid var(--line); text-align: start; }
 
 /* the proof notebook */
 .notebook { padding: 20px 22px 22px; padding-inline-start: clamp(40px, 5vw, 58px); border-radius: 22px; box-shadow: var(--shadow-lg); }
