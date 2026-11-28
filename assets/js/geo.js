@@ -363,7 +363,9 @@ export function parseClaim(input, ctx) {
   if (!parts[0] || !parts[1]) return fail('noRelation');
   const sides = [];
   for (const part of parts) {
-    const r = parseSide(part, points, rays);
+    // In an inequality, students also write a single angle as DBC < 90.
+    const bareAngle = op !== '=' && /^[A-Z]{3}$/.test(part) && [...part].every((v) => points.includes(v));
+    const r = parseSide(bareAngle ? '∢' + part : part, points, rays);
     if (!r.ok) return r;
     sides.push(r.side);
   }

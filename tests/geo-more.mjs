@@ -281,13 +281,19 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
     R('∢CAB + ∢DBC + ∢BCE = 180°', 'tri_sum'), R('∢DBC + ∢BCE = 90°', 'algebra', [1, 5])];
   const results = checkProof(p, rows).results;
   const suggest = (text, upto = rows.length) => autoReason(p, results, parseClaim(text, p).claim, upto);
-  for (const text of ['∢DBC < 90°', '∢ACB < 90°']) {
+  for (const text of ['∢DBC < 90°', '∢ACB < 90°', 'DBC < 90', 'dbc<90°']) {
     const step = suggest(text);
     check(`automatic acute bound cites the sum: ${text}`, step?.reason === 'algebra'
       && step.refs.length === 1 && step.refs[0] === 6 && checkProof(p, [...rows, { text, ...step }]).results.at(-1).ok);
   }
   check('automatic bound needs the angle sum', !suggest('∢DBC < 90°', 4));
   check('automatic bound rejects a stronger inequality', !suggest('∢DBC < 30°'));
+  check('a typed angle bound still needs its cited sum', !suggest('DBC < 90', 4));
+  check('a typed angle bound rejects a stronger claim', !suggest('DBC < 30'));
+  check('angle shorthand uses three distinct points in the diagram',
+    !parseClaim('DBB < 90', p).ok && !parseClaim('DBZ < 90', p).ok);
+  check('angle shorthand keeps the same vertex and rays',
+    claimKey(parseClaim('DBC < CAB', p).claim) === claimKey(parseClaim('∢DBC < ∢CAB', p).claim));
   const text = '∢DBC < ∢CAB';
   const step = suggest(text);
   check('automatic angle comparison supports the longer opposite side', step?.reason === 'algebra'
