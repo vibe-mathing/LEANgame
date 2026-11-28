@@ -4,16 +4,20 @@
 //    the same givens, goal and "from the diagram" facts, the same wording reasons, a clean review.
 // 2. Lean written by hand: Mathlib spellings, renamed points, ∧ and →, ∀, "חשבו", errors.
 // 3. --lean: every exported statement compiles in the Lean project (WSL, ~/LeanGame), and so does
-//    the statement the player's Lean panel shows (geo.js leanTheorem).
+//    the statement the player's Lean panel shows (geo.js leanTheorem, with the facts from the
+//    picture that lean-panel.js adds). Part 1 also searches for a drawing that makes it false.
 
 import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PROBLEMS } from '../assets/js/data.js';
 import { parseClaim, claimKey, prepareProblem, leanTheorem } from '../assets/js/geo.js';
 import { buildReview, reviewReport, buildProblem, claimContext, solveDrawing } from '../assets/js/qparse.js';
-import { problemToLean, leanToQuestion, readLean } from '../assets/js/leanconv.js';
+import { problemToLean, leanToQuestion, readLean, pictureFacts, counterexampleOf } from '../assets/js/leanconv.js';
+import { questionOf, questionHash } from '../assets/js/lean-panel.js';
+import { PICTURES } from '../assets/js/lean-pictures.js';
 
 let failed = 0;
 let passed = 0;
@@ -34,6 +38,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const statements = [];
 const player = []; // geo.js leanTheorem: the player's Lean panel
+const pictures = []; // lean-pictures.js, the panel's table of facts from the picture
+const writePictures = process.argv.includes('--write-pictures');
 const withSides = [];
 let n = 0;
 for (const [stage, list] of Object.entries(PROBLEMS)) {
@@ -46,7 +52,18 @@ for (const [stage, list] of Object.entries(PROBLEMS)) {
     check(`${id}: export has no warnings`, !out.warnings.length, JSON.stringify(out.warnings));
     if (out.sides.length || out.triangles.length) withSides.push(`${id} (${[...out.triangles.map((T) => `△${T.join('')}`), ...out.sides.map((s) => `${s.a}${s.b}${s.same ? '|' : '/'}${s.p}${s.q}`)].join(' ')})`);
     statements.push({ id, name: out.name, lean: out.body });
-    player.push(`${leanTheorem(prepareProblem(JSON.parse(JSON.stringify(p0)), stage))}\n`);
+    // the player's Lean panel: the same facts from the picture as the export, and true
+    const prepared = prepareProblem(JSON.parse(JSON.stringify(p0)), stage);
+    const pic = pictureFacts(questionOf(prepared));
+    const hash = questionHash(questionOf(prepared));
+    pictures.push({ id, hash, props: pic.props, open: pic.open });
+    if (!writePictures) check(`${id}: lean-pictures.js is current (rewrite it: node tests/leanconv.mjs --write-pictures)`, same(PICTURES[hash], pic.props), `${JSON.stringify(PICTURES[hash])} → ${JSON.stringify(pic.props)}`);
+    const exported = [...out.triangles.map((T) => `IsTriangle ${T.join(' ')}`), ...out.sides.map((s) => `line[ℝ, ${s.p}, ${s.q}].${s.same ? 'SSameSide' : 'SOppSide'} ${s.a} ${s.b}`)];
+    check(`${id}: the panel has the export's facts from the picture`, same(pic.props, exported) && exported.every((x) => out.body.includes(x)), `${pic.props.join(', ')} | ${exported.join(', ')}`);
+    const panel = leanTheorem(prepared, undefined, undefined, pic.props);
+    player.push(`${panel}\n`);
+    const cx = counterexampleOf(panel);
+    check(`${id}: no drawing makes the panel's statement false`, !cx, JSON.stringify(cx));
     const q = leanToQuestion(out.lean);
     if (!q.ok) { check(`${id}: import`, false, JSON.stringify(q.errors)); continue; }
     check(`${id}: goal holds in the new drawing`, q.goalHolds !== false);
@@ -75,6 +92,19 @@ for (const [stage, list] of Object.entries(PROBLEMS)) {
   }
 }
 console.log(`built-in problems: ${n}; side-of-line facts the picture adds: ${withSides.length ? withSides.join(', ') : 'none'}`);
+if (writePictures) {
+  const rows = pictures.filter((x) => !x.open).map((x) => `  '${x.hash}': ${JSON.stringify(x.props)}, // ${x.id}`);
+  const src = `// Written by \`node tests/leanconv.mjs --write-pictures\`; don't edit by hand.
+// For each built-in question, the facts from the picture its Lean statement needs (leanconv.js
+// pictureFacts), keyed by lean-panel.js questionHash, so the Lean panel needn't search for them.
+// A question that changed is no longer found here, and the panel searches for it instead.
+export const PICTURES = {
+${rows.join('\n')}
+};
+`;
+  writeFileSync(fileURLToPath(new URL('../assets/js/lean-pictures.js', import.meta.url)), src);
+  console.log(`wrote assets/js/lean-pictures.js: ${rows.length} questions`);
+}
 
 // ---------------------------------------------------------------- 2. Lean written by hand
 

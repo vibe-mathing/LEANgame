@@ -5,6 +5,7 @@ import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, 
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
+import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
 import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
   onToolsChange, realAdmin, viewAs, setViewAs, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
@@ -293,7 +294,7 @@ function leanHTML(code) {
       if (/^\d+$/.test(m)) return `<span class="ln">${m}</span>`;
       if (/^(len|ang|Cong|Sbtw|Point|ℝ)$/.test(m)) return `<span class="lt">${m}</span>`;
       if (/^(cong_|vert_|adj_|rfl|linarith|bisector|midpoint)/.test(m)) return `<span class="lf">${m}</span>`;
-      if (/^(s|g|cfg|ray|nd)\d+$/.test(m)) return `<span class="lr">${m}</span>`;
+      if (/^(s|g|cfg|pic|ray|nd)\d+$/.test(m)) return `<span class="lr">${m}</span>`;
       if (/^geo_/.test(m)) return `<span class="lf">${m}</span>`;
       return m;
     });
@@ -729,7 +730,7 @@ function viewProblem({ stage, n, problem: p, bank }) {
           </dl>
           <details class="lean-peek">
             <summary>${icon('code')} ${t('pp.inLean')}</summary>
-            <pre class="lean" dir="ltr">${leanHTML(leanTheorem(p))}</pre>
+            ${leanPanel(p, (pic) => leanHTML(leanTheorem(p, undefined, undefined, pic)))}
           </details>
         </section>
 
@@ -1142,7 +1143,7 @@ function bindProblem(root, { stage, n, problem: p, bank }) {
         </div>
         <details class="lean-peek">
           <summary>${icon('code')} ${t('pp.solved.code')}</summary>
-          <pre class="lean" dir="ltr">${leanHTML(leanTheorem(p, result.results, result.solvedAt))}</pre>
+          ${leanPanel(p, (pic) => leanHTML(leanTheorem(p, result.results, result.solvedAt, pic)))}
         </details>
       </div>`;
     if (!wasSolved) {

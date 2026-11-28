@@ -212,9 +212,9 @@ export function problemToLean(problem, opts = {}) {
     const need = sidesNeeded(problem, givensParsed, goal);
     sides = need.sides;
     triangles = need.triangles;
-    for (const T of triangles) hyps.push({ prop: `IsTriangle ${T.join(' ')}`, note: `מהשרטוט: ${T.join('')} משולש`, kind: 'pic' });
+    for (const T of triangles) hyps.push({ prop: triangleProp(T), note: `מהשרטוט: ${T.join('')} משולש`, kind: 'pic' });
     for (const s of sides) {
-      hyps.push({ prop: `line[ℝ, ${s.p}, ${s.q}].${s.same ? 'SSameSide' : 'SOppSide'} ${s.a} ${s.b}`, note: `מהשרטוט: ${s.a} ו-${s.b} ${s.same ? 'באותו צד של' : 'משני צדי'} ${s.p}${s.q}`, kind: 'pic' });
+      hyps.push({ prop: sideProp(s), note: `מהשרטוט: ${s.a} ו-${s.b} ${s.same ? 'באותו צד של' : 'משני צדי'} ${s.p}${s.q}`, kind: 'pic' });
     }
     if (need.open) warnings.push(H('בלי השרטוט המשפט אולי לא נכון: יש שרטוט שבו הנתונים מתקיימים והמסקנה לא.', 'Without the picture the theorem may be false: some drawing makes the givens true and the goal false.'));
   }
@@ -244,6 +244,23 @@ export function problemToLean(problem, opts = {}) {
   // its own namespace, so a built-in problem's name doesn't clash with the library's copy
   const lean = `import LeanGame\n\nnamespace SchoolGeo.FromSite\n\n${body}\nend SchoolGeo.FromSite\n`;
   return { lean, body, name, warnings, sides, triangles };
+}
+
+const triangleProp = (T) => `IsTriangle ${T.join(' ')}`;
+const sideProp = (s) => `line[ℝ, ${s.p}, ${s.q}].${s.same ? 'SSameSide' : 'SOppSide'} ${s.a} ${s.b}`;
+
+// Only the facts problemToLean adds from the picture, as Lean propositions: { props, triangles,
+// sides, open }. The player's Lean panel adds them to its statement (lean-panel.js, in a worker,
+// since the search can take seconds).
+export function pictureFacts(problem) {
+  const ctx = { ...Q.claimContext(problem.points), config: problem.config || [] };
+  const parse = (s) => {
+    const r = parseClaim(s, ctx);
+    if (!r.ok) throw new Error(`does not parse: ${s} (${r.error.key})`);
+    return r.claim;
+  };
+  const need = sidesNeeded(problem, (problem.givens || []).map((g) => parse(g.claim)), parse(problem.goal));
+  return { ...need, props: [...need.triangles.map(triangleProp), ...need.sides.map(sideProp)] };
 }
 
 // Side-of-line facts the statement needs: while some drawing makes the position facts and the
@@ -320,14 +337,30 @@ function sidesNeeded(problem, givensParsed, goalParsed, { rounds = 6, seed = 11 
   return { sides: out, triangles: tris, open: true };
 }
 
-// A drawing where the position facts and the givens hold and the goal doesn't, or null.
-function counterexample(model, seed, restarts = 24) {
+// A drawing where a Lean statement's hypotheses hold and its goal doesn't, or null. The search is
+// numeric, so null is evidence, not proof. tests/leanconv.mjs runs it on the Lean panel's statements.
+export function counterexampleOf(src, { seeds = 1, ...opts } = {}) {
+  const read = readLean(src);
+  if (!read.ok) throw new Error(`not read: ${JSON.stringify(read.errors.map((e) => e.msg && e.msg.en))}`);
+  for (let k = 0; k < seeds; k++) {
+    const cx = counterexample(read, 101 + 37 * k, opts);
+    if (cx) return cx;
+  }
+  return null;
+}
+
+// A drawing where the position facts and the givens hold and the goal doesn't, or null: up to
+// `restarts` tries, stopping after `valid` drawings where the givens hold. It counts drawings, not
+// tries, because many tries don't converge: three in four on L04/4, where 24 tries once left six
+// drawings and missed the one with B and D on opposite sides of GH.
+function counterexample(model, seed, { restarts = 96, valid = 24 } = {}) {
   const names = model.names;
   const sh = shapes(model, lineSets(model.between));
   const gp = model.givens.map((g) => g.parsed);
   const f = makeResiduals(model, sh, names);
   const rnd = rng(seed);
-  for (let k = 0; k < restarts; k++) {
+  let seen = 0;
+  for (let k = 0; k < restarts && seen < valid; k++) {
     const x0 = initial(model, names, rnd);
     const { scale } = Q.drawingScale(gp, toPos(x0, names));
     const res = lm(x0, (x) => f(x, scale));
@@ -336,6 +369,7 @@ function counterexample(model, seed, restarts = 24) {
     const sc = Q.drawingScale(gp, pos).scale;
     if (gp.some((c) => Q.holds(c, pos, sc) === false)) continue;
     if (Q.holds(model.goal.parsed, pos, sc) === false) return pos;
+    seen++;
   }
   return null;
 }

@@ -2358,8 +2358,9 @@ export function renamedAngles(problem) {
 
 // The problem statement as a Lean theorem, with the student's rows if given.
 // Other names of the same angle enter as facts from the diagram (ray1, ray2, …), as in
-// the Lean checker.
-export function leanTheorem(problem, results, upto) {
+// the Lean checker. picture: what only the picture shows (pic1, pic2, …: a side of a line, a
+// triangle), without which the statement may be false; leanconv.js pictureFacts finds it.
+export function leanTheorem(problem, results, upto, picture = []) {
   const name = `geo_${problem.stage}_${String(problem.n).padStart(4, '0')}`;
   const renamed = renamedAngles(problem).flatMap((names) => names.slice(1).map((n) => `ang ${names[0].join(' ')} = ang ${n.join(' ')}`));
   // One radius per circle. The points of one circle fact share it; facts around the same centre
@@ -2380,6 +2381,7 @@ export function leanTheorem(problem, results, upto) {
   const rName = (r) => (radii.length === 1 ? 'r' : `r${radii.indexOf(r) + 1}`);
   const hyps = [
     ...problem.config.map((c, i) => `(cfg${i + 1} : ${cfgLean[i] ? cfgLean[i].map(([s, r]) => s + rName(r)).join(' ∧ ') : c.lean})`),
+    ...picture.map((s, i) => `(pic${i + 1} : ${s})`),
     ...renamed.map((s, i) => `(ray${i + 1} : ${s})`),
     ...problem.givensParsed.map((g, i) => `(g${i + 1} : ${leanClaim(g)})`),
   ];
