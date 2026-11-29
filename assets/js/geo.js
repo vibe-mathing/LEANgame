@@ -20,12 +20,12 @@ const fail = (key, vars) => ({ ok: false, error: { key, vars } });
 // relation sign, or after sin/cos/tan) means an angle, so it becomes ∢; Latin letters
 // become capitals. Same length, so the caret stays put. A lone < or > after a term is
 // "less than" / "greater than".
-export function liveFormat(s) {
-  return String(s)
+export function liveFormat(s, keepCase = false) {
+  const formatted = String(s)
     .replace(/(^|[=+\-−*/≅<>∥⊥∼]\s*|sin|cos|tan)[<>]/gi, '$1∢')
     // after a number only before a three-letter angle (2<ABC); 60>OB and AB/40<60 compare
-    .replace(/(\d)[<>](?=[A-Za-z]{3}(?![A-Za-z]))/g, '$1∢')
-    .replace(/[a-z]/g, (c) => c.toUpperCase());
+    .replace(/(\d)[<>](?=[A-Za-z]{3}(?![A-Za-z]))/g, '$1∢');
+  return keepCase ? formatted : formatted.replace(/[a-z]/g, (c) => c.toUpperCase());
 }
 
 export function normalizeInput(s) {

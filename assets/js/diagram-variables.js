@@ -1,4 +1,4 @@
-import { claimEqs, eqVec, parseClaim, termKey } from './geo.js';
+import { claimEqs, claimKey, eqVec, parseClaim, termKey } from './geo.js';
 import { addTo, clearDen } from './algebra.js';
 
 const symbolPattern = /^[A-Za-zΑ-Ωα-ω][0-9₀-₉]{0,2}$/u;
@@ -12,6 +12,55 @@ function quantity(problem, input) {
 }
 
 const nameOf = term => (term.kind === 'ang' ? '∢' : '') + term.p.join('');
+
+// Resolve whole arithmetic operands before the geometry parser normalizes case.
+// The same letter can still name a vertex in AB, ∢X, P(X) or a triangle.
+export function expandProofVariables(input, symbols) {
+  if (!input || !symbols.size || !/[=<>]/.test(input)) return input;
+  return input.replace(/[A-Za-zΑ-Ωα-ω]+[0-9₀-₉]*/gu, (token, at) => {
+    const left = input.slice(0, at).trimEnd(), right = input.slice(at + token.length).trimStart();
+    if (/[∢∠∡△Δ□▱⌒⊙]$/.test(left) || /[PS]\s*\($/i.test(left) || /^[△□▱(]/.test(right)) return token;
+    // At the start of an operand, <X is the angle at X. After a quantity it is an inequality.
+    if (/(?:^|[=+*/−-]|sin|cos|tan)\s*[<>]$/i.test(left)) return token;
+    if (symbols.has(token)) return symbols.get(token);
+    const trig = /^(sin|cos|tan)(.+)$/i.exec(token);
+    const angle = trig && symbols.get(trig[2]);
+    return angle?.startsWith('∢') ? trig[1] + angle : token;
+  });
+}
+
+// Keep ordinary proof citations: when a calculation substitutes a name into a
+// given, cite its row and insert that given if the student hasn't written it yet.
+export function citeVariableGivens(problem, rows, editedIndex) {
+  const needsGiven = (row, i) => (editedIndex === undefined || editedIndex === i)
+    && row.notation && row.reason === 'algebra' && !row.refs?.length;
+  if (!rows.some(needsGiven)) return rows;
+  const out = [], numbers = [], citations = new Map(), written = new Map();
+  const keyOf = text => claimKey(parseClaim(text, problem).claim);
+  for (const [i, row] of rows.entries()) {
+    if (needsGiven(row, i)) {
+      const key = keyOf(row.text);
+      const given = key && problem.givens.find((_, j) => claimKey(problem.givensParsed[j]) === key);
+      if (given) {
+        if (!written.has(key)) {
+          out.push({ text: given.claim, reason: 'given', refs: [] });
+          written.set(key, out.length);
+        }
+        citations.set(i, written.get(key));
+      }
+    }
+    out.push(row);
+    numbers.push(out.length);
+    if (row.reason === 'given' && !row.refs?.length) written.set(keyOf(row.text), out.length);
+  }
+  if (!citations.size) return rows;
+  for (const [i, row] of rows.entries()) {
+    const refs = citations.has(i) ? [citations.get(i)] : (row.refs || []).map(n =>
+      n > rows.length ? n + out.length - rows.length : numbers[n - 1] ?? n);
+    out[numbers[i] - 1] = { ...row, refs };
+  }
+  return out;
+}
 
 // Keep familiar fractions exact in the label, and explicitly mark an approximation
 // when an irrational coefficient cannot be written as a short fraction.
@@ -89,11 +138,11 @@ export function variableLabels(problem, bindings, results = []) {
 }
 
 const words = {
-  he: { title: 'סימון במשתנה', help: 'בחרו צלע או זווית בסרטוט, או הקלידו את שמה.', target: 'צלע או זווית', variable: 'משתנה', save: 'סמנו', remove: 'הסרת הסימון', unknown: 'בחרו צלע כמו AB או זווית כמו ∢ABC מהשאלה.', invalid: 'הזינו אות אחת, למשל X או α. אפשר להוסיף עד שתי ספרות.', used: 'המשתנה הזה כבר מסמן גודל אחר.', saved: 'הסימון נוסף לסרטוט.', removed: 'הסימון הוסר.' },
-  en: { title: 'Label with a variable', help: 'Select a side or angle in the diagram, or enter its name.', target: 'Side or angle', variable: 'Variable', save: 'Apply label', remove: 'Remove label', unknown: 'Choose a side such as AB or an angle such as ∠ABC from this problem.', invalid: 'Enter one letter such as X or α, optionally followed by up to two digits.', used: 'This variable already names another quantity.', saved: 'Label added to the diagram.', removed: 'Label removed.' },
+  he: { title: 'סימון במשתנה', help: 'בחרו צלע או זווית בסרטוט, או הקלידו את שמה. אפשר להשתמש במשתנה גם בטבלת ההוכחה.', target: 'צלע או זווית', variable: 'משתנה', save: 'סמנו', remove: 'הסרת הסימון', unknown: 'בחרו צלע כמו AB או זווית כמו ∢ABC מהשאלה.', invalid: 'הזינו אות אחת, למשל X או α. אפשר להוסיף עד שתי ספרות.', used: 'המשתנה הזה כבר מסמן גודל אחר.', saved: 'הסימון נוסף לסרטוט.', removed: 'הסימון הוסר.' },
+  en: { title: 'Label with a variable', help: 'Select a side or angle in the diagram, or enter its name. You can use the variable in proof rows.', target: 'Side or angle', variable: 'Variable', save: 'Apply label', remove: 'Remove label', unknown: 'Choose a side such as AB or an angle such as ∠ABC from this problem.', invalid: 'Enter one letter such as X or α, optionally followed by up to two digits.', used: 'This variable already names another quantity.', saved: 'Label added to the diagram.', removed: 'Label removed.' },
 };
 
-export function mountDiagramVariables(host, dg, problem, { scope, draft = false }) {
+export function mountDiagramVariables(host, dg, problem, { scope, draft = false, onChange }) {
   if (!document.querySelector('link[data-diagram-variables]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
@@ -128,6 +177,15 @@ export function mountDiagramVariables(host, dg, problem, { scope, draft = false 
     if (Array.isArray(saved)) bindings = saved.filter(b => Array.isArray(b) && typeof b[0] === 'string' && typeof b[1] === 'string' && symbolPattern.test(b[1]));
   } catch { /* The editor also works without storage. */ }
 
+  let symbols = new Map();
+  function refreshSymbols() {
+    symbols = new Map();
+    for (const [name, symbol] of bindings) {
+      const term = quantity(problem, name);
+      if (term) symbols.set(symbol, nameOf(term));
+    }
+  }
+  const expand = text => expandProofVariables(text, symbols);
   function redraw() { dg.setVariableLabels(variableLabels(problem, bindings, results)); }
   function renderList() {
     list.replaceChildren();
@@ -147,9 +205,11 @@ export function mountDiagramVariables(host, dg, problem, { scope, draft = false 
   }
   function change(message) {
     try { if (bindings.length) storage?.setItem(key, JSON.stringify(bindings)); else storage?.removeItem(key); } catch { /* Storage is optional. */ }
+    refreshSymbols();
     renderList();
     redraw();
     status.textContent = message;
+    onChange?.();
   }
   form.onsubmit = e => {
     e.preventDefault();
@@ -180,14 +240,27 @@ export function mountDiagramVariables(host, dg, problem, { scope, draft = false 
     status.textContent = '';
   }, true);
   let lastConstruction = problem.consSig;
+  refreshSymbols();
   renderList();
   redraw();
-  return { update(view, checked = []) {
-    const changed = view.consSig !== lastConstruction;
-    problem = view;
-    results = checked;
-    if (changed) renderList();
-    lastConstruction = view.consSig;
-    redraw();
-  } };
+  return {
+    expand,
+    get active() { return symbols.size > 0; },
+    proofRow(row) {
+      if (row.cons) return row;
+      const text = expand(row.text);
+      return text === row.text ? row : { ...row, text, notation: row.text };
+    },
+    display(row, fallback = row.text) {
+      return row.notation && expand(row.notation) === row.text ? row.notation : fallback;
+    },
+    update(view, checked = []) {
+      const changed = view.consSig !== lastConstruction;
+      problem = view;
+      results = checked;
+      if (changed) { refreshSymbols(); renderList(); }
+      lastConstruction = view.consSig;
+      redraw();
+    },
+  };
 }
