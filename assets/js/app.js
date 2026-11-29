@@ -942,7 +942,9 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const touch = lastPointer !== 'mouse';
     const hit = nextTriangle(dg.pick(e.clientX, e.clientY, touch));
     if (!hit) return;
-    const r = insertPick(input.value, input.selectionStart ?? input.value.length, hit);
+    const caret = input.selectionStart ?? input.value.length;
+    const pick = insertPick(input.value, caret, hit);
+    const r = ppEl.composePhonePick?.(hit, caret, pick) ?? pick;
     input.value = liveFormat(r.value, variables.active);
     showMsg('');
     updatePreview();

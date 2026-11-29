@@ -28,7 +28,19 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/account.css">
   <link rel="stylesheet" href="assets/css/mobile-app.css">
-  <script type="module" src="assets/js/app.js?v=android-2.0"></script>
+  <script>
+    if (/\bLEANgameApp\/\d+/.test(navigator.userAgent)) {
+      // APK 2.0 checks these before injecting its bundled stylesheet and view controller.
+      window.leanPhoneBack = () => false;
+      const sheet = document.createElement('link');
+      sheet.id = 'lg-phone-style';
+      sheet.rel = 'stylesheet';
+      document.getElementById(sheet.id)?.remove();
+      document.head.append(sheet);
+      document.addEventListener('DOMContentLoaded', () => import('./assets/js/phone-updates.js'), { once: true });
+    }
+  </script>
+  <script type="module" src="assets/js/app.js?v=phone-solution-1"></script>
 </head>
 <body>
   <header class="topbar" id="topbar"></header>

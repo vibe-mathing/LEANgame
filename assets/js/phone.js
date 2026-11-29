@@ -1,0 +1,271 @@
+// Loaded by the live geometry site for installed Android apps. Keep the site's diagram, editor,
+// account and checker instances mounted while switching between phone views.
+(() => {
+  const root = document.getElementById('app');
+  if (!root) return;
+  const phone = matchMedia('(max-width: 1040px)');
+  const tr = (he, en) => document.documentElement.lang === 'en' ? en : he;
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const button = (cls, text) => {
+    const el = node('button', cls, text);
+    el.type = 'button';
+    return el;
+  };
+  const link = (href, cls, text) => {
+    const el = node('a', cls, text);
+    el.href = href;
+    return el;
+  };
+  const at = name => new URL('assets/js/' + name + '.js', document.baseURI).href;
+  const readProgress = () => {
+    try { return JSON.parse(localStorage.getItem('lg.progress')) || {}; } catch { return {}; }
+  };
+
+  async function home(hero) {
+    if (hero.dataset.phoneHome) return;
+    hero.dataset.phoneHome = 'loading';
+    try {
+      const [data, diagrams, { icon }] = await Promise.all([import(at('data')), import(at('diagram')), import(at('icons'))]);
+      if (!hero.isConnected) return;
+      const list = data.problemList();
+      const progress = readProgress();
+      const saved = item => progress[data.progressKey(item.stage, item.n)] || {};
+      const last = sessionStorage.getItem('lg.phone.question');
+      const pending = list.filter(item => !saved(item).solved);
+      const href = item => '#/hs/geometry/' + item.stage + '/' + item.n;
+      const next = pending.find(item => href(item) === last) || pending.find(item => saved(item).rows?.length) || pending[0] || list[0];
+      if (!next) return;
+      const stage = data.stageById(next.stage);
+      const localized = obj => tr(obj.he, obj.en);
+      const complete = list.length - pending.length;
+      const section = node('div', 'phone-home wrap');
+      section.append(node('h1', '', tr('תרגול בגאומטריה', 'Geometry practice')));
+      const card = link(href(next), 'phone-next');
+      const meta = node('div', 'phone-meta');
+      meta.append(node('span', '', localized(stage.name)), node('span', '', tr('שאלה ', 'Question ') + next.n));
+      const art = node('div', 'phone-art');
+      art.setAttribute('aria-hidden', 'true');
+      art.append(diagrams.renderDiagram(next.problem, { width: 360, height: 174, pad: 32, animate: false }).el);
+      const action = node('span', 'phone-primary');
+      action.append(node('span', '', saved(next).solved ? tr('תרגול חוזר', 'Practise again') :
+        (saved(next).rows?.length || href(next) === last) ? tr('המשך תרגול', 'Continue practice') : tr('לפתיחת השאלה', 'Open question')));
+      action.insertAdjacentHTML('beforeend', icon('arrow', 'dir'));
+      card.append(meta, node('h2', '', localized(next.problem.title)), art, action);
+      section.append(card);
+      const routes = node('nav', 'phone-routes');
+      routes.setAttribute('aria-label', tr('מסלולי תרגול', 'Practice routes'));
+      for (const [url, glyph, label, detail] of [
+        ['#/hs/geometry', 'map', tr('כל שלבי הגאומטריה', 'Geometry stages'), tr(complete+' מתוך '+list.length+' שאלות הושלמו', complete+' of '+list.length+' questions complete')],
+        ['#/bank', 'edit', tr('מאגר שאלות המורים', 'Teacher question bank')],
+        [data.UNI_SITE, 'globe', tr('קורסים באוניברסיטה', 'University courses')]
+      ]) {
+        const a = link(url, 'phone-route');
+        a.insertAdjacentHTML('afterbegin', icon(glyph));
+        const name = node('span', 'phone-route-name', label);
+        if (detail) name.append(node('small', '', detail));
+        a.append(name);
+        a.insertAdjacentHTML('beforeend', icon('chevron', 'dir'));
+        routes.append(a);
+      }
+      section.append(routes);
+      const accounts = node('div', 'phone-accounts');
+      accounts.append(link('#/login', '', tr('כניסה לחשבון', 'Log in')), link('#/join', '', tr('הרשמה', 'Sign up')));
+      section.append(accounts);
+      // Keep the site's information and its scroll links available from the app.
+      const about = node('details', 'phone-about');
+      about.append(node('summary', '', tr('על המשחק והנושאים', 'About the game and topics')));
+      for (const part of [...root.children]) {
+        if (part.matches('.section, .band')) about.append(part);
+      }
+      section.append(about);
+      hero.prepend(section);
+      hero.dataset.phoneHome = 'ready';
+    } catch (e) {
+      delete hero.dataset.phoneHome;
+      console.warn('Phone practice home:', e);
+    }
+  }
+
+  function stages(journey) {
+    if (journey.classList.contains('phone-stages')) return;
+    for (const body of journey.querySelectorAll('.stage.is-open .stage-body')) {
+      const title = body.querySelector('h3'), level = body.querySelector('.stage-label');
+      const pips = [...body.querySelectorAll('.pip')];
+      if (!title || !level || !pips.length) continue;
+      const details = node('details'), summary = node('summary');
+      summary.append(level, title, node('span', 'phone-stage-count', pips.filter(a => a.classList.contains('done')).length + ' / ' + pips.length));
+      const caption = tr('שאלות שהושלמו', 'Questions completed');
+      summary.lastChild.setAttribute('aria-label', caption + ' ' + summary.lastChild.textContent);
+      details.append(summary);
+      for (const child of [...body.children]) details.append(child);
+      for (const pip of pips) {
+        const name = node('span', 'phone-question-name', pip.title);
+        pip.append(name);
+      }
+      body.append(details);
+    }
+    journey.classList.add('phone-stages');
+  }
+
+  let active = null;
+  function prepareProof(pp) {
+    const q = sel => pp.querySelector(sel);
+    const input = q('#claimInput'), rows = q('#rows'), composer = q('#composer');
+    const diagram = q('#diagram'), solved = q('#solved');
+    if (!input || !rows || !composer || !diagram || !solved) return null;
+    const question = location.hash;
+    if (/^#\/hs\/geometry\/L\d+\/\d+$/.test(question)) sessionStorage.setItem('lg.phone.question', question);
+    const source = q('.pp-bar .crumbs a:last-of-type');
+    if (source) {
+      const up = link(source.getAttribute('href'), 'phone-up', source.hash === '#/hs/geometry' ? tr('כל השלבים', 'All stages') : source.textContent);
+      q('.pp-bar').prepend(up);
+    }
+    const dock = node('nav', 'phone-dock');
+    dock.setAttribute('aria-label', tr('סביבת ההוכחה', 'Proof workspace'));
+    const questionButton = button('', tr('השאלה', 'Question'));
+    const solutionButton = button('', tr('פתרון', 'Solution'));
+    questionButton.dataset.phoneView = 'question';
+    solutionButton.dataset.phoneView = 'solution';
+    questionButton.onclick = () => select('question');
+    solutionButton.onclick = () => select('solution');
+    dock.append(questionButton, solutionButton);
+    pp.append(dock);
+    const showDiagram = button('phone-diagram-toggle');
+    showDiagram.setAttribute('aria-controls', 'diagram');
+    showDiagram.onclick = () => select(view === 'diagram' ? 'solution' : 'diagram');
+    diagram.append(showDiagram);
+
+    // Track just the inserted span. Manually entered operators and surrounding terms survive.
+    let angleRun;
+    input.addEventListener('input', () => { angleRun = null; });
+    composer.addEventListener('submit', () => { angleRun = null; });
+    pp.composePhonePick = (hit, caret, pick) => {
+      if (!phone.matches || hit.kind !== 'ang' || input.selectionEnd !== caret) {
+        angleRun = null;
+        return pick;
+      }
+      if (!angleRun || input.value !== angleRun.value || caret !== angleRun.caret) {
+        angleRun = { prefix: pick.value.slice(0, pick.caret - hit.text.length), angles: [] };
+      }
+      angleRun.angles.push(hit.text);
+      if (angleRun.angles.length >= 3) {
+        const head = angleRun.prefix + angleRun.angles.join(' + ');
+        pick = { value: head + pick.value.slice(pick.caret), caret: head.length };
+      }
+      angleRun.value = pick.value;
+      angleRun.caret = pick.caret;
+      return pick;
+    };
+    const status = node('p', 'phone-feedback');
+    status.setAttribute('role', 'status');
+    composer.prepend(status);
+    const numbers = q('.numkeys'), symbols = q('.symkeys:not(.numkeys)');
+    const label = q('label[for="claimInput"]');
+    if (numbers && symbols && label) {
+      const mode = node('div', 'phone-key-modes');
+      const signs = button('', tr('סימנים', 'Symbols'));
+      const digits = button('', tr('מספרים', 'Numbers'));
+      const showNumbers = on => {
+        composer.dataset.phoneKeys = on ? 'numbers' : 'symbols';
+        signs.setAttribute('aria-pressed', String(!on));
+        digits.setAttribute('aria-pressed', String(on));
+      };
+      signs.onclick = () => showNumbers(false);
+      digits.onclick = () => showNumbers(true);
+      mode.append(signs, digits);
+      const heading = node('div', 'phone-input-heading');
+      label.before(heading);
+      heading.append(label, mode);
+      const erase = symbols.querySelector('.symkey-del');
+      if (erase) {
+        const backspace = button('symkey phone-number-delete', erase.textContent);
+        backspace.setAttribute('aria-label', erase.getAttribute('aria-label'));
+        backspace.onclick = () => erase.click();
+        numbers.append(backspace);
+      }
+      showNumbers(false);
+    }
+    const empty = node('p', 'phone-proof-empty', tr('השורות שייכתבו יופיעו כאן.', 'Your proof rows will appear here.'));
+    if (!q('#empty')) q('.ptable').append(empty);
+
+    let view = 'question';
+    function select(next, scroll = true) {
+      view = next;
+      pp.dataset.phonePane = next;
+      questionButton.setAttribute('aria-pressed', String(next === 'question'));
+      solutionButton.setAttribute('aria-pressed', String(next !== 'question'));
+      showDiagram.textContent = next === 'diagram' ? tr('חזרה לטבלה', 'Back to table') : tr('הגדלת השרטוט', 'Enlarge diagram');
+      showDiagram.setAttribute('aria-expanded', String(next === 'diagram'));
+      if (scroll && phone.matches) window.scrollTo({top:0, behavior:'instant'});
+    }
+    select(view, false);
+    // Reveal the editor before the game's own edit/fact handler tries to focus it.
+    pp.addEventListener('click', e => {
+      if (!phone.matches) return;
+      if (e.target.closest('[data-act="edit"], .facts-click .goal li[data-claim]')) select('solution', false);
+    }, true);
+    let wasSolved = !solved.hidden;
+    let firstBeforeSubmit;
+    composer.addEventListener('submit', () => { firstBeforeSubmit = rows.firstElementChild; }, true);
+    composer.addEventListener('submit', () => {
+      // The game replaces the row elements only when it accepts an entry for checking.
+      if (!phone.matches || firstBeforeSubmit === rows.firstElementChild) return;
+      const bad = rows.querySelector('.bad');
+      if (bad) {
+        select('solution', false);
+        bad.focus({preventScroll:true});
+        bad.scrollIntoView({block:'center', behavior:'instant'});
+      } else {
+        status.textContent = tr('השורה נבדקה ונשמרה בהוכחה.', 'Row checked and saved in your proof.');
+      }
+    });
+    composer.addEventListener('input', () => { status.textContent = ''; });
+    function sync() {
+      const count = rows.childElementCount;
+      empty.hidden = count > 0;
+      if (!solved.hidden && !wasSolved && phone.matches) {
+        select('solution', false);
+        solved.scrollIntoView({block:'center', behavior:'instant'});
+      }
+      wasSolved = !solved.hidden;
+    }
+    const watcher = new MutationObserver(sync);
+    watcher.observe(rows, {childList:true});
+    watcher.observe(solved, {attributes:true, attributeFilter:['hidden']});
+    sync();
+    return { pp, question, select, view:() => view, dispose:() => watcher.disconnect() };
+  }
+
+  function mount() {
+    const pp = root.querySelector('.pp');
+    if (active?.pp !== pp) {
+      const restore = active && active.question === location.hash ? active.view() : 'question';
+      active?.dispose();
+      active = pp ? prepareProof(pp) : null;
+      active?.select(restore, false);
+    }
+    const hero = root.querySelector('.hero');
+    if (hero) home(hero);
+    const journey = root.querySelector('.journey');
+    if (journey) stages(journey);
+  }
+  document.addEventListener('click', e => {
+    const id = e.target.closest('[data-scroll]')?.dataset.scroll;
+    const about = id && document.getElementById(id)?.closest('.phone-about');
+    if (about) about.open = true;
+  }, true);
+  window.leanPhoneBack = () => {
+    if (!active || !phone.matches || active.view() === 'question') return false;
+    const collapse = active.view() === 'diagram';
+    active.select(collapse ? 'solution' : 'question');
+    active.pp.querySelector(collapse ? '.phone-diagram-toggle' : '[data-phone-view="question"]').focus({preventScroll:true});
+    return true;
+  };
+  new MutationObserver(mount).observe(root, {childList:true});
+  mount();
+})();
