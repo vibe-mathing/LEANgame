@@ -123,7 +123,9 @@ export async function loadPlayable(id) {
     let d = null;
     try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* ignore */ }
     if (!d || !d.problem) return null;
-    return { stage: d.stage, problem: playable({ data: d.problem }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut: bagrutPart(d) } };
+    const bagrut = bagrutPart(d);
+    const data = bagrut && Array.isArray(d.hints) ? { ...d.problem, hints: d.hints } : d.problem;
+    return { stage: d.stage, problem: playable({ data }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut } };
   }
   const q = await getQuestion(id);
   if (!q) return null;

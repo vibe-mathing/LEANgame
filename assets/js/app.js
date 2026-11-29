@@ -9,7 +9,7 @@ import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.j
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
 import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
-import { TOOLS, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
+import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
   onToolsChange, realAdmin, viewAs, setViewAs, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
@@ -210,6 +210,7 @@ function mountBankProblem(root, route) {
       id: r.meta.id, draft,
       backHref: draft ? r.meta.back : '#/bank',
       nextHref: r.meta.bagrut?.next,
+      bagrut: r.meta.bagrut,
       backLabel: draft ? m.bankWord('back') : m.bankWord('crumb'),
       badge: draft ? m.bankWord('preview') : m.bankWord('badge'),
     };
@@ -863,10 +864,12 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   earnReasons();
   // teacher question bank: progress under "tq-<id>"; the editor's preview saves nothing
   const pk = bank ? `tq-${bank.id}` : pkey(stage, n);
+  const hintKey = bank?.bagrut && `bagrut.hints.${bank.bagrut.id}/${bank.bagrut.part}`;
   const solvedHere = () => !!progress()[pk]?.solved;
   const save = (data) => {
     // the editor's preview saves no progress, but a solved proof unlocks publishing (qbank.js)
     if (bank && bank.draft) {
+      if (hintKey && data.hints) store.set(hintKey, Math.max(store.get(hintKey, 0), data.hints));
       if (data.solved && data.rows) import('./qbank.js').then((m) => m.markDraftSolved(data.rows)).catch(() => {});
       return;
     }
@@ -879,7 +882,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     refs: new Set(),
     editing: null,
     showLean: store.get('showLean', false),
-    hints: Math.min((saved && saved.hints) || 0, p.hints.length), // hints already waited for stay open
+    hints: Math.min((hintKey && store.get(hintKey, 0)) || saved?.hints || 0, p.hints.length),
   };
 
   syncConstructions(p, state.rows); // construction rows add points and lines (geo.js)
@@ -1760,7 +1763,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // Seconds until the hint opens: first the student tries, then each hint costs a longer wait.
   const hintLeft = () => hintTryLeft({
     ownRows: state.rows.filter((r) => !r.filled).length,
-    earned: state.hints > 0 || solvedHere(),
+    earned: !!bank?.bagrut || state.hints > 0 || solvedHere(),
     since: openedAt,
   });
 
@@ -1788,6 +1791,12 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
 
   hintBtn.addEventListener('click', async () => {
     if (hintWaiting || state.hints >= p.hints.length) return;
+    if (bank?.bagrut) {
+      hintWaiting = true;
+      await toolsReady;
+      hintWaiting = false;
+      if (toolsAbort.signal.aborted) return;
+    }
     if (!toolOpen('hint', solvedNow)) { showMsg(`${icon('lock')} ${toolLockText('hint')}`); return; }
     const left = hintLeft();
     if (left > 0) { showMsg(`${icon('lock')} ${t('tool.hint.tryFirst', { s: left })}`); return; }

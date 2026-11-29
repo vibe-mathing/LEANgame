@@ -52,9 +52,11 @@ const listeners = new Set();
 export const onToolsChange = (cb) => { listeners.add(cb); return () => listeners.delete(cb); };
 const changed = () => listeners.forEach((cb) => { try { cb(); } catch (e) { console.error(e); } });
 
-import('./auth.js').then((m) => {
+export const toolsReady = import('./auth.js').then(async (m) => {
   auth = m;
   if (m.onAuthChange) m.onAuthChange(() => changed());
+  await m.authReady;
+  if (fullAccess()) { void reloadToolConfig(); return; }
   return reloadToolConfig();
 }).catch(() => { /* no accounts */ });
 
