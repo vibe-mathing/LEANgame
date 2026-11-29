@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { topics } from '../assets/js/trig-catalog.js';
-import { validExercise,exampleAnswer,correct,practiceCount,readValues } from '../assets/js/trig-practice-model.js';
+import { validExercise,exampleAnswer,correct,mixedPracticeCount,readValues } from '../assets/js/trig-practice-model.js';
 import temml from '../assets/vendor/temml/temml.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../trigonometry/practice.json',import.meta.url)));
 assert.equal(topics.length,16);
-assert.equal(practiceCount,80);
+assert.equal(mixedPracticeCount,80);
+assert.equal(mixedPracticeCount,Object.keys(data).length);
 assert.deepEqual(topics.flatMap(t=>t.items.map(q=>q.id)).sort(),Object.keys(data).sort());
 let parts=0;
 for(const topic of topics) {
@@ -42,4 +43,4 @@ assert(!correct(data['surveying-1'].steps[1],['16.6']));
 assert(!correct(data['surveying-1'].steps[1],['16.62']));
 assert(correct(data['right-triangles-1'].steps[0],['12/15']));
 assert(!correct(data['equations-1'].steps[0],['pi/3','pi/3','4pi/3','5pi/3']));
-console.log(practiceCount+' trigonometry exercises, '+parts+' graded parts and both language versions passed.');
+console.log(Object.keys(data).length+' mixed trigonometry exercises, '+parts+' graded parts and both language versions passed.');

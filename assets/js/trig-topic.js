@@ -2,13 +2,15 @@ import { L, esc, mathSpan, rich, t } from './i18n.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { fmtClaim, parseClaim } from './geo.js';
 import { topics } from './trig-catalog.js';
-import { practiceHref } from './trig-practice-model.js';
+import { practiceHref, stageList } from './trig-practice-model.js';
+import { glyph, icon } from './icons.js';
 
 const word = (he, en) => L({ he, en });
 const levels = [3, 4, 5];
 export const trigRoot = '#/hs/trigonometry';
 export const trigList = level => TRIG_QUESTIONS.filter(q => !level || q.units.includes(level));
 export const trigMap = level => level ? `${trigRoot}/${level}` : trigRoot;
+export const mixedHref = level => `${trigRoot}/${level || 'all'}/mixed`;
 export const trigHref = (level, q) => `${trigRoot}/${level || 'all'}/${encodeURIComponent(q.key)}`;
 
 export function trigRoute(parts) {
@@ -16,33 +18,79 @@ export function trigRoute(parts) {
   if (parts[3] === 'practice' && parts[4]) return {name:'trigPractice',trig:true,level,id:parts[4]};
   const problem = parts[3] && trigList(level).find(q => q.key === parts[3]);
   return problem ? { name: 'problem', trig: true, level, problem, stage: 'L11', n: problem.n }
-    : { name: 'trigonometry', level, topic:parts[3] === 'topic' ? parts[4] : null };
+    : { name: 'trigonometry', level, mixed:['topic','mixed'].includes(parts[3]), topic:parts[3] === 'topic' ? parts[4] : null };
 }
 
-export function viewTrig(level, isSolved, saved = {}, selectedTopic) {
+const ministry='https://meyda.education.gov.il/files/';
+const upper='Pop/0files/matmatika/Chativa-Elyona/';
+const five='Mazkirut_Pedagogit/matematika/';
+const documents={
+  '3xi':[11,upper+'yud_alef_02.pdf'], '4x':[10,upper+'new-curriculum/10th-4-yachal-22.pdf'],
+  '4xi':[11,upper+'new-curriculum/curriculum-4units.pdf'], '4xii':[12,upper+'new-curriculum/geo-vector-4y-12.pdf'],
+  '5x':[10,five+'yod5.pdf'], '5xi':[11,five+'yodalef5.pdf'], '5xii':[12,five+'yodbet5.pdf'],
+};
+function sourceLinks(stage,level) {
+  return stage.sources.filter(ref=>!level || Number(ref[0])===level).map(ref=>{
+    const [key,page]=ref.split(':'), [grade,file]=documents[key];
+    const gradeName={10:'י׳',11:'י״א',12:'י״ב'}[grade];
+    return `<a href="${ministry+file}#page=${page}" target="_blank" rel="noopener">${t('cur.units',{n:key[0]})} · ${word('כיתה '+gradeName+', עמ׳ '+page,'grade '+grade+', p. '+page)}</a>`;
+  }).join(' · ');
+}
+const stageGlyph = id => ({slope:'analytic',period:'trig',derivatives:'calculus',integration:'integral',space:'space',vectors:'space',polar:'complex',circle:'geometry'}[id.replace('core-','')] || 'trig');
+function stageCard({title,number,done,total,body,foot,id}) {
+  return `<li class="stage is-open${done===total?' is-done':''}" style="--i:${number-1}" data-trig-stage="${id}">
+    <div class="stage-node" aria-hidden="true"><span>${number}</span></div><article class="stage-card">
+    <div class="stage-glyph">${glyph(stageGlyph(id),'topic')}</div><div class="stage-body"><span class="stage-label">${t('tp.stage',{n:number})}</span>
+    <h3>${esc(title)}</h3>${body}<div class="stage-foot">${foot}</div></div></article></li>`;
+}
+function levelTabs(level,to) {
+  return `<nav class="tabs trig-levels" aria-label="${t('cur.filter')}">${[null,...levels].map(n=>`<a class="tab" aria-current="${level===n?'page':'false'}" href="${to(n)}">${n?t('cur.units',{n}):t('cur.allLevels')}</a>`).join('')}</nav>`;
+}
+function curriculumMap(level,isSolved,saved) {
+  const stages=stageList(level);
+  const mixed=topics.filter(t=>!level || t.units.includes(level)).flatMap(t=>t.items);
+  const proofs=trigList(level);
+  const count=mixed.length+proofs.length;
+  const done=mixed.filter(q=>saved['trig-'+q.id]?.solved).length+proofs.filter(q=>isSolved('L11',q.n)).length;
+  const cards=stages.map((s,i)=>{
+    const solved=!!saved['trig-'+s.id]?.solved, href=practiceHref(s.id,level), question=esc(L(s.question));
+    return stageCard({id:s.id,number:i+1,title:L(s.title),done:Number(solved),total:1,
+      body:`<p class="stage-blurb"><a href="${href}">${question}</a></p><details><summary>${word('מקור בתוכנית הלימודים','Curriculum source')}</summary>${sourceLinks(s,level)}</details>`,
+      foot:`<div class="pips"><a class="pip${solved?' done':''}" href="${href}" title="${question}" aria-label="${question}">${solved?icon('check'):1}</a></div><a class="btn btn-primary btn-small" href="${href}">${t(solved?'tp.review':'tp.start')}</a>`});
+  });
+  const mixedTitle=word('שאלות משולבות','Mixed questions');
+  cards.push(stageCard({id:'mixed',number:stages.length+1,title:mixedTitle,done,total:count,
+    body:`<p class="stage-blurb">${word(`${done} מתוך ${count} שאלות הושלמו`,`${done} of ${count} exercises complete`)}</p>`,
+    foot:`<a class="btn btn-primary btn-small" href="${mixedHref(level)}">${word('לשאלות המשולבות','Open mixed questions')}</a>`}));
+  return `<section class="topic-hero"><div class="wrap"><nav class="crumbs"><a href="#/">${t('nav.home')}</a></nav><h1 class="display">${t('nav.trigonometry')}</h1>
+    <p class="lead">${word('בכל שלב פותרים שאלה אחת בטבלת טענה ונימוק. בחרו את מספר יחידות הלימוד כדי לראות את השלבים המתאימים.','Solve one question in a claim-and-reason table at each stage. Choose a study level to see its stages.')}</p>
+    ${levelTabs(level,trigMap)}</div></section><section class="section journey-section"><div class="wrap"><h2 class="h2">${word('מסלול הלימוד','Learning path')}</h2>
+    <ol class="journey in">${cards.join('')}</ol></div></section><section class="section"><div class="wrap"><h2 class="h2">${word('משפטים ונוסחאות','Theorems and formulas')}</h2>
+    <div data-trig-theorems aria-busy="true"></div></div></section>`;
+}
+export function viewTrig(level, isSolved, saved = {}, selectedTopic, mixed=false) {
+  if(!mixed) return curriculumMap(level,isSolved,saved);
   const questions = trigList(level);
   const units = n => t('cur.units', { n });
   return `<section class="topic-hero"><div class="wrap">
-    <nav class="crumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${word('תיכון', 'High school')}</nav>
-    <h1 class="display">${t('nav.trigonometry')}</h1>
-    <p class="lead">${word('בחרו נושא ופתרו תרגילים. אפשר גם לתרגל הוכחות בטבלת טענה ונימוק.', 'Choose a topic to solve exercises, or practise proofs in a claim-and-reason table.')}</p>
+    <nav class="crumbs"><a href="${trigMap(level)}">${t('nav.trigonometry')}</a></nav>
+    <h1 class="display">${word('שאלות משולבות','Mixed questions')}</h1>
   </div></section>
   <section class="section"><div class="wrap"><div class="section-head compact">
     <h2 class="h2">${word('תרגול לפי נושא', 'Practice by topic')}</h2>
-    <nav class="tabs trig-levels" aria-label="${t('cur.filter')}">${[null, ...levels].map(n => `<a class="tab" aria-current="${level === n ? 'page' : 'false'}" href="${trigMap(n)}">${n ? units(n) : t('cur.allLevels')}</a>`).join('')}</nav>
+    ${levelTabs(level,mixedHref)}
   </div><div class="catalog">${topics.filter(topic=>!level || topic.units.includes(level)).map(topic=>`<details class="reason-card" data-topic-id="${topic.id}" ${topic.id===selectedTopic?'open':''}>
     <summary>${esc(L(topic.title))} <small>${topic.items.filter(q=>saved['trig-'+q.id]?.solved).length}/${topic.items.length}</small></summary>
     <ol>${topic.items.map(q=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${saved['trig-'+q.id]?.solved?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
   </div></section><section class="section"><div class="wrap"><h2 class="h2">${word('תרגילים בטבלת הוכחה','Proof-table exercises')}</h2><div class="catalog">${questions.map(q => `<a class="reason-card" href="${trigHref(level, q)}">
     <h3>${esc(L(q.title))}</h3><p>${rich(L(q.intro))}</p><span>${units(q.units.join(' · '))}${isSolved('L11', q.n) ? ' · ✓ ' + t('tp.solved') : ''}</span>
-  </a>`).join('')}</div></div></section>
-  <section class="section"><div class="wrap"><h2 class="h2">${word('משפטים ונוסחאות', 'Theorems and formulas')}</h2>
-    <div data-trig-theorems aria-busy="true"></div></div></section>`;
+  </a>`).join('')}</div></div></section>`;
 }
 
 let catalog;
 export function bindTrig(root, level) {
   const host = root.querySelector('[data-trig-theorems]');
+  if(!host) return;
   (catalog ||= fetch(new URL('../../trigonometry/theorems.json', import.meta.url)).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();

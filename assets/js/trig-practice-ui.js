@@ -3,6 +3,8 @@ import { getLang, esc } from './i18n.js';
 import { numberValue } from './numeric-expression.js';
 import { correct, width, editorHref } from './trig-practice-model.js';
 import { isStaff } from './auth.js';
+import { renderDiagram } from './diagram.js';
+import { drawingFor } from './collection-proof.js';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
 export const label = value => value?.[getLang()] || value?.he || '';
@@ -41,7 +43,7 @@ function graph(values) {
     pts.map(([x,y])=>'<circle cx="'+px(x)+'" cy="'+py(y)+'" r="4" fill="currentColor"/><text x="'+px(x)+'" y="153" text-anchor="middle">'+Number(x.toFixed(2))+'</text>').join('')+
     '<text x="12" y="'+py(hi)+'">'+Number(hi.toFixed(2))+'</text></svg>';
 }
-function stepHTML(s,i,answer) {
+function stepHTML(s,i,answer,numbered) {
   const ask = mathText(label(s.ask));
   let controls;
   if (s.type === 'choice') {
@@ -56,9 +58,16 @@ function stepHTML(s,i,answer) {
     });
     controls=(hint?'<small>'+hint+'</small>':'')+'<div class="trig-values'+(graphStep?' trig-points':'')+'" dir="ltr">'+fields.join('')+'</div>'+(graphStep?'<div class="trig-graph" dir="ltr" data-graph="'+i+'">'+graph(answer || [])+'</div>':'');
   }
-  return '<fieldset class="trig-step" data-step="'+i+'"><legend>'+String(i+1)+'. '+ask+'</legend>'+controls+'<small data-verdict></small></fieldset>';
+  return '<fieldset class="trig-step" data-step="'+i+'"><legend>'+(numbered?String(i+1)+'. ':'')+ask+'</legend>'+controls+'<small data-verdict></small></fieldset>';
 }
-export function mountPractice(root, q, { back, next, builtin, saved={}, persist, onSolved, preview=false }) {
+function practiceSteps(q,answers) {
+  const fields=q.steps.map((s,i)=>stepHTML(s,i,answers[i],q.layout!=='claim-reason'));
+  if(q.layout!=='claim-reason') return fields.join('');
+  const rows=[];
+  for(let i=0;i<fields.length;i+=2) rows.push(`<tr><th scope="row">${i/2+1}</th><td>${fields[i]}</td><td>${fields[i+1]}</td></tr>`);
+  return `<table class="trig-proof"><caption>${w('טבלת טענה ונימוק','Claim-and-reason table')}</caption><thead><tr><th>#</th><th>${w('טענה','Claim')}</th><th>${w('נימוק','Reason')}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+export function mountPractice(root, q, { back, next, nextMixed=false, builtin, saved={}, persist, onSolved, preview=false }) {
   practiceStyles();
   document.title=label(q.title)+' · LEANgame';
   const answers=q.steps.map((s,i)=>{
@@ -69,15 +78,17 @@ export function mountPractice(root, q, { back, next, builtin, saved={}, persist,
   let checked=!!saved.checked;
   root.innerHTML='<section class="section"><div class="wrap trig-work"><nav class="crumbs"><a href="'+esc(back)+'">‹ '+(preview?w('חזרה לעריכה','Back to editing'):w('חזרה למאגר','Back to catalogue'))+'</a></nav>'+
     '<h1>'+esc(label(q.title))+'</h1><p class="lead">'+mathText(label(q.prompt))+'</p>'+
+    (q.figure?'<div class="trig-figure" data-figure></div>':'')+
     '<form class="paper trig-form"><details><summary>'+w('סימונים וכתיבת תשובות','Notation and answer entry')+'</summary><p>'+
     w('במשולש ABC הצלעות a, b, c נמצאות מול A, B, C בהתאמה.','In triangle ABC, sides a, b and c are opposite A, B and C respectively.')+'</p><p>'+
     w('אפשר להזין שברים, π ושורשים. פונקציות כמו sin משתמשות ברדיאנים. לחישוב במעלות אפשר לכתוב','Enter fractions, π and square roots. Functions such as sin use radians. For degrees you can enter')+
     ' <bdi dir="ltr">sin(30°)</bdi>, <bdi dir="ltr">atand(1/2)</bdi>.</p><p><bdi dir="ltr">3/5 · sqrt(3) · pi/6</bdi></p></details>'+
-    q.steps.map((s,i)=>stepHTML(s,i,answers[i])).join('')+
+    practiceSteps(q,answers)+
     '<button class="btn btn-primary" type="submit">'+w('בדקו פתרון','Check answers')+'</button> <span role="status" data-score></span></form>'+
     '<details class="lean-peek"><summary>'+w('דרך פתרון','Worked solution')+'</summary><p>'+mathText(label(q.worked))+'</p></details>'+
-    '<div class="cta-row">'+(next?'<a class="btn btn-ghost" href="'+esc(next)+'">'+w('לשאלה הבאה','Next exercise')+'</a>':'')+
+    '<div class="cta-row">'+(next?'<a class="btn btn-ghost" href="'+esc(next)+'">'+(nextMixed?w('לשאלות המשולבות','Open mixed questions'):w('לשאלה הבאה','Next exercise'))+'</a>':'')+
     (builtin && isStaff()?'<a class="btn btn-ghost" href="'+editorHref(builtin)+'">'+w('פתחו עותק בעורך השאלות','Open a copy in the question editor')+'</a>':'')+'</div></div></section>';
+  if(q.figure) root.querySelector('[data-figure]').append(renderDiagram(drawingFor(q.figure),{label:esc(label(q.title)),animate:false,width:420,height:240}).el);
   function feedback() {
     const verdict=q.steps.map((s,i)=>correct(s,answers[i]));
     root.querySelectorAll('[data-step]').forEach((el,i)=>{

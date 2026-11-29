@@ -16,8 +16,8 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
-import { isPractice, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
+import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js';
 import { topics as trigTopics } from './trig-catalog.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
@@ -178,7 +178,7 @@ function render() {
       return ()=>{alive=false;off?.();};
     };
   }
-  else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved, progress(), route.topic); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
+  else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved, progress(), route.topic,route.mixed); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
   else if (route.name === 'trigPractice') { app.innerHTML=''; after=root=>mountTopicPractice(root,route); }
   else if (route.name === 'acct') { app.innerHTML = viewAccount(route); after = (root) => bindAccount(root, route); document.title = accountTitle(route); }
   else if (route.name === 'author') { app.innerHTML = ''; after = (root) => mountAuthor(root, route); } // teacher question bank
@@ -199,13 +199,16 @@ window.addEventListener('hashchange', render);
 
 function mountTopicPractice(root,route) {
   let alive=true;
-  Promise.all([loadPractice(),import('./trig-practice-ui.js')]).then(([all,ui])=>{
+  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js')]).then(([all,ui])=>{
     if(!alive) return;
-    const list=trigTopics.filter(t=>!route.level || t.units.includes(route.level)).flatMap(t=>t.items);
+    const core=isCurriculum(route.id);
+    const list=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level)).flatMap(t=>t.items);
     const index=list.findIndex(q=>q.id===route.id);
     if(index<0 || !validExercise(all[route.id])) throw new Error();
     const key='trig-'+route.id, next=list[index+1];
-    ui.mountPractice(root,all[route.id],{back:trigRoot+'/'+(route.level || 'all')+'/topic/'+all[route.id].topic,builtin:route.id,next:next && practiceHref(next.id,route.level),
+    const back=core ? trigMap(route.level) : trigRoot+'/'+(route.level || 'all')+'/topic/'+all[route.id].topic;
+    const nextHref=next ? practiceHref(next.id,route.level) : core ? mixedHref(route.level) : trigHref(route.level,trigList(route.level)[0]);
+    ui.mountPractice(root,all[route.id],{back,builtin:route.id,next:nextHref,nextMixed:core && !next,
       saved:progress()[key],persist:data=>saveProgress(null,null,data,key)});
   }).catch(()=>{if(alive) root.innerHTML=`<div class="wrap"><p>${L({he:'לא ניתן לפתוח את התרגיל.',en:'The exercise could not be loaded.'})}</p><a href="${trigMap(route.level)}">${t('nav.trigonometry')}</a></div>`;});
   return ()=>{alive=false;};
@@ -769,7 +772,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
   <div class="pp">
     <div class="wrap">
       <div class="pp-bar">
-        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : trig ? `<a href="${trigMap(level)}">${t('nav.trigonometry')}</a>` : `<a href="#/hs/geometry">${t('nav.geometry')}</a>`}<span>/</span><span>${trig ? L(p.title) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</span></nav>
+        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : trig ? `<a href="${mixedHref(level)}">${L({he:'שאלות משולבות',en:'Mixed questions'})}</a>` : `<a href="#/hs/geometry">${t('nav.geometry')}</a>`}<span>/</span><span>${trig ? L(p.title) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</span></nav>
         ${bank ? `<span class="badge">${esc(bank.badge)}</span>` : ''}
         <div class="pager"${bank ? ' hidden' : ''}>
           ${prev ? `<a class="pager-btn" href="${href(prev)}" aria-label="${t('pp.prev')}">${icon('chevron', 'dir back')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
@@ -1180,6 +1183,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     clearTimeout(leanTimer);
     leanTimer = setTimeout(async () => {
       const res = await leanCheck(p, state.rows, result.results);
+      if (!leanStatusEl.isConnected) return;
       showLeanStatus();
       if (res && rowsKey() === key) {
         lean = { key, res };
@@ -1299,7 +1303,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
         ${toolNews.map((id) => `<p class="tool-news">${icon(TOOLS[id].icon)}<span><b>${t('tool.new', { name: t('tool.' + id) })}</b> ${t('tool.' + id + '.new')}</span></p>`).join('')}
         <div class="cta-row">
           ${nextHref ? `<a class="btn btn-primary" href="${esc(nextHref)}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
-          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? trigMap(level) : '#/hs/geometry'}">${icon('map')} ${trig ? t('nav.trigonometry') : t('pp.solved.map')}</a>`}
+          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? mixedHref(level) : '#/hs/geometry'}">${icon('map')} ${trig ? L({he:'שאלות משולבות',en:'Mixed questions'}) : t('pp.solved.map')}</a>`}
         </div>
         <details class="lean-peek">
           <summary>${icon('code')} ${t('pp.solved.code')}</summary>
@@ -2079,6 +2083,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     document.removeEventListener('pointerdown', outside);
     enterAbort.abort();
     toolsAbort.abort();
+    clearTimeout(leanTimer);
     clearTimeout(tryTimer);
     offTools();
   };

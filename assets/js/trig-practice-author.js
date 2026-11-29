@@ -2,11 +2,14 @@ import { esc,getLang } from './i18n.js';
 import { currentUser } from './auth.js';
 import * as bank from './qbank.js';
 import { topics } from './trig-catalog.js';
-import { types,validExercise,loadPractice } from './trig-practice-model.js';
+import { stages } from './trig-stages.js';
+import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js';
+import { editCollectionDrawing } from './author.js';
 import { label,w,practiceStyles } from './trig-practice-ui.js';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});
+const newReason=()=>({type:'choice',ask:{he:'נימוק',en:'Reason'},options:[blankText(),blankText()],correct:0});
 const newExercise=()=>({kind:'trig-practice',topic:topics[0].id,title:blankText(),prompt:blankText(),worked:blankText(),steps:[newStep()]});
 const typeNames={
   number:['מספר מדויק','Exact number'],rounded:['מספר עם עיגול','Rounded number'],tuple:['רכיבים לפי סדר','Ordered components'],
@@ -18,12 +21,12 @@ export async function practiceAuthor(host,{template,record,alive}) {
   const key='lg.trigAuthor.'+currentUser().uid+'.'+(record?.id || template || 'new');
   let saved=null;
   try { saved=JSON.parse(sessionStorage.getItem(key)); } catch { /* No draft. */ }
-  let q=record ? JSON.parse(record.data) : template ? structuredClone((await loadPractice())[template]) : newExercise();
+  let q=record ? JSON.parse(record.data) : template ? structuredClone((await loadPractice(template))[template]) : newExercise();
   if (!alive()) return;
   if (!q) { host.textContent=w('השאלה לא נמצאה','Exercise not found'); return; }
   let status=record?.status || 'draft';
   if(saved?.q && saved.base===(record?.updatedAt || null)) { q=saved.q;status=saved.status; }
-  let lang=getLang(), busy=false;
+  let lang=getLang(), busy=false, closeDrawing;
   const keep=()=>{ try { sessionStorage.setItem(key,JSON.stringify({q,status,base:record?.updatedAt || null})); } catch { /* Storage unavailable. */ } };
   const options=(values,selected)=>values.map(([id,name])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(name)+'</option>').join('');
   const textField=(name,target,field,multi=false)=>'<label class="au-field">'+name+(multi?
@@ -31,15 +34,23 @@ export async function practiceAuthor(host,{template,record,alive}) {
     '<input dir="auto" data-text="'+field+'" value="'+esc(target[field][lang])+'">')+'</label>';
   practiceStyles();
   function draw() {
+    closeDrawing?.();
+    closeDrawing=null;
+    const paired=q.layout==='claim-reason';
     host.innerHTML='<div class="trig-work"><nav class="crumbs"><a href="#/bank">'+w('שאלות מורים','Teacher questions')+'</a> / <a href="#/author">'+w('עורך השאלות','Question editor')+'</a></nav>'+
       '<h1>'+w('עריכת תרגיל בטריגונומטריה','Trigonometry exercise editor')+'</h1>'+
       '<form class="paper trig-form" data-editor><label class="au-field">'+w('שפת התוכן לעריכה','Content language')+'<select data-lang>'+options([['he','עברית'],['en','English']],lang)+'</select></label>'+
-      '<label class="au-field">'+w('נושא','Topic')+'<select data-topic>'+options(topics.map(t=>[t.id,label(t.title)]),q.topic)+'</select></label>'+
+      '<label class="au-field">'+w('נושא','Topic')+'<select data-topic>'+
+      [[w('מסלול הלימוד','Learning path'),stages],[w('שאלות משולבות','Mixed questions'),topics]].map(([name,list])=>
+        '<optgroup label="'+name+'">'+options(list.map(t=>[t.id,label(t.title)]),q.topic)+'</optgroup>').join('')+'</select></label>'+
       textField(w('כותרת','Title'),q,'title')+textField(w('נוסח השאלה','Question'),q,'prompt',true)+
       '<p class="muted">'+w('אפשר לכתוב נוסחאות LaTeX בין שני סימני דולר.','Write LaTeX formulas between dollar signs.')+'</p>'+
-      q.steps.map((s,i)=>'<fieldset data-index="'+i+'"><legend>'+w('סעיף','Part')+' '+(i+1)+'</legend>'+
+      '<div><button type="button" class="tool-btn" data-open-figure>'+ (q.figure?w('עריכת שרטוט','Edit diagram'):w('הוספת שרטוט','Add diagram'))+'</button> '+
+      (q.figure?'<button type="button" class="tool-btn" data-remove-figure>'+w('הסרת שרטוט','Remove diagram')+'</button>':'')+'</div>'+
+      '<label class="au-field">'+w('מבנה השאלה','Exercise format')+'<select data-layout>'+options([['parts',w('סעיפים','Parts')],['claim-reason',w('טבלת טענה ונימוק','Claim-and-reason table')]],paired?'claim-reason':'parts')+'</select></label>'+
+      q.steps.map((s,i)=>'<fieldset data-index="'+i+'"><legend>'+(paired?(i%2?w('נימוק','Reason'):w('טענה','Claim'))+' '+(1+Math.floor(i/2)):w('סעיף','Part')+' '+(i+1))+'</legend>'+
         textField(w('מה התלמיד נדרש להזין?','What should the student enter?'),s,'ask')+
-        '<label class="au-field">'+w('סוג התשובה','Answer type')+'<select data-type>'+options(types.map(t=>[t,w(...typeNames[t])]),s.type)+'</select></label>'+
+        '<label class="au-field">'+w('סוג התשובה','Answer type')+'<select data-type '+(paired && i%2?'disabled':'')+'>'+options(types.map(t=>[t,w(...typeNames[t])]),s.type)+'</select></label>'+
         (s.type==='choice'?'<label class="au-field">'+w('אפשרות אחת בכל שורה, באותו סדר בשתי השפות','One option per line, in the same order in both languages')+
           '<textarea rows="3" data-options dir="auto">'+esc(s.options.map(o=>o[lang]).join('\n'))+'</textarea></label>'+
           '<label class="au-field">'+w('מספר האפשרות הנכונה','Correct option number')+'<input data-correct type="number" min="1" value="'+(s.correct+1)+'"></label>':
@@ -47,12 +58,12 @@ export async function practiceAuthor(host,{template,record,alive}) {
             s.type==='number'||s.type==='rounded'?w('ערך מדויק או ביטוי לחישוב','Exact value or expression'):
             w('ערכים מופרדים בנקודה־פסיק (;)','Values separated by semicolons (;)'))+
           '<input dir="ltr" data-value value="'+esc(s.value)+'"></label>')+
-        (q.steps.length>1?'<button type="button" class="tool-btn" data-remove>'+w('הסרת סעיף','Remove part')+'</button>':'')+'</fieldset>').join('')+
-      '<button type="button" class="tool-btn" data-add>'+w('הוספת סעיף','Add part')+'</button>'+
+        ((paired?q.steps.length>2 && i%2===0:q.steps.length>1)?'<button type="button" class="tool-btn" data-remove>'+(paired?w('הסרת שורה','Remove row'):w('הסרת סעיף','Remove part'))+'</button>':'')+'</fieldset>').join('')+
+      '<button type="button" class="tool-btn" data-add '+(q.steps.length+(paired?2:1)>40?'disabled':'')+'>'+(paired?w('הוספת שורת טענה ונימוק','Add claim and reason'):w('הוספת סעיף','Add part'))+'</button>'+
       textField(w('דרך פתרון','Worked solution'),q,'worked',true)+
       '<label class="au-field">'+w('שמירה במאגר','Bank visibility')+'<select data-status>'+options([['draft',w('טיוטה','Draft')],['published',w('פרסום לכולם','Publish for everyone')]],status)+'</select></label>'+
       '<div class="cta-row"><button type="button" class="btn btn-ghost" data-try>'+w('נסו לפתור','Try solving')+'</button><button class="btn btn-primary" type="submit">'+w('שמירה במאגר','Save to bank')+'</button></div>'+
-      '<p role="status" data-message></p></form></div>';
+      '<p role="status" data-message></p></form><div data-drawing-tools></div></div>';
     const form=host.querySelector('form');
     const msg=s=>{ form.querySelector('[data-message]').textContent=s; };
     function ready() {
@@ -78,6 +89,17 @@ export async function practiceAuthor(host,{template,record,alive}) {
     form.onchange=e=>{
       const el=e.target;
       if(el.hasAttribute('data-lang')) { lang=el.value;draw(); }
+      if(el.hasAttribute('data-layout')) {
+        if(el.value==='claim-reason') {
+          const alreadyPaired=q.steps.length%2===0 && q.steps.every((s,i)=>i%2===0 || s.type==='choice');
+          if(!alreadyPaired && q.steps.length>20) {
+            el.value='parts';msg(w('בטבלה אפשר להוסיף עד 20 שורות.','A table supports up to 20 rows.'));return;
+          }
+          q.layout='claim-reason';
+          if(!alreadyPaired) q.steps=q.steps.flatMap(s=>[s,newReason()]);
+        } else delete q.layout;
+        keep();draw();
+      }
       if(el.hasAttribute('data-type')) {
         const i=Number(el.closest('[data-index]').dataset.index), step=q.steps[i];
         q.steps[i]=el.value==='choice'?{type:'choice',ask:step.ask,options:[blankText(),blankText()],correct:0}:
@@ -86,8 +108,21 @@ export async function practiceAuthor(host,{template,record,alive}) {
       }
     };
     form.onclick=e=>{
-      if(e.target.closest('[data-add]')) { q.steps.push(newStep());keep();draw(); }
-      if(e.target.closest('[data-remove]')) { q.steps.splice(Number(e.target.closest('[data-index]').dataset.index),1);keep();draw(); }
+      if(e.target.closest('[data-open-figure]')) {
+        const panel=host.querySelector('[data-drawing-tools]');
+        panel.innerHTML='<button type="button" class="tool-btn" data-cancel>'+w('חזרה ללא שמירה','Cancel drawing edits')+'</button><p role="status"></p><div data-canvas></div>';
+        form.hidden=true;
+        panel.querySelector('[data-cancel]').onclick=draw;
+        const figure=q.figure || {points:{A:[0,0],B:[4,0],C:[0,3]},segments:['AB','BC','CA'],circles:[]};
+        closeDrawing=editCollectionDrawing(panel.querySelector('[data-canvas]'),{...figure,statement:q.prompt[lang]},({points,segments,circles,statement})=>{
+          const result={points,segments,circles};
+          if(!validFigure(result)) {panel.querySelector('[role=status]').textContent=w('נדרשות לפחות שתי נקודות וקטע אחד.','Include at least two points and one segment.');return;}
+          q.figure=result;q.prompt[lang]=statement;keep();draw();
+        },{requireText:false});
+      }
+      if(e.target.closest('[data-remove-figure]')) { delete q.figure;keep();draw(); }
+      if(e.target.closest('[data-add]')) { q.steps.push(newStep());if(paired) q.steps.push(newReason());keep();draw(); }
+      if(e.target.closest('[data-remove]')) { q.steps.splice(Number(e.target.closest('[data-index]').dataset.index),paired?2:1);keep();draw(); }
       if(e.target.closest('[data-try]') && ready()) { keep();bank.setTryDraft('L11',q,route);location.hash='#/tq/draft'; }
     };
     form.onsubmit=async e=>{
@@ -106,4 +141,5 @@ export async function practiceAuthor(host,{template,record,alive}) {
     };
   }
   draw();
+  return ()=>closeDrawing?.();
 }

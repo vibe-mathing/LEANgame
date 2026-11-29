@@ -891,7 +891,7 @@ const CHIPS = {
 
 // The collection editor reuses the same point, segment, circle and text tools with a
 // private draft. Transforming its coordinates for the canvas preserves the original scale.
-export function editCollectionDrawing(body,q,onApply) {
+export function editCollectionDrawing(body,q,onApply,{requireText=true}={}) {
   const xs=Object.values(q.points).map(p=>p[0]),ys=Object.values(q.points).map(p=>p[1]);
   for(const [o,r] of q.circles||[]){
     const [x,y]=q.points[o],radius=dist(q.points[o],q.points[r]);xs.push(x-radius,x+radius);ys.push(y-radius,y+radius);
@@ -907,12 +907,12 @@ export function editCollectionDrawing(body,q,onApply) {
     const points=unchanged?q.points:Object.fromEntries(Object.entries(Q.solveDrawing(state.drawing)).map(([id,[x,y]])=>[id,[x/scale+cx,y/scale+cy]]));
     onApply({...q,statement:state.text,points,segments:state.drawing.segs.map(s=>s.join('')),circles:state.drawing.circs.map(c=>[c.o,c.r]),
       ...(q.arcs&&{arcs:state.drawing.arcs||[]})});
-  },state,()=>{});
+  },state,()=>{},requireText);
   body.querySelector('#auNext').textContent=L({he:'החלת השרטוט והנוסח',en:'Apply drawing and text'});
   return cleanup;
 }
 
-function stepWrite(body, alive, redraw, state=ED, saveDraft=persist) {
+function stepWrite(body, alive, redraw, state=ED, saveDraft=persist, requireText=true) {
   const ED=state,persist=saveDraft;
   body.innerHTML = `
     <div class="au-grid">
@@ -1583,7 +1583,7 @@ function stepWrite(body, alive, redraw, state=ED, saveDraft=persist) {
         break;
       }
       case 'auNext': {
-        const err = !ED.text.trim() ? tt('ed.needText') : ED.drawing.pts.length < 2 ? tt('ed.needDrawing') : '';
+        const err = requireText && !ED.text.trim() ? tt('ed.needText') : ED.drawing.pts.length < 2 ? tt('ed.needDrawing') : '';
         const el = $('#auStepErr');
         el.hidden = !err; el.textContent = err;
         if (err) return;

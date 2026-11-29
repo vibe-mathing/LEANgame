@@ -22,3 +22,17 @@
 .trig-step[data-result=no] { border-color: #bd694d; }
 .trig-work bdi { max-width: 100%; display: inline-block; overflow-x: auto; vertical-align: middle; }
 .trig-work math { font-size: 1.06em; }
+.trig-form[hidden] { display: none; }
+.trig-figure { max-width: 26rem; margin-inline: auto; }
+.trig-figure svg { display: block; width: 100%; height: auto; }
+.trig-proof { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.trig-proof caption { font-weight: 700; text-align: start; padding-block: .4rem; }
+.trig-proof th, .trig-proof td { border-block-end: 1px solid var(--line); padding: .45rem; text-align: start; vertical-align: top; }
+.trig-proof thead th:first-child { width: 2rem; }
+.trig-proof .trig-step { margin: 0; padding: .5rem; }
+.trig-proof .trig-number, .trig-proof .trig-option span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media(max-width: 550px) {
+  .trig-proof th, .trig-proof td { padding: .2rem; }
+  .trig-proof thead th:first-child { width: 1.3rem; }
+  .trig-proof .trig-step, .trig-proof .trig-option { padding: .25rem; }
+}
