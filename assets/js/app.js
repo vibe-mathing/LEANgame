@@ -1221,12 +1221,13 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     renderReasonField();
     const r = state.reason ? REASONS[state.reason] : null;
     $('#rinfo', root).innerHTML = r ? `<b>${esc(L(r.name))}.</b> ${rich(L(r.statement))}` : '';
-    const needs = r ? r.refs : 0;
+    const diameterEvidence = state.reason === 'semicircle' && p.pendingCollinear?.length;
+    const needs = diameterEvidence ? 1 : r?.refs;
     const field = $('#refsField', root);
     field.hidden = !needs;
     if (needs) {
       const maxRow = state.editing != null ? state.editing : state.rows.length;
-      $('#refsHint', root).textContent = needs === 'many' ? t('pp.refsPickMany') : needs === 1 ? t('pp.refsPick1') : t('pp.refsPick', { n: needs });
+      $('#refsHint', root).textContent = diameterEvidence ? t('pp.refsDiameter') : needs === 'many' ? t('pp.refsPickMany') : needs === 1 ? t('pp.refsPick1') : t('pp.refsPick', { n: needs });
       $('#refChips', root).innerHTML = maxRow === 0
         ? `<span class="muted">${t('pp.refsNone')}</span>`
         : Array.from({ length: maxRow }, (_, i) => i + 1).map((k) => {
