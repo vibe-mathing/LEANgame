@@ -64,6 +64,30 @@ body:has(.acct-me) .phone-accounts { display: none; }
   body:has(.pp[data-phone-pane]) #footer { display: none; }
   body:has(.pp[data-phone-pane]) .topbar { position: relative; }
   .pp[data-phone-pane] .pp-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  /* Use the question's own fact list so its language, row actions and used-given marks stay in sync. */
+  .pp[data-phone-pane] .pp-problem {
+    --figure-row: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(6.25rem, 34%, 14rem);
+    align-items: start; gap: 8px;
+  }
+  .pp[data-phone-pane="question"] .pp-problem { --figure-row: 2; }
+  .pp[data-phone-pane] .pp-problem > * { grid-column: 1 / -1; min-width: 0; }
+  .pp[data-phone-pane] .pp-problem > #diagram { grid-area: var(--figure-row) / 1; }
+  .pp[data-phone-pane] .pp-problem > .facts {
+    grid-area: var(--figure-row) / 2; align-content: start; gap: 5px;
+    max-height: clamp(160px, 38vh, 350px); overflow-y: auto;
+  }
+  .pp[data-phone-pane="solution"] .pp-problem > .facts { max-height: clamp(140px, 27vh, 220px); }
+  .pp[data-phone-pane] .fact-group {
+    grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 5px 7px; border-radius: 9px;
+  }
+  .pp[data-phone-pane] .fact-group.diag,
+  .pp[data-phone-pane] .fact-group:has(ul:empty) { display: none; }
+  .pp[data-phone-pane] .fact-group dt { font-size: .85rem; padding: 0; }
+  .pp[data-phone-pane] .fact-group li {
+    margin: 0; padding: 2px 0; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere;
+  }
+  .pp[data-phone-pane] .fact-group .math { max-width: 100%; white-space: normal; }
   .pp[data-phone-pane] .pp-bar { margin-bottom: 8px; }
   .pp[data-phone-pane] .pp-bar .crumbs, .pp[data-phone-pane] .proto-badge { display: none; }
   .phone-up { display: inline-flex; align-items: center; min-height: 44px; color: var(--pen); font-weight: 650; }
@@ -88,10 +112,11 @@ body:has(.acct-me) .phone-accounts { display: none; }
   .phone-dock [aria-pressed="true"] { background: var(--pen-soft); color: var(--pen); }
   [data-phone-pane="question"] [data-phone-view="solution"] { background: var(--pen); color: var(--pen-ink); }
   [data-phone-pane="question"] .pp-proof,
-  .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-problem > :not(#diagram),
+  .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-problem > :not(#diagram, .facts),
   .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-bar,
   [data-phone-pane="solution"] #diagram > button:not(.phone-diagram-toggle),
   [data-phone-pane="diagram"] .notebook > :not(#composer) { display: none; }
+  .pp[data-phone-pane="solution"] #diagram { padding-bottom: 26px; }
   [data-phone-pane="solution"] #diagram .dg { height: clamp(84px, 14vh, 118px); max-height: none; }
   [data-phone-pane="diagram"] #diagram .dg { height: clamp(160px, 40vh, 370px); max-height: none; }
   [data-phone-pane="solution"] .phone-diagram-toggle,
@@ -101,7 +126,7 @@ body:has(.acct-me) .phone-accounts { display: none; }
   }
   [data-phone-pane="solution"] .phone-diagram-toggle {
     position: absolute; inset: 0; width: 100%; border: 0; background: transparent;
-    align-items: flex-end; justify-content: flex-end; padding: 8px 12px;
+    align-items: flex-end; justify-content: center; padding: 0 6px 4px;
   }
   [data-phone-pane="diagram"] .phone-diagram-toggle {
     margin-inline: auto; min-height: 44px; width: 100%; background: var(--card);

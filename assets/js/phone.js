@@ -207,7 +207,8 @@
     // Reveal the editor before the game's own edit/fact handler tries to focus it.
     pp.addEventListener('click', e => {
       if (!phone.matches) return;
-      if (e.target.closest('[data-act="edit"], .facts-click .goal li[data-claim]')) select('solution', false);
+      if (e.target.closest('[data-act="edit"]') ||
+          (view === 'question' && e.target.closest('.facts-click .goal li[data-claim]'))) select('solution', false);
     }, true);
     let wasSolved = !solved.hidden;
     let firstBeforeSubmit;
