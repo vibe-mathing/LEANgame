@@ -1,11 +1,7 @@
 // Some exam questions ask students to interpret a calculation or give their own examples.
 import { getLang } from './i18n.js';
 
-const number = value => {
-  const s = String(value).trim().replace(/−/g, '-').replace(/,/g, '.');
-  const match = s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/);
-  return match ? Number(match[1]) / Number(match[2] ?? 1) : NaN;
-};
+import { numberValue } from './numeric-expression.js';
 const equal = (a, b) => Number.isFinite(a) && Number.isFinite(b) &&
   Math.abs(a - b) <= 8 * Number.EPSILON * Math.max(1, Math.abs(a), Math.abs(b));
 
@@ -24,7 +20,7 @@ export function validConclusion(s) {
 export function acceptsConclusion(spec, answers) {
   if (spec.options) return answers.length === 1 && answers[0] === spec.options[spec.correct];
   if (answers.length !== spec.fields?.length) return false;
-  const values = answers.map(number);
+  const values = answers.map(value => numberValue(value));
   if (!values.every(Number.isFinite)) return false;
   if (spec.perimeter) {
     const [a,b,c,d] = values;

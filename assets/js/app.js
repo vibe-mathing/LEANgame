@@ -2,7 +2,7 @@
 
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
-import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -857,6 +857,7 @@ function exactReason(query, allowed) {
 function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // A theorem the student proves in its own problem stays out of their toolbox until then (tools.js).
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
+  if (bank?.bagrut) p.examMode = true;
   p.allowedAll = p.allowedAll || p.allowed;
   const earnReasons = () => {
     p.allowed = problemReasons(p, id => reasonEarned(id, isSolved), fullAccess() || !!bank?.bagrut);
@@ -892,6 +893,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     scope: pk, draft: !!bank?.draft, onChange() { renderRows(); updatePreview(); },
   });
   const proofInput = () => variables.expand(input.value.trim());
+  const parseInput = text => parseProofRow({ text, reason:state.reason || 'algebra', refs:[...state.refs] },
+    p, result.results.slice(0, upto()));
   // the construction tool (constructions-ui.js) adds its row at the end of the proof
   mountConstructions({ root, p, dg, addRow: (row) => { state.rows.push(row); renderRows(); } });
 
@@ -1097,7 +1100,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   });
 
   function syncPreviewHighlight() {
-    const r = input.value.trim() ? parseClaim(proofInput(), p) : null;
+    const r = input.value.trim() ? parseInput(proofInput()) : null;
     dg.highlight(r && r.ok ? claimToItems(r.claim) : []);
   }
 
@@ -1119,7 +1122,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
       const cls = r.ok ? 'ok' : 'bad';
-      const claimHTML = r.parsed.ok ? mathSpan(variables.display(row, fmtClaim(r.parsed.claim))) : `<span class="raw" dir="ltr">${esc(row.text)}</span>`;
+      const claimHTML = r.parsed.ok ? mathSpan(variables.display(row, r.parsed.notation || fmtClaim(r.parsed.claim))) : `<span class="raw" dir="ltr">${esc(row.text)}</span>`;
       return `<li class="prow ${cls}${r.goal && r.ok ? ' is-goal' : ''}${r.byLean ? ' by-lean' : ''}${state.editing === i ? ' is-editing' : ''}" data-i="${i}" tabindex="0">
         <span class="pnum">${i + 1}</span>
         <span class="pclaim">${claimHTML}${r.goal && r.ok ? `<span class="goal-tag">${t('pp.goalRow')}</span>` : ''}</span>
@@ -1237,7 +1240,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   function updateLiveLean() {
     liveLean.hidden = !state.showLean;
     if (!state.showLean) return;
-    const r = input.value.trim() ? parseClaim(proofInput(), p) : null;
+    const r = input.value.trim() ? parseInput(proofInput()) : null;
     const nn = state.editing != null ? state.editing + 1 : state.rows.length + 1;
     const claim = r && r.ok ? leanClaim(r.claim) : '…';
     const auto = currentAuto();
@@ -1257,9 +1260,9 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       preview.className = 'claim-preview is-ok';
       preview.innerHTML = `${esc(t('pp.chainSplit', { n: parts.length }))} ${parts.map((s) => mathSpan(fmtClaim(parseClaim(s, p).claim))).join(' · ')}`;
     } else {
-      const r = parseClaim(v, p);
+      const r = parseInput(v);
       preview.className = 'claim-preview ' + (r.ok ? 'is-ok' : 'is-err');
-      preview.innerHTML = r.ok ? mathSpan(v === input.value.trim() ? fmtClaim(r.claim) : input.value.trim()) : msgHTML(r.error);
+      preview.innerHTML = r.ok ? mathSpan(v === input.value.trim() ? r.notation || fmtClaim(r.claim) : input.value.trim()) : msgHTML(r.error);
       // half-way through naming an angle by its points: what to tap next, not an error
       const bd = !r.ok && building(input.value, caretAt());
       if (bd) { preview.className = 'claim-preview'; preview.innerHTML = `<span class="muted">${esc(buildSaid(bd))}</span>`; }
@@ -1316,7 +1319,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     if (state.reason) return null;
     const v = proofInput();
     if (!v) return null;
-    const r = parseClaim(v, p);
+    const r = parseInput(v);
     if (!r.ok) return null;
     const a = autoReason(p, result.results, r.claim, upto());
     return a && p.allowed.includes(a.reason) ? a : null;
@@ -1496,7 +1499,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   function autoFor(rid) {
     const v = proofInput();
     if (!v) return null;
-    const r = parseClaim(v, p);
+    const r = parseInput(v);
     if (!r.ok) return null;
     const a = autoReason(p, result.results, r.claim, upto());
     return a && a.reason === rid ? a : null;
@@ -1589,7 +1592,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     if (!text) { refocus(); preview.className = 'claim-preview is-err'; preview.innerHTML = msgHTML({ key: 'empty' }); return; }
     const chain = chainParts(text);
     if (chain) { addChain(chain); return; }
-    if (!parseClaim(proofInput(), p).ok) { refocus(); updatePreview(); return; }
+    if (!parseInput(proofInput()).ok) { refocus(); updatePreview(); return; }
     let row;
     if (!state.reason && reasonInput.value.trim()) {
       const exact = exactReason(reasonInput.value, p.allowed);

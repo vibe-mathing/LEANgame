@@ -136,6 +136,14 @@ export function expandNames(input, ctx) {
     input = input.replace(/(?:אורך\s+)?ה?קשת\s+([A-Z]{2,3})(?![A-Z])/g, '⌒$1')
       .replace(/(?<!על\s+)היקף\s+(?:ה?מעגל\s+)?(?:שמרכזו\s+)?([A-Z])(?![A-Z])/g, 'P($1)');
   }
+  // A perimeter names the cyclic sum of the polygon's edges. Expand only a
+  // complete side of a relation, so a coefficient cannot bind to one edge.
+  input = input.replace(/(^|[=<>])\s*P_([A-Z]{3,})\s*(?=$|[=<>])/g, (all, rel, vertices) => {
+    if (new Set(vertices).size !== vertices.length) return all;
+    return rel + [...vertices].map((a, i) => a + vertices[(i + 1) % vertices.length]).join('+');
+  });
+  if (ctx?.axisLines) input = input.replace(/(?:ציר\s*[-־]?\s*([xy])|([xy])[- ]axis)/gi,
+    (all, he, en) => ctx.axisLines[(he || en).toLowerCase()] || all);
   // π is a number: 2π → 2*3.14159…, πr² → 3.14159…r²
   if (input.includes('π')) {
     input = input.replace(/(\d)\s*π/g, '$1*π');
@@ -313,6 +321,7 @@ const fnum = (v) => { const r = Math.round(v * 1e6) / 1e6; return String(r); };
 const frac = (v) => { for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? String(p) : `${p}/${q}`; } return fnum(v); };
 // "−3X+162" → { m: −3, b: 162 } (a linear expression in X)
 function linearX(str, V = 'X') {
+  if (!str || /[+-]{2}|[+-]$/.test(str)) return null;
   const terms = str.replace(/-/g, '+-').split('+').filter(Boolean);
   let m = 0; let b = 0;
   for (const t of terms) {
@@ -323,7 +332,11 @@ function linearX(str, V = 'X') {
       m += v;
     } else if (t.includes(V)) {
       const [c, d] = t.split(V); // "X/2" style
-      const v = (c === '' ? 1 : c === '-' ? -1 : num(c)) / (d && d.startsWith('/') ? num(d.slice(1)) : 1);
+      if (!d?.startsWith('/') || t.indexOf(V) !== t.lastIndexOf(V)) return null;
+      const numerator = c === '' ? 1 : c === '-' ? -1 : num(c);
+      const denominator = num(d.slice(1));
+      if (numerator == null || !denominator) return null;
+      const v = numerator / denominator;
       if (!Number.isFinite(v)) return null;
       m += v;
     } else {
@@ -353,6 +366,8 @@ function analyticClaim(s, ctx) {
       extErrs: (pos) => [{ v: Math.hypot(pos[A][0] - x, pos[A][1] - y), tol: 1e-3 }],
     } };
   }
+  const sides = s.split('=');
+  if (sides.length === 2 && num(sides[0]) != null && /^(?:M_|שיפוע|\(X|X²)/.test(sides[1])) s = sides.reverse().join('=');
   // a slope
   if ((m = s.match(new RegExp(`^(?:M_|שיפוע(?:הישר)?)([A-Z])([A-Z])=(${NUM})$`)))) {
     const [, A, B, vs] = m;

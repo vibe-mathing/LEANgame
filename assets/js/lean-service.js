@@ -145,9 +145,9 @@ export function applyLean(local, res, rows) {
     // A claim the browser could not read keeps the browser's message, which says why.
     if (!r.parsed.ok) return;
     r.ok = l.ok;
-    r.goal = l.goal;
+    r.goal = l.ok && (l.goal || (local.examMode && r.goal));
     r.msg = l.ok ? null : message(l.error || { key: 'leanRaw' }, rows[i], r);
   });
-  Object.assign(local, proofCompletion(local.results, local.goalCount));
+  Object.assign(local, proofCompletion(local.results, local.goalCount, local.examMode));
   return local;
 }

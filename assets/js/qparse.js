@@ -1395,6 +1395,8 @@ export function buildProblem(review, drawing) {
     ...(review.conclusion && { conclusion: review.conclusion }),
     ...(review.names && { names: review.names }),
     ...(review.rounding && { rounding: review.rounding }),
+    ...(review.axisLines && { axisLines: review.axisLines }),
+    ...(review.appliedPrice && { appliedPrice: review.appliedPrice }),
     ...(review.mixedUnits && { mixedUnits: true }),
     marks,
     hints: (review.hints || []).map((h) => String(h || '').trim()).filter(Boolean).map((h) => ({ he: h })),
@@ -1495,6 +1497,17 @@ export function playable(stored, id) {
     if (Object.keys(names).length) out.names = names;
   }
   if (pr.rounding && Number.isInteger(pr.rounding.min) && pr.rounding.min >= 0 && pr.rounding.min <= 6) out.rounding = { min: pr.rounding.min };
+  if (out.rounding && Number.isFinite(pr.rounding.reference)) out.rounding.reference = pr.rounding.reference;
+  for (const axis of ['x','y']) {
+    const line = pr.axisLines?.[axis];
+    if (typeof line === 'string' && line.length === 2 && line[0] !== line[1] && [...line].every(P)) {
+      (out.axisLines ??= {})[axis] = line;
+    }
+  }
+  const price = pr.appliedPrice;
+  if (price && Number.isFinite(price.rate) && price.rate > 0 && Number.isFinite(price.quantity) && price.quantity > 0) {
+    out.appliedPrice = { rate:price.rate, quantity:price.quantity, label:plainLT(price.label, TEXT_MAX.title) };
+  }
   if (pr.mixedUnits === true) out.mixedUnits = true; // a price question: lengths and areas may be added (geo.js)
   return out;
 }

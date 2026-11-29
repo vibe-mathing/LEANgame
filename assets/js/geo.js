@@ -1,3 +1,4 @@
+import { numberValue } from './numeric-expression.js';
 // The demo checker. In the real game every row is compiled by Lean; here the same
 // catalog rules run in the browser so the site can be played without a server.
 // It parses school notation (including sums like ∢AOC + ∢COB = 180°), normalizes it
@@ -321,7 +322,8 @@ export function parseClaim(input, ctx) {
   const s = normalizeInput(expandNames(input, ctx));
   arcClaim = /⌒|P\([A-Z]|P⊙/.test(s);
   if (!s) return fail('empty');
-  const ext = moreClaim(s, ctx); // claim types from geo-more.js ("CL משיק למעגל" …)
+  const lineName = ctx?.allowImplicitLine !== false && /^[XY]=/.test(s) && !ctx?.names?.[s[0].toLowerCase()] && !Array.isArray(ctx) && requestedLine(ctx);
+  const ext = moreClaim(lineName ? lineName + '/' + s : s, ctx); // claim types from geo-more.js ("CL משיק למעגל" …)
   if (ext) return ext;
   // △ABC ≅ △DEF and △ABC ∼ △DEF: the letter order is the correspondence.
   for (const [sym, type, badKey] of [['≅', 'cong', 'badCong'], ['∼', 'sim', 'badSim']]) {
@@ -2180,6 +2182,68 @@ function roundedGoal(claim, goal, decimals, min, reference) {
   return !delta.size && Math.abs(a[1].k - value) <= tolerance + 1e-12;
 }
 
+// Compare coefficient vectors only for completion of exam goals. The reason for
+// the student's row is still checked against their actual claim and citations.
+function scaledGoal(claim, target) {
+  if (!target || claim.type !== target.type || !['eq', 'ineq'].includes(claim.type) || claim.of !== target.of) return false;
+  const a = eqVec(claim), b = eqVec(target);
+  if (!b.size || a.size !== b.size) return false;
+  const [key, value] = b.entries().next().value;
+  const scale = a.get(key) / value;
+  if (!Number.isFinite(scale) || !scale || (claim.type === 'ineq' && scale < 0)) return false;
+  return [...b].every(([k, v]) => a.has(k) &&
+    Math.abs(a.get(k) - scale * v) <= 16 * Number.EPSILON * Math.abs(a.get(k)));
+}
+
+export function requestedLine(problem) {
+  const lines = [problem.goal, ...(problem.additionalGoals || [])].map(s => s?.match(/^([A-Z]{2})\s*:/)?.[1]).filter(Boolean);
+  return new Set(lines).size === 1 ? lines[0] : '';
+}
+
+function examCalculation(text, problem, row, results) {
+  const price = problem.appliedPrice;
+  if (price && row.reason === 'algebra') {
+    const priceInput = text.trim().replace(/^(?:מחיר|price)\s*[:=]\s*/i, '').replace(/\s*(?:₪|ש[״"]ח|NIS)$/i, '');
+    const factors = priceInput.match(/^([^=·×*]+)[·×*]([^=·×*]+)=([^=]+)$/);
+    if (factors) {
+      const [x,y,total] = factors.slice(1).map(s => numberValue(s));
+      const close = (a,b) => Number.isFinite(a) && Number.isFinite(b) &&
+        Math.abs(a-b) <= 16 * Number.EPSILON * Math.max(1,Math.abs(a),Math.abs(b));
+      if (((close(x,price.rate) && close(y,price.quantity)) || (close(y,price.rate) && close(x,price.quantity))) && close(x*y,total)) {
+        // The normal algebra checker must still derive this price from the
+        // student's references, including the conversion in the authored goal.
+        return problem.goal.split('=')[0] + '=' + total;
+      }
+    }
+  }
+  if (row.reason !== 'algebra' || !/(sin|cos|tan)\s*\(/i.test(text)) return text;
+  return text.replace(/(sin|cos|tan)\s*\(([^()]*)\)/gi, (original, fn, argument) => {
+    for (const ref of row.refs || []) {
+      const established = results[ref - 1];
+      const claim = established?.parsed?.claim;
+      if (!established?.ok || established.rounded || claim?.type !== 'eq') continue;
+      for (const {t} of [...claim.L.terms, ...claim.R.terms]) {
+        if (t.kind !== 'ang') continue;
+        const angle = '∢' + t.p.join('');
+        const relation = parseClaim(angle + '=' + argument, problem);
+        if (relation.ok && scaledGoal(relation.claim, claim)) return fn + angle;
+      }
+    }
+    return original;
+  });
+}
+
+export function parseProofRow(row, problem, previous) {
+  const text = examCalculation(row.text, problem, row, previous);
+  const parsed = parseClaim(text, problem);
+  if (parsed.ok && text !== row.text) parsed.notation = row.text;
+  if (!parsed.ok && problem.appliedPrice && row.reason === 'algebra' &&
+      (/^(?:מחיר|price)\s*[:=]/i.test(row.text) || parsed.error.key === 'onlyNumbers')) {
+    return fail('priceCalculation');
+  }
+  return parsed;
+}
+
 // Check every claim, its reason and its numbered references. Construction rows also carry `cons`.
 export function checkProof(problem0, rows) {
   const problem = withConstructions(problem0, rows);
@@ -2189,16 +2253,16 @@ export function checkProof(problem0, rows) {
   rows.forEach((row, i) => {
     const n = i + 1;
     if (row.cons || isConsReason(row.reason)) { results.push(consResult(problem, row, n)); return; }
-    const parsed = parseClaim(row.text, problem);
+    const parsed = parseProofRow(row,problem,results);
     const res = { n, parsed, ok: false, msg: null, lean: null, goal: false };
     results.push(res);
     if (!parsed.ok) { res.msg = parsed.error; return; }
     const claim = parsed.claim;
     const key = claimKey(claim);
-    res.goal = key === problem.goalKey;
+    res.goal = key === problem.goalKey || (problem.examMode && !problem.appliedPrice && scaledGoal(claim, targets[0]));
     if (targets.length > 1) {
       const decimals = problem.rounding && row.reason === 'algebra' ? answerDecimals(row.text) : null;
-      res.goalMatches = targets.flatMap((target, i) => target && (key === keys[i] ||
+      res.goalMatches = targets.flatMap((target, i) => target && (key === keys[i] || (problem.examMode && !problem.appliedPrice && scaledGoal(claim, target)) ||
         (problem.rounding && roundedGoal(claim, target, decimals, problem.rounding.min || 0, i === 0 ? problem.rounding.reference : undefined))) ? [i] : []);
     }
     const head = `have s${n} : ${leanClaim(claim)} :=`;
@@ -2210,7 +2274,7 @@ export function checkProof(problem0, rows) {
     if (!problem.allowed.includes(rid)) { res.msg = { key: 'reasonNotAllowed' }; res.lean = `${head} sorry`; return; }
     const refs = [...(row.refs || [])].sort((a, b) => a - b);
     for (const r of refs) {
-      if (r >= n || r < 1) { res.msg = { key: 'refFuture' }; res.lean = `${head} sorry`; return; }
+      if (!Number.isSafeInteger(r) || r >= n || r < 1) { res.msg = { key: 'refFuture' }; res.lean = `${head} sorry`; return; }
       if (!results[r - 1].ok) { res.msg = { key: 'refBad', vars: { n: r } }; res.lean = `${head} sorry`; return; }
     }
     // A given stated in words ("AD bisects ∠BAC") may also be cited through its definition.
@@ -2258,15 +2322,15 @@ export function checkProof(problem0, rows) {
     res.msg = out.msg || null;
     res.lean = `${head} ${res.ok && parts.length > 1 ? '⟨' + componentProofs.join(', ') + '⟩' : out.proof}`;
   });
-  return { results, ...proofCompletion(results, targets.length), ...(targets.length > 1 && { goalCount: targets.length }) };
+  return { results, examMode: !!problem.examMode, ...proofCompletion(results, targets.length, problem.examMode), ...(targets.length > 1 && { goalCount: targets.length }) };
 }
 
-export function proofCompletion(results, goalCount = 1) {
+export function proofCompletion(results, goalCount = 1, examMode = false) {
   const indices = Array.from({ length: goalCount }, (_, i) => results.findIndex(r =>
     r.ok && (i === 0 ? r.goal : r.goalMatches?.includes(i))));
   if (indices.includes(-1)) return { solvedAt: -1, blocked: false };
   const last = Math.max(...indices);
-  const blocked = results.slice(0, last).some(r => !r.ok);
+  const blocked = !examMode && results.slice(0, last).some(r => !r.ok);
   return { solvedAt: blocked ? -1 : last, blocked };
 }
 
@@ -2455,10 +2519,14 @@ export function leanTheorem(problem, results, upto, picture = []) {
   const proposition = targets.length === 1 ? leanClaim(targets[0]) : targets.map(c => '(' + leanClaim(c) + ')').join(' ∧ ');
   lines.push(`    ${proposition} := by`);
   if (results && upto >= 0) {
-    for (let i = 0; i <= upto; i++) lines.push(`  ${results[i].lean}`);
-    const witnesses = targets.map((_, i) => 's' + (1 + results.findIndex(r =>
-      r.ok && (i === 0 ? r.goal : r.goalMatches?.includes(i)))));
-    lines.push(`  exact ${targets.length > 1 ? '⟨' + witnesses.join(', ') + '⟩' : 's' + (upto + 1)}`);
+    for (let i = 0; i <= upto; i++) if (results[i].ok) lines.push(`  ${results[i].lean}`);
+    const witnesses = targets.map((target, i) => {
+      const n = results.findIndex(r => r.ok && (i === 0 ? r.goal : r.goalMatches?.includes(i)));
+      const claim = results[n]?.parsed?.claim;
+      return claim && claimKey(claim) !== claimKey(target) && scaledGoal(claim, target)
+        ? '(by linarith only [s' + (n + 1) + '])' : 's' + (n + 1);
+    });
+    lines.push(`  exact ${targets.length > 1 ? '⟨' + witnesses.join(', ') + '⟩' : witnesses[0]}`);
   } else {
     lines.push('  sorry');
   }
