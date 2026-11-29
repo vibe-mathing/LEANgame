@@ -2,6 +2,7 @@
 
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
+import { MIXED_STAGE } from './mixed-stage.js';
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
@@ -611,41 +612,42 @@ function runHeroDemo(root) {
 
 // ---------------------------------------------------------------- topic
 
-function viewTopic() {
-  lastToolSig = toolSig();
-  const all = problemList();
-  const solved = all.filter((x) => isSolved(x.stage, x.n)).length;
-  const pct = all.length ? solved / all.length : 0;
-  const R = 34;
-  const C = 2 * Math.PI * R;
-
-  const stageCard = (s, idx) => {
-    const probs = PROBLEMS[s.id] || [];
-    const open = s.status === 'open' && probs.length;
-    const nSolved = probs.filter((p) => isSolved(s.id, p.n)).length;
-    const firstOpen = probs.find((p) => !isSolved(s.id, p.n)) || probs[0];
-    const cta = !open ? '' : nSolved === 0 ? t('tp.start') : nSolved < probs.length ? t('tp.continue') : t('tp.review');
-    return `<li class="stage ${open ? 'is-open' : 'is-soon'}${open && nSolved === probs.length ? ' is-done' : ''}" style="--i:${idx}">
+function stageCard(s, idx, probs, saved) {
+  const done = p => !!saved[pkey(s.id, p.n)]?.solved;
+  const open = s.status === 'open' && probs.length;
+  const nSolved = probs.filter(done).length;
+  const firstOpen = probs.find(p => !done(p)) || probs[0];
+  const reasons = reasonsOfStage(s.id);
+  const cta = !open ? '' : nSolved === 0 ? t('tp.start') : nSolved < probs.length ? t('tp.continue') : t('tp.review');
+  return `<li class="stage ${open ? 'is-open' : 'is-soon'}${open && nSolved === probs.length ? ' is-done' : ''}" style="--i:${idx}">
       <div class="stage-node" aria-hidden="true"><span>${String(idx + 1).padStart(2, '0')}</span></div>
       <article class="stage-card">
-        <div class="stage-glyph">${glyph(s.glyph)}</div>
+        <div class="stage-glyph">${glyph(s.glyph, s.glyphKind)}</div>
         <div class="stage-body">
           <div class="stage-top"><span class="stage-label">${t('tp.stage', { n: idx + 1 })}</span><span class="badge b-${open ? 'open' : 'soon'}">${open ? t('status.open') : t('status.soon')}</span></div>
           <h3>${L(s.name)}</h3>
-          <p class="stage-blurb">${rich(L(s.blurb))}</p>
+          <p class="stage-blurb">${s.href ? `<a href="${s.href}">${rich(L(s.blurb))}</a>` : rich(L(s.blurb))}</p>
           ${stageWhere(s.id)}
-          <div class="unlocks"><span class="unlocks-label">${t('tp.unlocks')}</span>${reasonsOfStage(s.id).map(([id]) => `<span class="chip">${reasonLabel(id)}</span>`).join('')}</div>
+          ${reasons.length ? `<div class="unlocks"><span class="unlocks-label">${t('tp.unlocks')}</span>${reasons.map(([id]) => `<span class="chip">${reasonLabel(id)}</span>`).join('')}</div>` : ''}
           ${toolsAfter(s.id).length ? `<div class="unlocks"><span class="unlocks-label">${t('tool.onFinish')}</span>${toolsAfter(s.id).map((id) => `<span class="chip chip-tool" title="${esc(t('tool.' + id + '.title') + ' ' + toolLockText(id))}">${icon(toolOpen(id, isSolved) ? TOOLS[id].icon : 'lock')}${esc(t('tool.' + id))}</span>`).join('')}</div>` : ''}
           ${open ? `<div class="stage-foot">
             <div class="pips" aria-label="${probs.length === 1 ? t('tp.problem1') : t('tp.problems', { n: probs.length })}">
-              ${probs.map((p) => `<a class="pip${isSolved(s.id, p.n) ? ' done' : ''}" href="#/hs/geometry/${s.id}/${p.n}" title="${esc(L(p.title))}${isSolved(s.id, p.n) ? ' · ' + t('tp.solved') : ''}">${isSolved(s.id, p.n) ? icon('check') : p.n}</a>`).join('')}
+              ${probs.map((p) => `<a class="pip${done(p) ? ' done' : ''}" href="#/hs/geometry/${s.id}/${p.n}" aria-label="${p.n}. ${esc(L(p.title))}" title="${esc(L(p.title))}${done(p) ? ' · ' + t('tp.solved') : ''}">${done(p) ? icon('check') : p.n}</a>`).join('')}
             </div>
             <a class="btn btn-small btn-primary" href="#/hs/geometry/${s.id}/${firstOpen.n}">${cta} ${icon('arrow', 'dir')}</a>
           </div>` : `<div class="stage-foot muted">${icon('lock')} ${t('status.soon')}</div>`}
         </div>
       </article>
     </li>`;
-  };
+}
+
+function viewTopic() {
+  lastToolSig = toolSig();
+  const all = problemList(), saved = progress();
+  const solved = all.filter(x => saved[pkey(x.stage, x.n)]?.solved).length;
+  const pct = all.length ? solved / all.length : 0;
+  const R = 34;
+  const C = 2 * Math.PI * R;
 
   const groups = [{ id: null, title: t('pp.groupBasic') }, ...STAGES.map((s, i) => ({ id: s.id, title: `${t('tp.stage', { n: i + 1 })} · ${L(s.name)}` }))];
 
@@ -674,8 +676,9 @@ function viewTopic() {
         <h2 class="h2">${t('tp.journey')}</h2>
         <p class="note">${icon('info')} ${t('tp.order')}</p>
       </div>
-      <p><a class="btn btn-ghost" href="#/hs/geometry/mixed">${L({he:'שאלות משולבות',en:'Mixed questions'})}</a> <span class="note" id="mixedCount"></span></p>
-      <ol class="journey">${STAGES.map(stageCard).join('')}</ol>
+      <ol class="journey">${STAGES.map((s, i) => stageCard(s, i, PROBLEMS[s.id] || [], saved)).join('')}
+        <li id="mixedStage"><a href="${MIXED_STAGE.href}">${L(MIXED_STAGE.name)}</a></li>
+      </ol>
     </div>
   </section>
 
@@ -726,12 +729,15 @@ function viewTopic() {
 function bindTopic(root) {
   const j = root.querySelector('.journey');
   if (j) { void j.offsetWidth; j.classList.add('in'); }
-  const count=root.querySelector('#mixedCount');
-  if(count)import('./collection-player.js').then(m=>m.catalogData()).then(({questions})=>{
-    if(!count.isConnected)return;
-    const state=progress(),additional=questions.filter(q=>state['mixed-'+q.n]?.solved).length;
-    count.textContent=L({he:`${additional} מתוך ${questions.length} הושלמו`,en:`${additional} of ${questions.length} completed`});
-    const list=problemList(),total=list.length+questions.length,done=additional+list.filter(x=>isSolved(x.stage,x.n)).length;
+  const slot = root.querySelector('#mixedStage');
+  if (slot) import('./collection-player.js').then(m => m.catalogData()).then(({questions}) => {
+    if (!slot.isConnected) return;
+    const saved = progress();
+    const probs = questions.map(q => ({n: q.n, title: {he: q.title, en: q.en?.title || q.title}}));
+    slot.outerHTML = stageCard(MIXED_STAGE, STAGES.length, probs, saved);
+    const additional = probs.filter(q => saved[pkey(MIXED_STAGE.id, q.n)]?.solved).length;
+    const list = problemList(), total = list.length + probs.length;
+    const done = additional + list.filter(x => saved[pkey(x.stage, x.n)]?.solved).length;
     $('.progress-num b',root).textContent=String(done);
     $('.progress-num span',root).textContent=t('tp.of',{n:total});
     $('.ring-fg',root).setAttribute('stroke-dashoffset',2*Math.PI*34*(1-done/total));
@@ -1244,7 +1250,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const idx = all.findIndex((x) => x.stage === stage && x.n === n);
     const scoped = trig ? trigList(level) : [];
     const nextTrig = trig && scoped[scoped.indexOf(p) + 1];
-    const nxt = bank || trig ? null : all[idx + 1];
+    const nxt = bank || trig ? null : all[idx + 1] || (idx === all.length - 1 ? {stage: MIXED_STAGE.id, n: 1} : null);
     const nextHref = bank?.nextHref || (nextTrig ? trigHref(level, nextTrig) : nxt ? `#/hs/geometry/${nxt.stage}/${nxt.n}` : '');
     box.innerHTML = `
       <div class="stamp${wasSolved ? ' on still' : ''}"><span>${t('pp.solved.stamp')}</span></div>

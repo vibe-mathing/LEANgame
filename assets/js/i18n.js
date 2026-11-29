@@ -92,7 +92,7 @@ const STR = {
     'footer.nng': 'Natural Number Game',
     'footer.proto': 'אב-טיפוס, 2026. באתר הזה הבדיקה מדומה בדפדפן לפי אותם כללים. בגרסה המלאה Lean עצמו בודק כל שורה.',
 
-    'tp.lead': 'מזוויות ועד מעגלים, באחד-עשר שלבים. כל שלב מוסיף משפטים לארגז הכלים, ומשפט שהוכחתם הופך לנימוק בשלבים הבאים.',
+    'tp.lead': 'בכל נושא מתרגלים משפטים שאפשר להשתמש בהם בהמשך. בנושא האחרון, משולב, בוחרים משפטים מכמה נושאים כדי לבנות הוכחה אחת.',
     'tp.progress': 'שאלות נפתרו',
     'tp.of': 'מתוך {n}',
     'tp.journey': 'מסע השלבים',
@@ -554,7 +554,7 @@ const STR = {
     'footer.nng': 'Natural Number Game',
     'footer.proto': 'Prototype, 2026. On this site the checking is simulated in the browser using the same rules. In the full version Lean itself checks every line.',
 
-    'tp.lead': 'From angles to circles in eleven levels. Each level adds theorems to your toolbox, and a theorem you prove becomes a reason in later levels.',
+    'tp.lead': 'Practise theorems in each topic and use them in later proofs. In the final topic, Mixed, you combine theorems from several topics in one proof.',
     'tp.progress': 'problems solved',
     'tp.of': 'of {n}',
     'tp.journey': 'The journey',

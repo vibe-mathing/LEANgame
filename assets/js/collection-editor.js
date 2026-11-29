@@ -1,6 +1,7 @@
 import * as bank from './qbank.js';
 import { currentUser } from './auth.js';
 import { esc } from './i18n.js';
+import { MIXED_STAGE } from './mixed-stage.js';
 import { renderDiagram } from './diagram.js';
 import { assess, checkDrawingGivens, drawingFor, format, readCollection, validateQuestion } from './collection-proof.js';
 import { catalogData, collectionCSS } from './collection-player.js';
@@ -15,7 +16,7 @@ export function mountCollectionEditor(host,{question=null,id=null}={}) {
   const key='lg.authorCollection.'+currentUser().uid+(id?'.'+id:'');
   let state={bundle:null,ids:{},selected:0}, live=true,closeDrawing=null;
   try {const s=JSON.parse(sessionStorage.getItem(key));if(s?.bundle){readCollection(s.bundle);state=s;}} catch { /* no saved draft */ }
-  if(question && !state.bundle)state={bundle:{format,title:'שאלות משולבות',questions:[question]},ids:{[question.n]:id},selected:0};
+  if(question && !state.bundle)state={bundle:{format,title:MIXED_STAGE.name.he,questions:[question]},ids:{[question.n]:id},selected:0};
   const persist=()=>sessionStorage.setItem(key,JSON.stringify(state));
   host.innerHTML=`<header class="au-head"><a href="#/author">עורך השאלות</a><h1 class="acct-h">עריכת אסופת שאלות</h1></header>
     <div class="paper mx-work"><label>ייבוא אסופה מקובץ JSON <input id="mcFile" type="file" accept=".json,application/json"></label>

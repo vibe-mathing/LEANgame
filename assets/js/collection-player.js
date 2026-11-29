@@ -1,9 +1,10 @@
 import { esc, getLang, mathSpan } from './i18n.js';
+import { MIXED_STAGE } from './mixed-stage.js';
 import { renderDiagram } from './diagram.js';
 import { assess, caseCaption, drawingFor, modelRows, readCollection, renumberAfterRemoval, schoolReasons } from './collection-proof.js';
 
 const tr = (he,en) => getLang()==='en'?en:he;
-export const collectionHref='#/hs/geometry/mixed';
+export const collectionHref=MIXED_STAGE.href;
 let catalog;
 export function catalogData() {
   return catalog ||= fetch(new URL('../../mixed/questions.json',import.meta.url)).then(r=>{
@@ -35,7 +36,7 @@ export function mountCollectionQuestion(root,q,{saved=[],onSave=()=>{},back=coll
   const rows=safeRows(saved).map(r=>({...r,refs:[...r.refs]}));
   let editing=-1;
   const en=getLang()==='en'&&q.en, lang=en?'en':'he', view=en||q;
-  const label=back==='#/bank'?tr('מאגר השאלות','Question bank'):tr('שאלות משולבות','Mixed questions');
+  const label=back==='#/bank'?tr('מאגר השאלות','Question bank'):tr(MIXED_STAGE.name.he,MIXED_STAGE.name.en);
   const worked=modelRows(q).map((r,i)=>en?{...r,text:en.steps[i][0],reason:en.steps[i][1]}:r);
   const known=(s,col)=>{
     const j=q.steps.findIndex((r,i)=>s===r[col]||s===q.en?.steps[i]?.[col]);
@@ -100,10 +101,11 @@ export function mountCollectionRoute(root,n,{progress,save}) {
   let alive=true;root.innerHTML='<div class="wrap acct-wait" aria-busy="true"></div>';
   catalogData().then(data=>{
     if (!alive) return;
-    const q=data.questions.find(q=>q.n===n), label=tr(data.title,'Mixed questions');
+    const q=data.questions.find(q=>q.n===n), label=tr(MIXED_STAGE.name.he,MIXED_STAGE.name.en);
     const title=q=>tr(q.title,q.en?.title||q.title);
     document.title=`${q?title(q):label} · LEANgame`;
     if (q) {
+      try { sessionStorage.setItem('lg.phone.question',collectionHref+'/'+q.n); } catch { /* private browsing */ }
       const next=data.questions[data.questions.indexOf(q)+1];
       mountCollectionQuestion(root,q,{saved:progress(q.n).rows,next:next?collectionHref+'/'+next.n:'',onSave:(rows,solved)=>save(q.n,{rows,solved})});
     } else {

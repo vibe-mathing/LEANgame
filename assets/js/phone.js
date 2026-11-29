@@ -1,4 +1,5 @@
 import { insertPick } from './play-extras.js';
+import { MIXED_STAGE } from './mixed-stage.js';
 
 // Loaded by the live geometry site for installed phone apps. Keep the site's diagram, editor,
 // account and checker instances mounted while switching between phone views.
@@ -34,7 +35,10 @@ import { insertPick } from './play-extras.js';
     try {
       const [data, diagrams, { icon }] = await Promise.all([import(at('data')), import(at('diagram')), import(at('icons'))]);
       if (!hero.isConnected) return;
-      const list = data.problemList();
+      const { catalogData } = await import(at('collection-player'));
+      const mixed = await catalogData().catch(() => ({questions: []}));
+      if (!hero.isConnected) return;
+      const list = data.problemList().concat(mixed.questions.map(problem => ({stage: MIXED_STAGE.id, n: problem.n, problem})));
       const progress = readProgress();
       const saved = item => progress[data.progressKey(item.stage, item.n)] || {};
       const last = sessionStorage.getItem('lg.phone.question');
@@ -42,7 +46,10 @@ import { insertPick } from './play-extras.js';
       const href = item => '#/hs/geometry/' + item.stage + '/' + item.n;
       const next = pending.find(item => href(item) === last) || pending.find(item => saved(item).rows?.length) || pending[0] || list[0];
       if (!next) return;
-      const stage = data.stageById(next.stage);
+      const isMixed = next.stage === MIXED_STAGE.id;
+      const stage = isMixed ? MIXED_STAGE : data.stageById(next.stage);
+      const drawing = isMixed ? (await import(at('collection-proof'))).drawingFor(next.problem) : next.problem;
+      if (!hero.isConnected) return;
       const localized = obj => tr(obj.he, obj.en);
       const complete = list.length - pending.length;
       const section = node('div', 'phone-home wrap');
@@ -52,18 +59,18 @@ import { insertPick } from './play-extras.js';
       meta.append(node('span', '', localized(stage.name)), node('span', '', tr('שאלה ', 'Question ') + next.n));
       const art = node('div', 'phone-art');
       art.setAttribute('aria-hidden', 'true');
-      art.append(diagrams.renderDiagram(next.problem, { width: 360, height: 174, pad: 32, animate: false }).el);
+      art.append(diagrams.renderDiagram(drawing, { width: 360, height: 174, pad: 32, animate: false }).el);
       const action = node('span', 'phone-primary');
       action.append(node('span', '', saved(next).solved ? tr('תרגול חוזר', 'Practise again') :
         (saved(next).rows?.length || href(next) === last) ? tr('המשך תרגול', 'Continue practice') : tr('לפתיחת השאלה', 'Open question')));
       action.insertAdjacentHTML('beforeend', icon('arrow', 'dir'));
-      card.append(meta, node('h2', '', localized(next.problem.title)), art, action);
+      const title = isMixed ? tr(next.problem.title, next.problem.en?.title || next.problem.title) : localized(next.problem.title);
+      card.append(meta, node('h2', '', title), art, action);
       section.append(card);
       const routes = node('nav', 'phone-routes');
       routes.setAttribute('aria-label', tr('מסלולי תרגול', 'Practice routes'));
       for (const [url, glyph, label, detail] of [
         ['#/hs/geometry', 'map', tr('כל שלבי הגאומטריה', 'Geometry stages'), tr(complete+' מתוך '+list.length+' שאלות הושלמו', complete+' of '+list.length+' questions complete')],
-        ['#/hs/geometry/mixed', 'edit', tr('שאלות משולבות', 'Mixed questions')],
         ['#/bank', 'edit', tr('מאגר שאלות המורים', 'Teacher question bank')],
         [data.UNI_SITE, 'globe', tr('קורסים באוניברסיטה', 'University courses')]
       ]) {
@@ -96,10 +103,10 @@ import { insertPick } from './play-extras.js';
 
   function stages(journey) {
     if (journey.classList.contains('phone-stages')) return;
-    for (const body of journey.querySelectorAll('.stage.is-open .stage-body')) {
+    function addDetails(body) {
       const title = body.querySelector('h3'), level = body.querySelector('.stage-label');
       const pips = [...body.querySelectorAll('.pip')];
-      if (!title || !level || !pips.length) continue;
+      if (!title || !level || !pips.length) return;
       const details = node('details'), summary = node('summary');
       summary.append(level, title, node('span', 'phone-stage-count', pips.filter(a => a.classList.contains('done')).length + ' / ' + pips.length));
       const caption = tr('שאלות שהושלמו', 'Questions completed');
@@ -112,6 +119,15 @@ import { insertPick } from './play-extras.js';
       }
       body.append(details);
     }
+    journey.querySelectorAll('.stage.is-open .stage-body').forEach(addDetails);
+    // The editor-backed stage arrives after the built-in stage cards.
+    const additions = new MutationObserver(records => {
+      for (const record of records) for (const item of record.addedNodes) {
+        if (item.nodeType !== 1 || !item.matches('.stage.is-open')) continue;
+        addDetails(item.querySelector('.stage-body'));
+      }
+    });
+    additions.observe(journey, {childList: true});
     journey.classList.add('phone-stages');
   }
 

@@ -6,7 +6,7 @@ import { renderDiagram } from '../assets/js/diagram.js';
 
 const input = process.argv[2] || new URL('../mixed/questions.json', import.meta.url);
 const catalog = readCollection(JSON.parse(await readFile(input, 'utf8')));
-assert.equal(catalog.title, 'שאלות משולבות');
+assert.equal(catalog.title, 'משולב');
 assert.deepEqual(catalog.questions.map(q => q.n), Array.from({length:50}, (_,i) => i+1));
 assert.equal(new Set(catalog.questions.map(q => q.title)).size, 50);
 assert.throws(() => readCollection({...catalog, questions:[catalog.questions[0],catalog.questions[0]]}));

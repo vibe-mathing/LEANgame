@@ -14,7 +14,7 @@ export const TRACKS = [
 
 export const TOPICS = [
   {
-    id: 'geometry', track: 'hs', status: 'open', glyph: 'geometry', levels: 11,
+    id: 'geometry', track: 'hs', status: 'open', glyph: 'geometry', levels: 12,
     name: { he: 'גאומטריה', en: 'Geometry' },
     blurb: {
       he: 'זוויות, חפיפה, מרובעים, דמיון ומעגל. הוכחות בטבלת טענה ונימוק, עם שרטוט חי.',

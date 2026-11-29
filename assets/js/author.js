@@ -8,6 +8,7 @@
 import { getLang, esc, L, rich, mathSpan, t as siteT } from './i18n.js';
 import { editorHref, isPractice } from './trig-practice-model.js';
 import { STAGES, REASONS, stageNumber } from './data.js';
+import { MIXED_STAGE } from './mixed-stage.js';
 import { parseClaim, leanClaim, prepareProblem } from './geo.js';
 import { renderDiagram, claimToItems, upperSemicirclePath } from './diagram.js';
 import { icon } from './icons.js';
@@ -601,7 +602,7 @@ export function bindAuthor(root, parts) {
   return () => { alive = false; cleanups.forEach((f) => f()); };
 }
 
-const stageName = (id) => { if(id==='L12')return L({he:'שאלות משולבות',en:'Mixed questions'}); const s = STAGES.find((x) => x.id === id); return s ? tt('bank.stage', { n: stageNumber(id), name: L(s.name) }) : id; };
+const stageName = (id) => { if(id==='L12')return L(MIXED_STAGE.name); const s = STAGES.find((x) => x.id === id); return s ? tt('bank.stage', { n: stageNumber(id), name: L(s.name) }) : id; };
 const fmtDate = (ms) => (ms ? new Intl.DateTimeFormat(getLang() === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'numeric', year: '2-digit' }).format(new Date(ms)) : '');
 const linkFor = (id) => `${location.origin}${location.pathname}#/tq/${id}`;
 
