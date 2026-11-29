@@ -377,7 +377,7 @@ export const PROBLEMS = {
     },
     {
       // A theorem the student proves: solving this puts "base angles" (iso_base) in their
-      // toolbox (tools.js: PROVED_IN). Until then the reason stays locked everywhere.
+      // toolbox (tools.js: PROVED_IN). Other questions can lend it for their own proof.
       n: 4,
       proves: 'iso_base',
       title: { he: 'הוכחת משפט זוויות הבסיס', en: 'Proving the base angles theorem' },
@@ -431,6 +431,7 @@ export const PROBLEMS = {
     {
       n: 2,
       title: { he: 'זוויות הבסיס וחפיפה', en: 'Base angles and congruence' },
+      requiredReasons: ['iso_base'],
       intro: { he: 'במשולש $ABC$ הנקודות $D$ ו-$E$ נמצאות על הצלע $BC$.', en: 'In triangle $ABC$, points $D$ and $E$ lie on side $BC$.' },
       points: { A: [0, 4], B: [-4, 0], C: [4, 0], D: [-1.5, 0], E: [1.5, 0] },
       segments: ['AB', 'AC', 'BC', 'AD', 'AE'],
@@ -456,6 +457,7 @@ export const PROBLEMS = {
       n: 4,
       key: 'L03-3',
       title: { he: 'מבפנים החוצה', en: 'From the inside out' },
+      requiredReasons: ['iso_base'],
       intro: { he: 'במשולש $ABC$ הנקודות $D$ ו-$E$ נמצאות על הצלע $BC$.', en: 'In triangle $ABC$, points $D$ and $E$ lie on side $BC$.' },
       points: { A: [0, 4], B: [-4, 0], C: [4, 0], D: [-1.5, 0], E: [1.5, 0] },
       segments: ['AB', 'AC', 'BC', 'AD', 'AE'],

@@ -129,7 +129,9 @@ export async function loadPlayable(id) {
   }
   const q = await getQuestion(id);
   if (!q) return null;
-  return { stage: q.stage, problem: playable(q, id), meta: { id, title: q.title, author: q.authorName, status: q.status } };
+  const problem = playable(q, id);
+  problem.requiredReasons = (parseRows(q.solution) || []).map(row => row?.reason);
+  return { stage: q.stage, problem, meta: { id, title: q.title, author: q.authorName, status: q.status } };
 }
 
 // The editor's "try it" button: the player reads the problem from this tab's storage.

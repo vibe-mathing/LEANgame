@@ -165,6 +165,7 @@ body:has(.acct-me) .phone-accounts { display: none; }
   .pp[data-phone-pane] .symkey { min-width: 44px; max-width: none; height: 44px; }
   .phone-number-delete { display: block; }
   .pp[data-phone-pane] .qchip, .pp[data-phone-pane] .refchip, .pp[data-phone-pane] .tool-btn, .pp[data-phone-pane] .switch { min-height: 44px; }
+  .pp[data-phone-pane] .reason-combo { display: grid; grid-template-columns: minmax(0, 1fr); }
   .pp[data-phone-pane] .reason-sugg { position: static; max-height: 38vh; }
   .pp[data-phone-pane] .reason-sugg li { min-height: 44px; }
   .pp[data-phone-pane] .cmp-actions #addBtn { width: 100%; }

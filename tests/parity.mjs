@@ -2,14 +2,17 @@
 // service, and report every row where the two disagree.
 //
 //   node tests/parity.mjs [service-url]        (default http://localhost:8790)
+//   node tests/parity.mjs --student            (check every built-in proof with no prior progress)
 //
 // Exit code 1 if any row or the solved row disagrees. The naming cases at the end exist
 // because one angle has many correct names (∢ABD = ∢ABC = ∢DBA = ∢CBA when D is on BC):
 // Lean must accept every one of them wherever an angle appears.
 
-import { PROBLEMS, STAGES } from '../assets/js/data.js';
+import { PROBLEMS, REASONS, STAGES } from '../assets/js/data.js';
 import * as geo from '../assets/js/geo.js';
 import { leanRequest } from '../assets/js/lean-service.js';
+import { problemReasons } from '../assets/js/problem-reasons.js';
+import assert from 'node:assert/strict';
 
 const URL_ = (process.argv[2] || 'http://localhost:8790').replace(/\/+$/, '');
 for (const s of STAGES) for (const p of PROBLEMS[s.id] || []) geo.prepareProblem(p, s.id);
@@ -208,10 +211,62 @@ const CASES = [
     ];
   })(),
 
+  ...(() => {
+    const proof = (stage, n, steps) => {
+      const p = PROBLEMS[stage].find(q => q.n === n);
+      return [`${stage}-${n} reference`, p, [...p.givens.map(g => R(g.claim, 'given')), ...steps]];
+    };
+    return [
+      proof('L02', 4, [R('AC = AB', 'given'), R('∢BAC = ∢CAB', 'common_angle'), R('ABC ≅ ACB', 'SAS', [1, 2, 3]), R('∢ABC = ∢ACB', 'cpct_angle', [4])]),
+      proof('L06', 9, [R('S□ABCD = AB·BC', 'quad_area', [1]), R('S□ABCD = 28', 'algebra', [2, 3, 4])]),
+      proof('L06', 10, [R('S□ABCD = AB·DH', 'quad_area', [1, 3]), R('S□ABCD = 40', 'algebra', [2, 4, 5])]),
+      proof('L06', 11, [R('S□ABCD = AC·BD/2', 'quad_area', [1]), R('S□ABCD = 24', 'algebra', [2, 3, 4])]),
+      proof('L06', 12, [R('S□ABCD = S△ABC + S△ACD', 'quad_area'), R('S□ABCD = 23', 'algebra', [1, 2, 3])]),
+      proof('L11', 7, [R('S△ABC = BC·AH/2', 'tri_area', [1]), R('S△ABC = 20', 'algebra', [2, 3, 4])]),
+      proof('L11', 8, [R('S△ABC = AB·AC·sin∢BAC/2', 'tri_area'), R('S△ABC = 15', 'algebra', [1, 2, 3, 4])]),
+      proof('L11', 9, [R('S△ABC = BC·AD/2', 'tri_area', [3]), R('AD = 6', 'algebra', [1, 2, 4])]),
+      proof('L11', 10, [R('S△ABC = AB·AC/2', 'tri_area', [1]), R('S△ABC = BC·AD/2', 'tri_area', [5]), R('AD = 4.8', 'algebra', [2, 3, 4, 6, 7])]),
+    ];
+  })(),
+
   // rows that must be rejected by both
   ['wrong rows', P1, [R('AB=AC', 'given'), R('∢BAD=∢CAD', 'given'), R('AD=AD', 'common_side'), R('ABD≅ADC', 'SAS', [1, 2, 3]),
     R('ABD≅ACD', 'SSS', [1, 2, 3]), R('ABD≅ACD', 'SSA', [1, 2, 3]), R('BD=CD', 'midpoint_def'), R('∢BAD=∢BAC', 'common_angle'), R('2∢BAD = ∢BAC', 'given')]],
 ];
+
+if (process.argv.includes('--student')) {
+  const problems = Object.values(PROBLEMS).flat();
+  const prerequisites = new Set(problems.map(p => p.proves).filter(Boolean));
+  const earned = id => !prerequisites.has(id);
+  const custom = { allowed: ['given', 'algebra'], givens: [], requiredReasons: ['iso_base', 'missing_id'] };
+  assert.deepEqual(problemReasons(custom, earned), ['given', 'algebra', 'iso_base']);
+  assert.deepEqual(problemReasons({ ...custom, requiredReasons: [] }, earned), ['given', 'algebra']);
+  let totalRows = 0;
+  for (const problem of problems) {
+    const name = `${problem.stage}-${problem.n}: ${problem.title.en}`;
+    const allowed = problemReasons(problem, earned);
+    if (problem.proves) assert(!allowed.includes(problem.proves), name + ' must be proved independently');
+    const proofs = CASES.filter(([, p]) => p === problem).map(([, , rows]) => rows);
+    if (problem.solution) proofs.push(problem.solution);
+    let solvedRows = 0;
+    for (const rows of proofs) {
+      const p = structuredClone(problem);
+      p.allowed = allowed;
+      geo.syncConstructions(p, rows);
+      const result = geo.checkProof(p, rows);
+      if (result.solvedAt < 0) continue;
+      const used = rows.slice(0, result.solvedAt + 1);
+      if (used.every(row => REASONS[row.reason]?.playable || p.givens.some(g => g.also?.includes(row.reason)))) {
+        solvedRows = used.length;
+        break;
+      }
+    }
+    assert(solvedRows, 'No student-accessible proof for ' + name);
+    totalRows += solvedRows;
+  }
+  console.log(`Verified a student proof for all ${problems.length} questions (${totalRows} reference rows) without prior progress.`);
+  process.exit(0);
+}
 
 let bad = 0;
 for (const [label, p, rows] of CASES) {

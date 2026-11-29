@@ -1,4 +1,6 @@
-// Loaded by the live geometry site for installed Android apps. Keep the site's diagram, editor,
+import { insertPick } from './play-extras.js';
+
+// Loaded by the live geometry site for installed phone apps. Keep the site's diagram, editor,
 // account and checker instances mounted while switching between phone views.
 (() => {
   const root = document.getElementById('app');
@@ -140,25 +142,46 @@
     showDiagram.onclick = () => select(view === 'diagram' ? 'solution' : 'diagram');
     diagram.append(showDiagram);
 
-    // Track just the inserted span. Manually entered operators and surrounding terms survive.
-    let angleRun;
-    input.addEventListener('input', () => { angleRun = null; });
-    composer.addEventListener('submit', () => { angleRun = null; });
+    // Consecutive taps build one type of expression at the original insertion point.
+    let run, interrupted;
+    input.addEventListener('input', () => { run = null; });
+    input.addEventListener('pointerdown', () => { run = null; });
+    composer.addEventListener('click', e => { if (e.target.closest('[data-sym]')) run = null; });
+    composer.addEventListener('submit', () => { run = null; });
     pp.composePhonePick = (hit, caret, pick) => {
-      if (!phone.matches || hit.kind !== 'ang' || input.selectionEnd !== caret) {
-        angleRun = null;
+      if (!phone.matches || !['ang', 'seg', 'tri'].includes(hit.kind)) {
+        run = null;
         return pick;
       }
-      if (!angleRun || input.value !== angleRun.value || caret !== angleRun.caret) {
-        angleRun = { prefix: pick.value.slice(0, pick.caret - hit.text.length), angles: [] };
+      if (!run || input.value !== run.value || caret !== run.caret || input.selectionEnd !== caret) {
+        const at = caret - (hit.replaceLength || 0);
+        run = { base: input.value.slice(0, at) + input.value.slice(input.selectionEnd), at };
+        interrupted = null;
       }
-      angleRun.angles.push(hit.text);
-      if (angleRun.angles.length >= 3) {
-        const head = angleRun.prefix + angleRun.angles.join(' + ');
-        pick = { value: head + pick.value.slice(pick.caret), caret: head.length };
+      if (hit.kind !== run.kind) {
+        if (interrupted?.kind === hit.kind) {
+          // Angle, stray side, angle: compare the two intended angles.
+          run = interrupted;
+          interrupted = null;
+          pick = insertPick(run.value, run.caret, hit);
+        } else {
+          interrupted = run.kind ? run : null;
+          pick = insertPick(run.base, run.at, hit);
+          run = { base: run.base, at: run.at, kind: hit.kind, angles: [],
+            prefix: pick.value.slice(0, pick.caret - hit.text.length) };
+        }
+      } else if (!hit.replaceLength) {
+        interrupted = null;
       }
-      angleRun.value = pick.value;
-      angleRun.caret = pick.caret;
+      if (hit.kind === 'ang') {
+        run.angles.push(hit.text);
+        if (run.angles.length >= 3) {
+          const head = run.prefix + run.angles.join(' + ');
+          pick = { value: head + pick.value.slice(pick.caret), caret: head.length };
+        }
+      }
+      run.value = pick.value;
+      run.caret = pick.caret;
       return pick;
     };
     const status = node('p', 'phone-feedback');

@@ -163,8 +163,8 @@ export const toolsAfter = (stageId) => SETTABLE.filter((id) => stageOf(current()
 
 // ---------------------------------------------------------------- theorems the student proves
 // A problem with `proves: '<reason id>'` is where the student proves that theorem. Until
-// they solve it, the reason stays out of their toolbox, in every problem (admins and teachers
-// always have it). PROVED_IN maps the reason to that problem.
+// they solve it, the reason stays out of their general toolbox. A question can lend the
+// reason for its own proof (problem-reasons.js). Staff always have access.
 
 export const PROVED_IN = (() => {
   const m = {};

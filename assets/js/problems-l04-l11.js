@@ -204,6 +204,7 @@ export const PROBLEMS_L04_L11 = {
     {
       n: 4,
       title: H('האלכסונים במלבן', 'The diagonals of a rectangle'),
+      requiredReasons: ['iso_base'],
       intro: H('$ABCD$ מלבן, והאלכסונים שלו נחתכים בנקודה $O$.', '$ABCD$ is a rectangle whose diagonals meet at $O$.'),
       points: { A: [0, 0], B: [6, 0], C: [6, 4], D: [0, 4], O: [3, 2] },
       labelOffset: { O: [0, 22] },
@@ -275,6 +276,7 @@ export const PROBLEMS_L04_L11 = {
     {
       n: 3,
       title: H('התיכון ליתר', 'The median to the hypotenuse'),
+      requiredReasons: ['iso_base'],
       intro: H('במשולש $ABC$ הזווית $C$ ישרה, ו-$M$ אמצע היתר $AB$.', 'Triangle $ABC$ has a right angle at $C$, and $M$ is the midpoint of the hypotenuse $AB$.'),
       points: { C: [0, 0], A: [5, 0], B: [0, 3.5], M: [2.5, 1.75] },
       labelOffset: { M: [14, -10] },
@@ -517,6 +519,7 @@ export const PROBLEMS_L04_L11 = {
     {
       n: 5,
       title: H('שני רדיוסים', 'Two radii'),
+      requiredReasons: ['iso_base'],
       intro: H('הנקודות $A$ ו-$B$ על מעגל שמרכזו $O$.', 'Points $A$ and $B$ lie on a circle with center $O$.'),
       points: { O: [0, 0], A: [-4, -3], B: [4, -3] },
       labelOffset: { O: [0, -16] },
@@ -534,6 +537,7 @@ export const PROBLEMS_L04_L11 = {
     {
       n: 6,
       title: H('שני משיקים', 'Two tangents'),
+      requiredReasons: ['iso_base'],
       intro: H('מהנקודה $P$ יוצאים שני משיקים למעגל שמרכזו $O$, ונוגעים בו ב-$A$ וב-$B$.', 'Two tangents from $P$ touch the circle with center $O$ at $A$ and $B$.'),
       points: { O: [0, 0], A: [-4.3301, -2.5], B: [4.3301, -2.5], P: [0, -10] },
       labelOffset: { O: [0, -16] },
@@ -643,6 +647,7 @@ const MORE = {
     {
       n: 6,
       title: H('זווית הראש', 'The apex angle'),
+      requiredReasons: ['iso_base'],
       intro: H('במשולש $ABC$ מתקיים $AB = AC$.', 'In triangle $ABC$, $AB = AC$.'),
       points: { A: [0, 5.495], B: [-2, 0], C: [2, 0] },
       segments: ['AB', 'AC', 'BC'],
@@ -965,6 +970,7 @@ const MORE = {
     {
       n: 7,
       title: H('מהיקפית לרדיוסים', 'From an inscribed angle to the radii'),
+      requiredReasons: ['iso_base'],
       intro: H('הנקודות $A$, $B$ ו-$C$ על מעגל שמרכזו $O$.', 'Points $A$, $B$ and $C$ lie on a circle with center $O$.'),
       points: { O: [0, 0], A: [-3, -4], B: [3, -4], C: [0, 5] },
       labelOffset: { O: [0, 20] },

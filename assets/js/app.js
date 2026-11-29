@@ -4,6 +4,7 @@ import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
+import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
 import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.js';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
@@ -795,7 +796,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
                   </div>
                   <div class="reason-combo" id="reasonCombo">
                     <span class="rc-chosen" id="reasonChosen" hidden></span>
-                    <input id="reasonInput" class="reason-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="reasonSugg"
+                    <input id="reasonInput" class="reason-input" dir="auto" autocorrect="off" autocapitalize="none" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="reasonSugg"
                       aria-labelledby="reasonLabel" placeholder="${t('pp.reasonType')}" autocomplete="off" spellcheck="false">
                     <ul class="reason-sugg" id="reasonSugg" role="listbox" aria-labelledby="reasonLabel" hidden></ul>
                   </div>
@@ -858,8 +859,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
   p.allowedAll = p.allowedAll || p.allowed;
   const earnReasons = () => {
-    const base = fullAccess() ? Object.keys(REASONS) : p.allowedAll;
-    p.allowed = base.filter((id) => reasonEarned(id, isSolved));
+    p.allowed = problemReasons(p, id => reasonEarned(id, isSolved), fullAccess() || !!bank?.bagrut);
   };
   earnReasons();
   // teacher question bank: progress under "tq-<id>"; the editor's preview saves nothing
@@ -937,19 +937,19 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const again = triTap && triTap.key === key && input.value.slice(0, caret).endsWith(triTap.text);
     if (!again) { triTap = { key, i: 0, text: hit.text }; return hit; }
     const i = (triTap.i + 1) % hit.list.length;
-    const at = caret - triTap.text.length;
-    input.value = input.value.slice(0, at) + input.value.slice(caret);
-    try { input.setSelectionRange(at, at); } catch { /* ignore */ }
+    const replaceLength = triTap.text.length;
     const p = hit.list[i];
     triTap = { ...triTap, i, text: '△' + p.join('') };
-    return { ...hit, p, text: triTap.text };
+    return { ...hit, p, text: triTap.text, replaceLength };
   }
   dg.el.addEventListener('click', (e) => {
     const touch = lastPointer !== 'mouse';
     const hit = nextTriangle(dg.pick(e.clientX, e.clientY, touch));
     if (!hit) return;
     const caret = input.selectionStart ?? input.value.length;
-    const pick = insertPick(input.value, caret, hit);
+    const at = caret - (hit.replaceLength || 0);
+    const value = input.value.slice(0, at) + input.value.slice(input.selectionEnd ?? caret);
+    const pick = insertPick(value, at, hit);
     const r = ppEl.composePhonePick?.(hit, caret, pick) ?? pick;
     input.value = liveFormat(r.value, variables.active);
     showMsg('');
@@ -1342,6 +1342,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
 
   // --- reason field: "given" and "algebra" as buttons, everything else typed with completion
   const reasonInput = $('#reasonInput', root);
+  let composingReason = false;
   const sugg = $('#reasonSugg', root);
   const chosen = $('#reasonChosen', root);
   let active = -1;
@@ -1434,6 +1435,10 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     chosen.hidden = !rid || quick;
     reasonInput.hidden = !!rid && !quick;
     if (rid && !quick) chosen.innerHTML = `<b>${reasonShort(rid)}</b><button type="button" class="mini" data-clear aria-label="${t('pp.reasonClear')}">${icon('x')}</button>`;
+    renderAutoLine();
+  }
+
+  function renderAutoLine() {
     const auto = currentAuto();
     const line = $('#autoLine', root);
     const ad = auto ? null : currentAddition();
@@ -1458,11 +1463,13 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       : aas ? '' : `<li class="sugg is-empty" aria-disabled="true">${t('pp.reasonNone')}</li>`);
     sugg.hidden = !reasonInput.value.trim();
     reasonInput.setAttribute('aria-expanded', String(!sugg.hidden));
-    reasonInput.setAttribute('aria-activedescendant', active >= 0 ? `rs-${active}` : '');
+    if (!composingReason && active >= 0) reasonInput.setAttribute('aria-activedescendant', `rs-${active}`);
+    else reasonInput.removeAttribute('aria-activedescendant');
   }
   function closeSugg() {
     sugg.hidden = true;
     reasonInput.setAttribute('aria-expanded', 'false');
+    reasonInput.removeAttribute('aria-activedescendant');
   }
   function moveActive(d) {
     const open = options.map((o, i) => (o.locked ? -1 : i)).filter((i) => i >= 0);
@@ -1510,33 +1517,43 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     updatePreview();
     reasonInput.focus();
   });
-  reasonInput.addEventListener('input', () => { showMsg(''); openSugg(); renderReasonField(); });
+  reasonInput.addEventListener('compositionstart', () => { composingReason = true; });
+  reasonInput.addEventListener('compositionend', () => {
+    composingReason = false;
+    if (document.activeElement === reasonInput) openSugg();
+  });
+  reasonInput.addEventListener('input', () => { showMsg(''); openSugg(); renderAutoLine(); });
   reasonInput.addEventListener('focus', () => { if (reasonInput.value.trim()) openSugg(); });
   reasonInput.addEventListener('keydown', (e) => {
+    if (composingReason || e.isComposing || e.keyCode === 229) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); if (sugg.hidden) openSugg(); else moveActive(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
     else if (e.key === 'Escape') { closeSugg(); }
     else if (e.key === 'Enter' && !sugg.hidden && active >= 0) { e.preventDefault(); pickReason(options[active].id); }
   });
-  sugg.addEventListener('pointerdown', (e) => {
+  sugg.addEventListener('pointerdown', e => e.preventDefault());
+  sugg.addEventListener('click', (e) => {
     const li = e.target.closest('.sugg');
-    e.preventDefault();
-    if (!li || li.getAttribute('aria-disabled') === 'true') return;
+    if (!li?.hasAttribute('data-i') || li.getAttribute('aria-disabled') === 'true') return;
     pickReason(options[+li.dataset.i].id);
   });
   const outside = (e) => { if (!sugg.hidden && !e.target.closest('#reasonCombo')) closeSugg(); };
   document.addEventListener('pointerdown', outside);
 
   // --- events
-  input.addEventListener('input', () => {
+  function formatClaimInput() {
     const v = liveFormat(input.value, variables.active);
     if (v !== input.value) {
-      const a = input.selectionStart; const b = input.selectionEnd;
+      const a = input.selectionStart; const b = input.selectionEnd; const direction = input.selectionDirection;
       input.value = v;
-      input.setSelectionRange(a, b);
+      input.setSelectionRange(a, b, direction);
     }
     showMsg('');
     updatePreview();
+  }
+  input.addEventListener('compositionend', formatClaimInput);
+  input.addEventListener('input', (e) => {
+    if (!e.isComposing) formatClaimInput();
   });
   $$('.symkey', root).forEach((b) => b.addEventListener('click', () => {
     const s = b.dataset.sym;
@@ -1567,6 +1584,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   });
   $('#composer', root).addEventListener('submit', (e) => {
     e.preventDefault();
+    if (composingReason) return;
     const text = input.value.trim();
     if (!text) { refocus(); preview.className = 'claim-preview is-err'; preview.innerHTML = msgHTML({ key: 'empty' }); return; }
     const chain = chainParts(text);
