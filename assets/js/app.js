@@ -141,6 +141,7 @@ function currentRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'hs' && parts[1] === 'trigonometry') return trigRoute(parts);
   if (parts[0] === 'hs' && parts[1] === 'geometry') {
+    if (parts[2]==='mixed') return {name:'collection',n:Number(parts[3])};
     if (parts.length >= 4) {
       const stage = parts[2].toUpperCase();
       const n = parseInt(parts[3], 10);
@@ -164,6 +165,16 @@ function render() {
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
   else if (route.name === 'topic') { app.innerHTML = viewTopic(); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
+  else if (route.name === 'collection') {
+    app.innerHTML='';
+    after=root=>{
+      let alive=true,off;
+      import('./collection-player.js').then(m=>{if(alive)off=m.mountCollectionRoute(root,route.n,{
+        progress:n=>progress()['mixed-'+n]||{},save:(n,v)=>saveProgress('mixed',n,v,'mixed-'+n),
+      });}).catch(e=>console.error('[mixed]',e));
+      return ()=>{alive=false;off?.();};
+    };
+  }
   else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
   else if (route.name === 'acct') { app.innerHTML = viewAccount(route); after = (root) => bindAccount(root, route); document.title = accountTitle(route); }
   else if (route.name === 'author') { app.innerHTML = ''; after = (root) => mountAuthor(root, route); } // teacher question bank
@@ -203,6 +214,15 @@ function mountBankProblem(root, route) {
     if (!alive) return;
     if (!r) {
       root.innerHTML = `<div class="wrap" style="padding-block:48px"><p>${esc(m.bankWord('notFound'))}</p><p style="margin-top:16px"><a class="btn btn-ghost" href="#/bank">${esc(m.bankWord('toBank'))}</a></p></div>`;
+      return;
+    }
+    if (r.collectionProof) {
+      const [{mountCollectionQuestion},{validateQuestion}]=await Promise.all([import('./collection-player.js'),import('./collection-proof.js')]);
+      if(!alive)return;
+      const q=validateQuestion(r.collectionProof),key='tq-'+r.meta.id;
+      document.title=q.title+' · LEANgame';
+      mountCollectionQuestion(root,q,{saved:r.meta.draft?[]:progress()[key]?.rows,back:r.meta.back,preview:r.meta.draft,
+        onSave:(rows,solved)=>{if(r.meta.draft){if(solved)m.markDraftSolved(rows);}else saveProgress('L12',r.meta.id,{rows,solved},key);}});
       return;
     }
     prepareProblem(r.problem, r.stage);
@@ -627,6 +647,7 @@ function viewTopic() {
         <h2 class="h2">${t('tp.journey')}</h2>
         <p class="note">${icon('info')} ${t('tp.order')}</p>
       </div>
+      <p><a class="btn btn-ghost" href="#/hs/geometry/mixed">${L({he:'שאלות משולבות',en:'Mixed questions'})}</a> <span class="note" id="mixedCount"></span></p>
       <ol class="journey">${STAGES.map(stageCard).join('')}</ol>
     </div>
   </section>
@@ -678,6 +699,16 @@ function viewTopic() {
 function bindTopic(root) {
   const j = root.querySelector('.journey');
   if (j) { void j.offsetWidth; j.classList.add('in'); }
+  const count=root.querySelector('#mixedCount');
+  if(count)import('./collection-player.js').then(m=>m.catalogData()).then(({questions})=>{
+    if(!count.isConnected)return;
+    const state=progress(),additional=questions.filter(q=>state['mixed-'+q.n]?.solved).length;
+    count.textContent=L({he:`${additional} מתוך ${questions.length} הושלמו`,en:`${additional} of ${questions.length} completed`});
+    const list=problemList(),total=list.length+questions.length,done=additional+list.filter(x=>isSolved(x.stage,x.n)).length;
+    $('.progress-num b',root).textContent=String(done);
+    $('.progress-num span',root).textContent=t('tp.of',{n:total});
+    $('.ring-fg',root).setAttribute('stroke-dashoffset',2*Math.PI*34*(1-done/total));
+  }).catch(e=>console.warn('[geometry] collection count',e));
   // Toolbox by level: reasons outside the chosen level's curriculum are dimmed, not hidden.
   const lvSel = root.querySelector('[data-cur-level]');
   if (lvSel) lvSel.addEventListener('change', () => {

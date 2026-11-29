@@ -123,12 +123,15 @@ export async function loadPlayable(id) {
     let d = null;
     try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* ignore */ }
     if (!d || !d.problem) return null;
+    if (d.problem.collectionProof) return {collectionProof:d.problem.collectionProof,meta:{id:'draft',draft:true,back:/^#\/author(?:\/[\w-]+)?$/.test(d.back)?d.back:'#/author'}};
     const bagrut = bagrutPart(d);
     const data = bagrut && Array.isArray(d.hints) ? { ...d.problem, hints: d.hints } : d.problem;
     return { stage: d.stage, problem: playable({ data }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut } };
   }
   const q = await getQuestion(id);
   if (!q) return null;
+  const collectionProof = JSON.parse(q.data).collectionProof;
+  if (collectionProof) return {collectionProof,meta:{id,back:'#/bank'}};
   const problem = playable(q, id);
   problem.requiredReasons = (parseRows(q.solution) || []).map(row => row?.reason);
   return { stage: q.stage, problem, meta: { id, title: q.title, author: q.authorName, status: q.status } };

@@ -26,6 +26,13 @@ function arcGeom(V, X, Y, r) {
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
+// Pixel coordinates, with y increasing down the screen, in both the player and drawing editor.
+export function upperSemicirclePath(points,{center,from,to}) {
+  const radius=f(dist(points[center],points[from]));
+  const sweep=points[from][0]<points[to][0]?1:0;
+  return `M${pt(points[from])}A${radius} ${radius} 0 0 ${sweep} ${pt(points[to])}`;
+}
+
 // Textbook marks as SVG, at screen positions P: ticks on equal segments ({ type: 'tick', seg,
 // n }), arrows on parallel ones ('par'), the right-angle square ('right', ang), an arc with n
 // ticks and an optional value ('arc', ang, n, label), and a length written by a segment ('len',
@@ -108,6 +115,10 @@ function draw(problem, { width = 420, height = 320, pad = 50 } = {}) {
     xs.push(x - c.r, x + c.r);
     ys.push(y - c.r, y + c.r);
   }
+  for (const arc of problem.semicircles || []) {
+    const [x,y]=problem.points[arc.center], r=dist(problem.points[arc.center],problem.points[arc.from]);
+    xs.push(x-r,x+r); ys.push(y,y+r);
+  }
   const minX = Math.min(...xs); const maxX = Math.max(...xs);
   const minY = Math.min(...ys); const maxY = Math.max(...ys);
   const spanX = Math.max(maxX - minX, 1e-6);
@@ -132,7 +143,9 @@ function draw(problem, { width = 420, height = 320, pad = 50 } = {}) {
   }).join('');
   // segments added by construction rows (problem.consSegments) are dashed
   const cons = new Set(problem.consSegments || []);
-  const lines = circlePaths + (problem.segments || []).map((sg, i) => {
+  const semicircles = (problem.semicircles || []).map(arc =>
+    `<path class="dg-line dg-semicircle" pathLength="1" d="${upperSemicirclePath(P,arc)}"/>`).join('');
+  const lines = circlePaths + semicircles + (problem.segments || []).map((sg, i) => {
     const [a, b] = sg.split('');
     // pathLength="1" drives the drawing animation; a dashed construction line needs real lengths
     return `<path class="dg-line${cons.has(sg) ? ' dg-cons' : ''}"${cons.has(sg) ? '' : ' pathLength="1"'} style="--i:${i + circles.length}" d="M${pt(P[a])}L${pt(P[b])}"/>`;

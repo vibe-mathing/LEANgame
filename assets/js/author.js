@@ -8,7 +8,7 @@
 import { getLang, esc, L, rich, mathSpan, t as siteT } from './i18n.js';
 import { STAGES, REASONS, stageNumber } from './data.js';
 import { parseClaim, leanClaim, prepareProblem } from './geo.js';
-import { renderDiagram, claimToItems } from './diagram.js';
+import { renderDiagram, claimToItems, upperSemicirclePath } from './diagram.js';
 import { icon } from './icons.js';
 import * as auth from './auth.js';
 import * as bank from './qbank.js';
@@ -600,7 +600,7 @@ export function bindAuthor(root, parts) {
   return () => { alive = false; cleanups.forEach((f) => f()); };
 }
 
-const stageName = (id) => { const s = STAGES.find((x) => x.id === id); return s ? tt('bank.stage', { n: stageNumber(id), name: L(s.name) }) : id; };
+const stageName = (id) => { if(id==='L12')return L({he:'שאלות משולבות',en:'Mixed questions'}); const s = STAGES.find((x) => x.id === id); return s ? tt('bank.stage', { n: stageNumber(id), name: L(s.name) }) : id; };
 const fmtDate = (ms) => (ms ? new Intl.DateTimeFormat(getLang() === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'numeric', year: '2-digit' }).format(new Date(ms)) : '');
 const linkFor = (id) => `${location.origin}${location.pathname}#/tq/${id}`;
 
@@ -625,6 +625,7 @@ async function pageBank(host, parts, alive) {
       <select id="bkStage" class="adm-select" aria-label="${esc(tt('rv.stage'))}">
         <option value="all">${esc(tt('bank.allStages'))}</option>
         ${STAGES.map((s) => `<option value="${s.id}">${esc(stageName(s.id))}</option>`).join('')}
+        <option value="L12">${esc(stageName('L12'))}</option>
       </select>
       ${staff ? `<label class="switch"><input type="checkbox" id="bkMine"><span class="switch-ui" aria-hidden="true"></span><span>${esc(tt('bank.mine'))}</span></label>` : ''}
       <span class="muted au-count" id="bkCount"></span>
@@ -670,6 +671,13 @@ async function pageBank(host, parts, alive) {
     for (const x of items) {
       const el = list.querySelector(`[data-fig="${CSS.escape(x.id)}"]`);
       try {
+        const record=JSON.parse(x.data).collectionProof;
+        if(record){
+          import('./collection-proof.js').then(({drawingFor,validateQuestion})=>{
+            if(el.isConnected)el.append(renderDiagram(drawingFor(validateQuestion(record)),{width:300,height:190,pad:28,animate:false,label:esc(x.title)}).el);
+          }).catch(e=>console.warn('[bank] collection diagram',e));
+          continue;
+        }
         const p = Q.playable(x, x.id);
         prepareProblem(p, x.stage);
         el.append(renderDiagram(p, { width: 300, height: 190, pad: 28, animate: false, label: x.title }).el);
@@ -782,6 +790,11 @@ async function pageEditor(host, parts, alive) {
     </div>`;
     return;
   }
+  if (key === 'collection') {
+    const {mountCollectionEditor}=await import('./collection-editor.js');
+    if (alive()) return mountCollectionEditor(host);
+    return;
+  }
   if (ED && ED.step === 3) ED = null; // after a save, coming back starts over
   if (!ED || ED.key !== key) {
     ED = newState(key);
@@ -794,6 +807,12 @@ async function pageEditor(host, parts, alive) {
       if (!bank.canEdit(q)) { host.innerHTML = `<div class="acct-card paper acct-narrow"><p class="au-msg">${esc(tt('acc.notYours'))}</p></div>`; ED = null; return; }
       let src = {};
       try { src = JSON.parse(q.source || '{}'); } catch { src = {}; }
+      if (src.collectionProof) {
+        ED=null;
+        const {mountCollectionEditor}=await import('./collection-editor.js');
+        if (alive()) return mountCollectionEditor(host,{question:src.collectionProof,id:key});
+        return;
+      }
       Object.assign(ED, { baseUpdatedAt: q.updatedAt, text: src.text || '', drawing: src.drawing || emptyDrawing(), review: src.review || null, status: q.status, saved: { data: q.data, solution: q.solution } });
       if (src.review) ED.reviewFor = sig(ED.text, ED.drawing);
       if (draft && draft.baseUpdatedAt === q.updatedAt) Object.assign(ED, draft, { key, restored: true });
@@ -834,6 +853,7 @@ function shellHTML() {
     <header class="au-head">
       <p class="kicker"><a href="#/bank">${esc(tt('ed.kicker'))}</a></p>
       <h1 class="acct-h">${esc(ED.id ? tt('ed.titleEdit') : tt('ed.titleNew'))}</h1>
+      <a class="tool-btn" href="#/author/collection">${getLang()==='he'?'עריכת אסופת שאלות':'Edit a question collection'}</a>
       <ol class="au-steps" aria-label="steps">${steps}</ol>
       ${ED.restored && ED.step !== 3 ? `<p class="au-restored">${icon('info')} <span>${esc(tt('ed.restored'))}</span> <button type="button" class="linkish" id="auStartOver">${esc(tt('ed.startOver'))}</button></p>` : ''}
     </header>
@@ -851,7 +871,31 @@ const CHIPS = {
   parts: [['נתון:', '\nנתון: '], ['הוכיחו:', '\nהוכיחו: '], ['חשבו את', '\nחשבו את ']],
 };
 
-function stepWrite(body, alive, redraw) {
+// The collection editor reuses the same point, segment, circle and text tools with a
+// private draft. Transforming its coordinates for the canvas preserves the original scale.
+export function editCollectionDrawing(body,q,onApply) {
+  const xs=Object.values(q.points).map(p=>p[0]),ys=Object.values(q.points).map(p=>p[1]);
+  for(const [o,r] of q.circles||[]){
+    const [x,y]=q.points[o],radius=dist(q.points[o],q.points[r]);xs.push(x-radius,x+radius);ys.push(y-radius,y+radius);
+  }
+  for(const arc of q.arcs||[])ys.push(q.points[arc.center][1]+dist(q.points[arc.center],q.points[arc.from]));
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const scale=Math.min((W-80)/U/Math.max(1,Math.max(...xs)-Math.min(...xs)),(H-80)/U/Math.max(1,Math.max(...ys)-Math.min(...ys)));
+  const drawing={pts:Object.entries(q.points).map(([id,[x,y]])=>({id,x:(x-cx)*scale,y:(y-cy)*scale})),
+    segs:q.segments.map(s=>[...s]),circs:(q.circles||[]).map(([o,r])=>({o,r})),arcs:structuredClone(q.arcs||[])};
+  const initial=JSON.stringify(drawing),state={...newState('collection-drawing'),drawing,text:q.statement};
+  const cleanup=stepWrite(body,()=>body.isConnected,()=>{
+    const unchanged=JSON.stringify(state.drawing)===initial;
+    const points=unchanged?q.points:Object.fromEntries(Object.entries(Q.solveDrawing(state.drawing)).map(([id,[x,y]])=>[id,[x/scale+cx,y/scale+cy]]));
+    onApply({...q,statement:state.text,points,segments:state.drawing.segs.map(s=>s.join('')),circles:state.drawing.circs.map(c=>[c.o,c.r]),
+      ...(q.arcs&&{arcs:state.drawing.arcs||[]})});
+  },state,()=>{});
+  body.querySelector('#auNext').textContent=L({he:'החלת השרטוט והנוסח',en:'Apply drawing and text'});
+  return cleanup;
+}
+
+function stepWrite(body, alive, redraw, state=ED, saveDraft=persist) {
+  const ED=state,persist=saveDraft;
   body.innerHTML = `
     <div class="au-grid">
       <section class="au-text paper">
@@ -1019,6 +1063,7 @@ function stepWrite(body, alive, redraw) {
       pushHistory();
       d.segs = d.segs.filter((s) => !s.includes(id));
       d.circs = d.circs.filter((c) => c.o !== id && c.r !== id);
+      if (d.arcs) d.arcs=d.arcs.filter(a=>![a.center,a.from,a.to].includes(id));
       d.pts = d.pts.filter((p) => p.id !== id);
       freeDangling(pos);
       ui.sel = ui.sel.filter((x) => !(x.kind === 'pt' && x.id === id));
@@ -1038,6 +1083,7 @@ function stepWrite(body, alive, redraw) {
     }
     d.segs = d.segs.map((s) => s.map((x) => (x === old ? nu : x)));
     for (const c of d.circs) { if (c.o === old) c.o = nu; if (c.r === old) c.r = nu; }
+    for (const a of d.arcs||[]) for(const k of ['center','from','to']) if(a[k]===old)a[k]=nu;
     ui.sel = ui.sel.map((x) => (x.kind === 'pt' && x.id === old ? { ...x, id: nu } : x));
   }
 
@@ -1076,6 +1122,7 @@ function stepWrite(body, alive, redraw) {
       const [x, y] = P[c.o];
       return `<circle class="au-c${isSel('circ', c.o + c.r) ? ' is-sel' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dist(P[c.o], P[c.r]).toFixed(1)}"/>`;
     }).join('');
+    for (const a of d.arcs||[]) G.circs.insertAdjacentHTML('beforeend',`<path class="au-c au-semicircle" d="${upperSemicirclePath(P,a)}"/>`);
     G.segs.innerHTML = d.segs.filter(([a, b]) => P[a] && P[b]).map(([a, b]) => `<line class="au-s${isSel('seg', sk(a + b)) ? ' is-sel' : ''}" x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}"/>`).join('');
     // arcs: the angles the words name (with their size, "?" for the one to find), and the angle being picked
     const arcs = angMarks();

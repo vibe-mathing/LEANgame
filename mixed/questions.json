@@ -1,0 +1,7511 @@
+{
+  "format": "leangame-proof-collection-v1",
+  "title": "שאלות משולבות",
+  "questions": [
+    {
+      "n": 1,
+      "title": "משולש בתוך משולש",
+      "statement": "במשולש $ABC$ נתון $AB=AC$. ממשיכים את $BC$ מעבר ל־$C$ עד $F$, כך שמתקבל $\\angle ACF=112^\\circ$. דרך נקודה $D$ בתוך הקטע $BC$ מעבירים מקביל ל־$AB$, החותך את $AC$ בנקודה $E$. הוכיחו כי $CE=DE$ וחשבו את $\\angle DEC$.",
+      "points": {
+        "A": [
+          4,
+          9.900347413665186
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          8,
+          0
+        ],
+        "D": [
+          3,
+          0
+        ],
+        "E": [
+          5.5,
+          6.187717133540741
+        ],
+        "F": [
+          11,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "AC",
+        "BF",
+        "DE"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AB = AC",
+          "נתון",
+          []
+        ],
+        [
+          "∠ACF = 112°",
+          "נתון",
+          []
+        ],
+        [
+          "DE ∥ AB",
+          "נתון",
+          []
+        ],
+        [
+          "∠ACB = 68°",
+          "זוויות צמודות על הישר BF משלימות ל־180°",
+          [
+            2
+          ]
+        ],
+        [
+          "∠ABC = 68°",
+          "זוויות הבסיס במשולש שווה־שוקיים שוות",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "∠EDC = 68°",
+          "זוויות מתאימות בין ישרים מקבילים שוות",
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          "∠ECD = 68°",
+          "הקרניים CE ו־CA מתלכדות וכן הקרניים CD ו־CB",
+          [
+            4
+          ]
+        ],
+        [
+          "CE = DE",
+          "מול זוויות שוות במשולש CDE מונחות צלעות שוות",
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "∠DEC = 44°",
+          "סכום הזוויות במשולש CDE הוא 180°",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        8,
+        9
+      ],
+      "en": {
+        "title": "A triangle inside a triangle",
+        "statement": "In triangle ABC, AB = AC. Extend BC beyond C to F so that ∠ACF = 112°. Through a point D in the interior of BC, draw the line parallel to AB. It meets AC at E. Prove that CE = DE and find ∠DEC.",
+        "steps": [
+          [
+            "AB = AC",
+            "Given"
+          ],
+          [
+            "∠ACF = 112°",
+            "Given"
+          ],
+          [
+            "DE ∥ AB",
+            "Given"
+          ],
+          [
+            "∠ACB = 68°",
+            "The adjacent angles on the straight line BF sum to 180°."
+          ],
+          [
+            "∠ABC = 68°",
+            "The base angles of an isosceles triangle are equal."
+          ],
+          [
+            "∠EDC = 68°",
+            "Corresponding angles formed by a transversal of parallel lines are equal."
+          ],
+          [
+            "∠ECD = 68°",
+            "Rays CE and CA coincide, as do rays CD and CB."
+          ],
+          [
+            "CE = DE",
+            "Equal angles in triangle CDE have equal opposite sides."
+          ],
+          [
+            "∠DEC = 44°",
+            "The angles of triangle CDE sum to 180°."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "שתי זוויות ליד צלע של מלבן",
+      "statement": "אלכסוני המלבן $ABCD$ נחתכים בנקודה $O$, ונתון $\\angle AOB=64^\\circ$. חשבו את $\\angle OAB$ ואת $\\angle OBC$. איזו מצלעות המלבן ארוכה יותר, $AB$ או $BC$? נמקו בעזרת הזוויות שמצאתם.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          10,
+          0
+        ],
+        "C": [
+          10,
+          16.003345290410504
+        ],
+        "D": [
+          0,
+          16.003345290410504
+        ],
+        "O": [
+          5,
+          8.001672645205252
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABCD מלבן ו־O מפגש אלכסוניו",
+          "נתון",
+          []
+        ],
+        [
+          "∠AOB = 64°",
+          "נתון",
+          []
+        ],
+        [
+          "OA = OB",
+          "אלכסוני מלבן שווים וחוצים זה את זה",
+          [
+            1
+          ]
+        ],
+        [
+          "∠OAB = ∠ABO",
+          "זוויות הבסיס במשולש AOB שוות",
+          [
+            3
+          ]
+        ],
+        [
+          "∠OAB = 58°",
+          "סכום הזוויות במשולש AOB וחלוקת ההפרש בשתיים",
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          "∠OBC = 32°",
+          "∠ABC ישרה ו־BO מחלק אותה לזוויות 58° ו־∠OBC",
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        [
+          "∠BCA = 32°",
+          "במשולש ABC הזוויות A ו־B הן 58° ו־90°",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "BC > AB",
+          "במשולש ABC מול זווית 58° מונחת צלע ארוכה מזו שמול 32°",
+          [
+            5,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        6,
+        8
+      ],
+      "en": {
+        "title": "Two angles along a rectangle",
+        "statement": "The diagonals of rectangle ABCD meet at O, and ∠AOB = 64°. Find ∠OAB and ∠OBC. Which side of the rectangle is longer, AB or BC? Justify your answer using the angles you found.",
+        "steps": [
+          [
+            "ABCD is a rectangle and its diagonals meet at O.",
+            "Given"
+          ],
+          [
+            "∠AOB = 64°",
+            "Given"
+          ],
+          [
+            "OA = OB",
+            "The diagonals of a rectangle are equal and bisect each other."
+          ],
+          [
+            "∠OAB = ∠ABO",
+            "The base angles of isosceles triangle AOB are equal."
+          ],
+          [
+            "∠OAB = 58°",
+            "Subtract 64° from the angle sum of triangle AOB and divide the difference by two."
+          ],
+          [
+            "∠OBC = 32°",
+            "BO divides the right angle ABC into a 58° angle and ∠OBC."
+          ],
+          [
+            "∠BCA = 32°",
+            "In triangle ABC, angle A is 58° and angle B is 90°."
+          ],
+          [
+            "BC > AB",
+            "In triangle ABC, the side opposite 58° is longer than the side opposite 32°."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "סדר הזוויות מקטע פנימי אחד",
+      "statement": "במשולש $ABC$ נתון $AB=13$ ו־$AC=15$. הנקודות $M,N$ הן אמצעי $AB,AC$, בהתאמה, ונתון $MN=7$. סדרו את שלוש זוויות המשולש $ABC$ מן הקטנה לגדולה. האם מדידת שתי הצלעות $AB,AC$ לבדה הייתה מספיקה לקביעת הסדר המלא?",
+      "points": {
+        "A": [
+          5,
+          12
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          14,
+          0
+        ],
+        "M": [
+          2.5,
+          6
+        ],
+        "N": [
+          9.5,
+          6
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "MN"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AB = 13, AC = 15",
+          "נתון",
+          []
+        ],
+        [
+          "M אמצע AB, N אמצע AC, MN = 7",
+          "נתון",
+          []
+        ],
+        [
+          "BC = 14",
+          "קטע המחבר אמצעי שתי צלעות במשולש שווה למחצית הצלע השלישית",
+          [
+            2
+          ]
+        ],
+        [
+          "∠ACB < ∠BAC < ∠ABC",
+          "הצלעות שמול הזוויות הן בהתאמה 13, 14, 15",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "גם BC = 12 וגם BC = 16 אפשריים אם יודעים רק את AB ואת AC",
+          "כל אחד משני האורכים גדול מ־15 פחות 13 וקטן מ־15 ועוד 13",
+          [
+            1
+          ]
+        ],
+        [
+          "שתי הצלעות לבדן אינן קובעות סדר זוויות מלא",
+          "בדוגמה הראשונה הזווית A היא הקטנה, ובשנייה היא הגדולה",
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6
+      ],
+      "en": {
+        "title": "Ordering the angles using an interior segment",
+        "statement": "In triangle ABC, AB = 13 and AC = 15. Points M and N are the midpoints of AB and AC, respectively, and MN = 7. Order the three angles of ABC from smallest to largest. Would the lengths of AB and AC alone determine the entire order?",
+        "steps": [
+          [
+            "AB = 13, AC = 15",
+            "Given"
+          ],
+          [
+            "M is the midpoint of AB, N is the midpoint of AC, and MN = 7.",
+            "Given"
+          ],
+          [
+            "BC = 14",
+            "The segment joining the midpoints of two sides of a triangle is half as long as the third side."
+          ],
+          [
+            "∠ACB < ∠BAC < ∠ABC",
+            "Their opposite sides have lengths 13, 14 and 15, respectively. A longer side is opposite a larger angle."
+          ],
+          [
+            "With only AB and AC given, both BC = 12 and BC = 16 are possible.",
+            "Both lengths exceed 15 − 13 and are less than 15 + 13, so both satisfy the triangle inequalities."
+          ],
+          [
+            "The two given side lengths alone do not determine the order of all three angles.",
+            "Angle A is the smallest in the first example and the largest in the second."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "אמצע של אלכסון אחד",
+      "statement": "אלכסוני המרובע $ABCD$ נחתכים ב־$O$. נתון $AO=OC$ וכן $AB\\parallel CD$. הוכיחו תחילה כי $BO=OD$, ובעזרת זאת הוכיחו כי גם $AD\\parallel BC$.",
+      "points": {
+        "A": [
+          0,
+          4
+        ],
+        "B": [
+          7,
+          4
+        ],
+        "C": [
+          9,
+          0
+        ],
+        "D": [
+          2,
+          0
+        ],
+        "O": [
+          4.5,
+          2
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AO = OC",
+          "נתון",
+          []
+        ],
+        [
+          "AB ∥ CD",
+          "נתון",
+          []
+        ],
+        [
+          "∠BAO = ∠DCO",
+          "זוויות מתחלפות בין מקבילים עם החותך AC",
+          [
+            2
+          ]
+        ],
+        [
+          "∠AOB = ∠COD",
+          "זוויות קודקודיות במפגש האלכסונים",
+          []
+        ],
+        [
+          "△AOB ≅ △COD",
+          "חפיפה לפי זווית, צלע, זווית",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "BO = OD",
+          "צלעות מתאימות במשולשים חופפים",
+          [
+            5
+          ]
+        ],
+        [
+          "ABCD מקבילית",
+          "מרובע שאלכסוניו חוצים זה את זה הוא מקבילית",
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          "AD ∥ BC",
+          "צלעות נגדיות במקבילית מקבילות",
+          [
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "The midpoint of one diagonal",
+        "statement": "The diagonals of quadrilateral ABCD meet at O. Given AO = OC and AB ∥ CD, first prove that BO = OD. Then use this result to prove that AD ∥ BC.",
+        "steps": [
+          [
+            "AO = OC",
+            "Given"
+          ],
+          [
+            "AB ∥ CD",
+            "Given"
+          ],
+          [
+            "∠BAO = ∠DCO",
+            "These are alternate interior angles formed by transversal AC of the parallel lines."
+          ],
+          [
+            "∠AOB = ∠COD",
+            "These are vertical angles at the intersection of the diagonals."
+          ],
+          [
+            "△AOB ≅ △COD",
+            "Angle–side–angle congruence."
+          ],
+          [
+            "BO = OD",
+            "Corresponding sides of congruent triangles are equal."
+          ],
+          [
+            "ABCD is a parallelogram.",
+            "A quadrilateral whose diagonals bisect each other is a parallelogram."
+          ],
+          [
+            "AD ∥ BC",
+            "Opposite sides of a parallelogram are parallel."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "title": "המרחק ממרכז המעגל למיתר",
+      "statement": "$AB$ הוא קוטר באורך $20$ במעגל שמרכזו $O$. הנקודה $C$ נמצאת על המעגל, $AC=12$, ו־$M$ היא אמצע $AC$. הוכיחו כי $OM\\parallel BC$ וחשבו את המרחק של $O$ מהישר $AC$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          20,
+          0
+        ],
+        "C": [
+          7.2,
+          9.6
+        ],
+        "O": [
+          10,
+          0
+        ],
+        "M": [
+          3.6,
+          4.8
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "AC",
+        "OM"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "steps": [
+        [
+          "AB קוטר באורך 20 ומרכזו O; הנקודה C על המעגל",
+          "נתון",
+          []
+        ],
+        [
+          "AC = 12, M אמצע AC",
+          "נתון",
+          []
+        ],
+        [
+          "O אמצע AB",
+          "מרכז המעגל חוצה כל קוטר",
+          [
+            1
+          ]
+        ],
+        [
+          "OM ∥ BC",
+          "הקטע המחבר את אמצעי AB ו־AC מקביל לצלע השלישית",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "∠ACB = 90°",
+          "זווית היקפית הנשענת על קוטר היא ישרה",
+          [
+            1
+          ]
+        ],
+        [
+          "BC = 16",
+          "משפט פיתגורס במשולש ABC נותן BC² = 20² − 12²",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "OM = 8",
+          "אורך קטע האמצעים שווה למחצית BC",
+          [
+            2,
+            3,
+            6
+          ]
+        ],
+        [
+          "המרחק מ־O לישר AC הוא 8",
+          "OM מקביל ל־BC המאונך ל־AC, ולכן OM הוא קטע המרחק",
+          [
+            4,
+            5,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        8
+      ],
+      "en": {
+        "title": "From the center to a chord",
+        "statement": "AB is a diameter of length 20 in a circle with center O. Point C lies on the circle, AC = 12, and M is the midpoint of AC. Prove that OM ∥ BC and find the distance from O to line AC.",
+        "steps": [
+          [
+            "AB is a diameter of length 20 in the circle with center O, and C lies on the circle.",
+            "Given"
+          ],
+          [
+            "AC = 12 and M is the midpoint of AC.",
+            "Given"
+          ],
+          [
+            "O is the midpoint of AB.",
+            "The center of a circle bisects every diameter."
+          ],
+          [
+            "OM ∥ BC",
+            "The segment joining the midpoints of AB and AC is parallel to the third side."
+          ],
+          [
+            "∠ACB = 90°",
+            "An inscribed angle subtending a diameter is a right angle."
+          ],
+          [
+            "BC = 16",
+            "The Pythagorean theorem in triangle ABC gives BC² = 20² − 12²."
+          ],
+          [
+            "OM = 8",
+            "The midsegment is half as long as BC."
+          ],
+          [
+            "The distance from O to line AC is 8.",
+            "OM is parallel to BC, which is perpendicular to AC. Thus OM measures the perpendicular distance."
+          ]
+        ]
+      },
+      "labelOffset": {
+        "M": [
+          20,
+          -2
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "רצועות בטרפז",
+      "statement": "בטרפז ישר־זווית אורכי הבסיסים הם $9$ ו־$15$, ואורך השוק האלכסונית הוא $10$. מחברים את אמצעי השוקיים. מהו גובה הטרפז, ומה שטחו של החלק הסמוך לבסיס הקצר?",
+      "points": {
+        "A": [
+          0,
+          8
+        ],
+        "B": [
+          9,
+          8
+        ],
+        "C": [
+          15,
+          0
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "E": [
+          0,
+          4
+        ],
+        "F": [
+          12,
+          4
+        ],
+        "H": [
+          9,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "EF",
+        "BH"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AB ∥ DC, AB = 9, DC = 15, AD ⟂ DC, BC = 10",
+          "נתון",
+          []
+        ],
+        [
+          "E אמצע AD ו־F אמצע BC",
+          "נתון",
+          []
+        ],
+        [
+          "BH ⟂ DC בנקודה H על הבסיס DC",
+          "בניית גובה מהקודקוד B",
+          []
+        ],
+        [
+          "DH = 9, CH = 6",
+          "ABHD מלבן, ולכן DH = AB ו־CH = DC − DH",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "גובה הטרפז הוא BH = 8",
+          "במשולש BHC מתקיים BH² = 10² − 6²",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "EF ∥ AB, EF = 12",
+          "קטע האמצעים בטרפז מקביל לבסיסים ושווה למחצית סכומם",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "AE = 4",
+          "השוק המאונכת AD שווה לגובה 8 ו־E היא אמצעה",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "שטח ABFE הוא 42 סמ״ר",
+          "שטח הטרפז הסמוך לבסיס הקצר הוא (9 + 12) · 4 / 2",
+          [
+            1,
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        8
+      ],
+      "en": {
+        "title": "Strips in a trapezoid",
+        "statement": "A right trapezoid has bases of lengths 9 and 15. Its slanted leg has length 10. Join the midpoints of its legs. Find the height of the trapezoid and the area of the part next to the shorter base.",
+        "steps": [
+          [
+            "AB ∥ DC, AB = 9, DC = 15, AD ⟂ DC, BC = 10",
+            "Given"
+          ],
+          [
+            "E is the midpoint of AD and F is the midpoint of BC.",
+            "Given"
+          ],
+          [
+            "BH ⟂ DC at point H on base DC.",
+            "Draw the altitude from B to DC."
+          ],
+          [
+            "DH = 9, CH = 6",
+            "ABHD is a rectangle, so DH = AB and CH = DC − DH."
+          ],
+          [
+            "The trapezoid has height BH = 8.",
+            "In right triangle BHC, BH² = 10² − 6²."
+          ],
+          [
+            "EF ∥ AB, EF = 12",
+            "The midsegment of a trapezoid is parallel to its bases, and its length is half their sum."
+          ],
+          [
+            "AE = 4",
+            "The perpendicular leg AD has length 8, and E is its midpoint."
+          ],
+          [
+            "The area of ABFE is 42 cm².",
+            "The trapezoid next to the shorter base has area (9 + 12) · 4 / 2."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "צלע שממשיכים באורכה",
+      "statement": "המשולש $ABC$ שווה־צלעות ואורך צלעו $8$. ממשיכים את $BC$ מעבר ל־$C$ עד $D$ כך ש־$CD=BC$. הוכיחו כי $\\angle BAD=90^\\circ$, וחשבו את $AD$.",
+      "points": {
+        "A": [
+          4,
+          6.928203230275509
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          8,
+          0
+        ],
+        "D": [
+          16,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "AC",
+        "AD",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABC שווה־צלעות ואורך צלעו 8",
+          "נתון",
+          []
+        ],
+        [
+          "C בין B ל־D ו־CD = BC",
+          "נתון",
+          []
+        ],
+        [
+          "AC = CD = 8, BD = 16",
+          "שוויון צלעות במשולש שווה־צלעות וחיבור BC ו־CD",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠ACD = 120°",
+          "הזווית הצמודה לזווית ACB שגודלה 60° משלימה אותה ל־180°",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠CAD = 30°",
+          "במשולש ACD זוויות הבסיס שוות וסכומן 60°",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "∠BAD = 90°",
+          "מחברים את ∠BAC שגודלה 60° ואת ∠CAD",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "AD = 8√3",
+          "במשולש BAD מתקיים AD² = BD² − AB² = 16² − 8²",
+          [
+            1,
+            3,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        7
+      ],
+      "en": {
+        "title": "Extending a side by its own length",
+        "statement": "Triangle ABC is equilateral with side length 8. Extend BC beyond C to D so that CD = BC. Prove that ∠BAD = 90° and find AD.",
+        "steps": [
+          [
+            "ABC is an equilateral triangle with side length 8.",
+            "Given"
+          ],
+          [
+            "C lies between B and D, and CD = BC.",
+            "Given"
+          ],
+          [
+            "AC = CD = 8, BD = 16",
+            "All sides of an equilateral triangle are equal, and BD = BC + CD."
+          ],
+          [
+            "∠ACD = 120°",
+            "It forms a linear pair with ∠ACB, which is 60°."
+          ],
+          [
+            "∠CAD = 30°",
+            "The two base angles of triangle ACD are equal and sum to 60°."
+          ],
+          [
+            "∠BAD = 90°",
+            "Add ∠BAC, which is 60°, to ∠CAD."
+          ],
+          [
+            "AD = 8√3",
+            "In right triangle BAD, AD² = BD² − AB² = 16² − 8²."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "אילו אורכים שלמים אפשריים?",
+      "statement": "היקפו של משולש שווה־שוקיים $ABC$, שבו $AB=AC$, הוא $34$. הנקודה $D$ היא אמצע הבסיס $BC$, והנקודה $M$ היא אמצע $AB$. מצאו את כל הערכים השלמים האפשריים של $DM$. הראו שכל ערך שמצאתם אכן נותן משולש.",
+      "points": {
+        "A": [
+          5,
+          10.908712114635714
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          10,
+          0
+        ],
+        "D": [
+          5,
+          0
+        ],
+        "M": [
+          2.5,
+          5.454356057317857
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "DM"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AB = AC, היקף ABC הוא 34",
+          "נתון",
+          []
+        ],
+        [
+          "D אמצע BC ו־M אמצע AB",
+          "נתון",
+          []
+        ],
+        [
+          "AB = AC = 2x, כאשר x = DM",
+          "DM הוא קטע אמצעים במשולש ולכן שווה למחצית AC",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "BC = 34 − 4x",
+          "מחסרים מן ההיקף את שתי השוקיים",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "0 < 34 − 4x < 4x",
+          "אורך הבסיס חיובי וקטן מסכום שתי השוקיים",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "17/4 < x < 17/2",
+          "פותרים את שני האי־שוויונים",
+          [
+            5
+          ]
+        ],
+        [
+          "הערכים השלמים האפשריים של DM הם 5, 6, 7, 8",
+          "מונים את המספרים השלמים בתחום הפתוח",
+          [
+            6
+          ]
+        ],
+        [
+          "כל ארבעת הערכים נותנים משולש",
+          "שתי השוקיים חיוביות ושוות, והבסיס חיובי וקטן מסכומן, כך שמתקיימים שלושת אי־שוויוני המשולש",
+          [
+            3,
+            4,
+            5,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        7,
+        8
+      ],
+      "en": {
+        "title": "Which integer lengths are possible?",
+        "statement": "Isosceles triangle ABC has AB = AC and perimeter 34. Point D is the midpoint of base BC, and M is the midpoint of AB. Find all possible integer values of DM. Show that each value you list gives a triangle.",
+        "steps": [
+          [
+            "AB = AC and the perimeter of ABC is 34.",
+            "Given"
+          ],
+          [
+            "D is the midpoint of BC and M is the midpoint of AB.",
+            "Given"
+          ],
+          [
+            "AB = AC = 2x, where x = DM.",
+            "DM is a midsegment of the triangle, so it is half as long as AC."
+          ],
+          [
+            "BC = 34 − 4x",
+            "Subtract the lengths of the two equal sides from the perimeter."
+          ],
+          [
+            "0 < 34 − 4x < 4x",
+            "The base length is positive and less than the sum of the two equal sides."
+          ],
+          [
+            "17/4 < x < 17/2",
+            "Solve both inequalities for x."
+          ],
+          [
+            "The possible integer values of DM are 5, 6, 7 and 8.",
+            "List the integers in the open interval."
+          ],
+          [
+            "Each of these four values gives a triangle.",
+            "The two equal sides are positive. The base is positive and shorter than their sum, so all three triangle inequalities hold."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "title": "זווית ושטח במעוין",
+      "statement": "היקף המעוין $ABCD$ הוא $52$ ואורך האלכסון $AC$ הוא $10$. חשבו את $\\sin\\angle ABD$ ואת שטח המעוין.",
+      "points": {
+        "A": [
+          -5,
+          0
+        ],
+        "B": [
+          0,
+          12
+        ],
+        "C": [
+          5,
+          0
+        ],
+        "D": [
+          0,
+          -12
+        ],
+        "O": [
+          0,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABCD מעוין שהיקפו 52 ו־AC = 10",
+          "נתון",
+          []
+        ],
+        [
+          "AB = 13",
+          "במעוין ארבע צלעות שוות",
+          [
+            1
+          ]
+        ],
+        [
+          "AO = 5, BO ⟂ AO, BD = 2BO",
+          "אלכסוני המעוין חוצים זה את זה ומאונכים בנקודת מפגשם O",
+          [
+            1
+          ]
+        ],
+        [
+          "sin(∠ABD) = 5/13",
+          "במשולש הישר ABO הסינוס הוא הניצב שמול הזווית חלקי היתר",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "BO = 12, BD = 24",
+          "משפט פיתגורס נותן BO² = 13² − 5², ו־O אמצע BD",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "שטח המעוין הוא 120 סמ״ר",
+          "שטח מעוין שווה למחצית מכפלת אלכסוניו",
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6
+      ],
+      "en": {
+        "title": "An angle and an area in a rhombus",
+        "statement": "Rhombus ABCD has perimeter 52 and diagonal AC has length 10. Find sin ∠ABD and the area of the rhombus.",
+        "steps": [
+          [
+            "ABCD is a rhombus with perimeter 52, and AC = 10.",
+            "Given"
+          ],
+          [
+            "AB = 13",
+            "A rhombus has four equal sides."
+          ],
+          [
+            "AO = 5, BO ⟂ AO, BD = 2BO",
+            "The diagonals of a rhombus bisect each other at right angles at their intersection O."
+          ],
+          [
+            "sin(∠ABD) = 5/13",
+            "In right triangle ABO, the sine is the opposite leg divided by the hypotenuse."
+          ],
+          [
+            "BO = 12, BD = 24",
+            "The Pythagorean theorem gives BO² = 13² − 5², and O is the midpoint of BD."
+          ],
+          [
+            "The area of the rhombus is 120 cm².",
+            "The area of a rhombus is half the product of its diagonals."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "title": "חוצה זווית ומקביל אחד",
+      "statement": "במשולש $ABC$ חוצה הזווית $AD$ פוגש את $BC$ בנקודה $D$. דרך $D$ מעבירים מקביל ל־$AB$, החותך את $AC$ בנקודה $E$. אם $\\angle BAC=76^\\circ$, מצאו את $\\angle AED$ והוכיחו כי $AE=DE$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          -3.693968851953949,
+          -4.7280645216403325
+        ],
+        "C": [
+          5.540953277930924,
+          -7.092096782460498
+        ],
+        "D": [
+          0,
+          -5.673677425968399
+        ],
+        "E": [
+          2.2163813111723694,
+          -2.8368387129841994
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "AC",
+        "AD",
+        "DE"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AD חוצה את ∠BAC, וגודלה 76°",
+          "נתון",
+          []
+        ],
+        [
+          "DE ∥ AB ו־E על AC",
+          "נתון",
+          []
+        ],
+        [
+          "∠BAD = ∠DAE = 38°",
+          "חוצה זווית מחלק אותה לשתי זוויות שוות",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠ADE = 38°",
+          "∠ADE ו־∠BAD הן זוויות מתחלפות בין המקבילים",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "∠AED = 104°",
+          "מחסרים מ־180° את שתי הזוויות הידועות במשולש ADE",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "AE = DE",
+          "מול זוויות שוות במשולש ADE מונחות צלעות שוות",
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        6
+      ],
+      "en": {
+        "title": "An angle bisector meets a parallel line",
+        "statement": "In triangle ABC, the bisector of angle A meets BC at D. The line through D parallel to AB meets AC at E. If ∠BAC = 76°, find ∠AED and prove that AE = DE.",
+        "steps": [
+          [
+            "AD bisects ∠BAC, which measures 76°.",
+            "Given"
+          ],
+          [
+            "DE ∥ AB and E lies on AC.",
+            "Given"
+          ],
+          [
+            "∠BAD = ∠DAE = 38°",
+            "An angle bisector divides an angle into two equal angles."
+          ],
+          [
+            "∠ADE = 38°",
+            "∠ADE and ∠BAD are alternate interior angles between parallel lines."
+          ],
+          [
+            "∠AED = 104°",
+            "Subtract the two known angles of triangle ADE from 180°."
+          ],
+          [
+            "AE = DE",
+            "Equal angles in triangle ADE have equal opposite sides."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "title": "רצועה בתוך מקבילית",
+      "statement": "במקבילית $ABCD$ הנקודות $E,F$ הן אמצעי $AB,CD$, בהתאמה. הוכיחו שהמרובע $EBFD$ הוא מקבילית. איזה חלק משטח המקבילית המקורית הוא תופס?",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          10,
+          0
+        ],
+        "C": [
+          13,
+          6
+        ],
+        "D": [
+          3,
+          6
+        ],
+        "E": [
+          5,
+          0
+        ],
+        "F": [
+          8,
+          6
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "DE",
+        "BF"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABCD מקבילית, E אמצע AB ו־F אמצע CD",
+          "נתון",
+          []
+        ],
+        [
+          "EB ∥ DF",
+          "צלעות נגדיות במקבילית מקבילות",
+          [
+            1
+          ]
+        ],
+        [
+          "EB = DF = AB/2",
+          "הקטעים הם מחציות של צלעות נגדיות השוות במקבילית",
+          [
+            1
+          ]
+        ],
+        [
+          "EBFD מקבילית",
+          "מרובע בעל זוג צלעות נגדיות שוות ומקבילות הוא מקבילית",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "לשתי המקביליות אותו גובה לבסיסים EB ו־AB",
+          "הבסיסים מונחים על אותו ישר, והצלעות הנגדיות מונחות על הישר CD",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "שטח EBFD שווה למחצית שטח ABCD",
+          "שטח מקבילית שווה לבסיס כפול גובה, ויחס הבסיסים הוא חצי",
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6
+      ],
+      "en": {
+        "title": "A strip inside a parallelogram",
+        "statement": "In parallelogram ABCD, E and F are the midpoints of AB and CD, respectively. Prove that quadrilateral EBFD is a parallelogram. What fraction of the area of ABCD does it occupy?",
+        "steps": [
+          [
+            "ABCD is a parallelogram, E is the midpoint of AB, and F is the midpoint of CD.",
+            "Given"
+          ],
+          [
+            "EB ∥ DF",
+            "Opposite sides of a parallelogram are parallel."
+          ],
+          [
+            "EB = DF = AB/2",
+            "The segments are halves of equal opposite sides of the parallelogram."
+          ],
+          [
+            "EBFD is a parallelogram.",
+            "A quadrilateral with one pair of opposite sides both equal and parallel is a parallelogram."
+          ],
+          [
+            "The parallelograms have the same height above bases EB and AB.",
+            "The bases lie on the same line, and both opposite sides lie on line CD."
+          ],
+          [
+            "The area of EBFD is half the area of ABCD.",
+            "The area of a parallelogram is base times height, and the base ratio is one half."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "title": "משני משיקים לזווית היקפית",
+      "statement": "מנקודה חיצונית $P$ יוצאים שני משיקים למעגל שמרכזו $O$. נקודות ההשקה הן $A,B$, ו־$\\angle APB=70^\\circ$. נקודה $C$ נעה על הקשת הגדולה $AB$, בין קצותיה. הוכיחו כי $OP\\perp AB$ ומצאו את גודל הזווית $ACB$ לכל מיקום של $C$ על הקשת הזאת.",
+      "points": {
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          2.8678821817552302,
+          4.095760221444959
+        ],
+        "B": [
+          2.8678821817552302,
+          -4.095760221444959
+        ],
+        "C": [
+          -5,
+          0
+        ],
+        "P": [
+          8.71723397810549,
+          0
+        ]
+      },
+      "segments": [
+        "OA",
+        "OB",
+        "AB",
+        "OP",
+        "PA",
+        "PB",
+        "CA",
+        "CB"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "steps": [
+        [
+          "PA ו־PB משיקים למעגל שמרכזו O בנקודות A ו־B",
+          "נתון",
+          []
+        ],
+        [
+          "∠APB = 70° ו־C על הקשת הגדולה AB",
+          "נתון",
+          []
+        ],
+        [
+          "PA = PB, OA = OB",
+          "משיקים היוצאים מאותה נקודה שווים, ורדיוסים של אותו מעגל שווים",
+          [
+            1
+          ]
+        ],
+        [
+          "OP ⟂ AB",
+          "הנקודות השונות O ו־P שוות־מרחק מקצות AB ולכן שתיהן על האנך האמצעי",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "∠OAP = ∠OBP = 90°",
+          "רדיוס מאונך למשיק בנקודת ההשקה",
+          [
+            1
+          ]
+        ],
+        [
+          "∠AOB = 110°",
+          "סכום הזוויות במרובע OAPB הוא 360°",
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          "∠ACB = 55° בכל מיקום של C על הקשת הגדולה",
+          "זווית היקפית הנשענת על הקשת הקטנה AB שווה למחצית הזווית המרכזית המתאימה",
+          [
+            2,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        7
+      ],
+      "en": {
+        "title": "From two tangents to an inscribed angle",
+        "statement": "Tangents from an external point P touch a circle with center O at A and B, and ∠APB = 70°. Point C moves along the major arc AB, between its endpoints. Prove that OP ⟂ AB and determine ∠ACB for every such position of C.",
+        "steps": [
+          [
+            "PA and PB are tangent to the circle with center O at A and B, respectively.",
+            "Given"
+          ],
+          [
+            "∠APB = 70° and C lies on the major arc AB.",
+            "Given"
+          ],
+          [
+            "PA = PB, OA = OB",
+            "Tangent segments from the same point are equal, and radii of the same circle are equal."
+          ],
+          [
+            "OP ⟂ AB",
+            "The distinct points O and P are each equidistant from A and B, so both lie on the perpendicular bisector of AB."
+          ],
+          [
+            "∠OAP = ∠OBP = 90°",
+            "A radius is perpendicular to the tangent at the point of tangency."
+          ],
+          [
+            "∠AOB = 110°",
+            "The interior angles of quadrilateral OAPB sum to 360°."
+          ],
+          [
+            "∠ACB = 55° for every position of C on the major arc.",
+            "An inscribed angle intercepting the minor arc AB is half the corresponding central angle."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "title": "מחלק אחד של הצלע להיקף המשולש",
+      "statement": "במשולש $ABC$ הזווית $C$ ישרה ויחס הניצבים הוא $AC:BC=3:4$. חוצה הזווית $A$ פוגש את $BC$ בנקודה $D$, ונתון $CD=6$. חשבו את היקף $ABC$ ואת אורך חוצה הזווית $AD$.",
+      "points": {
+        "A": [
+          0,
+          12
+        ],
+        "B": [
+          16,
+          0
+        ],
+        "C": [
+          0,
+          0
+        ],
+        "D": [
+          6,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "∠ACB = 90°, AC:BC = 3:4",
+          "נתון",
+          []
+        ],
+        [
+          "AD חוצה את ∠BAC, הנקודה D על BC ו־CD = 6",
+          "נתון",
+          []
+        ],
+        [
+          "AC:BC:AB = 3:4:5",
+          "לפי פיתגורס, ניצבים 3k ו־4k נותנים יתר 5k",
+          [
+            1
+          ]
+        ],
+        [
+          "BD:DC = 5:3",
+          "משפט חוצה הזווית נותן BD:DC = AB:AC",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "BD = 10, BC = 16",
+          "מציבים DC = 6 ביחס ומחברים BD ו־DC",
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          "AC = 12, AB = 20",
+          "מתאימים את יחס הצלעות 3:4:5 לאורך BC",
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          "היקף ABC הוא 48",
+          "סכום שלוש צלעות המשולש הוא 12 + 16 + 20",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "AD = 6√5",
+          "משפט פיתגורס במשולש ACD נותן AD² = 12² + 6²",
+          [
+            1,
+            2,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        7,
+        8
+      ],
+      "en": {
+        "title": "From part of one side to the perimeter",
+        "statement": "Triangle ABC is right-angled at C, with AC:BC = 3:4. The bisector of angle A meets BC at D, and CD = 6. Find the perimeter of ABC and the length of the angle bisector AD.",
+        "steps": [
+          [
+            "∠ACB = 90°, AC:BC = 3:4",
+            "Given"
+          ],
+          [
+            "AD bisects ∠BAC, D lies on BC, and CD = 6.",
+            "Given"
+          ],
+          [
+            "AC:BC:AB = 3:4:5",
+            "By the Pythagorean theorem, legs of lengths 3k and 4k give a hypotenuse of length 5k."
+          ],
+          [
+            "BD:DC = 5:3",
+            "The angle bisector theorem gives BD:DC = AB:AC."
+          ],
+          [
+            "BD = 10, BC = 16",
+            "Substitute DC = 6 in the ratio, then add BD and DC."
+          ],
+          [
+            "AC = 12, AB = 20",
+            "Scale the side ratio 3:4:5 to match the length of BC."
+          ],
+          [
+            "The perimeter of ABC is 48.",
+            "Add the side lengths 12 + 16 + 20."
+          ],
+          [
+            "AD = 6√5",
+            "The Pythagorean theorem in triangle ACD gives AD² = 12² + 6²."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "title": "שטחים סביב מפגש האלכסונים",
+      "statement": "בטרפז $ABCD$ הבסיסים הם $AB=6$ ו־$CD=15$. האלכסונים נחתכים בנקודה $O$, ושטח המשולש $AOB$ הוא $12$ סמ״ר. חשבו את שטחי המשולשים $COD$ ו־$AOD$. הסבירו מדוע היחס שבו השתמשתם בחישוב הראשון שונה מזה שבחישוב השני.",
+      "points": {
+        "A": [
+          1,
+          14
+        ],
+        "B": [
+          7,
+          14
+        ],
+        "C": [
+          15,
+          0
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "O": [
+          5,
+          10
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AB ∥ CD, AB = 6, CD = 15",
+          "נתון",
+          []
+        ],
+        [
+          "שטח AOB הוא 12 סמ״ר",
+          "נתון",
+          []
+        ],
+        [
+          "∠BAO = ∠DCO, ∠ABO = ∠CDO",
+          "זוויות מתחלפות בין הבסיסים המקבילים",
+          [
+            1
+          ]
+        ],
+        [
+          "△AOB ∼ △COD",
+          "דמיון לפי זווית, זווית",
+          [
+            3
+          ]
+        ],
+        [
+          "AO:OC = AB:CD = 2:5",
+          "צלעות מתאימות במשולשים דומים פרופורציוניות",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "שטח COD הוא 75 סמ״ר",
+          "יחס שטחי משולשים דומים שווה לריבוע יחס הדמיון, ולכן כופלים 12 ב־(5/2)²",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "שטח AOD הוא 30 סמ״ר",
+          "למשולשים AOD ו־COD אותו גובה מ־D לישר AC, לכן כופלים 75 ביחס AO:OC",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "בחישוב הראשון יחס השטחים ריבועי ובשני הוא יחס הבסיסים",
+          "בדמיון גם הגובה וגם הבסיס משתנים לפי אותו יחס; במשולשים בעלי גובה משותף רק הבסיס משתנה",
+          [
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        7,
+        8
+      ],
+      "en": {
+        "title": "Areas around the intersection of two diagonals",
+        "statement": "Trapezoid ABCD has bases AB = 6 and CD = 15. Its diagonals meet at O, and triangle AOB has area 12 cm². Find the areas of triangles COD and AOD. Explain why the ratio used in the first calculation differs from the one used in the second.",
+        "steps": [
+          [
+            "AB ∥ CD, AB = 6, CD = 15",
+            "Given"
+          ],
+          [
+            "The area of AOB is 12 cm².",
+            "Given"
+          ],
+          [
+            "∠BAO = ∠DCO, ∠ABO = ∠CDO",
+            "These are pairs of alternate interior angles between the parallel bases."
+          ],
+          [
+            "△AOB ∼ △COD",
+            "Angle–angle similarity."
+          ],
+          [
+            "AO:OC = AB:CD = 2:5",
+            "Corresponding sides of similar triangles are proportional."
+          ],
+          [
+            "The area of COD is 75 cm².",
+            "The area ratio of similar triangles is the square of the side ratio, so multiply 12 by (5/2)²."
+          ],
+          [
+            "The area of AOD is 30 cm².",
+            "Triangles AOD and COD share the altitude from D to line AC, so multiply 75 by the base ratio AO:OC."
+          ],
+          [
+            "The first area ratio is the square of the side ratio. The second is the ratio of the bases.",
+            "For similar triangles, the base and height scale by the same factor. When triangles share an altitude, only the base changes."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 15,
+      "title": "בין התיכון לגובה",
+      "statement": "במשולש $ABC$ הזווית $C$ ישרה ו־$\\angle ABC=24^\\circ$. הנקודה $M$ היא אמצע היתר $AB$, ו־$D$ היא נקודת המפגש של הגובה מ־$C$ עם היתר. חשבו את $\\angle MCD$, וסדרו את צלעות המשולש $CMD$ מן הקצרה לארוכה.",
+      "points": {
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          10,
+          0
+        ],
+        "M": [
+          5,
+          0
+        ],
+        "D": [
+          8.34565303179429,
+          0
+        ],
+        "C": [
+          8.34565303179429,
+          3.7157241273869706
+        ]
+      },
+      "segments": [
+        "AB",
+        "AC",
+        "BC",
+        "CM",
+        "CD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "∠ACB = 90°, ∠ABC = 24°",
+          "נתון",
+          []
+        ],
+        [
+          "M אמצע AB, ו־CD גובה ל־AB",
+          "נתון",
+          []
+        ],
+        [
+          "MB = MC",
+          "במשולש ישר־זווית התיכון ליתר שווה למחצית היתר",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠BCM = 24°",
+          "זוויות הבסיס במשולש BMC שוות, ו־BM מונחת על BA",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "∠BCD = 66°",
+          "במשולש BCD מחסרים מ־180° זווית ישרה וזווית של 24°",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠MCD = 42°",
+          "הקרניים CM ו־CD פונות אל היתר; הזוויות שהן יוצרות עם CB הן 24° ו־66°, ולכן מחסרים",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "∠CMD = 48°, ∠CDM = 90°",
+          "הגובה מאונך ליתר וסכום הזוויות במשולש CMD הוא 180°",
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          "MD < CD < CM",
+          "מול הזוויות 42°, 48°, 90° במשולש CMD מונחות הצלעות בסדר עולה",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "Between a median and an altitude",
+        "statement": "Triangle ABC is right-angled at C, and ∠ABC = 24°. Point M is the midpoint of hypotenuse AB, and D is the foot of the altitude from C to AB. Find ∠MCD and order the sides of triangle CMD from shortest to longest.",
+        "steps": [
+          [
+            "∠ACB = 90°, ∠ABC = 24°",
+            "Given"
+          ],
+          [
+            "M is the midpoint of AB, and CD is the altitude to AB.",
+            "Given"
+          ],
+          [
+            "MB = MC",
+            "In a right triangle, the median to the hypotenuse has half the length of the hypotenuse."
+          ],
+          [
+            "∠BCM = 24°",
+            "The base angles of triangle BMC are equal, and ray BM lies along ray BA."
+          ],
+          [
+            "∠BCD = 66°",
+            "In triangle BCD, subtract a right angle and a 24° angle from 180°."
+          ],
+          [
+            "∠MCD = 42°",
+            "Rays CM and CD meet the hypotenuse. They make angles of 24° and 66° with CB, so the angle between them is the difference."
+          ],
+          [
+            "∠CMD = 48°, ∠CDM = 90°",
+            "The altitude is perpendicular to the hypotenuse, and the angles of triangle CMD sum to 180°."
+          ],
+          [
+            "MD < CD < CM",
+            "These sides lie opposite 42°, 48° and 90°, respectively. In a triangle, a larger angle has a longer opposite side."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "title": "מקבילית לפי שלוש מידות",
+      "statement": "במקבילית $ABCD$ נתון $AB=7$, $AD=11$ ו־$BD=\\sqrt{93}$. קבעו את גודל הזווית $DAB$ וחשבו את אורך האלכסון $AC$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          7,
+          0
+        ],
+        "C": [
+          12.5,
+          9.526279441628825
+        ],
+        "D": [
+          5.5,
+          9.526279441628825
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABCD מקבילית, AB = 7, AD = 11, BD = √93",
+          "נתון",
+          []
+        ],
+        [
+          "93 = 7² + 11² − 2·7·11·cos(∠DAB)",
+          "משפט הקוסינוסים במשולש DAB",
+          [
+            1
+          ]
+        ],
+        [
+          "cos(∠DAB) = 1/2",
+          "מבודדים את הקוסינוס במשוואה",
+          [
+            2
+          ]
+        ],
+        [
+          "∠DAB = 60°",
+          "הזווית הפנימית היחידה במשולש שהקוסינוס שלה חצי היא 60°",
+          [
+            3
+          ]
+        ],
+        [
+          "∠ABC = 120°, BC = 11",
+          "במקבילית זוויות סמוכות משלימות ל־180° וצלעות נגדיות שוות",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "AC = √247",
+          "משפט הקוסינוסים במשולש ABC נותן AC² = 7² + 11² − 2·7·11·cos(120°) = 247",
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6
+      ],
+      "en": {
+        "title": "Three measurements of a parallelogram",
+        "statement": "In parallelogram ABCD, AB = 7, AD = 11 and BD = √93. Find ∠DAB and the length of diagonal AC.",
+        "steps": [
+          [
+            "ABCD is a parallelogram, AB = 7, AD = 11, and BD = √93.",
+            "Given"
+          ],
+          [
+            "93 = 7² + 11² − 2·7·11·cos(∠DAB)",
+            "Apply the law of cosines in triangle DAB."
+          ],
+          [
+            "cos(∠DAB) = 1/2",
+            "Isolate the cosine in the equation."
+          ],
+          [
+            "∠DAB = 60°",
+            "The only possible interior angle of a triangle with cosine one half is 60°."
+          ],
+          [
+            "∠ABC = 120°, BC = 11",
+            "Adjacent angles of a parallelogram sum to 180°, and its opposite sides are equal."
+          ],
+          [
+            "AC = √247",
+            "The law of cosines in triangle ABC gives AC² = 7² + 11² − 2·7·11·cos(120°) = 247."
+          ]
+        ]
+      }
+    },
+    {
+      "n": 17,
+      "title": "כמה רחוקים שני המיתרים?",
+      "statement": "באותו מעגל שני מיתרים מקבילים שאורכיהם $16$ ו־$12$. המרחק ממרכז המעגל למיתר הארוך הוא $6$. מצאו את כל הערכים האפשריים למרחק שבין המיתרים. תארו מיקום מתאים לכל ערך.",
+      "points": {
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          -8,
+          6
+        ],
+        "B": [
+          8,
+          6
+        ],
+        "C": [
+          -6,
+          -8
+        ],
+        "D": [
+          6,
+          -8
+        ],
+        "M": [
+          0,
+          6
+        ],
+        "N": [
+          0,
+          -8
+        ]
+      },
+      "segments": [
+        "AB",
+        "CD",
+        "MN",
+        "OA",
+        "OC"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "steps": [
+        [
+          "AB ∥ CD, AB = 16, CD = 12, מרחק O מ־AB הוא 6",
+          "נתון",
+          []
+        ],
+        [
+          "M ו־N הם היטלי O על AB ועל CD בהתאמה",
+          "מורידים אנכים ממרכז המעגל לשני המיתרים",
+          []
+        ],
+        [
+          "AM = 8, CN = 6, OM = 6",
+          "אנך מהמרכז למיתר חוצה אותו, ואורכו הוא המרחק מהמרכז למיתר",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "OA = OC = 10",
+          "לפי פיתגורס OA² = 6² + 8², וכל הרדיוסים שווים",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "ON = 8",
+          "לפי פיתגורס במשולש ONC מתקיים ON² = 10² − 6²",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "באותו צד של O המרחק בין המיתרים הוא 2",
+          "האנכים למיתרים המקבילים מונחים על ישר אחד, ולכן המרחק הוא ההפרש 8 − 6",
+          [
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        [
+          "משני צדי O המרחק בין המיתרים הוא 14",
+          "כאשר O בין המיתרים מחברים את המרחקים 6 ו־8",
+          [
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        [
+          "שתי האפשרויות, ורק הן, מתקבלות",
+          "המיתר הקצר יכול להימצא בכל צד של המרכז במרחק 8; שיקוף דרך המרכז משמר את אורכו ואת מקבילותו",
+          [
+            1,
+            5,
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        7,
+        8
+      ],
+      "en": {
+        "title": "How far apart are the chords?",
+        "statement": "Two parallel chords in the same circle have lengths 16 and 12. The longer chord is 6 units from the center. Find all possible distances between the chords and describe a configuration for each distance.",
+        "steps": [
+          [
+            "AB ∥ CD, AB = 16, CD = 12, and the distance from O to AB is 6.",
+            "Given"
+          ],
+          [
+            "M and N are the perpendicular projections of O onto AB and CD, respectively.",
+            "Draw perpendiculars from the center of the circle to the two chords."
+          ],
+          [
+            "AM = 8, CN = 6, OM = 6",
+            "The perpendicular from the center bisects the chord, and its length is the distance from the center to the chord."
+          ],
+          [
+            "OA = OC = 10",
+            "The Pythagorean theorem gives OA² = 6² + 8², and all radii of a circle are equal."
+          ],
+          [
+            "ON = 8",
+            "The Pythagorean theorem in triangle ONC gives ON² = 10² − 6²."
+          ],
+          [
+            "If the chords lie on the same side of O, the distance between them is 2.",
+            "The perpendiculars from O to the parallel chords lie on one line, so the distance is the difference 8 − 6."
+          ],
+          [
+            "If the chords lie on opposite sides of O, the distance between them is 14.",
+            "When O lies between the chords, add the distances 6 and 8."
+          ],
+          [
+            "Both values are possible, and there are no other possibilities.",
+            "The shorter chord can lie on either side of the center at distance 8. A half-turn about the center preserves its length and keeps it parallel to the longer chord."
+          ]
+        ]
+      },
+      "labelOffset": {
+        "N": [
+          15,
+          -14
+        ]
+      }
+    },
+    {
+      "n": 18,
+      "title": "קיפול מלבן",
+      "statement": "במלבן נייר $ABCD$ נתון $AB=16$ ו־$BC=8$. מקפלים את הנייר כך שהקודקוד $A$ נופל על $C$. קו הקיפול חותך את $AB$ בנקודה $E$ ואת $CD$ בנקודה $F$. מצאו את $AE$ ואת אורך קו הקיפול שבתוך המלבן, $EF$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          16,
+          0
+        ],
+        "C": [
+          16,
+          8
+        ],
+        "D": [
+          0,
+          8
+        ],
+        "E": [
+          10,
+          0
+        ],
+        "F": [
+          6,
+          8
+        ],
+        "H": [
+          6,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "EF",
+        "EC",
+        "AF",
+        "FH"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "EBC"
+        },
+        {
+          "type": "right",
+          "ang": "FHE"
+        }
+      ],
+      "steps": [
+        [
+          "ABCD מלבן, AB = 16, BC = 8",
+          "נתון",
+          []
+        ],
+        [
+          "AE = CE, AF = CF",
+          "כל נקודה על קו הקיפול שווה במרחקה מהנקודה ומדמותה",
+          []
+        ],
+        [
+          "EB = 16 − AE, ∠EBC = 90°",
+          "חיסור קטעים וזווית במלבן",
+          [
+            1
+          ]
+        ],
+        [
+          "AE² = (16 − AE)² + 8²",
+          "משפט פיתגורס במשולש EBC והצבת CE = AE",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "AE = 10",
+          "פתיחת סוגריים נותנת 32AE = 320",
+          [
+            4
+          ]
+        ],
+        [
+          "DF = 16 − CF, AD = 8, ∠ADF = 90°",
+          "צלעות נגדיות שוות וזוויות ישרות במלבן",
+          [
+            1
+          ]
+        ],
+        [
+          "CF² = (16 − CF)² + 8²",
+          "משפט פיתגורס במשולש ADF והצבת AF = CF",
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          "CF = 10, DF = 6",
+          "פתיחת סוגריים וחיסור",
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "נסמן ב־H את עקב האנך מ־F אל AB",
+          "בניית עזר",
+          []
+        ],
+        [
+          "AH = 6, FH = 8",
+          "AHFD מלבן ולכן AH = DF וגם FH = AD",
+          [
+            1,
+            6,
+            8,
+            9
+          ]
+        ],
+        [
+          "EH = 4",
+          "חיסור AH מאורך AE",
+          [
+            5,
+            10
+          ]
+        ],
+        [
+          "EF = 4√5",
+          "לפי פיתגורס במשולש EHF מתקבל EF² = 4² + 8² = 80",
+          [
+            9,
+            10,
+            11
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        12
+      ],
+      "en": {
+        "title": "Folding a rectangle",
+        "statement": "Rectangle ABCD is a sheet of paper with AB = 16 and BC = 8. Fold the paper so that vertex A lands on C. The crease meets AB at E and CD at F. Find AE and the length EF of the crease inside the rectangle.",
+        "steps": [
+          [
+            "ABCD is a rectangle, AB = 16, BC = 8",
+            "Given"
+          ],
+          [
+            "AE = CE, AF = CF",
+            "Each point on the crease is equidistant from A and its reflected image C"
+          ],
+          [
+            "EB = 16 − AE, ∠EBC = 90°",
+            "Subtract AE from AB and use the right angle at B"
+          ],
+          [
+            "AE² = (16 − AE)² + 8²",
+            "Apply the Pythagorean theorem in triangle EBC and substitute CE = AE"
+          ],
+          [
+            "AE = 10",
+            "Expanding gives 32AE = 320"
+          ],
+          [
+            "DF = 16 − CF, AD = 8, ∠ADF = 90°",
+            "Opposite sides of a rectangle are equal, and all its angles are right angles"
+          ],
+          [
+            "CF² = (16 − CF)² + 8²",
+            "Apply the Pythagorean theorem in triangle ADF and substitute AF = CF"
+          ],
+          [
+            "CF = 10, DF = 6",
+            "Expand the equation for CF, then subtract CF from 16"
+          ],
+          [
+            "Let H be the foot of the perpendicular from F to AB",
+            "Auxiliary construction"
+          ],
+          [
+            "AH = 6, FH = 8",
+            "AHFD is a rectangle, so AH = DF and FH = AD"
+          ],
+          [
+            "EH = 4",
+            "Subtract AH from AE"
+          ],
+          [
+            "EF = 4√5",
+            "The Pythagorean theorem in triangle EHF gives EF² = 4² + 8² = 80"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 19,
+      "title": "שני אנכים מחוצה הזווית",
+      "statement": "נקודה $P$ נמצאת על חוצה הזווית הפנימי של $\\angle BAC$, ושונה מ־$A$. האנכים מ־$P$ לשוקי הזווית פוגשים את הקרניים $AB,AC$ בנקודות $E,F$, בהתאמה. הוכיחו באמצעות חפיפת משולשים כי $PE=PF$. כעת הוכיחו שהישר $AP$ עובר באמצע $EF$ ומאונך לו.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          6,
+          3.4641016151377544
+        ],
+        "C": [
+          6,
+          -3.4641016151377544
+        ],
+        "P": [
+          4,
+          0
+        ],
+        "E": [
+          3,
+          1.7320508075688772
+        ],
+        "F": [
+          3,
+          -1.7320508075688772
+        ],
+        "M": [
+          3,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "AC",
+        "AP",
+        "PE",
+        "PF",
+        "EF"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "AEP"
+        },
+        {
+          "type": "right",
+          "ang": "AFP"
+        }
+      ],
+      "steps": [
+        [
+          "∠EAP = ∠FAP",
+          "AP חוצה את זווית BAC",
+          []
+        ],
+        [
+          "∠AEP = ∠AFP = 90°",
+          "הגדרת אנך",
+          []
+        ],
+        [
+          "∠APE = ∠APF",
+          "הזוויות משלימות זוויות שוות ל־90°",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "AP = AP",
+          "צלע משותפת",
+          []
+        ],
+        [
+          "△AEP ≅ △AFP",
+          "משפט חפיפה זווית–צלע–זווית",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "PE = PF",
+          "צלעות מתאימות במשולשים חופפים",
+          [
+            5
+          ]
+        ],
+        [
+          "AE = AF",
+          "צלעות מתאימות במשולשים חופפים",
+          [
+            5
+          ]
+        ],
+        [
+          "AP הוא האנך האמצעי ל־EF",
+          "שתי הנקודות השונות A ו־P שוות כל אחת במרחקה מ־E ומ־F",
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "בנקודת החיתוך M מתקיים EM = MF וגם AP ⟂ EF",
+          "הגדרת האנך האמצעי",
+          [
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        6,
+        9
+      ],
+      "en": {
+        "title": "Two perpendiculars from an angle bisector",
+        "statement": "Point P lies on the internal bisector of ∠BAC and is distinct from A. Perpendiculars from P meet rays AB and AC at E and F, respectively. Use congruent triangles to prove that PE = PF. Then prove that line AP passes through the midpoint of EF and is perpendicular to EF.",
+        "steps": [
+          [
+            "∠EAP = ∠FAP",
+            "AP bisects ∠BAC"
+          ],
+          [
+            "∠AEP = ∠AFP = 90°",
+            "Definition of perpendicular lines"
+          ],
+          [
+            "∠APE = ∠APF",
+            "Complements of equal angles are equal"
+          ],
+          [
+            "AP = AP",
+            "Common side"
+          ],
+          [
+            "△AEP ≅ △AFP",
+            "Angle–side–angle congruence"
+          ],
+          [
+            "PE = PF",
+            "Corresponding sides of congruent triangles are equal"
+          ],
+          [
+            "AE = AF",
+            "Corresponding sides of congruent triangles are equal"
+          ],
+          [
+            "AP is the perpendicular bisector of EF",
+            "The two distinct points A and P are each equidistant from E and F"
+          ],
+          [
+            "At the intersection M, EM = MF and AP ⟂ EF",
+            "Definition of the perpendicular bisector"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "title": "שחזור בסיסי טרפז",
+      "statement": "בטרפז $ABCD$ הבסיס $CD$ ארוך מהבסיס $AB$. קטע האמצעים של הטרפז חותך את אלכסוניו בשתי נקודות. אורך קטע האמצעים כולו הוא $14$, והמרחק בין שתי נקודות החיתוך הוא $4$. מצאו את אורכי הבסיסים והסבירו איך הם קובעים את המרחק בין נקודות החיתוך.",
+      "points": {
+        "A": [
+          2,
+          8
+        ],
+        "B": [
+          12,
+          8
+        ],
+        "C": [
+          18,
+          0
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "M": [
+          1,
+          4
+        ],
+        "N": [
+          15,
+          4
+        ],
+        "P": [
+          6,
+          4
+        ],
+        "Q": [
+          10,
+          4
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD",
+        "MN"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "par",
+          "seg": "AB"
+        },
+        {
+          "type": "par",
+          "seg": "DC"
+        }
+      ],
+      "steps": [
+        [
+          "נסמן את אמצעי השוקיים AD ו־BC ב־M וב־N, ואת חיתוכי MN עם BD ו־AC ב־P וב־Q",
+          "סימון נקודות",
+          []
+        ],
+        [
+          "MN = 14, PQ = 4, CD > AB",
+          "נתון",
+          []
+        ],
+        [
+          "MN ∥ AB ∥ CD, MN = (AB + CD)/2",
+          "משפט קטע האמצעים בטרפז",
+          [
+            1
+          ]
+        ],
+        [
+          "MP = AB/2",
+          "במשולש DAB המקביל לאחת הצלעות דרך אמצע השנייה הוא קטע אמצעים",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "MQ = CD/2",
+          "במשולש ADC המקביל לאחת הצלעות דרך אמצע השנייה הוא קטע אמצעים",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "PQ = (CD − AB)/2",
+          "המרחקים MP ו־MQ נמדדים מאותו קצה. מכיוון ש־CD > AB מתקבל PQ = MQ − MP",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "AB + CD = 28, CD − AB = 8",
+          "הצבת נתוני האורך והכפלה בשתיים",
+          [
+            2,
+            3,
+            6
+          ]
+        ],
+        [
+          "AB = 10, CD = 18",
+          "פתרון שתי המשוואות בחיבור ובחיסור",
+          [
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "Reconstructing the bases of a trapezoid",
+        "statement": "In trapezoid ABCD, base CD is longer than base AB. The segment joining the midpoints of the legs meets the two diagonals at different points. The whole midsegment has length 14, and the distance between the intersections is 4. Find the base lengths and explain how they determine the distance between the intersections.",
+        "steps": [
+          [
+            "Let M and N be the midpoints of legs AD and BC, respectively. Let P and Q be the intersections of MN with BD and AC, respectively",
+            "Label the points"
+          ],
+          [
+            "MN = 14, PQ = 4, CD > AB",
+            "Given"
+          ],
+          [
+            "MN ∥ AB ∥ CD, MN = (AB + CD)/2",
+            "Trapezoid midsegment theorem"
+          ],
+          [
+            "MP = AB/2",
+            "In triangle DAB, the line through midpoint M parallel to AB forms a midsegment"
+          ],
+          [
+            "MQ = CD/2",
+            "In triangle ADC, the line through midpoint M parallel to CD forms a midsegment"
+          ],
+          [
+            "PQ = (CD − AB)/2",
+            "Measure MP and MQ from the same endpoint. Since CD > AB, PQ = MQ − MP"
+          ],
+          [
+            "AB + CD = 28, CD − AB = 8",
+            "Substitute the given lengths and multiply by two"
+          ],
+          [
+            "AB = 10, CD = 18",
+            "Add and subtract the two equations to find each base"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 21,
+      "title": "מיתרים שנפגשים בזווית ישרה",
+      "statement": "המיתרים $AB$ ו־$CD$ במעגל נחתכים בנקודה $P$ ומאונכים זה לזה. נתון $PA=3$, $PC=4$, $PB=12$. הוכיחו כי המשולשים $APC$ ו־$DPB$ דומים. השתמשו בדמיון כדי למצוא את $PD$ ואת אורך המיתר $BD$.",
+      "points": {
+        "A": [
+          -3,
+          0
+        ],
+        "B": [
+          12,
+          0
+        ],
+        "C": [
+          0,
+          4
+        ],
+        "D": [
+          0,
+          -9
+        ],
+        "P": [
+          0,
+          0
+        ],
+        "O": [
+          4.5,
+          -2.5
+        ]
+      },
+      "segments": [
+        "AB",
+        "CD",
+        "AC",
+        "BD"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "APC"
+        }
+      ],
+      "steps": [
+        [
+          "PA = 3, PC = 4, PB = 12",
+          "נתון",
+          []
+        ],
+        [
+          "∠APC = ∠DPB = 90°",
+          "המיתרים מאונכים",
+          []
+        ],
+        [
+          "∠PAC = ∠PDB",
+          "זוויות היקפיות הנשענות על אותה קשת BC",
+          []
+        ],
+        [
+          "△APC ∼ △DPB",
+          "משפט דמיון זווית–זווית",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "PD/PA = PB/PC = 3",
+          "יחסי צלעות מתאימות במשולשים דומים והצבה",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "PD = 9",
+          "הכפלת יחס הדמיון ב־PA",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "BD = 15",
+          "לפי פיתגורס במשולש DPB מתקבל BD² = 9² + 12² = 225",
+          [
+            1,
+            2,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6,
+        7
+      ],
+      "en": {
+        "title": "Chords meeting at right angles",
+        "statement": "Chords AB and CD of a circle intersect at P at right angles. Given PA = 3, PC = 4 and PB = 12, prove that triangles APC and DPB are similar. Use the similarity to find PD and the length of chord BD.",
+        "steps": [
+          [
+            "PA = 3, PC = 4, PB = 12",
+            "Given"
+          ],
+          [
+            "∠APC = ∠DPB = 90°",
+            "The chords are perpendicular"
+          ],
+          [
+            "∠PAC = ∠PDB",
+            "Inscribed angles subtending the same arc BC are equal"
+          ],
+          [
+            "△APC ∼ △DPB",
+            "Angle–angle similarity"
+          ],
+          [
+            "PD/PA = PB/PC = 3",
+            "Substitute the lengths of corresponding sides of the similar triangles"
+          ],
+          [
+            "PD = 9",
+            "Multiply the similarity ratio by PA"
+          ],
+          [
+            "BD = 15",
+            "The Pythagorean theorem in triangle DPB gives BD² = 9² + 12² = 225"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "title": "עד כמה יכול תיכון להתארך?",
+      "statement": "במשולש $ABC$ נתון $AB=7$, $AC=11$, והקטע $AD$ הוא תיכון לצלע $BC$. המשיכו את $AD$ מעבר ל־$D$ עד $E$ כך ש־$DE=AD$. הוכיחו כי $2<AD<9$. הסבירו מדוע אף אחד משני הקצוות אינו מתקבל במשולש.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          7,
+          0
+        ],
+        "C": [
+          -6.6,
+          8.8
+        ],
+        "D": [
+          0.2,
+          4.4
+        ],
+        "E": [
+          0.4,
+          8.8
+        ]
+      },
+      "segments": [
+        "AB",
+        "AC",
+        "BC",
+        "AE",
+        "BE",
+        "CE"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "tick",
+          "seg": "BD",
+          "n": 1
+        },
+        {
+          "type": "tick",
+          "seg": "DC",
+          "n": 1
+        },
+        {
+          "type": "tick",
+          "seg": "AD",
+          "n": 2
+        },
+        {
+          "type": "tick",
+          "seg": "DE",
+          "n": 2
+        }
+      ],
+      "steps": [
+        [
+          "AB = 7, AC = 11",
+          "נתון",
+          []
+        ],
+        [
+          "D אמצע BC ואמצע AE",
+          "הגדרת תיכון והבנייה DE = AD על ההמשך",
+          []
+        ],
+        [
+          "ABEC מקבילית",
+          "מרובע שאלכסוניו חוצים זה את זה הוא מקבילית",
+          [
+            2
+          ]
+        ],
+        [
+          "BE = 11, AE = 2AD",
+          "צלעות נגדיות במקבילית שוות והגדרת אמצע",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "BE − AB < AE < AB + BE",
+          "אי־שוויון המשולש במשולש ABE",
+          [
+            3
+          ]
+        ],
+        [
+          "2 < AD < 9",
+          "הצבה נותנת 4 < 2AD < 18 וחלוקה בשתיים",
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        [
+          "שוויון באחד הקצוות היה מחייב ש־A,B,E על ישר אחד, ולכן גם D ו־C עליו",
+          "שוויון באי־שוויון המשולש מתקבל רק במקרה מנוון, ו־D נמצאת על AE ועל BC",
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          "אף אחד מהקצוות 2 ו־9 אינו מתקבל",
+          "שלושת קודקודי המשולש ABC אינם על ישר אחד",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "How long can a median be?",
+        "statement": "In triangle ABC, AB = 7 and AC = 11. Segment AD is the median to BC. Extend AD beyond D to E so that DE = AD. Prove that 2 < AD < 9. Explain why neither endpoint can occur in a triangle.",
+        "steps": [
+          [
+            "AB = 7, AC = 11",
+            "Given"
+          ],
+          [
+            "D is the midpoint of both BC and AE",
+            "The median bisects BC, and DE = AD on the extension of AD"
+          ],
+          [
+            "ABEC is a parallelogram",
+            "A quadrilateral whose diagonals bisect each other is a parallelogram"
+          ],
+          [
+            "BE = 11, AE = 2AD",
+            "Opposite sides of a parallelogram are equal, and D is the midpoint of AE"
+          ],
+          [
+            "BE − AB < AE < AB + BE",
+            "Triangle inequality in triangle ABE"
+          ],
+          [
+            "2 < AD < 9",
+            "Substitute to obtain 4 < 2AD < 18, then divide by two"
+          ],
+          [
+            "Equality at either endpoint would put A, B and E on one line, with D and C on the same line",
+            "Equality in the triangle inequality requires a degenerate triangle, and D lies on both AE and BC"
+          ],
+          [
+            "Neither endpoint, 2 or 9, is attainable",
+            "The three vertices of triangle ABC are noncollinear"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 23,
+      "title": "חוצי זוויות שנפגשים על הצלע שממול",
+      "statement": "במקבילית $ABCD$ חוצי הזוויות הפנימיות של $A$ ושל $B$ נפגשים בנקודה $E$ בתוך הצלע $DC$. הוכיחו כי $\\angle AEB=90^\\circ$, כי $E$ היא אמצע $DC$, וכי $AB=2AD$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          12,
+          0
+        ],
+        "C": [
+          15,
+          5.196152422706632
+        ],
+        "D": [
+          3,
+          5.196152422706632
+        ],
+        "E": [
+          9,
+          5.196152422706632
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AE",
+        "BE"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "par",
+          "seg": "AB"
+        },
+        {
+          "type": "par",
+          "seg": "DC"
+        }
+      ],
+      "steps": [
+        [
+          "ABCD מקבילית, ו־AE ו־BE הם חוצי הזוויות הפנימיות ב־A וב־B",
+          "נתון",
+          []
+        ],
+        [
+          "∠EAB + ∠ABE = 90°",
+          "זוויות סמוכות במקבילית משלימות ל־180° ולוקחים מחצית מכל אחת",
+          [
+            1
+          ]
+        ],
+        [
+          "∠AEB = 90°",
+          "סכום הזוויות במשולש ABE",
+          [
+            2
+          ]
+        ],
+        [
+          "∠DAE = ∠EAB = ∠AED",
+          "חוצה זווית וזוויות מתחלפות בין AB ל־DC",
+          [
+            1
+          ]
+        ],
+        [
+          "AD = DE",
+          "מול זוויות שוות במשולש ADE מונחות צלעות שוות",
+          [
+            4
+          ]
+        ],
+        [
+          "∠EBC = ∠ABE = ∠BEC",
+          "חוצה זווית וזוויות מתחלפות בין AB ל־DC",
+          [
+            1
+          ]
+        ],
+        [
+          "BC = EC",
+          "מול זוויות שוות במשולש BCE מונחות צלעות שוות",
+          [
+            6
+          ]
+        ],
+        [
+          "DE = EC ולכן E אמצע DC",
+          "AD = BC במקבילית ו־E נמצאת על הצלע DC",
+          [
+            1,
+            5,
+            7
+          ]
+        ],
+        [
+          "AB = 2AD",
+          "AB = DC = 2DE במקבילית",
+          [
+            1,
+            5,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        3,
+        8,
+        9
+      ],
+      "en": {
+        "title": "Angle bisectors meeting on the opposite side",
+        "statement": "In parallelogram ABCD, the internal bisectors of angles A and B meet at a point E in the interior of side DC. Prove that ∠AEB = 90°, that E is the midpoint of DC and that AB = 2AD.",
+        "steps": [
+          [
+            "ABCD is a parallelogram. AE and BE bisect its interior angles at A and B",
+            "Given"
+          ],
+          [
+            "∠EAB + ∠ABE = 90°",
+            "Adjacent angles in a parallelogram sum to 180°. Take half of each"
+          ],
+          [
+            "∠AEB = 90°",
+            "The angles of triangle ABE sum to 180°"
+          ],
+          [
+            "∠DAE = ∠EAB = ∠AED",
+            "AE is an angle bisector, and alternate interior angles between AB and DC are equal"
+          ],
+          [
+            "AD = DE",
+            "Equal angles in triangle ADE have equal opposite sides"
+          ],
+          [
+            "∠EBC = ∠ABE = ∠BEC",
+            "BE is an angle bisector, and alternate interior angles between AB and DC are equal"
+          ],
+          [
+            "BC = EC",
+            "Equal angles in triangle BCE have equal opposite sides"
+          ],
+          [
+            "DE = EC, so E is the midpoint of DC",
+            "AD = BC in the parallelogram and E lies on side DC"
+          ],
+          [
+            "AB = 2AD",
+            "In the parallelogram, AB = DC = 2DE"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "title": "שתי מידות על היתר",
+      "statement": "במשולש ישר־זווית המעגל החסום נוגע ביתר ומחלק אותו לקטעים באורכים $6$ ו־$9$. מצאו את רדיוס המעגל ואת שטח המשולש. הסבירו כיצד הרדיוס מופיע באורכי שני הניצבים.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          9,
+          0
+        ],
+        "C": [
+          0,
+          12
+        ],
+        "O": [
+          3,
+          3
+        ],
+        "T": [
+          5.4,
+          4.8
+        ],
+        "U": [
+          3,
+          0
+        ],
+        "V": [
+          0,
+          3
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "OT",
+        "OU",
+        "OV"
+      ],
+      "circles": [
+        [
+          "O",
+          "U"
+        ]
+      ],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "BAC"
+        },
+        {
+          "type": "right",
+          "ang": "OTB"
+        }
+      ],
+      "steps": [
+        [
+          "נסמן את הזווית הישרה ב־A, את נקודות ההשקה על BC,AB,AC ב־T,U,V ואת מרכז המעגל ב־O. נתון BT = 6 ו־CT = 9",
+          "סימון נקודות לפי הנתונים",
+          []
+        ],
+        [
+          "BC = 15",
+          "חיבור שני חלקי היתר",
+          [
+            1
+          ]
+        ],
+        [
+          "BU = 6, CV = 9",
+          "קטעי משיקים היוצאים מאותה נקודה שווים",
+          [
+            1
+          ]
+        ],
+        [
+          "AU = AV = r, כאשר r הוא רדיוס המעגל",
+          "רדיוסים מאונכים למשיקים, ולכן AUOV מלבן ששתי צלעות סמוכות בו הן רדיוסים",
+          [
+            1
+          ]
+        ],
+        [
+          "AB = 6 + r, AC = 9 + r",
+          "חיבור קטעים על כל ניצב",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "(6 + r)² + (9 + r)² = 225",
+          "משפט פיתגורס במשולש ABC",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "(r − 3)(r + 18) = 0",
+          "פתיחת סוגריים, חלוקה בשתיים ופירוק לגורמים",
+          [
+            6
+          ]
+        ],
+        [
+          "r = 3",
+          "הרדיוס חיובי",
+          [
+            7
+          ]
+        ],
+        [
+          "שטח ABC = 54 סמ״ר",
+          "מחצית מכפלת הניצבים שאורכיהם 9 ו־12",
+          [
+            5,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        8,
+        9
+      ],
+      "en": {
+        "title": "Two lengths on a hypotenuse",
+        "statement": "The incircle of a right triangle touches its hypotenuse and divides it into segments of lengths 6 and 9. Find the inradius and the area of the triangle. Explain how the radius enters the expressions for the lengths of the two legs.",
+        "steps": [
+          [
+            "Let A be the right-angle vertex, T, U, V the points of tangency on BC, AB, AC, respectively, and O the center. The given lengths are BT = 6 and CT = 9",
+            "Label the given figure"
+          ],
+          [
+            "BC = 15",
+            "Add the two parts of the hypotenuse"
+          ],
+          [
+            "BU = 6, CV = 9",
+            "Tangent segments from the same point are equal"
+          ],
+          [
+            "AU = AV = r, where r is the radius",
+            "Radii are perpendicular to tangents at the points of contact, so AUOV is a rectangle with two adjacent radii as sides"
+          ],
+          [
+            "AB = 6 + r, AC = 9 + r",
+            "Add the segments along each leg"
+          ],
+          [
+            "(6 + r)² + (9 + r)² = 225",
+            "Pythagorean theorem in triangle ABC"
+          ],
+          [
+            "(r − 3)(r + 18) = 0",
+            "Expand, divide by two and factor"
+          ],
+          [
+            "r = 3",
+            "The radius is positive"
+          ],
+          [
+            "Area of ABC = 54 cm²",
+            "Take half the product of the legs, whose lengths are 9 and 12"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 25,
+      "title": "אורכו של חוצה זווית מתוך שטחים",
+      "statement": "במשולש $ABC$ נתון $AB=8$, $AC=12$ ו־$\\angle BAC=60^\\circ$. חוצה הזווית $AD$ פוגש את $BC$ בנקודה $D$. מצאו את יחס השטחים של $ABD$ ושל $ACD$, ואחר כך חשבו את $AD$ באמצעות שטח המשולש כולו וסכום שטחי שני חלקיו.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          8,
+          0
+        ],
+        "C": [
+          6,
+          10.392304845413264
+        ],
+        "D": [
+          7.2,
+          4.156921938165305
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AD"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "arc",
+          "ang": "BAD",
+          "n": 1
+        },
+        {
+          "type": "arc",
+          "ang": "DAC",
+          "n": 1
+        }
+      ],
+      "steps": [
+        [
+          "AB = 8, AC = 12, ∠BAC = 60°, AD חוצה את הזווית BAC",
+          "נתון",
+          []
+        ],
+        [
+          "∠BAD = ∠DAC = 30°",
+          "חלוקת זווית לשתי זוויות שוות",
+          [
+            1
+          ]
+        ],
+        [
+          "שטח ABD = 2AD, שטח ACD = 3AD",
+          "מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן, עם sin 30° = 1/2",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "שטח ABD : שטח ACD = 2 : 3",
+          "חלוקת שתי נוסחאות השטח ב־AD",
+          [
+            3
+          ]
+        ],
+        [
+          "שטח ABC = 24√3",
+          "חצי מכפלת 8 ו־12 ב־sin 60°",
+          [
+            1
+          ]
+        ],
+        [
+          "5AD = 24√3",
+          "שטח המשולש שווה לסכום שטחי חלקיו",
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          "AD = 24√3/5",
+          "חלוקת שני האגפים בחמש",
+          [
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        7
+      ],
+      "en": {
+        "title": "Finding an angle bisector from areas",
+        "statement": "In triangle ABC, AB = 8, AC = 12 and ∠BAC = 60°. The bisector AD of angle A meets BC at D. Find the ratio of the area of ABD to the area of ACD. Then find AD by comparing the area of the whole triangle with the sum of the two smaller areas.",
+        "steps": [
+          [
+            "AB = 8, AC = 12, ∠BAC = 60°, and AD bisects ∠BAC",
+            "Given"
+          ],
+          [
+            "∠BAD = ∠DAC = 30°",
+            "The angle bisector divides the angle into two equal parts"
+          ],
+          [
+            "Area of ABD = 2AD, area of ACD = 3AD",
+            "Use half the product of two sides and the sine of their included angle, with sin 30° = 1/2"
+          ],
+          [
+            "Area of ABD : area of ACD = 2 : 3",
+            "Divide both area expressions by AD"
+          ],
+          [
+            "Area of ABC = 24√3",
+            "Multiply 8 by 12 and by sin 60°, then divide by two"
+          ],
+          [
+            "5AD = 24√3",
+            "The area of the whole triangle is the sum of the areas of its two parts"
+          ],
+          [
+            "AD = 24√3/5",
+            "Divide both sides by five"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 26,
+      "title": "קודקוד בתוך ריבוע",
+      "statement": "בתוך ריבוע $ABCD$ בונים על הצלע $DC$ משולש שווה־צלעות $DCX$. הוכיחו כי $AX=BX$. חשבו את $\\angle XAB$ ואת $\\angle AXB$ בלי למדוד אותן בשרטוט.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          4,
+          0
+        ],
+        "C": [
+          4,
+          4
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "X": [
+          2,
+          0.5358983848622456
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "DX",
+        "CX",
+        "AX",
+        "BX"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "tick",
+          "seg": "DX"
+        },
+        {
+          "type": "tick",
+          "seg": "XC"
+        },
+        {
+          "type": "tick",
+          "seg": "DC"
+        }
+      ],
+      "steps": [
+        [
+          "ABCD ריבוע והמשולש DCX שווה־צלעות",
+          "נתון",
+          []
+        ],
+        [
+          "AD = BC = DX = CX",
+          "כל אחת מהצלעות שווה לצלע המשותפת DC",
+          [
+            1
+          ]
+        ],
+        [
+          "∠ADX = ∠BCX = 30°",
+          "חיסור זווית של 60° במשולש שווה־צלעות מזווית של 90° בריבוע",
+          [
+            1
+          ]
+        ],
+        [
+          "△ADX ≅ △BCX",
+          "משפט חפיפה צלע–זווית–צלע",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "AX = BX",
+          "צלעות מתאימות במשולשים חופפים",
+          [
+            4
+          ]
+        ],
+        [
+          "∠DAX = 75°",
+          "זוויות הבסיס במשולש ADX שוות וסכומן 150°",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "∠XAB = 15°",
+          "חיסור 75° מהזווית הישרה DAB",
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          "∠AXB = 150°",
+          "זוויות הבסיס של AXB שוות ל־15° וסכום הזוויות הוא 180°",
+          [
+            5,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        7,
+        8
+      ],
+      "en": {
+        "title": "A vertex inside a square",
+        "statement": "Inside square ABCD, construct equilateral triangle DCX on side DC. Prove that AX = BX. Find ∠XAB and ∠AXB without measuring them in the diagram.",
+        "steps": [
+          [
+            "ABCD is a square and triangle DCX is equilateral",
+            "Given"
+          ],
+          [
+            "AD = BC = DX = CX",
+            "Each of these sides equals the shared side DC"
+          ],
+          [
+            "∠ADX = ∠BCX = 30°",
+            "Subtract a 60° angle of the equilateral triangle from a 90° angle of the square"
+          ],
+          [
+            "△ADX ≅ △BCX",
+            "Side–angle–side congruence"
+          ],
+          [
+            "AX = BX",
+            "Corresponding sides of congruent triangles are equal"
+          ],
+          [
+            "∠DAX = 75°",
+            "The equal base angles of triangle ADX sum to 150°"
+          ],
+          [
+            "∠XAB = 15°",
+            "Subtract 75° from the right angle DAB"
+          ],
+          [
+            "∠AXB = 150°",
+            "Both base angles of triangle AXB are 15°, and its angles sum to 180°"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 27,
+      "title": "שיפוע האלכסון בטרפז",
+      "statement": "בטרפז שווה־שוקיים $ABCD$ נתון $AB=18$, $CD=8$ ו־$AB\\parallel CD$. הזווית הפנימית ליד $A$ היא $60^\\circ$. חשבו את שטח הטרפז ואת הערך המדויק של $\\tan\\angle CAB$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          18,
+          0
+        ],
+        "C": [
+          13,
+          8.660254037844386
+        ],
+        "D": [
+          5,
+          8.660254037844386
+        ],
+        "E": [
+          5,
+          0
+        ],
+        "F": [
+          13,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "DE",
+        "CF",
+        "AC"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "DEA"
+        },
+        {
+          "type": "right",
+          "ang": "CFB"
+        }
+      ],
+      "steps": [
+        [
+          "AB = 18, CD = 8, AB ∥ CD, AD = BC, ∠DAB = 60°",
+          "נתון",
+          []
+        ],
+        [
+          "נסמן ב־E וב־F את עקבי האנכים מ־D ומ־C אל AB",
+          "בניית עזר",
+          []
+        ],
+        [
+          "EF = 8, DE = CF",
+          "המרובע EFCD מלבן",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "△AED ≅ △BFC",
+          "משפט חפיפה יתר–ניצב",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "AE = FB = 5",
+          "הקטעים שווים מחפיפה וסכומם 18 − 8",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "DE = CF = 5√3",
+          "טנגנס הזווית 60° במשולש AED הוא DE/AE",
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        [
+          "שטח הטרפז = 65√3 סמ״ר",
+          "מכפלת ממוצע הבסיסים בגובה",
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          "AF = 13",
+          "חיבור AE ו־EF",
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          "tan ∠CAB = 5√3/13",
+          "במשולש ACF הטנגנס הוא CF/AF",
+          [
+            2,
+            6,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        7,
+        9
+      ],
+      "en": {
+        "title": "The slope of a trapezoid's diagonal",
+        "statement": "Isosceles trapezoid ABCD has AB = 18, CD = 8 and AB ∥ CD. Its interior angle at A is 60°. Find the area of the trapezoid and the exact value of tan ∠CAB.",
+        "steps": [
+          [
+            "AB = 18, CD = 8, AB ∥ CD, AD = BC, ∠DAB = 60°",
+            "Given"
+          ],
+          [
+            "Let E and F be the feet of the perpendiculars from D and C to AB, respectively",
+            "Auxiliary construction"
+          ],
+          [
+            "EF = 8, DE = CF",
+            "Quadrilateral EFCD is a rectangle"
+          ],
+          [
+            "△AED ≅ △BFC",
+            "Hypotenuse–leg congruence"
+          ],
+          [
+            "AE = FB = 5",
+            "The segments are equal by congruence and their sum is 18 − 8"
+          ],
+          [
+            "DE = CF = 5√3",
+            "In triangle AED, tan 60° = DE/AE"
+          ],
+          [
+            "Area of the trapezoid = 65√3 cm²",
+            "Multiply the average of the bases by the height"
+          ],
+          [
+            "AF = 13",
+            "Add AE and EF"
+          ],
+          [
+            "tan ∠CAB = 5√3/13",
+            "In triangle ACF, the tangent of the angle at A is CF/AF"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 28,
+      "title": "משיק בקצה הקוטר",
+      "statement": "$AB$ הוא קוטר במעגל. המשיק בנקודה $B$ עובר בנקודה חיצונית $P$. הקטע $AP$ חותך את המעגל שנית בנקודה $C$, בין $A$ ל־$P$. נתון $PA=25$ ו־$PC=16$. הוכיחו באמצעות דמיון משולשים כי $PB^2=PC\\cdot PA$, וחשבו את קוטר המעגל.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          15,
+          0
+        ],
+        "P": [
+          15,
+          20
+        ],
+        "C": [
+          5.4,
+          7.2
+        ],
+        "O": [
+          7.5,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BP",
+        "AP",
+        "BC"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "ABP"
+        }
+      ],
+      "steps": [
+        [
+          "AB קוטר, PB משיק ב־B, C נמצאת בין A ל־P על המעגל",
+          "נתון",
+          []
+        ],
+        [
+          "PA = 25, PC = 16",
+          "נתון",
+          []
+        ],
+        [
+          "∠ABP = 90°",
+          "המשיק מאונך לרדיוס בנקודת ההשקה",
+          [
+            1
+          ]
+        ],
+        [
+          "∠PCB = 90°",
+          "הזווית ACB נשענת על קוטר והזווית PCB צמודה לה",
+          [
+            1
+          ]
+        ],
+        [
+          "∠CPB = ∠BPA",
+          "הקרניים PC ו־PA מתלכדות",
+          [
+            1
+          ]
+        ],
+        [
+          "△PCB ∼ △PBA",
+          "משפט דמיון זווית–זווית",
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "PC/PB = PB/PA",
+          "יחס צלעות מתאימות במשולשים דומים",
+          [
+            6
+          ]
+        ],
+        [
+          "PB² = PC·PA",
+          "הכפלה בהצלבה",
+          [
+            7
+          ]
+        ],
+        [
+          "PB = 20",
+          "הצבה והוצאת השורש החיובי של 400",
+          [
+            2,
+            8
+          ]
+        ],
+        [
+          "AB = 15",
+          "לפי פיתגורס במשולש ABP מתקבל AB² = 25² − 20²",
+          [
+            2,
+            3,
+            9
+          ]
+        ]
+      ],
+      "goals": [
+        8,
+        10
+      ],
+      "en": {
+        "title": "A tangent at the end of a diameter",
+        "statement": "AB is a diameter of a circle. The tangent at B passes through an external point P. Segment AP intersects the circle again at C, between A and P. Given PA = 25 and PC = 16, use similar triangles to prove that PB² = PC · PA and find the diameter.",
+        "steps": [
+          [
+            "AB is a diameter, PB is tangent at B, and C lies on the circle between A and P",
+            "Given"
+          ],
+          [
+            "PA = 25, PC = 16",
+            "Given"
+          ],
+          [
+            "∠ABP = 90°",
+            "A tangent is perpendicular to the radius at the point of tangency"
+          ],
+          [
+            "∠PCB = 90°",
+            "∠ACB subtends a diameter, and ∠PCB is supplementary to it"
+          ],
+          [
+            "∠CPB = ∠BPA",
+            "The rays PC and PA coincide"
+          ],
+          [
+            "△PCB ∼ △PBA",
+            "Angle–angle similarity"
+          ],
+          [
+            "PC/PB = PB/PA",
+            "Corresponding sides of similar triangles are proportional"
+          ],
+          [
+            "PB² = PC·PA",
+            "Cross-multiply"
+          ],
+          [
+            "PB = 20",
+            "Substitute the lengths and take the positive square root of 400"
+          ],
+          [
+            "AB = 15",
+            "The Pythagorean theorem in triangle ABP gives AB² = 25² − 20²"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 29,
+      "title": "באיזה צד של חוצה הזווית נמצאת הזווית הקהה?",
+      "statement": "במשולש $ABC$ נתון $AB>BC$. חוצה הזווית הפנימית של $B$ פוגש את $AC$ בנקודה $D$. איזה מהקטעים $AD,DC$ ארוך יותר? איזו מהזוויות $BDA,BDC$ קהה? נמקו כל הכרעה.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          8,
+          6
+        ],
+        "C": [
+          12,
+          0
+        ],
+        "D": [
+          6.972243622680053,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "BD"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "arc",
+          "ang": "ABD",
+          "n": 1
+        },
+        {
+          "type": "arc",
+          "ang": "DBC",
+          "n": 1
+        }
+      ],
+      "steps": [
+        [
+          "AB > BC ו־BD חוצה את הזווית ABC",
+          "נתון",
+          []
+        ],
+        [
+          "AD/DC = AB/BC",
+          "משפט חוצה הזווית במשולש ABC",
+          [
+            1
+          ]
+        ],
+        [
+          "AD > DC",
+          "יחס הקטעים גדול מאחת כי AB > BC",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠ACB > ∠BAC",
+          "מול הצלע הגדולה במשולש נמצאת הזווית הגדולה",
+          [
+            1
+          ]
+        ],
+        [
+          "∠ABD = ∠DBC",
+          "הגדרת חוצה זווית",
+          [
+            1
+          ]
+        ],
+        [
+          "∠BDA > ∠BDC",
+          "בסכומי הזוויות של ABD ו־CBD מחסרים מ־180° חצאי זווית שווים וזוויות בקודקודים A ו־C",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "∠BDA + ∠BDC = 180°",
+          "זוויות צמודות על הישר AC",
+          []
+        ],
+        [
+          "∠BDA > 90°",
+          "הגדולה מבין שתי זוויות צמודות שונות היא קהה",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        3,
+        8
+      ],
+      "en": {
+        "title": "On which side of the bisector is the obtuse angle?",
+        "statement": "In triangle ABC, AB > BC. The internal bisector of angle B meets AC at D. Which is longer, AD or DC? Which angle is obtuse, ∠BDA or ∠BDC? Justify both answers.",
+        "steps": [
+          [
+            "AB > BC and BD bisects ∠ABC",
+            "Given"
+          ],
+          [
+            "AD/DC = AB/BC",
+            "Angle bisector theorem in triangle ABC"
+          ],
+          [
+            "AD > DC",
+            "The ratio AD/DC exceeds one because AB > BC"
+          ],
+          [
+            "∠ACB > ∠BAC",
+            "The longer side of a triangle is opposite the larger angle"
+          ],
+          [
+            "∠ABD = ∠DBC",
+            "Definition of an angle bisector"
+          ],
+          [
+            "∠BDA > ∠BDC",
+            "In each triangle, subtract the same half-angle at B from 180°. Then subtract the smaller angle at A for ∠BDA and the larger angle at C for ∠BDC"
+          ],
+          [
+            "∠BDA + ∠BDC = 180°",
+            "The adjacent angles form a straight angle on AC"
+          ],
+          [
+            "∠BDA > 90°",
+            "The larger of two unequal supplementary angles is obtuse"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 30,
+      "title": "המיתר המשותף לשני מעגלים",
+      "statement": "שני מעגלים שמרכזיהם $O,K$ ורדיוסיהם $13$ ו־$15$, בהתאמה, נחתכים בנקודות $A,B$. המרחק בין המרכזים הוא $14$. הוכיחו כי $OK$ הוא האנך האמצעי למיתר המשותף $AB$, וחשבו את אורכו של המיתר.",
+      "points": {
+        "O": [
+          0,
+          0
+        ],
+        "K": [
+          14,
+          0
+        ],
+        "A": [
+          5,
+          12
+        ],
+        "B": [
+          5,
+          -12
+        ],
+        "M": [
+          5,
+          0
+        ]
+      },
+      "segments": [
+        "OK",
+        "AB",
+        "OA",
+        "KA",
+        "OB",
+        "KB"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ],
+        [
+          "K",
+          "A"
+        ]
+      ],
+      "steps": [
+        [
+          "OA = OB = 13, KA = KB = 15, OK = 14",
+          "נתון",
+          []
+        ],
+        [
+          "OK הוא האנך האמצעי ל־AB",
+          "כל אחד משני המרכזים שווה במרחקו מ־A ומ־B",
+          [
+            1
+          ]
+        ],
+        [
+          "נסמן ב־M את חיתוך OK ו־AB. מתקיים AM = MB וגם OK ⟂ AB",
+          "הגדרת האנך האמצעי",
+          [
+            2
+          ]
+        ],
+        [
+          "KM² − OM² = 15² − 13² = 56",
+          "חיסור משוואות פיתגורס במשולשים KMA ו־OMA מבטל את AM²",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "M נמצאת בין O ל־K",
+          "ב־K ומעבר לה ההפרש KM² − OM² שלילי. ב־O ומעבר לה KM ≥ OM + 14 ולכן ההפרש לפחות 14²",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "KM + OM = 14, KM − OM = 4",
+          "חיבור קטעים ופירוק ההפרש 56 למכפלה (KM − OM)(KM + OM)",
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        [
+          "OM = 5",
+          "חיסור שתי המשוואות וחלוקה בשתיים",
+          [
+            6
+          ]
+        ],
+        [
+          "AM = 12",
+          "לפי פיתגורס במשולש OMA מתקבל AM² = 13² − 5² = 144",
+          [
+            1,
+            3,
+            7
+          ]
+        ],
+        [
+          "AB = 24",
+          "M אמצע AB ולכן AB = 2AM",
+          [
+            3,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        2,
+        9
+      ],
+      "en": {
+        "title": "The common chord of two circles",
+        "statement": "Two circles with centers O and K and respective radii 13 and 15 meet at A and B. The distance between the centers is 14. Prove that line OK is the perpendicular bisector of their common chord AB and find the length of AB.",
+        "steps": [
+          [
+            "OA = OB = 13, KA = KB = 15, OK = 14",
+            "Given"
+          ],
+          [
+            "OK is the perpendicular bisector of AB",
+            "Each of the two centers is equidistant from A and B"
+          ],
+          [
+            "Let M be the intersection of OK and AB. Then AM = MB and OK ⟂ AB",
+            "Definition of a perpendicular bisector"
+          ],
+          [
+            "KM² − OM² = 15² − 13² = 56",
+            "Subtract the Pythagorean equations for triangles KMA and OMA to eliminate AM²"
+          ],
+          [
+            "M lies between O and K",
+            "At K or beyond K, KM² − OM² is negative. At O or beyond O, KM ≥ OM + 14, so the difference is at least 14²"
+          ],
+          [
+            "KM + OM = 14, KM − OM = 4",
+            "Add the segments and factor the difference of squares as (KM − OM)(KM + OM) = 56"
+          ],
+          [
+            "OM = 5",
+            "Subtract the equations and divide by two"
+          ],
+          [
+            "AM = 12",
+            "The Pythagorean theorem in triangle OMA gives AM² = 13² − 5² = 144"
+          ],
+          [
+            "AB = 24",
+            "M is the midpoint of AB, so AB = 2AM"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 31,
+      "title": "איזה ריבוע גדול יותר?",
+      "statement": "במשולש ישר־זווית שאורכי ניצביו $15$ ו־$20$ חוסמים ריבוע בשתי דרכים. בדרך הראשונה קודקוד של הריבוע נמצא בקודקוד הזווית הישרה, שתי צלעות שלו מונחות על הניצבים, והקודקוד הנגדי מונח על היתר. בדרך השנייה צלע של הריבוע מונחת על היתר, ושני הקודקודים שמולה מונחים אחד על כל ניצב. באיזו דרך מתקבל ריבוע גדול יותר? חשבו את אורך הצלע בכל דרך.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          20,
+          0
+        ],
+        "C": [
+          0,
+          15
+        ],
+        "X": [
+          8.571428571428571,
+          0
+        ],
+        "Y": [
+          8.571428571428571,
+          8.571428571428571
+        ],
+        "Z": [
+          0,
+          8.571428571428571
+        ],
+        "D": [
+          27,
+          0
+        ],
+        "E": [
+          47,
+          0
+        ],
+        "F": [
+          27,
+          15
+        ],
+        "K": [
+          33.486486486486484,
+          0
+        ],
+        "L": [
+          27,
+          4.864864864864865
+        ],
+        "M": [
+          38.35135135135135,
+          6.486486486486488
+        ],
+        "N": [
+          31.864864864864863,
+          11.351351351351353
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "XY",
+        "YZ",
+        "DE",
+        "EF",
+        "FD",
+        "KM",
+        "MN",
+        "NL",
+        "LK"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "BAC"
+        },
+        {
+          "type": "right",
+          "ang": "EDF"
+        }
+      ],
+      "steps": [
+        [
+          "נסמן בדרך הראשונה את המשולש ב־ABC עם AB = 20 ו־AC = 15, ואת צלע הריבוע AXYZ ב־s",
+          "סימון לפי הנתונים",
+          []
+        ],
+        [
+          "△CZY ∼ △CAB",
+          "ZY מקביל ל־AB, הזווית ב־C משותפת ומשפט הדמיון הוא זווית–זווית",
+          [
+            1
+          ]
+        ],
+        [
+          "s/20 = (15 − s)/15",
+          "יחס הצלעות המתאימות ZY/AB = CZ/CA",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "s = 60/7",
+          "הכפלה בהצלבה ופתרון 35s = 300",
+          [
+            3
+          ]
+        ],
+        [
+          "נסמן בדרך השנייה את המשולש ב־DEF עם DE = 20 ו־DF = 15. היתר EF = 25",
+          "משפט פיתגורס",
+          [
+            1
+          ]
+        ],
+        [
+          "הגובה מ־D אל EF הוא 12",
+          "משווים את מכפלת הניצבים למכפלת היתר בגובה. שתיהן שוות לפעמיים שטח המשולש",
+          [
+            5
+          ]
+        ],
+        [
+          "נסמן את צלע הריבוע KMNL ב־t. מתקיים KL ∥ EF והמרחק בין KL ל־EF הוא t",
+          "צלעות נגדיות בריבוע מקבילות והמרחק ביניהן הוא אורך הצלע",
+          [
+            5
+          ]
+        ],
+        [
+          "△DKL ∼ △DEF",
+          "זוויות מתאימות בין ישרים מקבילים",
+          [
+            7
+          ]
+        ],
+        [
+          "t/25 = (12 − t)/12",
+          "יחס הבסיסים שווה ליחס הגבהים המתאימים במשולשים דומים",
+          [
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        [
+          "t = 300/37",
+          "הכפלה בהצלבה ופתרון 37t = 300",
+          [
+            9
+          ]
+        ],
+        [
+          "הריבוע הראשון גדול יותר",
+          "60/7 > 300/37 כי 2220 > 2100, ושטח הריבוע גדל עם אורך צלעו",
+          [
+            4,
+            10
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        10,
+        11
+      ],
+      "en": {
+        "title": "Which inscribed square is larger?",
+        "statement": "A right triangle has legs of lengths 15 and 20. A square can be inscribed in two ways. In the first, one vertex of the square is at the right angle, two sides lie along the legs, and the opposite vertex lies on the hypotenuse. In the second, one side of the square lies along the hypotenuse, and the other two vertices lie one on each leg. Which construction gives the larger square? Find the side length in each case.",
+        "steps": [
+          [
+            "In the first construction, label the triangle ABC with AB = 20 and AC = 15. Let s be the side length of square AXYZ",
+            "Label the given figure"
+          ],
+          [
+            "△CZY ∼ △CAB",
+            "ZY is parallel to AB, and the angle at C is common. Apply angle–angle similarity"
+          ],
+          [
+            "s/20 = (15 − s)/15",
+            "Use the ratio of corresponding sides ZY/AB = CZ/CA"
+          ],
+          [
+            "s = 60/7",
+            "Cross-multiply and solve 35s = 300"
+          ],
+          [
+            "In the second construction, label the triangle DEF with DE = 20 and DF = 15. Its hypotenuse EF = 25",
+            "Pythagorean theorem"
+          ],
+          [
+            "The altitude from D to EF has length 12",
+            "The product of the legs and the product of the hypotenuse and its altitude both equal twice the area of the triangle"
+          ],
+          [
+            "Let t be the side length of square KMNL. Then KL ∥ EF and the distance between KL and EF is t",
+            "Opposite sides of a square are parallel and the distance between them equals its side length"
+          ],
+          [
+            "△DKL ∼ △DEF",
+            "Parallel lines give equal corresponding angles"
+          ],
+          [
+            "t/25 = (12 − t)/12",
+            "In similar triangles, the ratio of the bases equals the ratio of the corresponding altitudes"
+          ],
+          [
+            "t = 300/37",
+            "Cross-multiply and solve 37t = 300"
+          ],
+          [
+            "The first square has the greater area",
+            "60/7 > 300/37 because 2220 > 2100, and the area of a square increases with its side length"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 32,
+      "title": "האם הדלתון יכול להיות חסום במעגל?",
+      "statement": "בדלתון $ABCD$ נתון $AB=AD=10$, $CB=CD=17$ ו־$BD=16$. מצאו את אורך האלכסון $AC$. האם ייתכן שמעגל אחד יעבור בכל ארבעת הקודקודים? הוכיחו את קביעתכם.",
+      "points": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          -8,
+          0
+        ],
+        "C": [
+          0,
+          -15
+        ],
+        "D": [
+          8,
+          0
+        ],
+        "O": [
+          0,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "tick",
+          "seg": "AB",
+          "n": 1
+        },
+        {
+          "type": "tick",
+          "seg": "AD",
+          "n": 1
+        },
+        {
+          "type": "tick",
+          "seg": "BC",
+          "n": 2
+        },
+        {
+          "type": "tick",
+          "seg": "DC",
+          "n": 2
+        }
+      ],
+      "steps": [
+        [
+          "AB = AD = 10, CB = CD = 17, BD = 16",
+          "נתון",
+          []
+        ],
+        [
+          "נסמן את מפגש האלכסונים ב־O. מתקיים AC ⟂ BD, BO = DO = 8",
+          "האלכסון הראשי בדלתון הוא האנך האמצעי לאלכסון האחר",
+          [
+            1
+          ]
+        ],
+        [
+          "AO = 6, CO = 15",
+          "לפי פיתגורס בשני המשולשים ישרי הזווית מתקבל AO² = 10² − 8² = 36 וגם CO² = 17² − 8² = 225",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "AC = 21",
+          "חיבור AO ו־OC",
+          [
+            3
+          ]
+        ],
+        [
+          "∠ABC = ∠ADC",
+          "המשולשים ABC ו־ADC חופפים לפי צלע–צלע–צלע",
+          [
+            1
+          ]
+        ],
+        [
+          "אילו הדלתון היה חסום במעגל, ∠ABC הייתה 90°",
+          "במרובע חסום זוויות נגדיות משלימות ל־180°, וכאן הן שוות",
+          [
+            5
+          ]
+        ],
+        [
+          "AB² + BC² = 389 ואילו AC² = 441",
+          "הצבת האורכים",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "אין מעגל העובר בכל ארבעת הקודקודים",
+          "זווית ישרה ב־B הייתה מחייבת AB² + BC² = AC² לפי פיתגורס",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        8
+      ],
+      "en": {
+        "title": "Can the kite be inscribed in a circle?",
+        "statement": "In kite ABCD, AB = AD = 10, CB = CD = 17 and BD = 16. Find the length of diagonal AC. Can one circle pass through all four vertices? Prove your conclusion.",
+        "steps": [
+          [
+            "AB = AD = 10, CB = CD = 17, BD = 16",
+            "Given"
+          ],
+          [
+            "Let O be the intersection of the diagonals. Then AC ⟂ BD and BO = DO = 8",
+            "The main diagonal of a kite is the perpendicular bisector of the other diagonal"
+          ],
+          [
+            "AO = 6, CO = 15",
+            "The Pythagorean theorem gives AO² = 10² − 8² = 36 and CO² = 17² − 8² = 225"
+          ],
+          [
+            "AC = 21",
+            "Add AO and OC"
+          ],
+          [
+            "∠ABC = ∠ADC",
+            "Triangles ABC and ADC are congruent by side–side–side"
+          ],
+          [
+            "If the kite were cyclic, ∠ABC would be 90°",
+            "Opposite angles of a cyclic quadrilateral sum to 180°, and here the two angles are equal"
+          ],
+          [
+            "AB² + BC² = 389 and AC² = 441",
+            "Substitute the side lengths"
+          ],
+          [
+            "No circle passes through all four vertices",
+            "A right angle at B would require AB² + BC² = AC² by the Pythagorean theorem"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 33,
+      "title": "רצועה מתוחה על שני גלגלים",
+      "statement": "שני גלגלים עגולים בעלי רדיוסים $9$ ו־$4$ נוגעים זה בזה מבחוץ. קטע ישר של רצועה משיק לשני הגלגלים באותו צד של הישר המחבר את מרכזיהם. נסמן את המרכזים $O,K$ ואת נקודות ההשקה המתאימות $T,S$. מצאו את אורך הרצועה הישרה $TS$ ואת שטח המרובע $OTSK$.",
+      "points": {
+        "O": [
+          0,
+          -9
+        ],
+        "K": [
+          12,
+          -4
+        ],
+        "T": [
+          0,
+          0
+        ],
+        "S": [
+          12,
+          0
+        ],
+        "H": [
+          0,
+          -4
+        ]
+      },
+      "segments": [
+        "OT",
+        "TS",
+        "SK",
+        "KO",
+        "HK"
+      ],
+      "circles": [
+        [
+          "O",
+          "T"
+        ],
+        [
+          "K",
+          "S"
+        ]
+      ],
+      "marks": [
+        {
+          "type": "right",
+          "ang": "OTS"
+        },
+        {
+          "type": "right",
+          "ang": "KST"
+        }
+      ],
+      "steps": [
+        [
+          "OT = 9, KS = 4",
+          "נתון",
+          []
+        ],
+        [
+          "OK = 13",
+          "מרחק בין מרכזי מעגלים המשיקים מבחוץ שווה לסכום הרדיוסים",
+          [
+            1
+          ]
+        ],
+        [
+          "OT ⟂ TS, KS ⟂ TS, OT ∥ KS",
+          "הרדיוסים מאונכים למשיק המשותף",
+          [
+            1
+          ]
+        ],
+        [
+          "נעביר מ־K מקביל ל־TS עד חיתוכו עם OT בנקודה H",
+          "בניית עזר",
+          [
+            3
+          ]
+        ],
+        [
+          "HK = TS, HT = KS = 4, OH = 5",
+          "במלבן HTSK צלעות נגדיות שוות, ומחסרים את HT מהרדיוס OT",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "TS = 12",
+          "לפי פיתגורס במשולש ישר־הזווית OHK מתקבל HK² = 13² − 5² = 144",
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "שטח OTSK = 78 סמ״ר",
+          "שטח טרפז שבסיסיו 9 ו־4 וגובהו 12",
+          [
+            1,
+            3,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        7
+      ],
+      "en": {
+        "title": "A belt around two wheels",
+        "statement": "Two circular wheels of radii 9 and 4 touch externally. A straight section of belt is tangent to both wheels on the same side of the line joining their centers. Let O and K be the centers and T and S the corresponding points of contact. Find the length TS of the straight section and the area of quadrilateral OTSK.",
+        "steps": [
+          [
+            "OT = 9, KS = 4",
+            "Given"
+          ],
+          [
+            "OK = 13",
+            "The distance between the centers of externally tangent circles is the sum of their radii"
+          ],
+          [
+            "OT ⟂ TS, KS ⟂ TS, OT ∥ KS",
+            "The radii are perpendicular to the common tangent"
+          ],
+          [
+            "Draw a line through K parallel to TS and let H be its intersection with OT",
+            "Auxiliary construction"
+          ],
+          [
+            "HK = TS, HT = KS = 4, OH = 5",
+            "Opposite sides of rectangle HTSK are equal. Subtract HT from radius OT"
+          ],
+          [
+            "TS = 12",
+            "The Pythagorean theorem in right triangle OHK gives HK² = 13² − 5² = 144"
+          ],
+          [
+            "Area of OTSK = 78 cm²",
+            "Apply the trapezoid area formula with bases 9 and 4 and height 12"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 34,
+      "title": "האם יחס שטחים קובע אמצע?",
+      "statement": "נקודות $D,E$ נמצאות בתוך הצלעות $AB,AC$ של משולש $ABC$, בהתאמה. נתון $DE\\parallel BC$, ושטח המרובע $DBCE$ גדול פי שלושה משטח המשולש $ADE$. הוכיחו כי $D,E$ הן אמצעי הצלעות. האם אותה מסקנה מתחייבת אם משמיטים את נתון המקבילות ושומרים על יחס השטחים? הוכיחו או תנו דוגמה נגדית מדויקת.",
+      "points": {
+        "A": [
+          0,
+          12
+        ],
+        "B": [
+          -12,
+          0
+        ],
+        "C": [
+          16,
+          0
+        ],
+        "D": [
+          -6,
+          6
+        ],
+        "E": [
+          8,
+          6
+        ],
+        "X": [
+          -4,
+          8
+        ],
+        "Y": [
+          12,
+          3
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "DE",
+        "XY"
+      ],
+      "circles": [],
+      "marks": [
+        {
+          "type": "par",
+          "seg": "DE"
+        },
+        {
+          "type": "par",
+          "seg": "BC"
+        }
+      ],
+      "steps": [
+        [
+          "DE ∥ BC, שטח DBCE = 3 · שטח ADE",
+          "נתון",
+          []
+        ],
+        [
+          "שטח ADE / שטח ABC = 1/4",
+          "שטח ABC הוא סכום שטח המשולש ושטח המרובע",
+          [
+            1
+          ]
+        ],
+        [
+          "△ADE ∼ △ABC",
+          "משפט דמיון זווית–זווית בעזרת הישרים המקבילים",
+          [
+            1
+          ]
+        ],
+        [
+          "AD/AB = AE/AC = 1/2",
+          "יחס הדמיון החיובי הוא השורש של יחס השטחים",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "D אמצע AB ו־E אמצע AC",
+          "כל קטע מהקודקוד אל הנקודה הוא מחצית הצלע",
+          [
+            4
+          ]
+        ],
+        [
+          "נבחר על AB ו־AC את X ו־Y כך ש־AX/AB = 1/3 ו־AY/AC = 3/4",
+          "בניית דוגמה נגדית",
+          []
+        ],
+        [
+          "שטח AXY / שטח ABY = 1/3, שטח ABY / שטח ABC = 3/4",
+          "בכל זוג משולשים הגובה לבסיסים שעל אותו ישר משותף",
+          [
+            6
+          ]
+        ],
+        [
+          "שטח AXY / שטח ABC = 1/4",
+          "כפל יחסי השטחים",
+          [
+            7
+          ]
+        ],
+        [
+          "בלי מקבילות המסקנה אינה מתחייבת",
+          "שטח המרובע XBCY הוא פי שלושה משטח AXY, אף ש־X ו־Y אינן אמצעי הצלעות",
+          [
+            6,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        9
+      ],
+      "en": {
+        "title": "Does an area ratio determine a midpoint?",
+        "statement": "Points D and E lie in the interiors of sides AB and AC of triangle ABC, respectively. Given DE ∥ BC and that quadrilateral DBCE has three times the area of triangle ADE, prove that D and E are the midpoints of their sides. Does the same conclusion follow if the area ratio stays the same but the parallelism assumption is removed? Provide a proof or a precise counterexample.",
+        "steps": [
+          [
+            "DE ∥ BC and area of DBCE = 3 · area of ADE",
+            "Given"
+          ],
+          [
+            "Area of ADE / area of ABC = 1/4",
+            "The area of ABC is the sum of the areas of the smaller triangle and the quadrilateral"
+          ],
+          [
+            "△ADE ∼ △ABC",
+            "The parallel lines give equal angles, so angle–angle similarity applies"
+          ],
+          [
+            "AD/AB = AE/AC = 1/2",
+            "The positive similarity ratio is the square root of the area ratio"
+          ],
+          [
+            "D is the midpoint of AB and E is the midpoint of AC",
+            "Each segment from A to the marked point is half the length of its side"
+          ],
+          [
+            "Choose X on AB and Y on AC so that AX/AB = 1/3 and AY/AC = 3/4",
+            "Construct a counterexample"
+          ],
+          [
+            "Area of AXY / area of ABY = 1/3, area of ABY / area of ABC = 3/4",
+            "In each pair, the triangles share an altitude to bases on the same line"
+          ],
+          [
+            "Area of AXY / area of ABC = 1/4",
+            "Multiply the two area ratios"
+          ],
+          [
+            "Without parallelism, the points need not be midpoints",
+            "Quadrilateral XBCY has three times the area of triangle AXY, yet neither X nor Y is a midpoint"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 35,
+      "title": "מציאת מיתר בצד השני של המעגל",
+      "statement": "הנקודות $A,B,C,D$ מופיעות בסדר זה על מעגל, והקטע $BD$ הוא קוטר. נתון $AB=10$, $\\angle ACB=45^\\circ$ ו־$\\angle BAC=75^\\circ$. מצאו את אורכי המיתרים $AC$ ו־$CD$. אפשר להשאיר את התשובות כביטויים מדויקים עם סינוס או קוסינוס.",
+      "points": {
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          -7.0710678118654755
+        ],
+        "B": [
+          7.0710678118654755,
+          0
+        ],
+        "C": [
+          -6.123724356957945,
+          3.5355339059327378
+        ],
+        "D": [
+          -7.0710678118654755,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD"
+      ],
+      "circles": [
+        [
+          "O",
+          "B"
+        ]
+      ],
+      "steps": [
+        [
+          "AB = 10, ∠ACB = 45°, ∠BAC = 75°",
+          "נתון",
+          []
+        ],
+        [
+          "הנקודות A,B,C,D על אותו מעגל לפי הסדר, ו־BD קוטר",
+          "נתון",
+          []
+        ],
+        [
+          "∠ABC = 60°",
+          "סכום הזוויות במשולש ABC הוא 180°",
+          [
+            1
+          ]
+        ],
+        [
+          "AC / sin 60° = 10 / sin 45°",
+          "משפט הסינוסים במשולש ABC",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "AC = 5√6",
+          "הצבת ערכי הסינוס של 60° ושל 45°",
+          [
+            4
+          ]
+        ],
+        [
+          "∠ADB = 45°",
+          "זוויות היקפיות הנשענות על אותה קשת AB",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠BAD = ∠BCD = 90°",
+          "זוויות היקפיות הנשענות על הקוטר BD",
+          [
+            2
+          ]
+        ],
+        [
+          "BD = 10√2",
+          "במשולש ABD מתקיים sin 45° = AB / BD",
+          [
+            1,
+            6,
+            7
+          ]
+        ],
+        [
+          "∠BDC = 75°",
+          "זוויות היקפיות הנשענות על אותה קשת BC",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "CD = 10√2 · cos 75°",
+          "קוסינוס במשולש ישר־הזווית BCD",
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        10
+      ],
+      "en": {
+        "title": "Finding a chord across the circle",
+        "statement": "Points A, B, C and D lie in that order on a circle, and BD is a diameter. Given AB = 10, ∠ACB = 45° and ∠BAC = 75°, find the lengths of chords AC and CD. You may leave your answers as exact expressions involving sine or cosine.",
+        "steps": [
+          [
+            "AB = 10, ∠ACB = 45°, ∠BAC = 75°",
+            "Given"
+          ],
+          [
+            "A, B, C and D lie in order on a circle with diameter BD",
+            "Given"
+          ],
+          [
+            "∠ABC = 60°",
+            "The angles of triangle ABC sum to 180°"
+          ],
+          [
+            "AC / sin 60° = 10 / sin 45°",
+            "Apply the sine rule in triangle ABC"
+          ],
+          [
+            "AC = 5√6",
+            "Substitute the sine values for 60° and 45°"
+          ],
+          [
+            "∠ADB = 45°",
+            "Inscribed angles subtending the same arc AB are equal"
+          ],
+          [
+            "∠BAD = ∠BCD = 90°",
+            "An inscribed angle subtending a diameter is a right angle"
+          ],
+          [
+            "BD = 10√2",
+            "In right triangle ABD, sin 45° = AB / BD"
+          ],
+          [
+            "∠BDC = 75°",
+            "Inscribed angles subtending the same arc BC are equal"
+          ],
+          [
+            "CD = 10√2 · cos 75°",
+            "Use cosine in right triangle BCD"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 36,
+      "title": "ריבוע מנקודות האמצע",
+      "statement": "מחברים לפי הסדר את אמצעי ארבע הצלעות של מרובע $ABCD$. הוכיחו שאם אלכסוני $ABCD$ שווים ומאונכים, המרובע הפנימי הוא ריבוע. כעת ידוע רק שהמרובע הפנימי הוא ריבוע. האם גם $ABCD$ חייב להיות ריבוע? נמקו בעזרת הוכחה או בנייה מפורשת של דוגמה נגדית.",
+      "points": {
+        "A": [
+          -1,
+          0
+        ],
+        "B": [
+          0,
+          2
+        ],
+        "C": [
+          3,
+          0
+        ],
+        "D": [
+          0,
+          -2
+        ],
+        "E": [
+          -0.5,
+          1
+        ],
+        "F": [
+          1.5,
+          1
+        ],
+        "G": [
+          1.5,
+          -1
+        ],
+        "H": [
+          -0.5,
+          -1
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "BD",
+        "EF",
+        "FG",
+        "GH",
+        "HE"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "נסמן ב־E,F,G,H את אמצעי הצלעות AB,BC,CD,DA בהתאמה",
+          "סימון אמצעי הצלעות לפי סדרם",
+          []
+        ],
+        [
+          "AC = BD, AC ⟂ BD",
+          "נתון",
+          []
+        ],
+        [
+          "EF ∥ AC, HG ∥ AC, EF = HG = AC/2",
+          "משפט קטע האמצעים במשולשים ABC ו־ADC",
+          [
+            1
+          ]
+        ],
+        [
+          "FG ∥ BD, EH ∥ BD, FG = EH = BD/2",
+          "משפט קטע האמצעים במשולשים BCD ו־BAD",
+          [
+            1
+          ]
+        ],
+        [
+          "EFGH מקבילית שצלעותיה שוות ויש לה זווית ישרה",
+          "שני זוגות הצלעות הנגדיות מקבילים, והאלכסונים החיצוניים שווים ומאונכים",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "EFGH ריבוע",
+          "מקבילית בעלת צלעות שוות וזווית ישרה היא ריבוע",
+          [
+            5
+          ]
+        ],
+        [
+          "לדוגמה נבחר A(−1,0), B(0,2), C(3,0), D(0,−2)",
+          "בניית מרובע קמור על שני צירי קואורדינטות",
+          []
+        ],
+        [
+          "בדוגמה AC ו־BD מאונכים ואורכו של כל אחד מהם 4",
+          "קריאת אורכי קטעים אופקיים ואנכיים מהקואורדינטות",
+          [
+            7
+          ]
+        ],
+        [
+          "בדוגמה מרובע האמצעים ריבוע, אבל ABCD אינו ריבוע",
+          "לפי הכיוון שהוכחנו מרובע האמצעים ריבוע; (1,0) ו־(0,0) הם אמצעים שונים לאלכסוני ABCD, ואילו בריבוע האלכסונים חוצים זה את זה",
+          [
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        9
+      ],
+      "en": {
+        "title": "A square made from midpoints",
+        "statement": "Join the midpoints of the four sides of quadrilateral ABCD in order. Prove that if the diagonals of ABCD are equal in length and perpendicular, the inner quadrilateral is a square. Now suppose you know only that the inner quadrilateral is a square. Must ABCD also be a square? Give a proof or construct an explicit counterexample.",
+        "steps": [
+          [
+            "Let E, F, G and H be the midpoints of AB, BC, CD and DA, respectively",
+            "Label the side midpoints in order"
+          ],
+          [
+            "AC = BD, AC ⟂ BD",
+            "Given"
+          ],
+          [
+            "EF ∥ AC, HG ∥ AC, EF = HG = AC/2",
+            "Apply the midsegment theorem in triangles ABC and ADC"
+          ],
+          [
+            "FG ∥ BD, EH ∥ BD, FG = EH = BD/2",
+            "Apply the midsegment theorem in triangles BCD and BAD"
+          ],
+          [
+            "EFGH is a parallelogram with equal sides and a right angle",
+            "Its opposite sides are parallel, and the outer diagonals are equal and perpendicular"
+          ],
+          [
+            "EFGH is a square",
+            "A parallelogram with equal sides and a right angle is a square"
+          ],
+          [
+            "For example, take A(−1,0), B(0,2), C(3,0) and D(0,−2)",
+            "Construct a convex quadrilateral with vertices on the two coordinate axes"
+          ],
+          [
+            "In this example AC and BD are perpendicular, each of length 4",
+            "Find the lengths and directions of the horizontal and vertical segments from their coordinates"
+          ],
+          [
+            "The midpoint quadrilateral is a square, but ABCD is not",
+            "The forward result applies. The diagonal midpoints of ABCD are (1,0) and (0,0), whereas the diagonals of a square bisect each other"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 37,
+      "title": "זווית כפולה מסתתרת בדמיון",
+      "statement": "במשולש $ABC$ מתקיים $\\angle BAC=2\\angle ACB$. חוצה הזווית $AD$ פוגש את $BC$ בנקודה $D$. הוכיחו כי $AD=DC$ וכי $AB^2=BC\\cdot BD$. השתמשו בשתי התוצאות כדי למצוא את $AD$ כאשר $AB=6$ ו־$BC=9$.",
+      "points": {
+        "A": [
+          3.375,
+          4.960783708246107
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          9,
+          0
+        ],
+        "D": [
+          4,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AD"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "∠BAC = 2∠ACB, ו־AD חוצה את הזווית BAC ופוגש את BC ב־D",
+          "נתון",
+          []
+        ],
+        [
+          "∠BAD = ∠DAC = ∠ACD",
+          "חצאי זווית הראש שווים לזווית C, והקרניים CD ו־CB מתלכדות",
+          [
+            1
+          ]
+        ],
+        [
+          "AD = DC",
+          "מול זוויות שוות במשולש ADC מונחות צלעות שוות",
+          [
+            2
+          ]
+        ],
+        [
+          "△ABD ∼ △CBA",
+          "זווית BAD שווה לזווית C, וזווית B משותפת",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "AB / BC = BD / AB",
+          "יחס הצלעות המתאימות במשולשים דומים",
+          [
+            4
+          ]
+        ],
+        [
+          "AB² = BC · BD",
+          "כפל בהצלבה",
+          [
+            5
+          ]
+        ],
+        [
+          "AB = 6, BC = 9",
+          "נתון",
+          []
+        ],
+        [
+          "BD = 4",
+          "הצבת האורכים במכפלה וחלוקה ב־9",
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "AD = 5",
+          "DC = BC − BD, וכבר הוכח כי AD = DC",
+          [
+            3,
+            7,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        3,
+        6,
+        9
+      ],
+      "en": {
+        "title": "A double angle reveals similar triangles",
+        "statement": "In triangle ABC, ∠BAC = 2∠ACB. The angle bisector AD meets BC at D. Prove that AD = DC and that AB² = BC · BD. Use both results to find AD when AB = 6 and BC = 9.",
+        "steps": [
+          [
+            "∠BAC = 2∠ACB, and AD bisects ∠BAC and meets BC at D",
+            "Given"
+          ],
+          [
+            "∠BAD = ∠DAC = ∠ACD",
+            "Each half of angle A equals angle C, and rays CD and CB coincide"
+          ],
+          [
+            "AD = DC",
+            "Equal angles in triangle ADC have equal opposite sides"
+          ],
+          [
+            "△ABD ∼ △CBA",
+            "Angle BAD equals angle C, and the triangles share angle B"
+          ],
+          [
+            "AB / BC = BD / AB",
+            "Corresponding sides of similar triangles are proportional"
+          ],
+          [
+            "AB² = BC · BD",
+            "Cross-multiply"
+          ],
+          [
+            "AB = 6, BC = 9",
+            "Given"
+          ],
+          [
+            "BD = 4",
+            "Substitute the lengths into the product and divide by 9"
+          ],
+          [
+            "AD = 5",
+            "DC = BC − BD, and AD = DC"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 38,
+      "title": "מלבנים בעלי אותו אלכסון",
+      "statement": "לשני מלבנים אלכסונים באותו אורך, והיקף המלבן הראשון גדול מהיקף השני. האם גם שטחו בהכרח גדול יותר? הוכיחו או הפריכו. השתמשו בקשר שמצאתם כדי לחשב את שטחו של מלבן שאלכסונו $10$ והיקפו $28$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          8,
+          0
+        ],
+        "C": [
+          8,
+          6
+        ],
+        "D": [
+          0,
+          6
+        ],
+        "E": [
+          0,
+          -5
+        ],
+        "F": [
+          9.6,
+          -5
+        ],
+        "G": [
+          9.6,
+          -2.2
+        ],
+        "H": [
+          0,
+          -2.2
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "AC",
+        "EF",
+        "FG",
+        "GH",
+        "HE",
+        "EG"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "נסמן צלעות מלבן ב־a,b, אלכסון ב־d, היקף ב־p ושטח ב־S",
+          "הגדרת סימונים למלבן כלשהו",
+          []
+        ],
+        [
+          "d² = a² + b²",
+          "משפט פיתגורס במשולש שיוצר האלכסון",
+          [
+            1
+          ]
+        ],
+        [
+          "p/2 = a + b, S = ab",
+          "נוסחאות היקף מלבן ושטחו",
+          [
+            1
+          ]
+        ],
+        [
+          "S = ((p/2)² − d²)/2",
+          "פותחים את (a + b)² ומציבים את האלכסון והשטח",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "באלכסונים שווים, למלבן בעל ההיקף הגדול יותר יש שטח גדול יותר",
+          "לפי הנוסחה, הגדלת ההיקף החיובי מגדילה את ריבוע חציו, ואותו d² נגרע בשני המלבנים",
+          [
+            4
+          ]
+        ],
+        [
+          "d = 10, p = 28",
+          "נתון",
+          []
+        ],
+        [
+          "S = 48 סמ״ר",
+          "הצבה נותנת (14² − 10²)/2",
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        7
+      ],
+      "en": {
+        "title": "Rectangles with equal diagonals",
+        "statement": "Two rectangles have diagonals of equal length. The first rectangle has a greater perimeter than the second. Must it also have a greater area? Prove or disprove the claim. Use the relationship you find to calculate the area of a rectangle with diagonal 10 and perimeter 28.",
+        "steps": [
+          [
+            "Let a and b be the sides of a rectangle, d its diagonal, p its perimeter and S its area",
+            "Define notation for an arbitrary rectangle"
+          ],
+          [
+            "d² = a² + b²",
+            "Apply the Pythagorean theorem to the triangle formed by the diagonal"
+          ],
+          [
+            "p/2 = a + b, S = ab",
+            "Use the perimeter and area formulas for a rectangle"
+          ],
+          [
+            "S = ((p/2)² − d²)/2",
+            "Expand (a + b)² and substitute the diagonal and the area"
+          ],
+          [
+            "For equal diagonals, the rectangle with greater perimeter has greater area",
+            "As the positive perimeter increases, the square of half its value increases. The same d² is subtracted for both rectangles"
+          ],
+          [
+            "d = 10, p = 28",
+            "Given"
+          ],
+          [
+            "S = 48 cm²",
+            "Substitute to obtain (14² − 10²)/2"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 39,
+      "title": "שני סולמות בין קירות",
+      "statement": "שני קירות אנכיים ניצבים על רצפה אופקית. במבט מהצד, סולם אחד מחבר את תחתית הקיר השמאלי לנקודה בגובה $6$ מטרים על הקיר הימני. סולם שני מחבר את תחתית הקיר הימני לנקודה בגובה $12$ מטרים על הקיר השמאלי. הקטעים המייצגים את הסולמות נחתכים ב־$P$. באיזה גובה מעל הרצפה נמצאת $P$? האם הגובה ישתנה אם ירחיקו את הקירות וישמרו על אותם גבהים בקצות הסולמות? נמקו.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          12,
+          0
+        ],
+        "C": [
+          12,
+          6
+        ],
+        "D": [
+          0,
+          12
+        ],
+        "P": [
+          8,
+          4
+        ],
+        "H": [
+          8,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "DA",
+        "AC",
+        "BD",
+        "PH"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "נסמן A,B בתחתית הקירות משמאל ומימין, D,C בראשיהם, ו־H למרגלות האנך מ־P לרצפה",
+          "סימון ובניית גובה מעל הרצפה",
+          []
+        ],
+        [
+          "AD = 12, BC = 6, והקירות מאונכים לרצפה",
+          "נתון",
+          []
+        ],
+        [
+          "PH ∥ AD ∥ BC",
+          "ישרים המאונכים לאותו ישר מקבילים",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "△AHP ∼ △ABC, △BHP ∼ △BAD",
+          "בכל זוג זווית ישרה וזווית משותפת בקצה הסולם",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "AH/AB = PH/6, BH/AB = PH/12",
+          "יחסי צלעות מתאימות בשני זוגות המשולשים",
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          "PH/6 + PH/12 = 1",
+          "מחברים את היחסים ומשתמשים בכך ש־AH + BH = AB",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "PH = 4 מטרים",
+          "כפל המשוואה ב־12 נותן 3PH = 12",
+          [
+            6
+          ]
+        ],
+        [
+          "גובה החיתוך יישאר 4 מטרים גם אם הקירות יתרחקו",
+          "המשוואה התקבלה לכל רוחב רצפה AB ותלויה רק בגובהי קצות הסולמות",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        7,
+        8
+      ],
+      "en": {
+        "title": "Crossed ladders between two walls",
+        "statement": "Two vertical walls stand on a horizontal floor. Seen from the side, one ladder runs from the foot of the left wall to a point 6 meters up the right wall. Another runs from the foot of the right wall to a point 12 meters up the left wall. The segments representing the ladders intersect at P. How high is P above the floor? Would this height change if the walls were moved farther apart while the ladder ends stayed at the same heights? Justify your answer.",
+        "steps": [
+          [
+            "Let A and B be the left and right wall bases and D and C the respective upper ends. Let H be the foot of the perpendicular from P to the floor",
+            "Label the walls and draw the height above the floor"
+          ],
+          [
+            "AD = 12, BC = 6, and the walls are perpendicular to the floor",
+            "Given"
+          ],
+          [
+            "PH ∥ AD ∥ BC",
+            "Lines perpendicular to the same line are parallel"
+          ],
+          [
+            "△AHP ∼ △ABC, △BHP ∼ △BAD",
+            "Each pair has a right angle and a common angle at the foot of a ladder"
+          ],
+          [
+            "AH/AB = PH/6, BH/AB = PH/12",
+            "Use corresponding sides in the two pairs of similar triangles"
+          ],
+          [
+            "PH/6 + PH/12 = 1",
+            "Add the ratios and use AH + BH = AB"
+          ],
+          [
+            "PH = 4 meters",
+            "Multiplying by 12 gives 3PH = 12"
+          ],
+          [
+            "The crossing stays 4 meters high if the walls move farther apart",
+            "The equation holds for every floor width AB and depends only on the heights of the two ladder ends"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "title": "קוטר מתוך בסיסי טרפז",
+      "statement": "בטרפז שווה־שוקיים חסום מעגל הנוגע בכל ארבע הצלעות. אורכי הבסיסים הם $a,b$, וקוטר המעגל הוא $d$. הוכיחו כי $d^2=ab$. אם רדיוס המעגל הוא $6$ ואורך אחד הבסיסים הוא $9$, מה אורך הבסיס האחר?",
+      "points": {
+        "A": [
+          -8,
+          0
+        ],
+        "B": [
+          8,
+          0
+        ],
+        "C": [
+          4.5,
+          12
+        ],
+        "D": [
+          -4.5,
+          12
+        ],
+        "O": [
+          0,
+          6
+        ],
+        "T": [
+          0,
+          0
+        ],
+        "U": [
+          0,
+          12
+        ],
+        "H": [
+          -4.5,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "TU",
+        "DH"
+      ],
+      "circles": [
+        [
+          "O",
+          "T"
+        ]
+      ],
+      "steps": [
+        [
+          "נסמן את הבסיס הארוך ב־a, את הקצר ב־b ואת השוקיים השוות ב־s",
+          "סימון בטרפז שווה־שוקיים; אפשר להחליף בין שמות הבסיסים",
+          []
+        ],
+        [
+          "המעגל נוגע בכל ארבע הצלעות וקוטרו d",
+          "נתון",
+          []
+        ],
+        [
+          "2s = a + b",
+          "משני משיקים היוצאים מכל קודקוד מתקבלים קטעים שווים, ולכן סכומי הצלעות הנגדיות בטרפז החוסם מעגל שווים",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "גובה הטרפז הוא d",
+          "הרדיוסים לנקודות ההשקה על הבסיסים מאונכים להם ונמשכים מהמרכז בכיוונים מנוגדים",
+          [
+            2
+          ]
+        ],
+        [
+          "אורך ההיטל של כל שוק על הבסיס הארוך הוא (a − b)/2",
+          "האנכים מקצות הבסיס הקצר יוצרים שני משולשים ישרי־זווית חופפים לפי יתר וניצב",
+          [
+            1
+          ]
+        ],
+        [
+          "d² = s² − ((a − b)/2)²",
+          "משפט פיתגורס במשולש ששוק הטרפז היא היתר שלו",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "d² = ab",
+          "מציבים s = (a + b)/2 ומשתמשים בהפרש ריבועים",
+          [
+            3,
+            6
+          ]
+        ],
+        [
+          "רדיוס המעגל 6 ואחד הבסיסים באורך 9",
+          "נתון",
+          []
+        ],
+        [
+          "אורך הבסיס האחר הוא 16",
+          "קוטר המעגל 12 ולכן מכפלת הבסיסים 144; מחלקים ב־9",
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        7,
+        9
+      ],
+      "en": {
+        "title": "A diameter from a trapezoid's bases",
+        "statement": "A circle inscribed in an isosceles trapezoid touches all four sides. The bases have lengths a and b, and the circle has diameter d. Prove that d² = ab. If the radius is 6 and one base has length 9, what is the length of the other base?",
+        "steps": [
+          [
+            "Call the longer base a, the shorter base b and each leg s",
+            "Label the sides of the isosceles trapezoid. The two base names can be interchanged"
+          ],
+          [
+            "The circle touches all four sides and has diameter d",
+            "Given"
+          ],
+          [
+            "2s = a + b",
+            "Equal tangent segments from each vertex give equal sums of opposite sides in the circumscribed trapezoid"
+          ],
+          [
+            "The height of the trapezoid is d",
+            "The radii to the points of contact with the bases are perpendicular to them and point in opposite directions"
+          ],
+          [
+            "Each leg projects onto a segment of length (a − b)/2 on the longer base",
+            "Perpendiculars from the ends of the shorter base form congruent right triangles by equal hypotenuses and equal heights"
+          ],
+          [
+            "d² = s² − ((a − b)/2)²",
+            "Apply the Pythagorean theorem in the right triangle whose hypotenuse is a leg of the trapezoid"
+          ],
+          [
+            "d² = ab",
+            "Substitute s = (a + b)/2 and use the difference of squares"
+          ],
+          [
+            "The radius is 6 and one base has length 9",
+            "Given"
+          ],
+          [
+            "The other base has length 16",
+            "The diameter is 12, so the bases have product 144. Divide by 9"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 41,
+      "title": "ארבע מדידות מנקודה אחת",
+      "statement": "נקודה $P$ נמצאת בתוך מלבן $ABCD$. הוכיחו כי $PA^2+PC^2=PB^2+PD^2$. תלמידה מדדה את המרחקים אל $A,B,C,D$ לפי הסדר וקיבלה $5,7,8,6$. האם ארבע המדידות יכולות להיות מדויקות בו־זמנית? נמקו.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          8,
+          0
+        ],
+        "C": [
+          8,
+          6
+        ],
+        "D": [
+          0,
+          6
+        ],
+        "P": [
+          3,
+          2
+        ],
+        "E": [
+          3,
+          0
+        ],
+        "F": [
+          3,
+          6
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA",
+        "PA",
+        "PB",
+        "PC",
+        "PD",
+        "EF"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABCD מלבן ו־P נקודה בתוכו",
+          "נתון",
+          []
+        ],
+        [
+          "נעביר דרך P אנך ל־AB ונקרא לחיתוכיו עם AB ו־DC בשם E ו־F",
+          "בניית ישר עזר",
+          [
+            1
+          ]
+        ],
+        [
+          "AE = DF, EB = FC, EF ⟂ DC",
+          "הישר EF מקביל לצלעות AD ו־BC ומחלק את המלבן לשני מלבנים",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "PA² = PE² + AE², PB² = PE² + EB²",
+          "משפט פיתגורס במשולשים PEA ו־PEB",
+          [
+            2
+          ]
+        ],
+        [
+          "PC² = PF² + FC², PD² = PF² + DF²",
+          "משפט פיתגורס במשולשים PFC ו־PFD",
+          [
+            3
+          ]
+        ],
+        [
+          "PA² + PC² = PB² + PD²",
+          "לאחר הצבת AE = DF ו־EB = FC מופיעים אותם ארבעה ריבועים בשני הסכומים",
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "לפי המדידות המוצעות, PA² + PC² = 89 ואילו PB² + PD² = 85",
+          "מציבים את המדידות לפי סדר הקודקודים: 5² + 8² לעומת 7² + 6²",
+          []
+        ],
+        [
+          "ארבע המדידות אינן יכולות להיות כולן מדויקות",
+          "הערכים השונים סותרים את הזהות שהוכחה",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "Four measurements from one point",
+        "statement": "Point P lies inside rectangle ABCD. Prove that PA² + PC² = PB² + PD². A student measures the distances from P to A, B, C and D, in that order, and obtains 5, 7, 8 and 6. Can all four measurements be accurate? Justify your answer.",
+        "steps": [
+          [
+            "ABCD is a rectangle and P lies inside it",
+            "Given"
+          ],
+          [
+            "Draw the perpendicular to AB through P and call its intersections with AB and DC E and F",
+            "Construct an auxiliary line"
+          ],
+          [
+            "AE = DF, EB = FC, EF ⟂ DC",
+            "EF is parallel to AD and BC and divides the rectangle into two rectangles"
+          ],
+          [
+            "PA² = PE² + AE², PB² = PE² + EB²",
+            "Apply the Pythagorean theorem in PEA and PEB"
+          ],
+          [
+            "PC² = PF² + FC², PD² = PF² + DF²",
+            "Apply the Pythagorean theorem in PFC and PFD"
+          ],
+          [
+            "PA² + PC² = PB² + PD²",
+            "Substituting AE = DF and EB = FC gives the same four squared terms in both sums"
+          ],
+          [
+            "The proposed measurements give PA² + PC² = 89 and PB² + PD² = 85",
+            "Use the measurements in vertex order to compare 5² + 8² with 7² + 6²"
+          ],
+          [
+            "The four measurements cannot all be accurate",
+            "The unequal values contradict the identity just proved"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 42,
+      "title": "מה נשאר קבוע כשנקודה זזה?",
+      "statement": "בתוך משולש שווה־צלעות שאורך צלעו $12$ בוחרים נקודה $P$ ומורידים ממנה אנכים לכל שלוש הצלעות. הוכיחו שסכום שלושת המרחקים מ־$P$ אל הצלעות קבוע ומצאו אותו. אם אחד המרחקים גדול פי שניים ממרחק אחר, והמרחק השלישי הוא $\\sqrt{3}$, מצאו את שלושת המרחקים.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          12,
+          0
+        ],
+        "C": [
+          6,
+          10.392304845413264
+        ],
+        "P": [
+          4.333333333333333,
+          1.7320508075688772
+        ],
+        "D": [
+          4.333333333333333,
+          0
+        ],
+        "E": [
+          9.333333333333334,
+          4.618802153517006
+        ],
+        "F": [
+          1.833333333333333,
+          3.1754264805429413
+        ],
+        "H": [
+          6,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "PA",
+        "PB",
+        "PC",
+        "PD",
+        "PE",
+        "PF",
+        "CH"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "המשולש ABC שווה־צלעות, אורך צלעו 12 ו־P בתוכו",
+          "נתון",
+          []
+        ],
+        [
+          "נסמן D,E,F בהיטלי P על AB,BC,CA, ו־H בהיטל C על AB",
+          "בניית אנכים לצלעות",
+          [
+            1
+          ]
+        ],
+        [
+          "CH = 6√3",
+          "הגובה במשולש שווה־צלעות חוצה את הצלע, ולכן לפי פיתגורס CH² = 12² − 6²",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "שטח ABC הוא 36√3",
+          "מחצית מכפלת הבסיס 12 בגובה CH",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "שטח ABC שווה 6(PD + PE + PF)",
+          "מחברים את שטחי PAB, PBC ו־PCA שלכל אחד מהם בסיס באורך 12",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "PD + PE + PF = 6√3 לכל נקודה פנימית P",
+          "השוואת שתי נוסחאות השטח וחלוקה ב־6",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "נסמן שניים מהמרחקים ב־x וב־2x; המרחק השלישי √3",
+          "הצגת היחס וערך המרחק הנתונים בסעיף האחרון",
+          []
+        ],
+        [
+          "שלושת המרחקים הם √3, 5√3/3, 10√3/3",
+          "מציבים בסכום הקבוע: 3x + √3 = 6√3, ופותרים עבור x ו־2x",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        6,
+        8
+      ],
+      "en": {
+        "title": "What stays fixed as a point moves?",
+        "statement": "Choose a point P inside an equilateral triangle of side length 12. Drop perpendiculars from P to all three sides. Prove that the sum of the three distances from P to the sides is constant, and find it. If one distance is twice another and the third is √3, find all three.",
+        "steps": [
+          [
+            "ABC is equilateral with side length 12, and P lies inside it",
+            "Given"
+          ],
+          [
+            "Let D, E and F be the projections of P onto AB, BC and CA, and H the projection of C onto AB",
+            "Drop perpendiculars to the sides"
+          ],
+          [
+            "CH = 6√3",
+            "The altitude in an equilateral triangle bisects the base. By Pythagoras, CH² = 12² − 6²"
+          ],
+          [
+            "The area of ABC is 36√3",
+            "Take half the product of base 12 and height CH"
+          ],
+          [
+            "The area of ABC is 6(PD + PE + PF)",
+            "Add the areas of PAB, PBC and PCA, each with a base of length 12"
+          ],
+          [
+            "PD + PE + PF = 6√3 for every interior point P",
+            "Equate the area expressions and divide by 6"
+          ],
+          [
+            "Call two of the distances x and 2x. The third is √3",
+            "Express the given ratio and the third distance from the last part"
+          ],
+          [
+            "The distances are √3, 5√3/3 and 10√3/3",
+            "The constant sum gives 3x + √3 = 6√3. Solve for x and 2x"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 43,
+      "title": "התיכון השלישי",
+      "statement": "במשולש $ABC$ התיכונים היוצאים מ־$A$ ומ־$B$ מאונכים זה לזה ונפגשים ב־$G$. הוכיחו שאורך התיכון היוצא מ־$C$ שווה ל־$\\tfrac32 AB$. אם $AG=8$ ו־$BG=6$, חשבו גם את אורך התיכון השלישי ואת שטח המשולש $ABC$.",
+      "points": {
+        "A": [
+          8,
+          0
+        ],
+        "B": [
+          0,
+          6
+        ],
+        "C": [
+          -8,
+          -6
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "M": [
+          4,
+          3
+        ],
+        "E": [
+          -4,
+          0
+        ],
+        "F": [
+          0,
+          -3
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AE",
+        "BF",
+        "CM"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "התיכונים מ־A ומ־B נחתכים ב־G ומאונכים זה לזה",
+          "נתון",
+          []
+        ],
+        [
+          "נסמן את אמצע AB ב־M. הנקודות C,G,M על ישר אחד, ו־CM = 3GM",
+          "שלושת התיכונים נפגשים בנקודה המחלקת כל תיכון ביחס 2:1 מהקודקוד",
+          [
+            1
+          ]
+        ],
+        [
+          "GM = AB/2",
+          "במשולש ישר־הזווית AGB הקטע GM הוא תיכון ליתר AB",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "CM = 3AB/2",
+          "הצבה בנוסחת החלוקה של התיכון השלישי",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "AG = 8, BG = 6",
+          "נתון",
+          []
+        ],
+        [
+          "AB = 10",
+          "משפט פיתגורס במשולש AGB",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "CM = 15",
+          "הצבת אורך AB בקשר שהוכח",
+          [
+            4,
+            6
+          ]
+        ],
+        [
+          "שטח ABG הוא 24",
+          "חצי מכפלת הניצבים AG ו־BG",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "שטח ABC גדול פי 3 משטח ABG",
+          "הקטע AM הוא בסיס משותף למשולשים AMG ו־AMC, והגבהים אליו מתייחסים כ־MG:MC = 1:3 כי M,G,C על ישר אחד; כל אחד משני השטחים הוא מחצית השטח המתאים מעל AB",
+          [
+            2
+          ]
+        ],
+        [
+          "שטח ABC הוא 72 סמ״ר",
+          "כפל שטח ABG ביחס השטחים",
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        7,
+        10
+      ],
+      "en": {
+        "title": "The third median",
+        "statement": "In triangle ABC, the medians from A and B intersect at right angles at G. Prove that the length of the median from C is three halves of AB. If AG = 8 and BG = 6, also find the length of the third median and the area of triangle ABC.",
+        "steps": [
+          [
+            "The medians from A and B meet at G at right angles",
+            "Given"
+          ],
+          [
+            "Let M be the midpoint of AB. Points C, G and M are collinear, and CM = 3GM",
+            "The medians meet at the centroid, which divides every median in a 2:1 ratio from the vertex"
+          ],
+          [
+            "GM = AB/2",
+            "In right triangle AGB, GM is the median to hypotenuse AB"
+          ],
+          [
+            "CM = 3AB/2",
+            "Substitute into the centroid relation for the third median"
+          ],
+          [
+            "AG = 8, BG = 6",
+            "Given"
+          ],
+          [
+            "AB = 10",
+            "Apply the Pythagorean theorem in triangle AGB"
+          ],
+          [
+            "CM = 15",
+            "Substitute the length of AB into the proven relation"
+          ],
+          [
+            "The area of ABG is 24",
+            "Take half the product of the perpendicular legs AG and BG"
+          ],
+          [
+            "The area of ABC is three times the area of ABG",
+            "Triangles AMG and AMC share base AM. Their heights to AM are in the ratio MG:MC = 1:3 because M, G and C are collinear. Each area is half the corresponding area over AB"
+          ],
+          [
+            "The area of ABC is 72 cm²",
+            "Multiply the area of ABG by the area ratio"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 44,
+      "title": "שלושה מרחקים מנקודה על המעגל",
+      "statement": "המשולש $ABC$ חסום במעגל. חוצה הזווית הפנימית של $A$ פוגש את המעגל שנית בנקודה $D$. הנקודה $I$ היא מפגש חוצי הזוויות הפנימיות של המשולש. הוכיחו כי $DB=DC=DI$. בפרט, נמקו מדוע מרכז המעגל העובר בנקודות $B,C,I$ נמצא על המעגל החוסם את $ABC$.",
+      "points": {
+        "A": [
+          -3,
+          4
+        ],
+        "B": [
+          -4,
+          -3
+        ],
+        "C": [
+          4,
+          -3
+        ],
+        "D": [
+          0,
+          -5
+        ],
+        "O": [
+          0,
+          0
+        ],
+        "I": [
+          -1.414213562373095,
+          -0.7573593128807148
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AD",
+        "BI",
+        "CI",
+        "BD",
+        "CD"
+      ],
+      "circles": [
+        [
+          "O",
+          "B"
+        ]
+      ],
+      "steps": [
+        [
+          "A,B,C,D על מעגל, AD חוצה את זווית A, ו־I מפגש חוצי הזוויות של ABC",
+          "נתון",
+          []
+        ],
+        [
+          "נסמן α = ∠BAC, β = ∠ABC. הנקודות A,I,D נמצאות על חוצה הזווית בסדר זה",
+          "הנקודה I פנימית למשולש ו־D הוא החיתוך השני עם המעגל",
+          [
+            1
+          ]
+        ],
+        [
+          "DB = DC",
+          "הזוויות ההיקפיות BAD ו־DAC שוות ולכן המיתרים שעליהם הן נשענות שווים",
+          [
+            1
+          ]
+        ],
+        [
+          "∠DBC = α/2",
+          "הזוויות DBC ו־DAC נשענות על אותה קשת DC",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "∠IBD = (α + β)/2",
+          "מחברים את הזווית IBC, שהיא מחצית β, ואת הזווית CBD; D על הקשת BC שמול A",
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        [
+          "∠BID = (α + β)/2",
+          "זווית חיצונית במשולש ABI שווה לסכום הזוויות BAI ו־ABI",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "DI = DB",
+          "במשולש IBD הזוויות בקודקודים I ו־B שוות",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "D הוא מרכז המעגל שעובר ב־B,C,I ונמצא על המעגל החוסם את ABC",
+          "הוכחנו ש־DB = DC = DI; הנקודות B,C,I אינן על ישר אחד, ו־D שייכת למעגל הנתון",
+          [
+            1,
+            2,
+            3,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        3,
+        7,
+        8
+      ],
+      "en": {
+        "title": "Three distances from a point on the circle",
+        "statement": "Triangle ABC is inscribed in a circle. The internal bisector of angle A meets the circle again at D. Let I be the intersection of the triangle's internal angle bisectors. Prove that DB = DC = DI. In particular, explain why the center of the circle through B, C and I lies on the circumcircle of ABC.",
+        "steps": [
+          [
+            "A, B, C and D lie on a circle, AD bisects angle A, and I is the incenter of ABC",
+            "Given"
+          ],
+          [
+            "Write α = ∠BAC and β = ∠ABC. The points A, I and D lie in that order on the bisector",
+            "I lies inside the triangle, and D is the second intersection with the circle"
+          ],
+          [
+            "DB = DC",
+            "The equal inscribed angles BAD and DAC subtend equal chords"
+          ],
+          [
+            "∠DBC = α/2",
+            "Angles DBC and DAC subtend the same arc DC"
+          ],
+          [
+            "∠IBD = (α + β)/2",
+            "Add ∠IBC, which is half of β, to ∠CBD. Point D lies on the arc BC opposite A"
+          ],
+          [
+            "∠BID = (α + β)/2",
+            "This exterior angle of triangle ABI equals the sum of ∠BAI and ∠ABI"
+          ],
+          [
+            "DI = DB",
+            "Angles I and B of triangle IBD are equal"
+          ],
+          [
+            "D is the center of the circle through B, C and I, and lies on the circumcircle of ABC",
+            "DB = DC = DI, the three points B, C and I are noncollinear, and D lies on the given circle"
+          ]
+        ]
+      },
+      "labelOffset": {
+        "O": [
+          16,
+          11
+        ]
+      }
+    },
+    {
+      "n": 45,
+      "title": "שני משולשים מאותם נתונים",
+      "statement": "נתון $AB=10$, $BC=6$ ו־$\\angle BAC=30^\\circ$. מקבעים את הקטע $AB$ ואת הקרן היוצאת מ־$A$ שעליה אמורה להימצא $C$. הראו שיש על הקרן שני מיקומים אפשריים של $C$, ומצאו את $AC$ בכל אחד מהם. באיזה מיקום הזווית $ACB$ קהה?",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          8.660254037844386,
+          5
+        ],
+        "H": [
+          8.660254037844386,
+          0
+        ],
+        "X": [
+          5.343629247488986,
+          0
+        ],
+        "Y": [
+          11.976878828199785,
+          0
+        ]
+      },
+      "segments": [
+        "AY",
+        "AB",
+        "BH",
+        "BX",
+        "BY"
+      ],
+      "circles": [
+        [
+          "B",
+          "X"
+        ]
+      ],
+      "steps": [
+        [
+          "AB = 10, BC = 6, ∠BAC = 30°",
+          "נתון",
+          []
+        ],
+        [
+          "נוריד מ־B אנך לנקודה H על הקרן AC",
+          "בניית גובה; זווית A חדה ולכן ההיטל נמצא על הקרן",
+          [
+            1
+          ]
+        ],
+        [
+          "BH = 5, AH = 5√3",
+          "במשולש ABH כופלים את AB ב־sin 30° וב־cos 30° בהתאמה",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "HC² = 11",
+          "משפט פיתגורס במשולש BHC נותן 6² − 5²",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "האפשרויות ל־C הן X בין A ל־H ו־Y מעבר ל־H, במרחק √11 מ־H",
+          "המשוואה קובעת את המרחק מההיטל, ו־AH > √11; בשני המיקומים המרחק ל־B הוא 6 לפי פיתגורס",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "אורכי AC האפשריים הם 5√3 − √11 ו־5√3 + √11",
+          "חיסור והוספת HX או HY לאורך AH",
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          "הזווית ACB קהה במיקום הקרוב X וחדה במיקום הרחוק Y",
+          "ב־X הזווית AXB משלימה ל־180° את הזווית החדה HXB, ואילו ב־Y הקרניים YA ו־YH מתלכדות",
+          [
+            2,
+            5
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        6,
+        7
+      ],
+      "en": {
+        "title": "Two triangles from the same measurements",
+        "statement": "Given AB = 10, BC = 6 and ∠BAC = 30°, fix segment AB and the ray from A on which C must lie. Show that there are two possible positions of C on the ray, and find AC in each case. In which position is ∠ACB obtuse?",
+        "steps": [
+          [
+            "AB = 10, BC = 6, ∠BAC = 30°",
+            "Given"
+          ],
+          [
+            "Drop a perpendicular from B to H on ray AC",
+            "Construct the altitude. The projection lies on the ray because angle A is acute"
+          ],
+          [
+            "BH = 5, AH = 5√3",
+            "In triangle ABH, multiply AB by sin 30° and cos 30°, respectively"
+          ],
+          [
+            "HC² = 11",
+            "By the Pythagorean theorem in BHC, HC² = 6² − 5²"
+          ],
+          [
+            "C can be X between A and H or Y beyond H, each √11 from H",
+            "The equation fixes the distance from H, and AH > √11. Pythagoras gives distance 6 from B in both positions"
+          ],
+          [
+            "The possible lengths AC are 5√3 − √11 and 5√3 + √11",
+            "Subtract HX from AH or add HY to AH"
+          ],
+          [
+            "∠ACB is obtuse at the nearer position X and acute at the farther position Y",
+            "At X, ∠AXB is supplementary to the acute ∠HXB. At Y, rays YA and YH coincide"
+          ]
+        ]
+      },
+      "labelOffset": {
+        "H": [
+          15,
+          -14
+        ]
+      },
+      "pointCases": {
+        "C": [
+          "X",
+          "Y"
+        ]
+      }
+    },
+    {
+      "n": 46,
+      "title": "היכן למקם את התחנה?",
+      "statement": "היישובים $A,B$ נמצאים באותו צד של דרך ישרה. האנכים מהם לדרך פוגשים אותה בנקודות $M,N$, בהתאמה. נתון $AM=3$ ק״מ, $BN=5$ ק״מ ו־$MN=15$ ק״מ. מתכננים תחנה $P$ על הקטע $MN$. היכן יש למקם אותה כדי שסכום המרחקים הישרים $AP+PB$ יהיה הקטן ביותר? מצאו את $MP$ ואת הסכום המזערי, והוכיחו שהמיקום שבחרתם משיג אותו.",
+      "points": {
+        "A": [
+          0,
+          3
+        ],
+        "M": [
+          0,
+          0
+        ],
+        "N": [
+          15,
+          0
+        ],
+        "B": [
+          15,
+          5
+        ],
+        "Q": [
+          15,
+          -5
+        ],
+        "P": [
+          5.625,
+          0
+        ],
+        "X": [
+          11,
+          0
+        ]
+      },
+      "segments": [
+        "MN",
+        "AM",
+        "BQ",
+        "AQ",
+        "PB",
+        "AX",
+        "XB",
+        "XQ"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "AM = 3, BN = 5, MN = 15, והיישובים באותו צד של הדרך",
+          "נתון",
+          []
+        ],
+        [
+          "נשקף את B מעבר לדרך לנקודה Q. לכל X על MN מתקיים XB = XQ",
+          "הדרך היא האנך האמצעי ל־BQ",
+          [
+            1
+          ]
+        ],
+        [
+          "AX + XB ≥ AQ, ושוויון מתקבל בדיוק כאשר X על הקטע AQ",
+          "מציבים XQ במקום XB ומפעילים את אי־שוויון המשולש עם תנאי השוויון",
+          [
+            2
+          ]
+        ],
+        [
+          "הנקודה P שבה AQ פוגש את MN היא המיקום היחיד שמשיג את המינימום",
+          "A ו־Q משני צדי הדרך והיטליהם M ו־N, לכן הקטע AQ חותך את פנים MN פעם אחת ומתקבל בו שוויון",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "AQ = 17 ק״מ",
+          "ההפרש האופקי הוא 15 וההפרש האנכי 3 + 5 = 8; לפי פיתגורס 15² + 8² = 17²",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "AP + PB = 17 ק״מ והוא הסכום המזערי",
+          "ב־P מתקיים AP + PB = AQ ובכל נקודה אחרת הסכום גדול ממנו",
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "MP/PN = 3/5",
+          "המשולשים AMP ו־QNP דומים לפי זווית ישרה וזוויות קודקודיות ב־P",
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        [
+          "MP = 45/8 ק״מ לכיוון N",
+          "MP הוא 3/8 מן הקטע MN שאורכו 15",
+          [
+            1,
+            7
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        6,
+        8
+      ],
+      "en": {
+        "title": "Where should the station go?",
+        "statement": "Towns A and B lie on the same side of a straight road. The perpendiculars from them to the road meet it at M and N, respectively. Given AM = 3 km, BN = 5 km and MN = 15 km, choose a station site P on segment MN that minimizes the sum of the straight-line distances AP + PB. Find MP and the minimum sum, and prove that your location achieves it.",
+        "steps": [
+          [
+            "AM = 3, BN = 5, MN = 15, and the towns are on the same side of the road",
+            "Given"
+          ],
+          [
+            "Reflect B across the road to Q. For every point X of MN, XB = XQ",
+            "The road is the perpendicular bisector of BQ"
+          ],
+          [
+            "AX + XB ≥ AQ, with equality exactly when X lies on segment AQ",
+            "Substitute XQ for XB and apply the triangle inequality with its equality condition"
+          ],
+          [
+            "The intersection P of AQ and MN is the unique point giving the minimum",
+            "A and Q lie on opposite sides of the road and project to M and N. Segment AQ therefore crosses the interior of MN once, giving equality there"
+          ],
+          [
+            "AQ = 17 km",
+            "The horizontal distance is 15 and the vertical distance is 3 + 5 = 8. By Pythagoras, 15² + 8² = 17²"
+          ],
+          [
+            "AP + PB = 17 km, the minimum sum",
+            "At P, AP + PB = AQ. At every other point the sum is larger"
+          ],
+          [
+            "MP/PN = 3/5",
+            "Triangles AMP and QNP are similar by their right angles and the vertical angles at P"
+          ],
+          [
+            "MP = 45/8 km from M toward N",
+            "MP is 3/8 of MN, whose length is 15"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 47,
+      "title": "שני משולשים שבונים כלפי חוץ",
+      "statement": "במשולש $ABC$ הזווית $BAC$ חדה. בונים מחוץ למשולש את המשולשים שווי־הצלעות $ABD$ ו־$ACE$, על הצלעות $AB$ ו־$AC$, בהתאמה. הוכיחו כי $CD=BE$. מצאו גם את הזווית החדה שבין הישרים $CD$ ו־$BE$, והראו מדוע אינה תלויה באורכי $AB,AC$.",
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          6,
+          0
+        ],
+        "C": [
+          2,
+          4
+        ],
+        "D": [
+          3,
+          -5.196152422706632
+        ],
+        "E": [
+          -2.4641016151377544,
+          3.732050807568877
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "AD",
+        "DB",
+        "AE",
+        "EC",
+        "CD",
+        "BE"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "ABD ו־ACE שווי־צלעות ונבנו כלפי חוץ; הזווית BAC חדה",
+          "נתון",
+          []
+        ],
+        [
+          "AD = AB, AC = AE, ∠DAB = ∠CAE = 60°",
+          "צלעות וזוויות במשולשים שווי־צלעות",
+          [
+            1
+          ]
+        ],
+        [
+          "∠DAC = ∠BAE",
+          "כל זווית שווה לסכום של ∠BAC ושל 60°, לפי כיוון הבנייה החיצונית",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "△DAC ≅ △BAE",
+          "צלע, זווית, צלע",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "CD = BE",
+          "צלעות מתאימות במשולשים חופפים",
+          [
+            4
+          ]
+        ],
+        [
+          "סיבוב סביב A ב־60° בכיוון מ־AD ל־AB מעביר את D אל B ואת C אל E",
+          "המרחקים מ־A שווים בכל זוג, והבניות החיצוניות קובעות אותו כיוון סיבוב",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "הזווית החדה בין הישרים CD ו־BE היא 60° לכל אורכי AB ו־AC",
+          "הסיבוב מעביר את הישר CD לישר EB ומסובב את כיוונו ב־60°; הזווית נקבעת מזוויות המשולשים שווי־הצלעות",
+          [
+            6
+          ]
+        ]
+      ],
+      "goals": [
+        5,
+        7
+      ],
+      "en": {
+        "title": "Two triangles built outward",
+        "statement": "In triangle ABC, ∠BAC is acute. Construct equilateral triangles ABD and ACE externally on sides AB and AC, respectively. Prove that CD = BE. Find the acute angle between lines CD and BE and show why it does not depend on the lengths of AB and AC.",
+        "steps": [
+          [
+            "ABD and ACE are equilateral triangles built outward, and ∠BAC is acute",
+            "Given"
+          ],
+          [
+            "AD = AB, AC = AE, ∠DAB = ∠CAE = 60°",
+            "Use the sides and angles of equilateral triangles"
+          ],
+          [
+            "∠DAC = ∠BAE",
+            "By the outward constructions each angle is the sum of ∠BAC and 60°"
+          ],
+          [
+            "△DAC ≅ △BAE",
+            "Side–angle–side congruence"
+          ],
+          [
+            "CD = BE",
+            "Corresponding sides of congruent triangles are equal"
+          ],
+          [
+            "A 60° rotation about A from ray AD toward AB sends D to B and C to E",
+            "The distances from A match in each pair, and the outward constructions give the same direction of rotation"
+          ],
+          [
+            "The acute angle between lines CD and BE is 60° for all lengths AB and AC",
+            "The rotation sends line CD to line EB, turning its direction by 60°. The angle comes from the equilateral triangles"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "title": "משיק נע והיקף קבוע",
+      "statement": "מנקודה $P$ מעבירים משיקים למעגל בנקודות $A,B$. בוחרים נקודה $C$ בתוך הקשת הקטנה $AB$. המשיק ב־$C$ חותך את הקטע $PA$ בנקודה $E$ ואת הקטע $PB$ בנקודה $F$. הוכיחו שהיקף המשולש $PEF$ קבוע כאשר $C$ נעה לאורך הקשת. חשבו את ההיקף אם רדיוס המעגל הוא $4$ ו־$\\angle APB=60^\\circ$.",
+      "points": {
+        "O": [
+          0,
+          0
+        ],
+        "P": [
+          8,
+          0
+        ],
+        "A": [
+          2,
+          3.4641016151377544
+        ],
+        "B": [
+          2,
+          -3.4641016151377544
+        ],
+        "C": [
+          3.8637033051562732,
+          1.035276180410083
+        ],
+        "E": [
+          3.434877870428602,
+          2.635674490391565
+        ],
+        "F": [
+          4.658098658396705,
+          -1.929447639179834
+        ]
+      },
+      "segments": [
+        "PA",
+        "PB",
+        "EF",
+        "OA",
+        "OB",
+        "OC",
+        "OP"
+      ],
+      "circles": [
+        [
+          "O",
+          "A"
+        ]
+      ],
+      "steps": [
+        [
+          "PA ו־PB משיקים בנקודות A ו־B, והמשיק ב־C חותך אותם ב־E וב־F",
+          "נתון",
+          []
+        ],
+        [
+          "EA = EC, FB = FC, PA = PB",
+          "קטעי משיקים היוצאים מאותה נקודה חיצונית שווים",
+          [
+            1
+          ]
+        ],
+        [
+          "EF = EC + CF, PA = PE + EA, PB = PF + FB",
+          "חיבור קטעים: C בין E ל־F על המשיק לקשת הקטנה, ו־E,F על הקטעים PA,PB בהתאמה",
+          [
+            1
+          ]
+        ],
+        [
+          "היקף PEF שווה ל־2PA ולכן הוא קבוע",
+          "מחברים PE + EF + PF, מציבים את קטעי המשיקים ומקבלים PA + PB; הנקודות P ו־A קבועות",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "נסמן את המרכז ב־O. נתון OA = 4 ו־∠APB = 60°",
+          "נתון",
+          []
+        ],
+        [
+          "∠OAP = ∠OBP = 90°",
+          "רדיוס מאונך למשיק בנקודת ההשקה",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "△OAP ≅ △OBP, ולכן ∠OPA = 30°",
+          "חפיפה לפי יתר OP משותף וניצב שהוא רדיוס; OP חוצה את זווית APB",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "PA = 4√3",
+          "במשולש OAP מתקיים tan 30° = OA/PA",
+          [
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          "היקף PEF הוא 8√3",
+          "הצבת אורך PA בנוסחת ההיקף הקבוע",
+          [
+            4,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        9
+      ],
+      "en": {
+        "title": "A moving tangent and a fixed perimeter",
+        "statement": "Tangents from P touch a circle at A and B. Choose C in the interior of the minor arc AB. The tangent at C meets segment PA at E and segment PB at F. Prove that the perimeter of triangle PEF stays constant as C moves along the arc. Find the perimeter if the radius is 4 and ∠APB = 60°.",
+        "steps": [
+          [
+            "PA and PB touch the circle at A and B. The tangent at C meets them at E and F",
+            "Given"
+          ],
+          [
+            "EA = EC, FB = FC, PA = PB",
+            "Tangent segments from the same external point are equal"
+          ],
+          [
+            "EF = EC + CF, PA = PE + EA, PB = PF + FB",
+            "Add segments. C lies between E and F on the tangent to the minor arc, and E and F lie on PA and PB"
+          ],
+          [
+            "The perimeter of PEF is 2PA and remains constant",
+            "Add PE + EF + PF and substitute the equal tangent segments to get PA + PB. Points P and A are fixed"
+          ],
+          [
+            "Let O be the center. OA = 4 and ∠APB = 60°",
+            "Given"
+          ],
+          [
+            "∠OAP = ∠OBP = 90°",
+            "A radius is perpendicular to the tangent at the point of contact"
+          ],
+          [
+            "△OAP ≅ △OBP, so ∠OPA = 30°",
+            "The right triangles have common hypotenuse OP and equal radii as legs. Hence OP bisects ∠APB"
+          ],
+          [
+            "PA = 4√3",
+            "In triangle OAP, tan 30° = OA/PA"
+          ],
+          [
+            "The perimeter of PEF is 8√3",
+            "Substitute PA into the formula for the constant perimeter"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 49,
+      "title": "חתך שמחלק חלקת קרקע לשניים",
+      "statement": "חלקת קרקע משולשת מסומנת $ABC$. על הצלע $AB$ נמצאת נקודה $D$ כך ש־$AD:DB=2:3$. רוצים להעביר מ־$D$ גדר ישרה עד לנקודה $E$ על אחת משתי הצלעות האחרות, כך שהשטחים משני צדי הגדר יהיו שווים.\n\nא. על איזו צלע חייבת $E$ להימצא, ובאיזה יחס היא מחלקת אותה? הוכיחו שלגדר יש מיקום יחיד.\n\nב. המודד העביר בטעות מ־$D$ מקביל ל־$AC$ וסימן את נקודת הפגיעה שלו ב־$BC$. לאיזה כיוון עליו להזיז את הסימון, ובאיזה חלק מאורך $BC$, כדי להגיע לנקודה הנכונה?",
+      "points": {
+        "A": [
+          1,
+          7
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          12,
+          0
+        ],
+        "D": [
+          0.6,
+          4.2
+        ],
+        "E": [
+          10,
+          0
+        ],
+        "F": [
+          7.2,
+          0
+        ]
+      },
+      "segments": [
+        "AB",
+        "BC",
+        "CA",
+        "DC",
+        "DE",
+        "DF"
+      ],
+      "circles": [],
+      "steps": [
+        [
+          "D על AB ומתקיים AD:DB = 2:3",
+          "נתון",
+          []
+        ],
+        [
+          "שטח ADC הוא 2/5 ושטח BDC הוא 3/5 משטח ABC",
+          "המשולשים מעל AD ו־DB חולקים אותו גובה מהקודקוד C לישר AB",
+          [
+            1
+          ]
+        ],
+        [
+          "E חייבת להיות על BC",
+          "אם E על AC, המשולש ADE כלול ב־ADC ושטחו לכל היותר 2/5 משטח ABC; לכן הוא אינו מחציתו",
+          [
+            2
+          ]
+        ],
+        [
+          "שטח BDE חלקי שטח BDC שווה ל־BE/BC",
+          "לשני המשולשים אותו גובה מ־D לישר BC",
+          [
+            3
+          ]
+        ],
+        [
+          "BE/BC = 5/6, ולכן BE:EC = 5:1",
+          "כדי ששטח BDE יהיה חצי משטח ABC נדרש (3/5) · (BE/BC) = 1/2",
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          "יש מיקום יחיד לגדר",
+          "יש על BC נקודה יחידה במרחק 5/6 מאורכו החל מ־B; בהצבתה מתקבל בדיוק חצי שטח, ועל AC אין אפשרות",
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "נסמן ב־F את חיתוך BC עם המקביל ל־AC העובר דרך D",
+          "בניית המקביל המתואר בסעיף ב",
+          [
+            1
+          ]
+        ],
+        [
+          "BF/BC = 3/5",
+          "לפי משפט תאלס BF/BC = BD/BA",
+          [
+            1,
+            7
+          ]
+        ],
+        [
+          "יש להזיז את הסימון מ־F לכיוון C במרחק השווה ל־7/30 מאורך BC",
+          "משווים את המרחקים מ־B: ההפרש 5/6 − 3/5 = 7/30 חיובי",
+          [
+            5,
+            8
+          ]
+        ]
+      ],
+      "goals": [
+        3,
+        5,
+        6,
+        9
+      ],
+      "en": {
+        "title": "Fencing a plot into two equal areas",
+        "statement": "A triangular plot has vertices A, B and C. Point D lies on AB with AD:DB = 2:3. A straight fence from D to a point E on one of the other sides must divide the plot into equal areas.\n(a) On which side must E lie, and in what ratio does it divide that side? Prove that the location of the fence is unique.\n(b) A surveyor mistakenly draws the line through D parallel to AC and marks its intersection with BC. In which direction should the mark be moved, and by what fraction of BC, to reach the correct point?",
+        "steps": [
+          [
+            "D lies on AB and AD:DB = 2:3",
+            "Given"
+          ],
+          [
+            "ADC has 2/5 and BDC has 3/5 of the area of ABC",
+            "The triangles over AD and DB share the same height from C to line AB"
+          ],
+          [
+            "E must lie on BC",
+            "If E were on AC, triangle ADE would lie inside ADC and have at most 2/5 of the total area, short of half"
+          ],
+          [
+            "The area of BDE divided by the area of BDC equals BE/BC",
+            "The triangles have the same height from D to line BC"
+          ],
+          [
+            "BE/BC = 5/6, so BE:EC = 5:1",
+            "For BDE to have half the area of ABC, (3/5) · (BE/BC) must equal 1/2"
+          ],
+          [
+            "The fence has a unique location",
+            "Exactly one point lies 5/6 of the way from B to C. It gives exactly half the area, and no position on AC works"
+          ],
+          [
+            "Let F be the intersection of BC with the parallel to AC drawn through D",
+            "Construct the parallel described in part (b)"
+          ],
+          [
+            "BF/BC = 3/5",
+            "The intercept theorem gives BF/BC = BD/BA"
+          ],
+          [
+            "Move the mark from F toward C by 7/30 of BC",
+            "Compare the distances from B. The difference 5/6 − 3/5 = 7/30 is positive"
+          ]
+        ]
+      }
+    },
+    {
+      "n": 50,
+      "title": "שני פתחים באותה קשת",
+      "statement": "חזית של מנהרה היא חצי עיגול שקוטרו $26$ מטרים. מתכננים בה פתח מלבני שצלעו התחתונה מונחת על הקוטר ושני קודקודיו העליונים נמצאים על הקשת. שטח הפתח המבוקש הוא $120$ מ״ר.\n\nא. מצאו את כל הזוגות האפשריים של רוחב וגובה הפתח. נמקו גם מדוע מרכז הקוטר נמצא באמצע הצלע התחתונה.\n\nב. אם מוותרים על דרישת השטח של $120$ מ״ר, מהו השטח הגדול ביותר שאפשר לקבל באותה מנהרה? מצאו את מידות הפתח שמשיג אותו והוכיחו שזהו המקסימום.",
+      "points": {
+        "A": [
+          -13,
+          0
+        ],
+        "B": [
+          13,
+          0
+        ],
+        "O": [
+          0,
+          0
+        ],
+        "C": [
+          -12,
+          0
+        ],
+        "D": [
+          12,
+          0
+        ],
+        "E": [
+          12,
+          5
+        ],
+        "F": [
+          -12,
+          5
+        ],
+        "H": [
+          0,
+          5
+        ]
+      },
+      "segments": [
+        "AB",
+        "DE",
+        "EF",
+        "FC",
+        "OH",
+        "OE"
+      ],
+      "circles": [],
+      "arcs": [
+        {
+          "center": "O",
+          "from": "B",
+          "to": "A",
+          "upper": true
+        }
+      ],
+      "steps": [
+        [
+          "נסמן את מרכז הקוטר AB ב־O ואת המלבן ב־CDEF, כך ש־C,D על הקוטר ו־E,F על הקשת",
+          "סימון הפתח הנתון וקודקודיו",
+          []
+        ],
+        [
+          "רדיוס הקשת הוא 13 מטרים",
+          "חצי מהקוטר הנתון, 26 מטרים",
+          []
+        ],
+        [
+          "נוריד מ־O אנך ל־EF בנקודה H. מתקיים EH = HF",
+          "אנך ממרכז המעגל למיתר חוצה אותו",
+          [
+            1
+          ]
+        ],
+        [
+          "O הוא אמצע CD",
+          "היטלים אנכיים של F,H,E על הקוטר הם C,O,D, בהתאמה; על הישרים המקבילים CD ו־EF מתקבל CO = FH = HE = OD",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "נסמן את חצי הרוחב ב־x ואת הגובה ב־h. מתקיים x² + h² = 169",
+          "משפט פיתגורס במשולש OHE שרדיוס המעגל הוא היתר שלו",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "כאשר השטח 120, מתקיים xh = 60",
+          "שטח המלבן שווה לרוחב 2x כפול הגובה h",
+          [
+            5
+          ]
+        ],
+        [
+          "x + h = 17, וגודל ההפרש בין x ל־h הוא 7",
+          "מחשבים (x + h)² = 169 + 120 ואת (x − h)² = 169 − 120; המידות חיוביות",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "זוגות המידות (רוחב, גובה) במטרים הם (24,5) ו־(10,12) בלבד",
+          "לפי הסכום וההפרש הערכים x,h הם 12 ו־5 בשני הסדרים; בשניהם מתקיימים תנאי הרדיוס והשטח ולכן קיימים שני הפתחים",
+          [
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          "לכל פתח מתקיים 2xh ≤ x² + h² = 169, ושוויון מתקבל בדיוק כאשר x = h",
+          "ריבוע ההפרש (x − h)² אינו שלילי ומתאפס רק בשוויון",
+          [
+            5
+          ]
+        ],
+        [
+          "במקרה השוויון x = h = 13/√2",
+          "הצבת x = h במשוואת הרדיוס ובחירת האורך החיובי",
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          "השטח המרבי הוא 169 מ״ר, ברוחב 13√2 מטרים ובגובה 13/√2 מטרים",
+          "הרוחב הוא 2x; המידות מקיימות את משוואת הקשת ומשיגות את החסם העליון",
+          [
+            5,
+            9,
+            10
+          ]
+        ]
+      ],
+      "goals": [
+        4,
+        8,
+        11
+      ],
+      "en": {
+        "title": "Two openings under the same arch",
+        "statement": "The front of a tunnel is a semicircle of diameter 26 meters. A rectangular opening has its lower side on the diameter and both upper vertices on the arc. The proposed opening must have area 120 m².\n(a) Find every possible pair of width and height. Also explain why the midpoint of the diameter is the midpoint of the lower side of the rectangle.\n(b) If the 120 m² requirement is dropped, what is the greatest possible area of an opening in this tunnel? Find its dimensions and prove that this area is the maximum.",
+        "steps": [
+          [
+            "Let O be the midpoint of diameter AB and CDEF the rectangle, with C and D on the diameter and E and F on the arc",
+            "Label the opening and its vertices"
+          ],
+          [
+            "The radius of the arch is 13 meters",
+            "The radius is half the given diameter of 26 meters"
+          ],
+          [
+            "Drop the perpendicular from O to EF at H. Then EH = HF",
+            "The perpendicular from the center of a circle bisects a chord"
+          ],
+          [
+            "O is the midpoint of CD",
+            "F, H and E project vertically to C, O and D. On the parallel lines CD and EF this gives CO = FH = HE = OD"
+          ],
+          [
+            "Let x be half the width and h the height. Then x² + h² = 169",
+            "Apply the Pythagorean theorem in OHE, whose hypotenuse is a radius"
+          ],
+          [
+            "When the area is 120, xh = 60",
+            "The rectangle has width 2x and height h"
+          ],
+          [
+            "x + h = 17, and the absolute difference between x and h is 7",
+            "Compute (x + h)² = 169 + 120 and (x − h)² = 169 − 120. Both dimensions are positive"
+          ],
+          [
+            "The only (width, height) pairs in meters are (24,5) and (10,12)",
+            "The sum and difference give 12 and 5 for x and h in either order. Both satisfy the radius and area conditions, so both openings exist"
+          ],
+          [
+            "Every opening satisfies 2xh ≤ x² + h² = 169, with equality exactly when x = h",
+            "The square (x − h)² is nonnegative and vanishes only when x and h are equal"
+          ],
+          [
+            "At equality, x = h = 13/√2",
+            "Set x = h in the radius equation and take the positive length"
+          ],
+          [
+            "The maximum area is 169 m², at width 13√2 meters and height 13/√2 meters",
+            "The width is 2x. These dimensions satisfy the circle equation and attain the upper bound"
+          ]
+        ]
+      }
+    }
+  ]
+}
