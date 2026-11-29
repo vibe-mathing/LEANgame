@@ -88,6 +88,13 @@ body:has(.acct-me) .phone-accounts { display: none; }
     margin: 0; padding: 2px 0; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere;
   }
   .pp[data-phone-pane] .fact-group .math { max-width: 100%; white-space: normal; }
+  .pp[data-phone-pane] .fact-action:enabled {
+    width: 100%; min-height: 44px; padding: 3px 5px; border-radius: 6px;
+    background: var(--pen-soft); color: var(--pen);
+  }
+  .pp[data-phone-pane] .facts li[data-g].is-used { opacity: 1; }
+  .pp[data-phone-pane] .facts li[data-g].is-used::after { content: none; }
+  .pp[data-phone-pane] .is-used .fact-action::after { content: ' ✓'; color: var(--ok); }
   .pp[data-phone-pane] .pp-bar { margin-bottom: 8px; }
   .pp[data-phone-pane] .pp-bar .crumbs, .pp[data-phone-pane] .proto-badge { display: none; }
   .phone-up { display: inline-flex; align-items: center; min-height: 44px; color: var(--pen); font-weight: 650; }

@@ -729,11 +729,12 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
           <dl class="facts">
             <div class="fact-group goal">
               <dt title="${t('pp.goalLong')}">${t('pp.goal')}</dt>
-              <dd><ul>${[p.goal, ...(p.additionalGoals || [])].map((goal, i) => `<li data-claim="${esc(goal)}" tabindex="0">${mathSpan(fmtClaim(i ? p.otherGoalsParsed[i - 1] : p.goalParsed))}</li>`).join('')}</ul></dd>
+              <dd><ul>${[p.goal, ...(p.additionalGoals || [])].map((goal, i) => `<li data-claim="${esc(goal)}"><button type="button" class="fact-action" disabled>${mathSpan(fmtClaim(i ? p.otherGoalsParsed[i - 1] : p.goalParsed))}</button></li>`).join('')}</ul></dd>
             </div>
             <div class="fact-group">
               <dt>${t('pp.given')}</dt>
-              <dd><ul>${p.givens.map((g, i) => `<li data-claim="${esc(g.claim)}" data-g="${i}" tabindex="0">${g.text ? `${rich(L(g.text))} <small>${t('pp.meaning')} ${mathSpan(fmtClaim(p.givensParsed[i]))}</small>` : mathSpan(fmtClaim(p.givensParsed[i]))}</li>`).join('')}</ul></dd>
+              <dd><ul>${p.givens.map((g, i) => `<li data-claim="${esc(g.claim)}" data-g="${i}"><button type="button" class="fact-action" disabled>${g.text ? `${rich(L(g.text))} <small>${t('pp.meaning')} ${mathSpan(fmtClaim(p.givensParsed[i]))}</small>` : mathSpan(fmtClaim(p.givensParsed[i]))}</button></li>`).join('')}</ul></dd>
+              <dd class="sr" id="factStatus" role="status"></dd>
             </div>
             ${p.config.length || renamed.length ? `<div class="fact-group diag">
               <dt>${t('pp.fromDiagram')}</dt>
@@ -1091,8 +1092,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const c = parseClaim(el.dataset.claim, p);
     const on = () => dg.highlight(claimToItems(c.claim));
     const off = () => syncPreviewHighlight();
-    el.addEventListener('mouseenter', on); el.addEventListener('focus', on);
-    el.addEventListener('mouseleave', off); el.addEventListener('blur', off);
+    el.addEventListener('mouseenter', on); el.addEventListener('focusin', on);
+    el.addEventListener('mouseleave', off); el.addEventListener('focusout', off);
   });
 
   function syncPreviewHighlight() {
@@ -1726,10 +1727,12 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     autoRefsBtn.title = t('tool.autoRefs.title');
     askReasonBtn.hidden = !toolOpen('askReason', solvedNow);
     askReasonBtn.title = t('tool.askReason.title');
-    // A special feature: clicking a given or the goal copies it into the claim field.
     const click = toolOpen('clickFacts', solvedNow);
     factsEl.classList.toggle('facts-click', click);
-    $$('.fact-group:not(.diag) li[data-claim]', factsEl).forEach((li) => { li.title = click ? t(li.dataset.g != null ? 'tool.clickFacts.titleGiven' : 'tool.clickFacts.title') : ''; });
+    $$('.fact-action', factsEl).forEach((button) => {
+      button.disabled = !click;
+      button.title = click ? t(button.closest('[data-g]') ? 'tool.clickFacts.titleGiven' : 'tool.clickFacts.title') : '';
+    });
     viewAsWrap.hidden = !realAdmin();
     viewAsSel.value = viewAs() || '';
     syncHint();
@@ -1880,15 +1883,16 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const g = p.givensParsed[+li.dataset.g];
     if (!g) return -1;
     const k = claimKey(g);
-    return result.results.findIndex((x) => x.parsed.ok && claimKey(x.parsed.claim) === k);
+    return result.results.findIndex((x) => x.ok && x.parsed.ok && claimKey(x.parsed.claim) === k);
   }
-  // A given goes into the proof as a row of its own ("given"), once; the goal and the
-  // facts from the diagram go into the claim field.
+  // A given is a proof row. A goal starts a claim whose justification the student chooses.
   function copyFact(li) {
     if (li.dataset.g != null && p.givensParsed[+li.dataset.g]) {
       const at = givenRow(li);
       if (at >= 0) {
-        showMsg(`${icon('info')} ${t('tool.clickFacts.already', { n: at + 1 })}`);
+        const message = t('tool.clickFacts.already', { n: at + 1 });
+        $('#factStatus', root).textContent = message;
+        showMsg(`${icon('info')} ${message}`);
         const row = rowsEl.querySelector(`.prow[data-i="${at}"]`);
         const details = row?.closest('details.straight-steps');
         if (details) details.open = true;
@@ -1898,19 +1902,19 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       state.rows.push({ text: fmtClaim(p.givensParsed[+li.dataset.g]), reason: 'given', refs: [] });
       showMsg('');
       renderRows();
+      $('#factStatus', root).textContent = t('tool.clickFacts.added', { n: state.rows.length });
       return;
     }
     const r = parseClaim(li.dataset.claim, p);
     input.value = r.ok ? fmtClaim(r.claim) : li.dataset.claim;
+    pickReason(null);
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
+    reasonInput.focus();
   }
-  const factOf = (e) => (toolOpen('clickFacts', solvedNow) ? e.target.closest('.fact-group:not(.diag) li[data-claim]') : null);
-  factsEl.addEventListener('click', (e) => { const li = factOf(e); if (li) copyFact(li); });
-  factsEl.addEventListener('keydown', (e) => {
-    const li = e.key === 'Enter' ? factOf(e) : null;
-    if (li) { e.preventDefault(); copyFact(li); }
+  factsEl.addEventListener('click', (e) => {
+    const button = e.target.closest('.fact-action:enabled');
+    if (button && toolOpen('clickFacts', solvedNow)) copyFact(button.closest('li'));
   });
 
   viewAsSel.addEventListener('change', () => setViewAs(viewAsSel.value));

@@ -951,9 +951,14 @@ a.pager-btn:hover { border-color: var(--pen); color: var(--pen); }
 .view-as[hidden] { display: none; }
 .view-as-sel { height: 28px; border: 0; border-radius: 999px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: .82rem; padding: 0 8px; cursor: pointer; }
 
-.facts-click .fact-group:not(.diag) li[data-claim] { cursor: pointer; border-radius: 6px; transition: background-color .15s; }
-.facts-click .fact-group:not(.diag) li[data-claim]:hover,
-.facts-click .fact-group:not(.diag) li[data-claim]:focus-visible { background: var(--pen-soft); }
+.fact-action {
+  border: 0; padding: 0; border-radius: 4px; background: transparent;
+  color: inherit; font: inherit; text-align: start; cursor: default;
+}
+.fact-action:enabled { cursor: pointer; }
+.fact-action:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.fact-group:has(li:only-child .fact-action:enabled) { position: relative; }
+.fact-group li:only-child .fact-action:enabled::before { content: ''; position: absolute; inset: 0; }
 
 .tset-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); }
 .tset { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 760px; }
