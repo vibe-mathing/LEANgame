@@ -3,6 +3,7 @@
 // (provenMarks), and a highlighter layer that lights up whatever the current claim talks about.
 
 import { fmtTerm, lineKey } from './geo.js';
+import { drawVariableLabels } from './variable-labels-svg.js';
 
 const f = (x) => Math.round(x * 10) / 10;
 const pt = (p) => `${f(p[0])} ${f(p[1])}`;
@@ -337,6 +338,11 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
   let sig;
   let model = null; // pickModel, built on the first pick after each paint
   let shown = null;
+  let variableLabels = [];
+  function setVariableLabels(labels) {
+    variableLabels = labels;
+    drawVariableLabels(svg, cur, variableLabels, arcGeom);
+  }
   let proven = []; // marks of the facts the proof has proven so far (provenMarks)
   const drawProven = () => {
     const g = svg.querySelector('.dg-proven');
@@ -348,6 +354,7 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
       const marks = (cur.problem.marks || []).map((m) => (found.has(m.ang) && m.label === '?' ? { ...m, label: '' } : m));
       st.innerHTML = marksSVG(marks, cur.P, cur.angleRadius, cur.center);
     }
+    drawVariableLabels(svg, cur, variableLabels, arcGeom);
   };
   const paint = (p) => {
     cur = draw(p, { width, height, pad });
@@ -438,7 +445,7 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
     return true;
   }
 
-  return { el: svg, highlight, clear: () => highlight([]), sync, pick, markPick, setProven };
+  return { el: svg, highlight, clear: () => highlight([]), sync, pick, markPick, setVariableLabels, setProven };
 }
 
 // ---- what the proof has proven, drawn on the diagram ----

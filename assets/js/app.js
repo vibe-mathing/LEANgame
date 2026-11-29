@@ -4,6 +4,7 @@ import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
+import { mountDiagramVariables } from './diagram-variables.js';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
 import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
@@ -881,6 +882,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   syncConstructions(p, state.rows); // construction rows add points and lines (geo.js)
   const dg = renderDiagram(p, { animate: true, label: t('pp.diagramAria') });
   $('#diagram', root).append(dg.el);
+  const variables = mountDiagramVariables($('#diagram', root), dg, p, { scope: pk, draft: !!bank?.draft });
   // the construction tool (constructions-ui.js) adds its row at the end of the proof
   mountConstructions({ root, p, dg, addRow: (row) => { state.rows.push(row); renderRows(); } });
 
@@ -1098,6 +1100,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     else scheduleLean();
     const { results } = result;
     dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
+    variables.update(p, results);
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
       const cls = r.ok ? 'ok' : 'bad';
