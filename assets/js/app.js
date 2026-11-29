@@ -10,7 +10,7 @@ import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js'
 import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
 import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
-  onToolsChange, realAdmin, viewAs, setViewAs, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
+  onToolsChange, realAdmin, viewAs, setViewAs, exerciseViewOptions, exerciseTrack, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=2.0';
@@ -19,7 +19,6 @@ import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { findTrigSubstitution } from './trig-substitution.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
-import { currentUser } from './auth.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -280,7 +279,7 @@ const toolboxLevel = () => {
   let v = null;
   try { v = sessionStorage.getItem('lg.curLevel'); } catch { /* ignore */ }
   if (v === 'all' || LEVELS.includes(+v)) return v;
-  const tr = viewAs() || (currentUser() && currentUser().track);
+  const tr = exerciseTrack();
   return LEVELS.includes(+tr) ? String(tr) : 'all';
 };
 // "a, b and c" / "a, b ו-c"
@@ -754,8 +753,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
               <h2 id="proofTitle">${t('pp.proof')}</h2>
               <div class="nb-tools">
                 <label class="view-as" id="viewAsWrap" hidden><span>${t('tool.viewAs')}</span><select id="viewAs" class="view-as-sel">
-                  <option value="">${t('tool.viewAs.admin')}</option>
-                  ${['default', '3', '4', '5', 'uni'].map((tr) => `<option value="${tr}">${esc(t('tool.viewAs.as', { track: t('tool.set.track.' + tr) }))}</option>`).join('')}
+                  ${exerciseViewOptions()}
                 </select></label>
                 <span class="lean-status" id="leanStatus" role="status" hidden></span>
                 <label class="switch" title="${t('pp.showLeanLabel')}"><input type="checkbox" id="leanToggle"><span class="switch-ui" aria-hidden="true"></span><span>${icon('code')} ${t('pp.showLean')}</span></label>

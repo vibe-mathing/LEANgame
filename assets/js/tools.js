@@ -66,21 +66,37 @@ export async function reloadToolConfig() {
   changed();
 }
 
-// "View as student": an admin picks a track and sees exactly what its students see.
-// Kept for this browser tab only.
-let preview = null;
-try { preview = sessionStorage.getItem('lg.viewAs') || null; } catch { /* ignore */ }
+// Exercise previews belong to this tab. Account and management permissions still come from auth.
+const previewModes = ['teacher', ...TRACKS];
+function readPreview() {
+  try {
+    const saved = sessionStorage.getItem('lg.viewAs');
+    return previewModes.includes(saved) ? saved : null;
+  } catch { return null; }
+}
+let preview = readPreview();
+if (typeof window !== 'undefined') window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  preview = readPreview();
+  changed();
+  const settingsView = document.getElementById('tsetViewAs');
+  if (settingsView) settingsView.value = viewAs() || '';
+});
 export const realAdmin = () => !!(auth && auth.isAdmin && auth.isAdmin());
 export const viewAs = () => (realAdmin() ? preview : null);
-export function setViewAs(track) {
-  preview = TRACKS.includes(track) ? track : null;
+export function setViewAs(mode) {
+  if (!realAdmin()) return;
+  preview = previewModes.includes(mode) ? mode : null;
   try { if (preview) sessionStorage.setItem('lg.viewAs', preview); else sessionStorage.removeItem('lg.viewAs'); } catch { /* ignore */ }
   changed();
 }
-export const isAdmin = () => realAdmin() && !preview;
-// Admins and teachers can do everything: every theorem of every stage, every tool, no waiting.
-// While an admin views the site as a student, they get exactly what that student gets.
-export const fullAccess = () => isAdmin() || !!(auth && auth.isTeacher && auth.isTeacher());
+function exerciseRole() {
+  if (!viewAs()) return currentUser()?.role;
+  return preview === 'teacher' ? 'teacher' : 'student';
+}
+export const isAdmin = () => exerciseRole() === 'admin';
+// Real and previewed roles use the same exercise rules.
+export const fullAccess = () => ['admin', 'teacher'].includes(exerciseRole());
 
 const currentUser = () => (auth && auth.currentUser ? auth.currentUser() : null);
 
@@ -100,7 +116,8 @@ export function settingsFor(track) {
   const tr = (config && config.tracks) || {};
   return { ...DEFAULTS, ...clean(tr.default), ...(track && track !== 'default' ? clean(tr[track]) : {}) };
 }
-const current = () => settingsFor(viewAs() || (currentUser() && currentUser().track) || 'default');
+export const exerciseTrack = () => TRACKS.includes(viewAs()) ? viewAs() : currentUser()?.track;
+const current = () => settingsFor(exerciseTrack() || 'default');
 
 // ---------------------------------------------------------------- opening rules
 // Per-student settings live in the profile's `features`, which only an admin can write:
@@ -465,6 +482,13 @@ export function hintWait({ seconds = hintSeconds(0), signal } = {}) {
 // column stores only what differs from the defaults in this file.
 
 const trackLabel = (tr) => t('tool.set.track.' + tr);
+export function exerciseViewOptions() {
+  const selected = viewAs() || '';
+  return ['', ...previewModes].map(mode => {
+    const label = mode === 'teacher' ? t('tool.viewAs.teacher') : mode ? t('tool.viewAs.as', { track: trackLabel(mode) }) : t('tool.viewAs.admin');
+    return `<option value="${mode}"${mode === selected ? ' selected' : ''}>${esc(label)}</option>`;
+  }).join('');
+}
 const trackHead = (tr) => (tr === 'default' ? `<b>${trackLabel(tr)}</b>` : `<span class="track-pill t-${tr}">${trackLabel(tr)}</span>`);
 
 // The choices for when a tool opens: from the start, after one problem (grouped by
@@ -507,7 +531,6 @@ export function mountToolSettings(el) {
   const row = (key, label, note) => `<tr><th scope="row">${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</th>${TRACKS.map((tr) => `<td>${cell(tr, key)}</td>`).join('')}</tr>`;
 
   function draw() {
-    const va = viewAs() || '';
     el.innerHTML = `
       <h2 class="acct-h2">${t('tool.set.title')}</h2>
       <p class="acct-hint">${t('tool.set.lead')}</p>
@@ -528,8 +551,7 @@ export function mountToolSettings(el) {
       <div class="tset-view">
         <label class="tset-view-l" for="tsetViewAs">${t('tool.set.viewAs')}</label>
         <select class="adm-select" id="tsetViewAs">
-          <option value="">${t('tool.set.viewAsOff')}</option>
-          ${TRACKS.map((tr) => `<option value="${tr}"${tr === va ? ' selected' : ''}>${esc(t('tool.viewAs.as', { track: trackLabel(tr) }))}</option>`).join('')}
+          ${exerciseViewOptions()}
         </select>
         <p class="acct-hint">${t('tool.set.viewAsLead')}</p>
       </div>`;
