@@ -55,6 +55,9 @@ for (const [stage, list] of Object.entries(PROBLEMS)) {
     // the player's Lean panel: the same facts from the picture as the export, and true
     const prepared = prepareProblem(JSON.parse(JSON.stringify(p0)), stage);
     const pic = pictureFacts(questionOf(prepared));
+    for (const tri of p.diagramTriangles || []) {
+      check(`${id}: ${tri} is a nondegenerate triangle in the Lean statement`, pic.props.includes(`IsTriangle ${[...tri].join(' ')}`));
+    }
     const hash = questionHash(questionOf(prepared));
     pictures.push({ id, hash, props: pic.props, open: pic.open });
     if (!writePictures) check(`${id}: lean-pictures.js is current (rewrite it: node tests/leanconv.mjs --write-pictures)`, same(PICTURES[hash], pic.props), `${JSON.stringify(PICTURES[hash])} → ${JSON.stringify(pic.props)}`);

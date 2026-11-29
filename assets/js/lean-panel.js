@@ -26,6 +26,7 @@ export function questionOf(p) {
   return {
     points: b.points, segments: b.segments || [], config: b.config || [],
     givens: (p.givens || []).map((g) => ({ claim: g.claim })), goal: p.goal,
+    ...(p.diagramTriangles && { diagramTriangles: p.diagramTriangles }),
   };
 }
 

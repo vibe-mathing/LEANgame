@@ -5,6 +5,7 @@
 import { PROBLEMS_L04_L11 } from './problems-l04-l11.js';
 import { PROBLEMS_L01_L03_MORE } from './problems-l01-l03-more.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
+import { TOPIC_PRACTICE } from './geometry-practice.js';
 
 export const TRACKS = [
   { id: 'hs', status: 'open', name: { he: 'תיכון', en: 'High school' } },
@@ -489,6 +490,9 @@ export const PROBLEMS = {
 // the list is kept in number order.
 for (const [stage, list] of Object.entries(PROBLEMS_L01_L03_MORE)) {
   PROBLEMS[stage] = [...(PROBLEMS[stage] || []), ...list].sort((a, b) => a.n - b.n);
+}
+for (const [stage, list] of Object.entries(TOPIC_PRACTICE)) {
+  PROBLEMS[stage] = [...PROBLEMS[stage], ...list];
 }
 
 // Where a problem's progress is saved: "<stage>-<n>", or the problem's own `key` when it moved to

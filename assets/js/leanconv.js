@@ -283,8 +283,11 @@ function sidesNeeded(problem, givensParsed, goalParsed, { rounds = 6, seed = 11 
     if (c.type === 'midpoint') { between.push({ a: c.a[0], o: c.m, b: c.a[1] }); extra.push(parseClaim(`${c.a[0]}${c.m} = ${c.m}${c.a[1]}`, names).claim); }
     if (c.type === 'par') extra.push(parseClaim(`${c.a.join('')} ∥ ${c.b.join('')}`, names).claim);
   }
+  // An explicitly named triangle excludes collinear placements, including equality in
+  // the triangle inequality. A numerical search may never sample that exact placement.
+  const tris = (problem.diagramTriangles || []).map(name => [...name]);
   const model = {
-    names, between, circles, tangents, triangles: [], sides: [],
+    names, between, circles, tangents, triangles: [...tris], sides: [],
     givens: [...givensParsed, ...extra].filter(Boolean).map((parsed) => ({ parsed })), goal: { parsed: goalParsed },
   };
   const diamOf = (pos) => Math.max(1e-9, ...names.flatMap((a) => names.map((b) => Math.hypot(...sub(pos[a], pos[b])))));
@@ -296,6 +299,11 @@ function sidesNeeded(problem, givensParsed, goalParsed, { rounds = 6, seed = 11 
   const joined = (a, b) => drawn.some((s) => onSeg(a, s) && onSeg(b, s));
   const sinAt = (pos, X, V, Y) => { const u = sub(pos[X], pos[V]); const v = sub(pos[Y], pos[V]); return Math.abs(crs(u, v)) / ((norm(u) * norm(v)) || 1e-9); };
   const flat = (pos, T) => Math.min(sinAt(pos, T[1], T[0], T[2]), sinAt(pos, T[0], T[1], T[2]), sinAt(pos, T[0], T[2], T[1]));
+  for (const T of tris) {
+    if (T.length !== 3 || T.some(p => !orig[p]) || !(flat(orig, T) > 1e-8)) {
+      throw new Error('Invalid triangle in the problem drawing: ' + T.join(''));
+    }
+  }
   const shown = [];
   for (let i = 0; i < names.length; i++) {
     for (let j = i + 1; j < names.length; j++) {
@@ -306,13 +314,12 @@ function sidesNeeded(problem, givensParsed, goalParsed, { rounds = 6, seed = 11 
     }
   }
   const out = [];
-  const tris = [];
   for (let round = 0; round <= rounds; round++) {
     const cx = counterexample(model, seed + round);
     if (!cx) return { sides: out, triangles: tris, open: false };
     if (round === rounds) break;
     // a triangle of the drawing that came out flat: say it is a triangle
-    const T = shown.find((x) => flat(cx, x) < 0.02 && !tris.includes(x));
+    const T = shown.find((x) => flat(cx, x) < 0.02 && !tris.some(t => t.every(p => x.includes(p))));
     if (T) { tris.push(T); model.triangles.push(T); continue; }
     const noise = 1e-3 * diamOf(cx);
     let pick = null;

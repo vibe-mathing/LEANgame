@@ -1,24 +1,4 @@
-// Original LEANgame exercises. The drawing coordinates witness the givens in each question.
-// The solution uses the proof editor's row format, with one-based references.
-const H = (he, en) => ({ he, en });
-const row = (text, reason, refs = []) => ({ text, reason, refs });
-const right = (ang) => ({ type: 'right', ang });
-const arc = (ang, label) => ({ type: 'arc', ang, r: 25, label });
-const between = (a, o, b) => ({
-  type: 'between', a, o, b, lean: `Sbtw ℝ ${a} ${o} ${b}`,
-  text: H(`$${o}$ נמצאת בין $${a}$ ל-$${b}$`, `$${o}$ lies between $${a}$ and $${b}$`),
-});
-
-function problem({ givens, steps, ...data }) {
-  return {
-    segments: ['AB', 'BC', 'CA'], config: [], marks: [],
-    source: H('תרגיל מקורי של LEANgame', 'Original LEANgame exercise'),
-    ...data,
-    givens: givens.map((claim) => ({ claim })),
-    goal: steps.at(-1).text,
-    solution: [...givens.map((claim) => row(claim, 'given')), ...steps],
-  };
-}
+import { H, row, right, arc, between, problem } from './school-exercise.js';
 
 export const TRIG_QUESTIONS = [
   problem({

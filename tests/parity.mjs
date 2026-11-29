@@ -8,7 +8,7 @@
 // because one angle has many correct names (∢ABD = ∢ABC = ∢DBA = ∢CBA when D is on BC):
 // Lean must accept every one of them wherever an angle appears.
 
-import { PROBLEMS, REASONS, STAGES } from '../assets/js/data.js';
+import { PROBLEMS, REASONS, STAGES, progressKey } from '../assets/js/data.js';
 import * as geo from '../assets/js/geo.js';
 import { leanRequest } from '../assets/js/lean-service.js';
 import { problemReasons } from '../assets/js/problem-reasons.js';
@@ -33,6 +33,9 @@ const [P1, P2, P3] = PROBLEMS.L02;
 const R = (text, reason, refs = []) => ({ text, reason, refs });
 
 const CASES = [
+  ...Object.values(PROBLEMS).flat().filter(p => p.solution).map(p => [
+    `${p.stage}-${p.n} worked solution`, p, p.solution,
+  ]),
   ['Bagrut acute angles are smaller than the right angle', geo.prepareProblem({
     points: { A: [0, 0], B: [1, 0], C: [0, 2] }, segments: ['AB', 'AC', 'BC'],
     config: [], givens: [{ claim: '∢CAB = 90°' }], goal: 'BC > AC',
@@ -235,6 +238,17 @@ const CASES = [
 ];
 
 if (process.argv.includes('--student')) {
+  const progressKeys = new Set();
+  for (const { id } of STAGES) {
+    const list = PROBLEMS[id];
+    assert(list.length >= 10, id + ' needs at least ten playable questions');
+    list.forEach((p, i) => {
+      assert.equal(p.n, i + 1, id + ' question numbering');
+      const key = progressKey(id, p.n);
+      assert(!progressKeys.has(key), 'Duplicate progress key ' + key);
+      progressKeys.add(key);
+    });
+  }
   const problems = Object.values(PROBLEMS).flat();
   const prerequisites = new Set(problems.map(p => p.proves).filter(Boolean));
   const earned = id => !prerequisites.has(id);
@@ -247,7 +261,6 @@ if (process.argv.includes('--student')) {
     const allowed = problemReasons(problem, earned);
     if (problem.proves) assert(!allowed.includes(problem.proves), name + ' must be proved independently');
     const proofs = CASES.filter(([, p]) => p === problem).map(([, , rows]) => rows);
-    if (problem.solution) proofs.push(problem.solution);
     let solvedRows = 0;
     for (const rows of proofs) {
       const p = structuredClone(problem);
