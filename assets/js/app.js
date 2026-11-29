@@ -2,7 +2,7 @@
 
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
-import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -1055,7 +1055,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   for (const ev of ['keyup', 'pointerup']) input.addEventListener(ev, () => syncBuild());
   let result = checkProof(p, state.rows);
   const conclusion = mountConclusion($('#proof-conclusion', root), p.conclusion, () => renderRows());
-  if (conclusion && !conclusion.check(false)) result.solvedAt = -1;
+  if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
   let wasSolved = result.solvedAt >= 0;
 
   // Lean is the judge when the checking service runs (lean-service.js): its verdicts replace the
@@ -1114,7 +1114,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     result = checkProof(p, state.rows);
     if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows);
     else scheduleLean();
-    if (conclusion && !conclusion.check(result.solvedAt >= 0)) result.solvedAt = -1;
+    if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
     const { results } = result;
     dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
     variables.update(p, results);

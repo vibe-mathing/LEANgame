@@ -72,8 +72,13 @@ export function mountConclusion(host, spec, onEdit) {
   fieldset.addEventListener('input', () => { message.textContent = ''; onEdit(); });
   return {
     read, write,
-    check(proofReady) {
-      const ok = acceptsConclusion(spec, read());
+    check(proofReady, witness) {
+      const answers = read();
+      if (proofReady && spec.expressionAnswer && witness && !answers[0]) {
+        message.textContent = getLang() === 'en' ? ' Answer proved in row ' + witness + '.' : ' התשובה הוכחה בשורה ' + witness + '.';
+        return true;
+      }
+      const ok = acceptsConclusion(spec, answers);
       message.textContent = proofReady && !ok ? (getLang() === 'en' ? ' Check the final answer.' : ' בדקו את התשובה לשאלה המסכמת.') : '';
       return ok;
     },

@@ -2233,6 +2233,37 @@ function examCalculation(text, problem, row, results) {
   });
 }
 
+// A separate choice of formula duplicates the written answer when a checked
+// equation already isolates the requested quantity using only its parameters.
+export function expressionWitness(problem, results, rows) {
+  const spec = problem.conclusion?.expressionAnswer;
+  if (!spec || !Array.isArray(spec.parameters) || !spec.parameters.length) return null;
+  const quantity = parseClaim(spec.quantity + '=0',problem);
+  if (!quantity.ok) return null;
+  const target = claimKey(quantity.claim);
+  function inParameters(expression) {
+    let remaining = expression.replace(/sin|cos|tan/gi,'');
+    let used = false;
+    for (const name of spec.parameters) {
+      if (!Object.hasOwn(problem.names || {},name) || !name) continue;
+      if (remaining.includes(name)) used = true;
+      remaining = remaining.split(name).join('');
+    }
+    return used && /^[\d\s.,√²³°()+*·×⋅/^−–-]*$/.test(remaining);
+  }
+  for (let i = 0; i < results.length; i++) {
+    if (!results[i].ok || results[i].rounded || results[i].parsed?.claim?.type !== 'eq') continue;
+    const sides = rows[i].text.split('=');
+    if (sides.length !== 2) continue;
+    for (const j of [0,1]) {
+      if (!inParameters(sides[1-j])) continue;
+      const lhs = parseClaim(sides[j]+'=0',problem);
+      if (lhs.ok && claimKey(lhs.claim) === target) return i+1;
+    }
+  }
+  return null;
+}
+
 export function parseProofRow(row, problem, previous) {
   const text = examCalculation(row.text, problem, row, previous);
   const parsed = parseClaim(text, problem);
