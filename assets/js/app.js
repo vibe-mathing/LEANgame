@@ -13,7 +13,7 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
   onToolsChange, realAdmin, viewAs, setViewAs, exerciseViewOptions, exerciseTrack, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
-import { appStrip, appFootLink } from './mobile-app.js?v=2.0';
+import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
 import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
@@ -48,14 +48,14 @@ function saveProgress(stage, n, data, key = pkey(stage, n)) {
 // ---------------------------------------------------------------- chrome
 
 const app = $('#app');
-const androidDownload = document.createElement('div');
-app.before(androidDownload);
+const appInstall = document.createElement('div');
+app.before(appInstall);
 let cleanup = null;
 let pendingScroll = null;
 
 function renderChrome() {
   const route = currentRoute();
-  androidDownload.innerHTML = appStrip(route.name === 'home');
+  appInstall.innerHTML = appStrip(route.name === 'home');
   $('#topbar').innerHTML = `
     <a class="skip" href="#app">${t('nav.skip')}</a>
     <div class="wrap topbar-in">

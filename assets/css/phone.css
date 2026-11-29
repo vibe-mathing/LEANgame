@@ -1,4 +1,14 @@
-/* Geometry workspace for the installed Android app. */
+/* Geometry workspace for the installed phone apps. */
+html[data-ios="app"] body {
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+html[data-ios="app"] .topbar { padding-top: env(safe-area-inset-top); }
+html[data-ios="app"] .phone-dock {
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+  padding-bottom: calc(4px + env(safe-area-inset-bottom));
+}
+html[data-ios="app"] .reason-input { font-size: max(16px, 1rem); }
 .phone-home { max-width: 640px; padding-block: 20px 12px; }
 .hero[data-phone-home="ready"] { padding: 0; }
 .hero[data-phone-home="ready"] > .hero-in { display: none; }

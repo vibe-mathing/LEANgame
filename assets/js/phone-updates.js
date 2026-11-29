@@ -1,4 +1,4 @@
-// Installed WebViews ask the site for the phone interface on each online launch.
+// Installed phone apps ask the site for the current interface on each online launch.
 // A release found during a session waits for navigation so the current entry survives.
 const sheet = document.getElementById('lg-phone-style');
 const manifest = new URL('../phone-release.json', import.meta.url);
@@ -27,7 +27,7 @@ async function checkRelease() {
       if (updateAvailable && (!location.hash || location.hash === '#/')) location.reload();
     }
   } catch (error) {
-    console.warn('Could not load the Android interface.', error);
+    console.warn('Could not load the phone interface.', error);
   } finally {
     checking = false;
   }

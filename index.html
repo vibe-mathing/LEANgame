@@ -11,6 +11,10 @@
   <meta property="og:title" content="LEANgame · משחק הוכחות">
   <meta property="og:description" content="בונים הוכחה. Lean בודק כל שורה.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/iphone-icon-180.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="LEANgame">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <script>
     // Apply saved language and theme before first paint.
     (function () {
@@ -27,9 +31,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@500;700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=fact-actions">
   <link rel="stylesheet" href="assets/css/account.css">
-  <link rel="stylesheet" href="assets/css/mobile-app.css">
+  <link rel="stylesheet" href="assets/css/mobile-app.css?v=iphone">
   <script>
-    if (/\bLEANgameApp\/\d+/.test(navigator.userAgent)) {
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const appleApp = navigator.standalone === true || (appleMobile && matchMedia('(display-mode: standalone)').matches);
+    if (appleMobile || appleApp) document.documentElement.dataset.ios = appleApp ? 'app' : 'browser';
+    if (appleApp) document.querySelector('meta[name="viewport"]').content += ', viewport-fit=cover';
+    if (appleApp || /\bLEANgameApp\/\d+/.test(navigator.userAgent)) {
       // APK 2.0 checks these before injecting its bundled stylesheet and view controller.
       window.leanPhoneBack = () => false;
       const sheet = document.createElement('link');
@@ -40,7 +49,7 @@
       document.addEventListener('DOMContentLoaded', () => import('./assets/js/phone-updates.js'), { once: true });
     }
   </script>
-  <script type="module" src="assets/js/app.js?v=fact-actions"></script>
+  <script type="module" src="assets/js/app.js?v=iphone"></script>
 </head>
 <body>
   <header class="topbar" id="topbar"></header>
