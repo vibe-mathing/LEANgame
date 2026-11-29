@@ -1704,6 +1704,8 @@ function stepReview(body, alive, redraw) {
       ${g && g.measured && g.holds !== true ? `<p class="acct-hint" dir="ltr">${esc(g.measured.join(', '))}</p>` : ''}
       ${g && g.err ? `<p class="au-gerr">${geoErr(g.err)}</p>` : ''}` : `
       <div class="au-grow"><input class="acct-input au-claim" id="rvGoal" dir="ltr" spellcheck="false" value="${esc(gl.claim || '')}" placeholder="${esc(tt('rv.claimPh'))}">${goalHold}</div>
+      ${(rv.additionalGoals || []).map((text,i) => `<div class="au-grow"><input class="acct-input au-claim" data-additional-goal="${i}" dir="ltr" aria-label="${esc(tt('rv.goal'))} ${i+2}" value="${esc(text)}"></div>`).join('')}
+      ${rv.conclusion ? `<p>${esc(rv.conclusion.prompt)}</p>` : ''}
       ${g && g.err ? `<p class="au-gerr">${geoErr(g.err)}</p>` : ''}
       ${g && g.parsed ? `<div class="au-gmeta"><code dir="ltr">${esc(leanClaim(g.parsed))}</code>${g.measured && g.holds !== true ? `<span class="muted" dir="ltr">${esc(g.measured.join(', '))}</span>` : ''}</div>` : ''}`);
 
@@ -1809,6 +1811,7 @@ function stepReview(body, alive, redraw) {
       return;
     }
     if (el.dataset.hint !== undefined) { rv.hints[+el.dataset.hint] = el.value; persist(); return; }
+    if (el.dataset.additionalGoal !== undefined) { rv.additionalGoals[+el.dataset.additionalGoal] = el.value.trim(); commit('goal'); return; }
     switch (el.id) {
       case 'rvTitle': rv.title = el.value.trim(); rv.titleSet = true; commit('meta'); break;
       case 'rvStage': rv.stage = el.value; rv.stageSet = true; commit('meta'); break;

@@ -3,6 +3,7 @@
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import { mountConclusion } from './proof-conclusion.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
 import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.js';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
@@ -726,7 +727,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
           <dl class="facts">
             <div class="fact-group goal">
               <dt title="${t('pp.goalLong')}">${t('pp.goal')}</dt>
-              <dd><ul><li data-claim="${esc(p.goal)}" tabindex="0">${mathSpan(fmtClaim(p.goalParsed))}</li></ul></dd>
+              <dd><ul>${[p.goal, ...(p.additionalGoals || [])].map((goal, i) => `<li data-claim="${esc(goal)}" tabindex="0">${mathSpan(fmtClaim(i ? p.otherGoalsParsed[i - 1] : p.goalParsed))}</li>`).join('')}</ul></dd>
             </div>
             <div class="fact-group">
               <dt>${t('pp.given')}</dt>
@@ -771,6 +772,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
             </div>
             <div class="cpct-panel" id="cpctPanel" hidden></div>
             <div class="blocked" id="blocked" hidden>${icon('info')} ${t('pp.blocked')}</div>
+            ${p.conclusion ? '<div id="proof-conclusion"></div>' : ''}
             <div class="solved" id="solved" hidden></div>
             <form class="composer" id="composer" autocomplete="off" novalidate>
               <div class="cmp-head"><span class="cmp-row" id="cmpRow"></span><span class="live-lean" id="liveLean" dir="ltr" hidden></span></div>
@@ -1045,6 +1047,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // the caret moved inside the claim (a tap or an arrow key): the naming state follows it
   for (const ev of ['keyup', 'pointerup']) input.addEventListener(ev, () => syncBuild());
   let result = checkProof(p, state.rows);
+  const conclusion = mountConclusion($('#proof-conclusion', root), p.conclusion, () => renderRows());
+  if (conclusion && !conclusion.check(false)) result.solvedAt = -1;
   let wasSolved = result.solvedAt >= 0;
 
   // Lean is the judge when the checking service runs (lean-service.js): its verdicts replace the
@@ -1103,6 +1107,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     result = checkProof(p, state.rows);
     if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows);
     else scheduleLean();
+    if (conclusion && !conclusion.check(result.solvedAt >= 0)) result.solvedAt = -1;
     const { results } = result;
     dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
     variables.update(p, results);

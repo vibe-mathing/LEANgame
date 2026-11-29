@@ -12,9 +12,10 @@
 //   straighten(drawing, claims) → moves the free parts of the drawing until the givens hold exactly
 //   playable(stored) → a stored question ready for the player, with every teacher text escaped
 
-import { parseClaim, claimKey, fmtClaim, QUADS, prepareProblem, angKey, segKey } from './geo.js';
+import { parseClaim, claimKey, claimEqs, fmtClaim, QUADS, prepareProblem, angKey, segKey } from './geo.js';
 import { STAGES } from './data.js';
 import { esc } from './i18n.js';
+import { expandNames } from './geo-more.js';
 
 // ---------------------------------------------------------------- plane geometry
 
@@ -837,6 +838,7 @@ export function drawingScale(parsedGivens, pos) {
 // drawing can't say (a length given as a number and no scale).
 export function claimErrors(c, pos, scale) {
   if (!c) return null;
+  if (c.type === 'equi') return claimEqs(c).flatMap(side => claimErrors(side, pos, scale));
   if (typeof c.extErrs === 'function') return c.extErrs(pos, scale); // claim types from geo-more.js
   const quadErr = (kind, P) => {
     const [A, B, C, D] = P;
@@ -1270,6 +1272,7 @@ function tangentFacts(parsed, drawing, pos) {
 export function reviewReport(review, drawing) {
   const pos = solveDrawing(drawing);
   const ctx = claimContext(pos, drawing);
+  if (review.names) ctx.names = review.names;
   const names = Object.keys(pos);
   const errors = [];
   const warnings = [];
@@ -1310,7 +1313,7 @@ export function reviewReport(review, drawing) {
   // not point names: sin/cos/tan, and the S of an area (S△ABC, S(ABC))
   const letters = (s) => String(s).replace(/sin|cos|tan/gi, '').replace(/S(?=\s*[△□(])/g, '').replace(/P(?=\s*(?:⊙|\(\s*[A-Z]))/g, '');
   review.givens.forEach((g) => mark(letters(g.claim)));
-  if (goalClaim) mark(letters(goalClaim));
+  if (goalClaim) mark(letters(expandNames(goalClaim, ctx)));
   (review.facts || []).forEach((f) => [f.p, f.a, f.b, f.o, f.l1, f.l2, f.line, ...(f.pts || [])].forEach((x) => x && mark(x)));
   const missing = [...used].filter((x) => !pos[x]).sort();
   if (missing.length) errors.push({ key: 'missingPoints', pts: missing });
@@ -1388,6 +1391,11 @@ export function buildProblem(review, drawing) {
     config,
     givens,
     goal: goalClaim,
+    ...(review.additionalGoals?.length && { additionalGoals: review.additionalGoals }),
+    ...(review.conclusion && { conclusion: review.conclusion }),
+    ...(review.names && { names: review.names }),
+    ...(review.rounding && { rounding: review.rounding }),
+    ...(review.mixedUnits && { mixedUnits: true }),
     marks,
     hints: (review.hints || []).map((h) => String(h || '').trim()).filter(Boolean).map((h) => ({ he: h })),
   };
@@ -1406,6 +1414,7 @@ export function validateProblem(problem) {
   try { prepareProblem(p, stage); } finally { console.error = origError; }
   p.givensParsed.forEach((c, i) => { if (!c) errors.push({ key: 'givenBad', claim: problem.givens[i].claim }); });
   if (!p.goalParsed) errors.push({ key: 'goalBad', claim: problem.goal });
+  p.otherGoalsParsed?.forEach((c,i) => { if (!c) errors.push({ key: 'goalBad', claim: problem.additionalGoals[i] }); });
   const { scale } = drawingScale(p.givensParsed.filter(Boolean), p.points);
   if (p.givensParsed.some((c) => c && holds(c, p.points, scale) === false)) errors.push({ key: 'notWitness' });
   return errors;
@@ -1440,6 +1449,8 @@ export function playable(stored, id) {
     config: [],
     givens: [],
     goal: String(pr.goal || ''),
+    ...(Array.isArray(pr.additionalGoals) && { additionalGoals: pr.additionalGoals.map(String) }),
+    ...(pr.conclusion && { conclusion: pr.conclusion }),
     marks: [],
     hints: (pr.hints || []).slice(0, 12).map((h) => safeLT(h, TEXT_MAX.hint)),
   };
@@ -1479,7 +1490,7 @@ export function playable(stored, id) {
   if (pr.names && typeof pr.names === 'object') {
     const names = {};
     for (const [k, v] of Object.entries(pr.names).slice(0, 8)) {
-      if (/^[A-Za-zα-ωΑ-Ω]{1,2}$/.test(k) && typeof v === 'string' && /^[A-Z∢△□⌒]{2,7}$/.test(v)) names[k] = v;
+      if (/^[A-Za-zα-ωΑ-Ω]{1,2}[₀-₉]?$/.test(k) && typeof v === 'string' && /^[A-Z∢△□⌒]{2,7}$/.test(v)) names[k] = v;
     }
     if (Object.keys(names).length) out.names = names;
   }

@@ -730,6 +730,7 @@ export function prepareProblem(p, stageId) {
   if (!goal.ok) console.error('Bad goal', p.goal, goal.error);
   p.goalParsed = goal.claim;
   p.goalKey = claimKey(goal.claim);
+  if (p.additionalGoals?.length) p.otherGoalsParsed = p.additionalGoals.map(text => parseClaim(text, p).claim);
   p.prepared = true;
   return p;
 }
@@ -2071,7 +2072,7 @@ export function buildConstruction(view, cons) {
 }
 
 const consSig = (rows) => JSON.stringify(rows.map((r, i) => (r.cons ? [i, r.cons] : null)).filter(Boolean));
-const CONS_FIELDS = ['points', 'segments', 'config', 'pointNames', 'rays', 'givensParsed', 'goalParsed', 'goalKey', 'consSegments', 'consInfo', 'consBorn', 'consSig'];
+const CONS_FIELDS = ['points', 'segments', 'config', 'pointNames', 'rays', 'givensParsed', 'goalParsed', 'goalKey', 'otherGoalsParsed', 'consSegments', 'consInfo', 'consBorn', 'consSig'];
 
 // The problem as the proof's construction rows extend it: new points, dashed segments
 // (consSegments), position facts, the givens and goal re-read with the new points (one angle may
@@ -2106,6 +2107,7 @@ export function withConstructions(problem, rows) {
   const goal = parseClaim(problem.goal, d);
   d.goalParsed = goal.claim;
   d.goalKey = claimKey(goal.claim);
+  if (d.additionalGoals?.length) d.otherGoalsParsed = d.additionalGoals.map(text => parseClaim(text, d).claim);
   if (cache.size > 30) cache.delete(cache.keys().next().value);
   cache.set(sig, d);
   return d;
@@ -2168,6 +2170,8 @@ function roundedGoal(claim, goal, decimals, min) {
 // Check every claim, its reason and its numbered references. Construction rows also carry `cons`.
 export function checkProof(problem0, rows) {
   const problem = withConstructions(problem0, rows);
+  const targets = [problem.goalParsed, ...(problem.otherGoalsParsed || [])];
+  const keys = targets.map(claimKey);
   const results = [];
   rows.forEach((row, i) => {
     const n = i + 1;
@@ -2179,6 +2183,11 @@ export function checkProof(problem0, rows) {
     const claim = parsed.claim;
     const key = claimKey(claim);
     res.goal = key === problem.goalKey;
+    if (targets.length > 1) {
+      const decimals = problem.rounding && row.reason === 'algebra' ? answerDecimals(row.text) : null;
+      res.goalMatches = targets.flatMap((target, i) => target && (key === keys[i] ||
+        (problem.rounding && roundedGoal(claim, target, decimals, problem.rounding.min || 0))) ? [i] : []);
+    }
     const head = `have s${n} : ${leanClaim(claim)} :=`;
     // a point a later construction row creates doesn't exist yet here
     const late = claimPoints(claim).find((x) => problem.consBorn && problem.consBorn[x] >= i);
@@ -2208,6 +2217,7 @@ export function checkProof(problem0, rows) {
     const decimals = problem.rounding && rid === 'algebra' ? answerDecimals(row.text) : null;
     // an equilateral claim by a theorem or by calculation: each of its equations, same reason
     const parts = claim.type === 'equi' && rid !== 'given' ? claimEqs(claim) : [claim];
+    const componentProofs = [];
     let out = null;
     let numeric = false;
     let rounded = false;
@@ -2223,6 +2233,7 @@ export function checkProof(problem0, rows) {
       }
       out = out || first;
       if (!out.ok) break;
+      if (parts.length > 1) componentProofs.push(out.proof);
       numeric ||= !!out.numeric;
       rounded ||= !!out.rounded;
     }
@@ -2231,16 +2242,18 @@ export function checkProof(problem0, rows) {
     res.rounded = res.ok && rounded;
     if (res.ok && problem.rounding && roundedGoal(claim, problem.goalParsed, decimals, problem.rounding.min || 0)) res.goal = true;
     res.msg = out.msg || null;
-    res.lean = `${head} ${out.proof}`;
+    res.lean = `${head} ${res.ok && parts.length > 1 ? '⟨' + componentProofs.join(', ') + '⟩' : out.proof}`;
   });
-  const gi = results.findIndex((r) => r.ok && r.goal);
-  let solvedAt = -1;
-  let blocked = false;
-  if (gi >= 0) {
-    if (results.slice(0, gi).every((r) => r.ok)) solvedAt = gi;
-    else blocked = true;
-  }
-  return { results, solvedAt, blocked };
+  return { results, ...proofCompletion(results, targets.length), ...(targets.length > 1 && { goalCount: targets.length }) };
+}
+
+export function proofCompletion(results, goalCount = 1) {
+  const indices = Array.from({ length: goalCount }, (_, i) => results.findIndex(r =>
+    r.ok && (i === 0 ? r.goal : r.goalMatches?.includes(i))));
+  if (indices.includes(-1)) return { solvedAt: -1, blocked: false };
+  const last = Math.max(...indices);
+  const blocked = results.slice(0, last).some(r => !r.ok);
+  return { solvedAt: blocked ? -1 : last, blocked };
 }
 
 // If a claim is pure calculation from earlier correct rows (or an identity),
@@ -2403,10 +2416,14 @@ export function leanTheorem(problem, results, upto, picture = []) {
   const lines = [`theorem ${name} (${problem.pointNames.join(' ')} : Point)${radius}`];
   hyps.forEach((h, i) => lines.push(`    ${h}${i === hyps.length - 1 ? ' :' : ''}`));
   if (!hyps.length) lines[0] += ' :';
-  lines.push(`    ${leanClaim(problem.goalParsed)} := by`);
+  const targets = [problem.goalParsed, ...(problem.otherGoalsParsed || [])];
+  const proposition = targets.length === 1 ? leanClaim(targets[0]) : targets.map(c => '(' + leanClaim(c) + ')').join(' ∧ ');
+  lines.push(`    ${proposition} := by`);
   if (results && upto >= 0) {
     for (let i = 0; i <= upto; i++) lines.push(`  ${results[i].lean}`);
-    lines.push(`  exact s${upto + 1}`);
+    const witnesses = targets.map((_, i) => 's' + (1 + results.findIndex(r =>
+      r.ok && (i === 0 ? r.goal : r.goalMatches?.includes(i)))));
+    lines.push(`  exact ${targets.length > 1 ? '⟨' + witnesses.join(', ') + '⟩' : 's' + (upto + 1)}`);
   } else {
     lines.push('  sorry');
   }

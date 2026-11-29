@@ -7,7 +7,7 @@
 // because browsers ask a visitor's permission before a public site may reach localhost.
 
 import { t, esc } from './i18n.js';
-import { fmtClaim, claimKey, parseClaim, answerDecimals } from './geo.js';
+import { fmtClaim, claimKey, parseClaim, answerDecimals, proofCompletion } from './geo.js';
 
 const DEFAULT_URL = 'http://localhost:8790';
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
@@ -148,8 +148,6 @@ export function applyLean(local, res, rows) {
     r.goal = l.goal;
     r.msg = l.ok ? null : message(l.error || { key: 'leanRaw' }, rows[i], r);
   });
-  const gi = local.results.findIndex((r) => r.ok && r.goal);
-  local.solvedAt = gi >= 0 && local.results.slice(0, gi).every((r) => r.ok) ? gi : -1;
-  local.blocked = gi >= 0 && local.solvedAt < 0;
+  Object.assign(local, proofCompletion(local.results, local.goalCount));
   return local;
 }
