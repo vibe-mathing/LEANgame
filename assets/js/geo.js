@@ -2165,14 +2165,19 @@ export function answerDecimals(text) {
 }
 
 // Compare the quantity including its coefficient and constant offset, in either equation order.
-function roundedGoal(claim, goal, decimals, min) {
-  if (decimals === null || decimals < min || claim.type !== 'eq' || goal?.type !== 'eq') return false;
+function roundedGoal(claim, goal, decimals, min, reference) {
+  if (claim.type !== 'eq' || goal?.type !== 'eq') return false;
+  if (decimals === null ? !Number.isFinite(reference) : decimals < min) return false;
   const split = (c) => !c.R.terms.length && c.L.terms.length ? [c.L, c.R] :
     !c.L.terms.length && c.R.terms.length ? [c.R, c.L] : null;
   const a = split(claim), b = split(goal);
   if (!a || !b) return false;
   const delta = eqVec({ type: 'eq', L: a[0], R: b[0] });
-  return !delta.size && Math.abs(a[1].k - b[1].k) <= 10 ** -decimals + 1e-12;
+  // Some exam keys display a rounded example. Check the student's own precision
+  // against the value derived from the original givens, including for exact expressions.
+  const value = Number.isFinite(reference) ? reference : b[1].k;
+  const tolerance = decimals === null ? 0 : 10 ** -decimals;
+  return !delta.size && Math.abs(a[1].k - value) <= tolerance + 1e-12;
 }
 
 // Check every claim, its reason and its numbered references. Construction rows also carry `cons`.
@@ -2194,7 +2199,7 @@ export function checkProof(problem0, rows) {
     if (targets.length > 1) {
       const decimals = problem.rounding && row.reason === 'algebra' ? answerDecimals(row.text) : null;
       res.goalMatches = targets.flatMap((target, i) => target && (key === keys[i] ||
-        (problem.rounding && roundedGoal(claim, target, decimals, problem.rounding.min || 0))) ? [i] : []);
+        (problem.rounding && roundedGoal(claim, target, decimals, problem.rounding.min || 0, i === 0 ? problem.rounding.reference : undefined))) ? [i] : []);
     }
     const head = `have s${n} : ${leanClaim(claim)} :=`;
     // a point a later construction row creates doesn't exist yet here
@@ -2248,7 +2253,8 @@ export function checkProof(problem0, rows) {
     res.ok = out.ok;
     res.numeric = res.ok && numeric;
     res.rounded = res.ok && rounded;
-    if (res.ok && problem.rounding && roundedGoal(claim, problem.goalParsed, decimals, problem.rounding.min || 0)) res.goal = true;
+    if (res.ok && problem.rounding && rid === 'algebra' &&
+        roundedGoal(claim, problem.goalParsed, decimals, problem.rounding.min || 0, problem.rounding.reference)) res.goal = true;
     res.msg = out.msg || null;
     res.lean = `${head} ${res.ok && parts.length > 1 ? '⟨' + componentProofs.join(', ') + '⟩' : out.proof}`;
   });

@@ -74,6 +74,13 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   q.rounding = { min: 2 };
   const base = [R('∢OXC = 90°', 'tangent_radius'), R('OX = 5', 'given'), R('∢OCX = 30°', 'given'), R('tan∢OCX = OX/CX', 'tan_def', [1])];
   proof('rounded answer', q, [...base, R('CX = 8.66', 'algebra', [2, 3, 4])], { rows: [true, true, true, true, true], solved: true });
+  const exam = problem({ points: q.points, segments: q.segments, config: q.config,
+    givens: ['OX = 5', '∢OCX = 30°'], goal: 'CX = 8.66' });
+  exam.rounding = { min: 2, reference: 5 * Math.sqrt(3) };
+  for (const [value, solved] of [['8.66025', true], ['5√3', true], ['8.66000', false], ['8.6', false]]) {
+    proof('precision for a rounded exam key ' + value, exam, [...base, R('CX = ' + value, 'algebra', [2, 3, 4])],
+      { rows: [true, true, true, true, solved], solved });
+  }
   proof('too few decimals refused', q, [...base, R('CX = 8.6', 'algebra', [2, 3, 4])], { rows: [true, true, true, true, false] });
   proof('too far refused', q, [...base, R('CX = 8.68', 'algebra', [2, 3, 4])], { rows: [true, true, true, true, false] });
   const exact = problem({ points: p.points, segments: p.segments, config: q.config,
