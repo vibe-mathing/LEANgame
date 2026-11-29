@@ -17,7 +17,7 @@ import { appStrip, appFootLink } from './mobile-app.js?v=2.0';
 import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
-import { findSineSubstitution } from './sine-substitution.js';
+import { findTrigSubstitution } from './trig-substitution.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
 import { currentUser } from './auth.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
@@ -1395,7 +1395,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge),
       // or angles that fill a straight angle, with no reason or "straight angle" (findStraightSum)
       try {
-        val = findSineSubstitution(p, state.rows, upto(), v, state.reason, refs)
+        val = findTrigSubstitution(p, state.rows, upto(), v, state.reason, refs)
           || findStraightSum(p, state.rows, upto(), v, state.reason)
           || (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v));
       } catch (e) { console.warn('[addition]', e); }

@@ -34,7 +34,7 @@ export function normalizeInput(s) {
     .replace(/_\|_|⟂/g, '⊥')
     .replace(/\|\||\/\//g, '∥')
     .replace(/[∠∡]/g, '∢')
-    .replace(/sin(?:\(∢?([a-z]{3})\)|([a-z]{3})(?![a-z]))/gi, (_, grouped, bare) => 'sin∢' + (grouped || bare))
+    .replace(/(sin|cos|tan)(?:\(∢?([a-z]{3})\)|([a-z]{3})(?![a-z]))/gi, (_, fn, grouped, bare) => fn + '∢' + (grouped || bare))
     .replace(/(sin|cos|tan)[<>]/gi, '$1∢')
     // "<ABC" and "<A" are angles; before a number or a segment, '<' compares (AB/40 < 60)
     .replace(/(^|[=+\-−*/≅~<>∥⊥∼\d])[<>](?=[A-Za-z]{3}(?![A-Za-z])|[A-Za-z](?![A-Za-z]))/g, '$1∢')
@@ -1912,6 +1912,11 @@ const STAGE_CHECKS = {
 };
 
 // sin, cos and tan of an acute angle of a right triangle (right angle at C).
+export function trigRatioSides(fn, A, B, C) {
+  const adjacent = C + A, opposite = C + B, hypotenuse = A + B;
+  return [fn === 'cos' ? adjacent : opposite, fn === 'tan' ? adjacent : hypotenuse];
+}
+
 function trigDef(fn) {
   return (claim, refRows, problem) => {
     const proof = `${fn}_def ${refNames(refRows)}`.trim();
@@ -1920,9 +1925,7 @@ function trigDef(fn) {
     const strs = [];
     for (const [P, C, Q] of ras.flatMap((ra) => legPairs(problem, ra.t))) {
       for (const [A, B] of [[P, Q], [Q, P]]) {
-        // the angle at A: opposite leg CB, adjacent leg CA, hypotenuse AB
-        const [opp, adj, hyp] = [`${C}${B}`, `${C}${A}`, `${A}${B}`];
-        strs.push(`${fn}∢${C}${A}${B}=${fn === 'sin' ? opp : fn === 'cos' ? adj : opp}/${fn === 'tan' ? adj : hyp}`);
+        strs.push(`${fn}∢${C}${A}${B}=${trigRatioSides(fn, A, B, C).join('/')}`);
       }
     }
     if (matches(problem, claim, strs)) return { ok: true, proof };
