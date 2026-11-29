@@ -135,10 +135,13 @@ function message(e, row, r) {
 }
 
 /** Replace the browser's verdicts in `local` (the result of geo.js checkProof) with Lean's. */
-export function applyLean(local, res, rows) {
+export function applyLean(local, res, rows, problem) {
   local.results.forEach((r, i) => {
     const l = res.rows[i];
     if (!l) return;
+    // The local service derives positional hypotheses from the full drawing.
+    // An exam part may withhold one of them until the student proves it.
+    if (problem?.pendingCollinear?.length && l.ok && !r.ok) return;
     // Reasons Lean doesn't have yet, and claim shapes it can't read yet: the browser's verdict stands.
     if (!l.ok && l.error && ['unknownReason', 'badClaim'].includes(l.error.key)) return;
     r.byLean = true;

@@ -1388,7 +1388,13 @@ export function buildProblem(review, drawing) {
     points,
     labelOffset: labelOffsets(pos, drawing.segs || [], drawing.circs || []),
     segments: segs,
-    config,
+    config: review.statedCircleMembers ? config.map(c => {
+      if (c.type !== 'circle') return c;
+      const named = review.facts.filter(f => f.fact === 'circle' && f.o === c.o).flatMap(f => f.pts);
+      if (!named.length) return c;
+      const contacts = config.filter(t => t.type === 'tangent' && t.o === c.o).map(t => t.t);
+      return circleFact(c.o, c.on.filter(p => named.includes(p) || contacts.includes(p)));
+    }) : config,
     givens,
     goal: goalClaim,
     ...(review.additionalGoals?.length && { additionalGoals: review.additionalGoals }),
@@ -1397,6 +1403,7 @@ export function buildProblem(review, drawing) {
     ...(review.rounding && { rounding: review.rounding }),
     ...(review.axisLines && { axisLines: review.axisLines }),
     ...(review.appliedPrice && { appliedPrice: review.appliedPrice }),
+    ...(review.pendingCollinear?.length && { pendingCollinear: review.pendingCollinear.filter(t => [...t].every(p => points[p])) }),
     ...(review.mixedUnits && { mixedUnits: true }),
     marks,
     hints: (review.hints || []).map((h) => String(h || '').trim()).filter(Boolean).map((h) => ({ he: h })),
@@ -1463,6 +1470,9 @@ export function playable(stored, id) {
     if (out.points[n] && Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) out.labelOffset[n] = [p[0], p[1]];
   }
   const P = (x) => typeof x === 'string' && /^[A-Z]$/.test(x) && out.points[x];
+  if (Array.isArray(pr.pendingCollinear)) {
+    out.pendingCollinear = pr.pendingCollinear.filter(t => typeof t === 'string' && t.length === 3 && new Set(t).size === 3 && [...t].every(P));
+  }
   for (const c of pr.config || []) {
     if (c.type === 'between' && P(c.a) && P(c.o) && P(c.b)) out.config.push(betweenFact(c.a, c.o, c.b, c.text && /נמצאת על/.test(String(c.text.he || '')) ? [c.a, c.b] : null));
     else if (c.type === 'circle' && P(c.o) && Array.isArray(c.on) && c.on.every(P)) out.config.push(circleFact(c.o, [...c.on]));

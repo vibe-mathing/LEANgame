@@ -9,6 +9,7 @@ import { REASONS, STAGES } from './data.js';
 import { getLang } from './i18n.js';
 import * as alg from './algebra.js';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
+export { expandNames };
 
 const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 const others = (k) => [0, 1, 2].filter((x) => x !== k);
@@ -73,6 +74,22 @@ export function termKey(t) {
   return 'n:' + t.type + ':' + t.v;
 }
 
+// A sample drawing can show a point on a line the student still has to prove.
+// Keep those triples off all the line, ray and betweenness lookups for this part.
+const pendingTriples = Symbol('unproved point on line');
+const incidenceKey = (a, b, c) => [a, b, c].sort().join('');
+const unproved = (pts, a, b, c) => pts[pendingTriples]?.has(incidenceKey(a, b, c));
+
+function scopeIncidences(points, pending) {
+  const omitted = new Set();
+  for (const [a, p, b] of pending) {
+    if (!alignedInDrawing(points, a, b, p)) continue;
+    const line = Object.keys(points).filter(x => x !== p && (x === a || x === b || alignedInDrawing(points, a, b, x)));
+    for (const x of line) for (const y of line) if (x < y) omitted.add(incidenceKey(x, p, y));
+  }
+  return { ...points, [pendingTriples]: omitted };
+}
+
 // For each vertex V and point X, the representative of the ray V→X: the first point
 // (alphabetically) that lies on that ray in the diagram.
 function computeRays(points) {
@@ -89,7 +106,7 @@ function computeRays(points) {
         const vy = [points[Y][0] - points[V][0], points[Y][1] - points[V][1]];
         const cross = vx[0] * vy[1] - vx[1] * vy[0];
         const dot = vx[0] * vy[0] + vx[1] * vy[1];
-        if (Math.abs(cross) < 1e-6 * Math.hypot(...vx) * Math.hypot(...vy) && dot > 0 && Y < rep) rep = Y;
+        if (Math.abs(cross) < 1e-6 * Math.hypot(...vx) * Math.hypot(...vy) && dot > 0 && Y < rep && !unproved(points, V, X, Y)) rep = Y;
       }
       rays[V][X] = rep;
     }
@@ -510,7 +527,7 @@ const refVectors = (refRows) => refRows.filter((r) => r.claim.type === 'eq').map
 // A line can be named by any two of its points (BC, CB, BD, DC … when D is on BC), so a
 // line is keyed by every point of the diagram that lies on it.
 
-const collinear = (pts, P, Q, X) => {
+const alignedInDrawing = (pts, P, Q, X) => {
   const u = [pts[Q][0] - pts[P][0], pts[Q][1] - pts[P][1]];
   const v = [pts[X][0] - pts[P][0], pts[X][1] - pts[P][1]];
   return Math.abs(u[0] * v[1] - u[1] * v[0]) < 1e-6 * Math.hypot(...u) * Math.max(1, Math.hypot(...v));
@@ -518,7 +535,7 @@ const collinear = (pts, P, Q, X) => {
 
 export function lineKey(pts, P, Q) {
   if (!pts) return 'l:' + [P, Q].sort().join('');
-  return 'l:' + Object.keys(pts).filter((X) => X === P || X === Q || collinear(pts, P, Q, X)).sort().join('');
+  return 'l:' + Object.keys(pts).filter((X) => X === P || X === Q || (!unproved(pts, P, Q, X) && alignedInDrawing(pts, P, Q, X))).sort().join('');
 }
 
 // ---------- canonical form ----------
@@ -721,6 +738,10 @@ export function unlockedReasons(stageId) {
 
 export function prepareProblem(p, stageId) {
   if (p.prepared) return p;
+  if (p.pendingCollinear?.length) {
+    p.points = scopeIncidences(p.points, p.pendingCollinear);
+    p.config = p.config.filter(c => c.type !== 'between' || !unproved(p.points, c.a, c.o, c.b));
+  }
   // the diagram as the question gives it; construction rows add to it (withConstructions)
   p.base = { points: p.points, segments: p.segments || [], config: p.config };
   p.consSig = '';
@@ -870,6 +891,7 @@ function cpctCheck(kind) {
 
 // Index of a "between" fact of the diagram: O strictly between p and q.
 function betweenIdx(problem, p, o, q) {
+  if (unproved(problem.points, p, o, q)) return -1;
   const r = (x) => problem.rays[o][x];
   return problem.config.findIndex((c) => c.type === 'between' && c.o === o
     && ((r(c.a) === r(p) && r(c.b) === r(q)) || (r(c.a) === r(q) && r(c.b) === r(p))));
@@ -1165,6 +1187,7 @@ const xy = (problem, X) => problem.points[X];
 
 // Which side of line PQ the point X is on: 1, −1, or 0 when X is on the line.
 function sideOf(problem, P, Q, X) {
+  if (unproved(problem.points, P, Q, X)) return NaN;
   const u = vsub(xy(problem, Q), xy(problem, P));
   const v = vsub(xy(problem, X), xy(problem, P));
   const c = vcross(u, v);
@@ -1350,11 +1373,9 @@ const STAGE_CHECKS = {
     const strs = [];
     for (const [X, Y, Z] of triples(arms)) {
       if (X > Z) continue;
-      const a = vsub(xy(problem, X), xy(problem, V));
-      const b = vsub(xy(problem, Y), xy(problem, V));
-      const c = vsub(xy(problem, Z), xy(problem, V));
       // Y strictly inside the angle XVZ, which is less than 180°
-      const inside = Math.sign(vcross(a, b)) === Math.sign(vcross(b, c)) && Math.sign(vcross(a, b)) === Math.sign(vcross(a, c)) && vcross(a, c) !== 0;
+      const direction = sideOf(problem, V, X, Z);
+      const inside = direction && direction === sideOf(problem, V, X, Y) && direction === sideOf(problem, V, Y, Z);
       if (inside) strs.push(`∢${X}${V}${Y}+∢${Y}${V}${Z}=∢${X}${V}${Z}`);
     }
     if (matches(problem, claim, strs)) return { ok: true, proof };
@@ -1854,6 +1875,15 @@ const STAGE_CHECKS = {
       for (const [A, B, C] of triples(c.on)) if (A < B && between(problem, A, c.o, B)) strs.push(`∢${A}${C}${B}=90`);
     }
     if (matches(problem, claim, strs)) return { ok: true, proof };
+    for (const [A, O, B] of problem.pendingCollinear || []) {
+      for (const c of circles(problem).filter(c => c.o === O && c.on.includes(A) && c.on.includes(B))) {
+        const angles = c.on.filter(x => x !== A && x !== B).map(x => `∢${A}${x}${B}=90`);
+        if (!matches(problem, claim, angles)) continue;
+        const evidence = [`${A}${B}=2${O}${A}`, `${A}${B}=2${O}${B}`, `${A}${O}+${O}${B}=${A}${B}`, `∢${A}${O}${B}=180`, ...angles];
+        if (refRows.some(r => !r.rounded && matches(problem, r.claim, evidence))) return { ok: true, proof };
+        return fail2('diameterNeedsProof', proof, { chord: A+B });
+      }
+    }
     return fail2('semicircleWrong', proof);
   },
   tangent_radius(claim, refRows, problem) {
@@ -2112,7 +2142,8 @@ export function withConstructions(problem, rows) {
     for (const x of Object.keys(out.points)) consBorn[x] = i;
   });
   const d = Object.create(problem);
-  Object.assign(d, { points, segments, config, consSegments, consInfo, consBorn, consSig: sig, pointNames: Object.keys(points), rays: computeRays(points) });
+  const scopedPoints = problem.pendingCollinear?.length ? scopeIncidences(points, problem.pendingCollinear) : points;
+  Object.assign(d, { points: scopedPoints, segments, config, consSegments, consInfo, consBorn, consSig: sig, pointNames: Object.keys(points), rays: computeRays(scopedPoints) });
   d.givensParsed = problem.givens.map((g) => parseClaim(g.claim, d).claim);
   const goal = parseClaim(problem.goal, d);
   d.goalParsed = goal.claim;
@@ -2313,7 +2344,7 @@ export function checkProof(problem0, rows) {
     if (gi >= 0) { res.ok = true; res.lean = `${head} ${REASONS[rid].lean} g${gi + 1}`; return; }
     // A cited equilateral triangle is its three equations (claimEqs): all of them (for
     // calculation), or one of them as the row cited (base angles need one AB = AC).
-    const expand = (r) => claimEqs(results[r - 1].parsed.claim).map((c) => ({ n: r, claim: c }));
+    const expand = (r) => claimEqs(results[r - 1].parsed.claim).map((c) => ({ n: r, claim: c, rounded: results[r - 1].rounded }));
     const refRows = refs.flatMap(expand);
     const readings = [refRows];
     if (refs.some((r) => results[r - 1].parsed.claim.type === 'equi')) {
@@ -2452,11 +2483,15 @@ export function findReason(problem0, rows, upto, text, { ms = 2500 } = {}) {
   const key = claimKey(claim);
   const gi = problem.givens.findIndex((g, j) => (g.also || []).some((rid) => problem.allowed.includes(rid)) && claimKey(problem.givensParsed[j]) === key);
   if (gi >= 0) return { reason: problem.givens[gi].also.find((rid) => problem.allowed.includes(rid)), refs: [] };
-  const pool = results.filter((r) => r.ok && r.parsed.ok).map((r) => ({ n: r.n, claim: r.parsed.claim })).slice(-14);
+  const pool = results.filter((r) => r.ok && r.parsed.ok).map((r) => ({ n: r.n, claim: r.parsed.claim, rounded: r.rounded })).slice(-14);
   const rids = problem.allowed.filter((rid) => CHECKS[rid] && REASONS[rid] && !['given', 'algebra'].includes(rid) && !isConsReason(rid));
   const stop = Date.now() + ms;
   for (const k of [0, 1, 2, 3]) {
-    const cands = rids.filter((rid) => { const need = REASONS[rid].refs || 0; return need === 'many' ? k >= 1 : need === k; });
+    const cands = rids.filter((rid) => {
+      if (rid === 'semicircle' && k === 1 && problem.pendingCollinear?.length) return true;
+      const need = REASONS[rid].refs || 0;
+      return need === 'many' ? k >= 1 : need === k;
+    });
     if (!cands.length || k > pool.length) continue;
     for (const refRows of chooseRows(pool, k)) {
       for (const rid of cands) {
@@ -2476,6 +2511,7 @@ export function findReason(problem0, rows, upto, text, { ms = 2500 } = {}) {
 // (∢ABC = ∢CBA, AB = BA) are handled there by ang_comm and len_comm.
 
 const strictlyBetween = (pts, P, V, Q) => {
+  if (unproved(pts, P, V, Q)) return false;
   const a = [pts[P][0] - pts[V][0], pts[P][1] - pts[V][1]];
   const b = [pts[Q][0] - pts[V][0], pts[Q][1] - pts[V][1]];
   const cross = a[0] * b[1] - a[1] * b[0];

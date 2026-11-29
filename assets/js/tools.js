@@ -232,7 +232,7 @@ function* choose(arr, k, from = 0, pick = []) {
 
 export function findRefs(p, rows, upto, text, reason) {
   if (!parseClaim(text, p).ok) return { error: 'noClaim' };
-  const need = REASONS[reason] ? REASONS[reason].refs : 0;
+  const need = reason === 'semicircle' && p.pendingCollinear?.length ? 1 : REASONS[reason]?.refs;
   if (!need) return null;
   const before = rows.slice(0, upto);
   const okRows = checkProof(p, before).results.map((r, i) => (r.ok ? i + 1 : 0)).filter(Boolean).slice(-14);

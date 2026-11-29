@@ -772,7 +772,7 @@ export function install(api) {
             if (!T2.includes(A)) continue;
             const [X, Y] = T1.filter((p) => p !== A);
             const [Z, W] = T2.filter((p) => p !== A);
-            if (sideOf(problem, X, Y, Z) !== 0 || sideOf(problem, X, Y, W) !== 0 || sideOf(problem, X, Y, A) === 0) continue;
+            if (sideOf(problem, X, Y, Z) !== 0 || sideOf(problem, X, Y, W) !== 0 || !sideOf(problem, X, Y, A)) continue;
             strs.push(`S△${A}${X}${Y}*${Z}${W}=S△${A}${Z}${W}*${X}${Y}`);
           }
         }

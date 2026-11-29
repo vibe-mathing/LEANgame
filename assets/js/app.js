@@ -1113,7 +1113,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     syncConstructions(p, state.rows);
     dg.sync(p);
     result = checkProof(p, state.rows);
-    if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows);
+    if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows, p);
     else scheduleLean();
     if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
     const { results } = result;
@@ -1275,6 +1275,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   }
 
   const upto = () => (state.editing != null ? state.editing : state.rows.length);
+  const citesUncheckedRow = () => [...state.refs].some(n => n > upto() || !result.results[n - 1]?.ok);
 
   // "AB = BC = CA": one row for each neighbouring pair (AB = BC, BC = CA), or null.
   function chainParts(text) {
@@ -1294,6 +1295,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const at = upto();
     let prefix = state.rows.slice(0, at);
     const chosen = state.reason ? { reason: state.reason, refs: [...state.refs].sort((a, b) => a - b) } : null;
+    const keepInvalidCitation = citesUncheckedRow();
     for (const part of parts) {
       const entry = variables.proofRow({ text: part });
       const text = entry.text;
@@ -1302,7 +1304,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       const auto = a && p.allowed.includes(a.reason) ? { ...a, auto: true } : null;
       const withReason = reason => citeVariableGivens(p, [...prefix, { ...entry, ...reason }], prefix.length);
       const fits = reason => reason && checkProof(p, withReason(reason)).results.at(-1).ok;
-      const pick = [chosen, auto].find(fits) || chosen || auto;
+      const pick = keepInvalidCitation ? chosen : ([chosen, auto].find(fits) || chosen || auto);
       if (!pick) { showMsg(`${icon('info')} ${t('pp.needReason')}`); reasonInput.focus(); return; }
       prefix = withReason(pick);
     }
@@ -1317,7 +1319,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
 
   // A calculation (or an identity such as AB = AB) fills in its own reason.
   function currentAuto() {
-    if (state.reason) return null;
+    if (state.reason || citesUncheckedRow()) return null;
     const v = proofInput();
     if (!v) return null;
     const r = parseInput(v);
@@ -1371,7 +1373,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   const skipOn = () => DEV_SKIP || toolOpen('skipSteps', solvedNow);
   let skipMemo = { key: null, val: null };
   function currentSkip() {
-    if (!skipOn() || state.reason || reasonInput.value.trim()) return null;
+    if (!skipOn() || state.reason || reasonInput.value.trim() || citesUncheckedRow()) return null;
     const v = proofInput();
     if (!v || currentAuto()) return null;
     const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}`;
@@ -1388,6 +1390,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // findTheoremAddition: the facts, the theorem's own statement, then the claim as a calculation.
   let addMemo = { key: null, val: null };
   function currentAddition() {
+    if (citesUncheckedRow()) return null;
     if (!state.reason && reasonInput.value.trim()) return null;
     const v = proofInput();
     if (!v || (!state.reason && currentAuto())) return null;
