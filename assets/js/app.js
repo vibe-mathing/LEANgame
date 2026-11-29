@@ -142,6 +142,7 @@ function bankLink(route) {
 
 function currentRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (['hs','author'].includes(parts[0]) && parts[1]==='analytic') return {name:'analytic',parts};
   if (parts[0] === 'hs' && parts[1] === 'trigonometry') return trigRoute(parts);
   if (parts[0] === 'hs' && parts[1] === 'geometry') {
     if (parts[2]==='mixed') return {name:'collection',n:Number(parts[3])};
@@ -168,6 +169,17 @@ function render() {
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
   else if (route.name === 'topic') { app.innerHTML = viewTopic(); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
+  else if (route.name === 'analytic') {
+    app.innerHTML='';
+    document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
+    after=root=>{
+      let active=true;
+      import('./analytic-topic.js').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+        alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
+      });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
+      return ()=>{active=false;};
+    };
+  }
   else if (route.name === 'collection') {
     app.innerHTML='';
     after=root=>{
@@ -374,12 +386,15 @@ function viewHome() {
     const open = tp.status === 'open';
     const tag = open ? 'a' : 'div';
     const attrs = open ? `href="#/hs/${tp.id}"` : 'aria-disabled="true"';
+    const units = tp.practiceUnits || TOPIC_LEVELS[tp.id];
+    const countLabel = tp.id === 'analytic' ? t('tp.problem1') : tp.id === 'trigonometry' ?
+      t('tp.problems', {n: practiceCount + trigList().length}) : t('topic.levels', {n: tp.levels});
     return `<${tag} class="topic-card st-${tp.status}${tp === featured ? ' featured' : ''}" ${attrs}>
       <div class="tc-top"><span class="tc-glyph">${glyph(tp.glyph, 'topic')}</span><span class="badge b-${tp.status}">${t('status.' + tp.status)}</span></div>
       <h3>${L(tp.name)}</h3>
-      ${TOPIC_LEVELS[tp.id] ? `<p class="tc-levels">${levelChips(TOPIC_LEVELS[tp.id])}<span>${t('cur.unitsWord')}</span></p>` : ''}
+      ${units ? `<p class="tc-levels">${levelChips(units)}<span>${t('cur.unitsWord')}</span></p>` : ''}
       <p>${rich(L(tp.blurb))}</p>
-      ${open ? `<div class="tc-foot"><span>${tp.id === 'trigonometry' ? t('tp.problems', { n: practiceCount + trigList().length }) : t('topic.levels', { n: tp.levels })}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
+      ${open ? `<div class="tc-foot"><span>${countLabel}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
       ${tp === featured ? featuredArt() : ''}
     </${tag}>`;
   };

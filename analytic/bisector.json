@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "type": "bisector",
+  "title": {
+    "he": "האנך האמצעי לקטע",
+    "en": "The perpendicular bisector of a segment"
+  },
+  "points": {
+    "A": [
+      2,
+      1
+    ],
+    "B": [
+      6,
+      9
+    ],
+    "P": [
+      10,
+      2
+    ]
+  },
+  "solution": [
+    {
+      "claim": "M(4, 5)",
+      "reason": "midpoint",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "claim": "m_AB = 2",
+      "reason": "slope",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "claim": "m_ℓ = −1/2",
+      "reason": "perpendicular",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "claim": "y = −x/2 + 7",
+      "reason": "pointSlope",
+      "refs": [
+        4,
+        6
+      ]
+    },
+    {
+      "claim": "P ∈ ℓ",
+      "reason": "substitute",
+      "refs": [
+        3,
+        7
+      ]
+    },
+    {
+      "claim": "PA = PB",
+      "reason": "bisector",
+      "refs": [
+        8
+      ]
+    }
+  ]
+}

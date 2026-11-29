@@ -1,0 +1,31 @@
+.ag-page{padding-block:2rem 4rem}
+.ag-page h1{margin-block:.55em;font-size:clamp(1.8rem,4vw,3rem)}
+.ag-page h2{font-size:1.35rem}
+.ag-layout{display:grid;grid-template-columns:minmax(230px,0.85fr) minmax(360px,1.35fr);gap:1rem;align-items:start}
+.ag-panel{padding:clamp(.75rem,2.5vw,1.5rem);border:1px solid var(--line);border-radius:1rem;background:var(--paper);min-width:0}
+.ag-plot{display:block;width:100%;max-height:66vh;margin:auto;color:var(--ink);overflow:visible}
+.ag-plot text{text-anchor:middle;font:12px sans-serif;fill:currentColor}
+.ag-plot .ag-letter{font:bold 15px serif}
+.ag-grid{stroke:currentColor;stroke-opacity:.14}
+.ag-axis{stroke:currentColor;stroke-width:1.4}
+.ag-segment{stroke:var(--ink);stroke-width:2.4}
+.ag-bisector{stroke:var(--green-ink,#288368);stroke-width:2.5;stroke-dasharray:8 4}
+.ag-plot circle{fill:var(--ink)}
+.ag-fields,.ag-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:end}
+.ag-page label{display:grid;gap:.25rem;font-weight:600;min-width:0}
+.ag-page input,.ag-page select{font:inherit;width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.45rem;padding:.45rem}
+.ag-page fieldset{margin-block:1rem;border:1px solid var(--line);border-radius:.6rem;padding:.7rem}
+.ag-pair,.ag-edit-row{display:grid;align-items:end;gap:.65rem;margin-block:.45rem}
+.ag-pair{grid-template-columns:2rem repeat(2,minmax(0,7rem));justify-content:start}
+.ag-edit-row{grid-template-columns:2ch minmax(8rem,1.2fr) minmax(8rem,1fr) minmax(4rem,.4fr)}
+.ag-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-block:.75rem}
+.ag-table{width:100%;border-collapse:collapse;margin-block:.5rem 1rem;font-size:.96rem;overflow-wrap:anywhere}
+.ag-table th,.ag-table td{text-align:start;padding:.4rem;border-block-end:1px solid var(--line)}
+.ag-table caption{text-align:start;font-weight:bold;font-size:1.2rem}
+.ag-goals{padding-inline-start:1.5rem;margin-block:1rem}
+.ag-done{color:var(--green-ink,#287659);font-weight:700}
+.ag-done::before{content:'✓ '}
+.ag-form[hidden]{display:none}
+.ag-page details{margin-block:1rem}.ag-page summary{cursor:pointer}
+.ag-title-link{margin-inline:.6rem}
+@media(max-width:740px){.ag-layout{grid-template-columns:1fr}.ag-plot{max-height:40vh}.ag-edit-row{grid-template-columns:2ch 1fr 1fr}.ag-edit-row label:last-child{grid-column:2/-1}.ag-page .ag-fields{grid-template-columns:1fr}}

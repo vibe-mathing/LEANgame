@@ -71,6 +71,7 @@ import { MIXED_STAGE } from './mixed-stage.js';
       routes.setAttribute('aria-label', tr('מסלולי תרגול', 'Practice routes'));
       for (const [url, glyph, label, detail] of [
         ['#/hs/geometry', 'map', tr('כל שלבי הגאומטריה', 'Geometry stages'), tr(complete+' מתוך '+list.length+' שאלות הושלמו', complete+' of '+list.length+' questions complete')],
+        ['#/hs/analytic', 'map', tr('גיאומטריה אנליטית','Analytic geometry')],
         ['#/bank', 'edit', tr('מאגר שאלות המורים', 'Teacher question bank')],
         [data.UNI_SITE, 'globe', tr('קורסים באוניברסיטה', 'University courses')]
       ]) {
