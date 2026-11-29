@@ -146,16 +146,37 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   proof('a vertical line without the ⊥ row refused', p, [R('M(3;5)', 'given'), R('ME: x = 3', 'line_eq', [1])], { rows: [true, false] });
 }
 
+// An equilateral triangle can be cited as one fact or as two side equalities.
+{
+  const base = { points: { A: [0,0], B: [2,0], C: [1,Math.sqrt(3)] }, segments: ['AB','BC','CA'], goal: '∢ABC = 60°' };
+  const reason = (p, rows, text) => autoReason(p, checkProof(p, rows).results, parseClaim(text,p).claim, rows.length);
+  const p = problem({ ...base, givens: ['△ABC שווה צלעות'] });
+  const given = [R(p.givens[0].claim, 'given')];
+  for (const text of ['∢ABC = 60', '60° = ∢BCA', '∢CAB = 60°']) {
+    const a = reason(p,given,text);
+    check('equilateral angle from one checked row: ' + text, a?.reason === 'equi_angles' && String(a.refs) === '1' && checkProof(p,[...given,R(text,a.reason,a.refs)]).results.at(-1).ok);
+  }
+  check('drawing alone cannot justify 60 degrees', !reason(p,[],p.goal));
+  check('equilateral theorem does not prove 61 degrees', !reason(p,given,'∢ABC = 61°'));
+  p.allowed = p.allowed.filter(id => id !== 'equi_angles');
+  check('respect equilateral theorem lock', !reason(p,given,p.goal));
+  const sides = problem({ ...base, givens: ['AB = BC', 'AC = AB'] });
+  const rows = sides.givens.map(g => R(g.claim,'given'));
+  check('one pair of equal sides is insufficient', !reason(sides,rows.slice(0,1),sides.goal));
+  const a = reason(sides,rows,sides.goal);
+  check('both side equalities are cited', a?.reason === 'equi_angles' && String(a.refs) === '1,2');
+}
+
 // ---- a price question (mixedUnits): an area and a length added together
 {
   const base = { points: { O: [0, 0], A: [-1, 0], B: [-1.5, 0], C: [0, 1.5] }, segments: ['OB', 'OC'], givens: ['OB = 1.5'], goal: 'OB = 1.5' };
   const plain = problem(base);
   const r0 = parseClaim('30π*OB² + 20π*OB = 97.5π', plain);
-  check('lengths and areas do not mix in a plain question', !r0.ok && r0.error.key === 'mixedTypes', JSON.stringify(r0.error));
+  check('lengths and areas do not mix in a plain question', !r0.ok && r0.error.key === 'lengthAndArea', JSON.stringify(r0.error));
   const p = problem({ ...base, mixedUnits: true });
   check('they mix in a price question', parseClaim('30π*OB² + 20π*OB = 97.5π', p).ok);
   const ra = parseClaim('OB + ∢BOC = 91.5', p);
-  check('angles still do not mix with lengths', !ra.ok && ra.error.key === 'mixedTypes', JSON.stringify(ra.error));
+  check('angles still do not mix with lengths', !ra.ok && ra.error.key === 'lengthAndAngle', JSON.stringify(ra.error));
   proof('the price of cloth and ribbon', p, [R('OB = 1.5', 'given'), R('30π*OB² = 67.5π', 'algebra', [1]), R('10*2π*OB = 30π', 'algebra', [1]),
     R('30π*OB² + 10*2π*OB = 97.5π', 'algebra', [2, 3])], { rows: [true, true, true, true] });
   proof('a wrong price refused', p, [R('OB = 1.5', 'given'), R('30π*OB² + 20π*OB = 90π', 'algebra', [1])], { rows: [true, false] });
@@ -235,7 +256,7 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   const errKey = (s) => { const r = read(s); return r.ok ? 'ok' : r.error.key; };
   check('P(O) with two circles around O asks for a point', errKey('P(O) = 10π') === 'circAmbiguous' && errKey('היקף המעגל שמרכזו O = 10π') === 'circAmbiguous');
   check('an arc off every circle is refused', errKey('⌒AF = 1') === 'arcNoCircle');
-  check('an arc is a length, not an area', errKey('S△AOB + ⌒AB = 12.5') === 'mixedTypes');
+  check('an arc is a length, not an area', errKey('S△AOB + ⌒AB = 12.5') === 'lengthAndArea');
   check('outside arc claims an angle still may not multiply a length', errKey('OA*∢AOB = 450') === 'angleProduct');
   const G = [R('OA = 5', 'given'), R('∢AOB = 90°', 'given')];
   proof('minor arc', p, [...G, R('⌒AB = π*OA*∢AOB/180', 'arc_length'), R('⌒AB = 2.5π', 'algebra', [1, 2, 3])], { rows: [true, true, true, true] });

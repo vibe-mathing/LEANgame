@@ -377,7 +377,11 @@ export function parseClaim(input, ctx) {
   // A question marked mixedUnits (a price: 30 per m² of cloth plus 10 per m of ribbon) may add
   // lengths and areas; angles never mix with lengths.
   const mixOk = parseCtx && parseCtx.mixedUnits && !types.has('ang');
-  if (types.size > 1 && !mixOk) return fail('mixedTypes');
+  if (types.size > 1 && !mixOk) {
+    if (types.has('ang') && types.has('L1')) return fail('lengthAndAngle');
+    if (types.size === 2 && types.has('L1') && types.has('L2')) return fail('lengthAndArea');
+    return fail('mixedTypes');
+  }
   const of = [...types][0] === 'ang' ? 'ang' : 'len';
   if (op !== '=') return ok({ type: 'ineq', op, L, R, of });
   let left = simpleTerm(L, of);
@@ -2256,6 +2260,25 @@ export function proofCompletion(results, goalCount = 1) {
   return { solvedAt: blocked ? -1 : last, blocked };
 }
 
+// For a 60° angle, use the same side-equality check as a manually cited theorem.
+// A row naming an equilateral triangle supplies its three equations under a single citation.
+function equilateralAngleReason(problem, results, claim, upto) {
+  if (claim.type !== 'eq' || claim.of !== 'ang' || !problem.allowed.includes('equi_angles') ||
+      ![claim.left, claim.right].some(t => t?.kind === 'num' && Math.abs(t.v - 60) < EPS)) return null;
+  const rows = results.slice(0, upto).filter(r => r.ok && r.parsed?.claim && (r.parsed.claim.type === 'equi' ||
+    (r.parsed.claim.type === 'eq' && r.parsed.claim.of === 'len')));
+  const proves = rows => CHECKS.equi_angles(claim, rows.flatMap(r => claimEqs(r.parsed.claim).map(c => ({ n: r.n, claim: c }))), problem).ok;
+  const single = rows.find(r => r.parsed.claim.type === 'equi' && proves([r]));
+  if (single) return { reason: 'equi_angles', refs: [single.n] };
+  if (!rows.length || !proves(rows)) return null;
+  let keep = rows;
+  for (const row of rows) {
+    const rest = keep.filter(r => r !== row);
+    if (proves(rest)) keep = rest;
+  }
+  return { reason: 'equi_angles', refs: keep.map(r => r.n) };
+}
+
 // If a claim is pure calculation from earlier correct rows (or an identity),
 // return the reason and the fewest rows that give it; otherwise null.
 export function autoReason(problem, results, claim, upto) {
@@ -2274,6 +2297,8 @@ export function autoReason(problem, results, claim, upto) {
       if (problem.allowed.includes(rid) && CHECKS[rid](claim, [], problem).ok) return { reason: rid, refs: [] };
     }
   }
+  const equilateral = equilateralAngleReason(problem, results, claim, upto);
+  if (equilateral) return equilateral;
   const pool = results.slice(0, upto)
     .filter((r) => r.ok && r.parsed.ok && (r.parsed.claim.type === 'eq' || r.parsed.claim.type === 'ineq'))
     .map((r) => ({ n: r.n, claim: r.parsed.claim }));

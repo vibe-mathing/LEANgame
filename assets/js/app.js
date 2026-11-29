@@ -209,6 +209,7 @@ function mountBankProblem(root, route) {
     const bank = {
       id: r.meta.id, draft,
       backHref: draft ? r.meta.back : '#/bank',
+      nextHref: r.meta.bagrut?.next,
       backLabel: draft ? m.bankWord('back') : m.bankWord('crumb'),
       badge: draft ? m.bankWord('preview') : m.bankWord('badge'),
     };
@@ -821,7 +822,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
 
 // Reasons are not listed: the student types a name and gets completions.
 // Matching ignores dots, quotes and spaces, so "צזצ" finds "צ.ז.צ".
-const squash = (s) => String(s).toLowerCase().replace(/[.\s"'״׳\-–,:()]/g, '');
+const squash = (s) => String(s).toLowerCase().replace(/[.\s"'״׳\-–־°,:()]/g, '');
 
 // usable(id): false for a reason the checker can't take here (area of a triangle: claims have no
 // areas yet; a definition only a given cites), so it isn't offered.
@@ -848,7 +849,7 @@ function matchReasons(query, allowed, usable = () => true) {
 function exactReason(query, allowed) {
   const q = squash(query);
   return Object.keys(REASONS).find((id) => allowed.includes(id)
-    && [REASONS[id].short.he, REASONS[id].short.en, REASONS[id].name.he, REASONS[id].name.en].some((nm) => squash(nm) === q));
+    && [REASONS[id].short.he, REASONS[id].short.en, REASONS[id].name.he, REASONS[id].name.en, ...(REASON_ALIASES[id] || [])].some((nm) => squash(nm) === q));
 }
 
 function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
@@ -1179,7 +1180,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const scoped = trig ? trigList(level) : [];
     const nextTrig = trig && scoped[scoped.indexOf(p) + 1];
     const nxt = bank || trig ? null : all[idx + 1];
-    const nextHref = nextTrig ? trigHref(level, nextTrig) : nxt ? `#/hs/geometry/${nxt.stage}/${nxt.n}` : '';
+    const nextHref = bank?.nextHref || (nextTrig ? trigHref(level, nextTrig) : nxt ? `#/hs/geometry/${nxt.stage}/${nxt.n}` : '');
     box.innerHTML = `
       <div class="stamp${wasSolved ? ' on still' : ''}"><span>${t('pp.solved.stamp')}</span></div>
       <div class="solved-copy">
@@ -1189,7 +1190,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
         ${theoremNews ? `<p class="tool-news">${icon('spark')}<span><b>${t('tool.theoremNew', { name: reasonShort(p.proves) })}</b> ${t('tool.theoremNewP')}</span></p>` : ''}
         ${toolNews.map((id) => `<p class="tool-news">${icon(TOOLS[id].icon)}<span><b>${t('tool.new', { name: t('tool.' + id) })}</b> ${t('tool.' + id + '.new')}</span></p>`).join('')}
         <div class="cta-row">
-          ${nextHref ? `<a class="btn btn-primary" href="${nextHref}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
+          ${nextHref ? `<a class="btn btn-primary" href="${esc(nextHref)}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
           ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? trigMap(level) : '#/hs/geometry'}">${icon('map')} ${trig ? t('nav.trigonometry') : t('pp.solved.map')}</a>`}
         </div>
         <details class="lean-peek">
@@ -1470,8 +1471,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   function pickReason(id) {
     state.reason = id;
     state.refs = new Set();
-    if (id === 'algebra') {
-      const auto = autoFor('algebra');
+    if (id === 'algebra' || id === 'equi_angles') {
+      const auto = autoFor(id);
       if (auto) state.refs = new Set(auto.refs);
     }
     reasonInput.value = '';
@@ -1576,6 +1577,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const ad = currentAddition();
     if (ad) { applyAddition(ad); return; }
     if (state.reason) {
+      if (state.reason === 'equi_angles' && !state.refs.size) state.refs = new Set(autoFor(state.reason)?.refs);
       row = { text, reason: state.reason, refs: [...state.refs].sort((a, b) => a - b) };
     } else {
       const auto = currentAuto();

@@ -123,7 +123,7 @@ export async function loadPlayable(id) {
     let d = null;
     try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* ignore */ }
     if (!d || !d.problem) return null;
-    return { stage: d.stage, problem: playable({ data: d.problem }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author' } };
+    return { stage: d.stage, problem: playable({ data: d.problem }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut: bagrutPart(d) } };
   }
   const q = await getQuestion(id);
   if (!q) return null;
@@ -147,11 +147,25 @@ function problemSig(problem) {
 }
 const loadSolved = () => { try { return JSON.parse(localStorage.getItem(SOLVED_KEY)) || {}; } catch { return {}; } };
 
+function bagrutPart(d) {
+  const b = d.bagrut;
+  if (!b || !/^[0-9]{6}-[0-9]{4}-[0-9]+-q[0-9]+[א-תa-z]*$/u.test(b.id) ||
+      !Number.isInteger(b.part) || !Number.isInteger(b.total) || b.part < 0 || b.part >= b.total) return null;
+  const back = new URL(d.back, location.href);
+  if (back.origin !== location.origin) return null;
+  const next = /^#\/(?:q|trigonometry)\//.test(b.next) ? new URL(b.next, back).href : '';
+  return { id: b.id, part: b.part, total: b.total, next };
+}
+
 // Called by the player when the author solves the "try it" draft.
 export function markDraftSolved(rows) {
   let d = null;
   try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* ignore */ }
   if (!d || !d.problem || !Array.isArray(rows) || !rows.length) return;
+  const b = bagrutPart(d);
+  if (b) {
+    try { localStorage.setItem('bagrut.solved.' + b.id + '/' + b.part, String(b.total)); } catch { /* Optional storage. */ }
+  }
   const all = loadSolved();
   all[problemSig(d.problem)] = { rows, at: Date.now() };
   const keep = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 30);
