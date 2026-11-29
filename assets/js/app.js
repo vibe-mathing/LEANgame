@@ -17,6 +17,7 @@ import { appStrip, appFootLink } from './mobile-app.js?v=2.0';
 import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
+import { findSineSubstitution } from './sine-substitution.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
 import { currentUser } from './auth.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
@@ -1388,13 +1389,14 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     if (!v || (!state.reason && currentAuto())) return null;
     const theorem = state.reason && state.reason !== 'algebra' ? state.reason : null;
     const refs = [...state.refs].sort((a, b) => a - b);
-    const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}|${theorem || ''}|${theorem ? refs.join() : ''}`;
+    const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}|${state.reason || ''}|${refs.join()}`;
     if (addMemo.key !== key) {
       let val = null;
       // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge),
       // or angles that fill a straight angle, with no reason or "straight angle" (findStraightSum)
       try {
-        val = findStraightSum(p, state.rows, upto(), v, state.reason)
+        val = findSineSubstitution(p, state.rows, upto(), v, state.reason, refs)
+          || findStraightSum(p, state.rows, upto(), v, state.reason)
           || (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v));
       } catch (e) { console.warn('[addition]', e); }
       addMemo = { key, val };
@@ -1631,7 +1633,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const extra = sk.rows.length - (editing ? 1 : 0);
     const later = state.rows.slice(editing ? at + 1 : at).map((r) => ({ ...r, refs: (r.refs || []).map((k) => (k > at ? k + extra : k)) }));
     const added = sk.rows.map(r => ({ ...r }));
-    if (sk.straightGroup) {
+    if (sk.straightGroup || sk.foldSteps) {
       const group = 1 + state.rows.reduce((max, row) => Math.max(max, row.straightGroup || 0), 0);
       added.forEach(r => { r.straightGroup = group; });
       added[added.length - 1] = variables.proofRow({ ...added.at(-1), text: input.value.trim(), straightEnd: true });

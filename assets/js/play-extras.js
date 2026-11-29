@@ -51,6 +51,8 @@ const TXT = {
     threeAngleLine: 'שלוש הזוויות מרכיבות זווית שטוחה. לחצו Enter כדי להוסיף את הטענה.',
     threeAngleDone: 'הטענה נוספה לפי סכום הזוויות על ישר.',
     straightDetails: 'פירוט ההשלמה',
+    sineLine: 'אפשר להציב ישירות את אורכי הניצב שמול הזווית והיתר.',
+    sineDone: 'ערך הסינוס התקבל לפי אורכי הניצב והיתר.',
   },
   en: {
     tip: 'Tap a point, side, angle or triangle (inside it) in the diagram to add it to the claim.',
@@ -86,6 +88,8 @@ const TXT = {
     threeAngleLine: 'These three angles form a straight angle. Press Enter to add the claim.',
     threeAngleDone: 'Claim added using the angle sum on a straight line.',
     straightDetails: 'Show supporting steps',
+    sineLine: 'You can substitute the lengths of the opposite side and the hypotenuse directly.',
+    sineDone: 'Sine checked using the opposite side and the hypotenuse.',
   },
 };
 

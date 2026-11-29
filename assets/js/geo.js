@@ -34,6 +34,7 @@ export function normalizeInput(s) {
     .replace(/_\|_|⟂/g, '⊥')
     .replace(/\|\||\/\//g, '∥')
     .replace(/[∠∡]/g, '∢')
+    .replace(/sin(?:\(∢?([a-z]{3})\)|([a-z]{3})(?![a-z]))/gi, (_, grouped, bare) => 'sin∢' + (grouped || bare))
     .replace(/(sin|cos|tan)[<>]/gi, '$1∢')
     // "<ABC" and "<A" are angles; before a number or a segment, '<' compares (AB/40 < 60)
     .replace(/(^|[=+\-−*/≅~<>∥⊥∼\d])[<>](?=[A-Za-z]{3}(?![A-Za-z])|[A-Za-z](?![A-Za-z]))/g, '$1∢')

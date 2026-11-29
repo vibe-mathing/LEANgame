@@ -24,8 +24,9 @@ export const TRIG_QUESTIONS = [
   problem({
     n: 11, key: 'trig-kite-string', units: [3, 4, 5],
     title: H('העפיפון והחוט', 'The kite and its string'),
-    intro: H('חוט מתוח באורך $13$ מטרים מחבר את העפיפון $B$ לנקודה $A$ על הקרקע. העפיפון נמצא בגובה $5$ מטרים מעל $C$. מצאו את הסינוס של הזווית בין החוט לקרקע.',
-      'A taut 13 m string connects kite $B$ to point $A$ on level ground. The kite is 5 m directly above $C$. Find the sine of the angle between the string and the ground.'),
+    intro: H('חוט מתוח באורך $13$ מטרים מחבר את העפיפון $B$ לנקודה $A$ על הקרקע. העפיפון נמצא בגובה $5$ מטרים מעל $C$. מצאו את הסינוס של הזווית בין החוט לקרקע. אפשר לתת ערך מדויק או לעגל לשתי ספרות לפחות אחרי הנקודה.',
+      'A taut 13 m string connects kite $B$ to point $A$ on level ground. The kite is 5 m directly above $C$. Find the sine of the angle between the string and the ground. Give an exact value or round to at least two decimal places.'),
+    rounding: { min: 2 },
     points: { A: [0, 0], C: [12, 0], B: [12, 5] }, marks: [right('ACB')],
     givens: ['∢ACB = 90°', 'BC = 5', 'AB = 13'],
     hints: [H('איזה קטע נמצא מול הזווית ב-$A$, ואיזה קטע הוא היתר?', 'Which segment is opposite the angle at $A$, and which is the hypotenuse?')],
