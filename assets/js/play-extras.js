@@ -48,6 +48,9 @@ const TXT = {
     bridgeDone: 'התוכנה כתבה את השורה שהמשפט צריך, כחשבון מהשורות שסימנתם: {steps}.',
     straightLine: 'הזוויות ממלאות יחד זווית שטוחה. התוכנה תכתוב את זה בשורות ש-Lean בודק: {steps}.',
     straightDone: 'הזוויות ממלאות יחד זווית שטוחה. התוכנה כתבה את זה בשורות ש-Lean בודק: {steps}.',
+    threeAngleLine: 'שלוש הזוויות מרכיבות זווית שטוחה. לחצו Enter כדי להוסיף את הטענה.',
+    threeAngleDone: 'הטענה נוספה לפי סכום הזוויות על ישר.',
+    straightDetails: 'פירוט ההשלמה',
   },
   en: {
     tip: 'Tap a point, side, angle or triangle (inside it) in the diagram to add it to the claim.',
@@ -80,6 +83,9 @@ const TXT = {
     bridgeDone: 'The game wrote the row the theorem needs, as a calculation from the rows you marked: {steps}.',
     straightLine: 'Together the angles fill a straight angle. The game writes this in rows Lean checks: {steps}.',
     straightDone: 'Together the angles fill a straight angle. The game wrote this in rows Lean checks: {steps}.',
+    threeAngleLine: 'These three angles form a straight angle. Press Enter to add the claim.',
+    threeAngleDone: 'Claim added using the angle sum on a straight line.',
+    straightDetails: 'Show supporting steps',
   },
 };
 
@@ -528,23 +534,102 @@ export function findCalcBridge(p, rows, upto, text, rid, refs = []) {
 }
 
 // ---------------------------------------------------------------- angles that fill a straight angle
-// ∢BAD + ∢BAC + ∢CAE = 180° (a parallel through a vertex): angles side by side at one vertex that
-// together fill a straight angle. A school proof writes it in one row. The game takes it in one go,
-// with no reason or with "straight angle", and writes the rows Lean checks: the angle addition read
-// off the diagram, adjacent angles, then the claim as a calculation (findTheoremAddition). Two angles
-// are adjacent angles, one row. Every row passes checkProof, so the checker and Lean are unchanged.
-//   rid: the student's reason (none, "algebra" or "straight angle"). { rows, theorem: true, line, done }, or null.
-const STRAIGHT_FROM = new Set([null, 'algebra', 'straight_angle']);
+// A straight-angle sum, or the remaining measure when two of its three angles
+// are known. Record the ordinary proof rows so they can also be checked by Lean.
+const STRAIGHT_FROM = new Set([null, 'algebra', 'straight_angle', 'adj_angles']);
+
+// An exact equation that determines one angle, in either order (including 180−50−60).
+function angleMeasure(claim) {
+  if (claim?.type !== 'eq' || claim.of !== 'ang') return null;
+  const v = eqVec(claim);
+  const atoms = new Map();
+  atomsOf(claim, atoms);
+  const angles = [...atoms].filter(([k]) => v.has(k));
+  if (angles.length !== 1 || v.size !== 1 + Number(v.has('1'))) return null;
+  const [key, term] = angles[0];
+  return { term, key, value: -(v.get('1') || 0) / v.get(key) };
+}
+
+// Join just the rays in the student's three angles. The ordinary angle-addition
+// and adjacent-angle checks establish their order and the two opposite outer arms.
+function threeAngleProof(p, before, checked, angles, text, measures = []) {
+  const vertex = angles[0].p[1];
+  if (!angles.every(a => a.p[1] === vertex) || new Set(angles.map(termKey)).size !== 3) return null;
+  const ray = x => p.rays[vertex][x];
+  const sum = angles.map(termText).join(' + ') + ' = 180°';
+  for (const [a, b] of pairs(angles)) {
+    const [u, v] = [a, b].map(t => [t.p[0], t.p[2]]);
+    const shared = u.find(x => v.some(y => ray(x) === ray(y)));
+    if (!shared) continue;
+    const x = u.find(t => ray(t) !== ray(shared)), z = v.find(t => ray(t) !== ray(shared));
+    if (!x || !z || ray(x) === ray(z)) continue;
+    const merged = '∢' + x + vertex + z, third = angles.find(t => t !== a && t !== b);
+    const addition = termText(a) + ' + ' + termText(b) + ' = ' + merged;
+    const adjacent = merged + ' + ' + termText(third) + ' = 180°';
+    const geometry = [{ text: addition, reason: 'angle_add', refs: [] }, { text: adjacent, reason: 'adj_angles', refs: [] }];
+    if (!checkProof(p, [...before, ...geometry]).results.slice(before.length).every(r => r.ok)) continue;
+    const out = [];
+    const known = new Map(checked.filter(r => r.ok && !r.rounded && r.parsed.ok).map(r => [claimKey(r.parsed.claim), r.n]));
+    const support = (statement, reason, refs = []) => {
+      const key = claimKey(parseClaim(statement, p).claim);
+      if (known.has(key)) return known.get(key);
+      out.push({ text: statement, reason, refs, auto: true });
+      const n = before.length + out.length;
+      known.set(key, n);
+      return n;
+    };
+    let refs = measures.map(m => m.n || support(m.text, 'given'));
+    const existingSum = known.get(claimKey(parseClaim(sum, p).claim));
+    if (measures.length && existingSum) refs.push(existingSum);
+    else {
+      const split = support(addition, 'angle_add');
+      const straight = support(adjacent, 'adj_angles');
+      if (measures.length) refs.push(support(sum, 'algebra', [split, straight]));
+      else refs = [split, straight];
+    }
+    out.push({ text, reason: 'algebra', refs: refs.sort((a, b) => a - b), auto: true });
+    if (checkProof(p, [...before, ...out]).results.slice(before.length).every(r => r.ok && !r.rounded)) {
+      return { rows: out, theorem: true, straightGroup: true, line: 'threeAngleLine', done: 'threeAngleDone' };
+    }
+  }
+  return null;
+}
 
 export function findStraightSum(p, rows, upto, text, rid = null) {
   if (!STRAIGHT_FROM.has(rid || null) || !p.allowed.includes('adj_angles')) return null;
   const parsed = parseClaim(text, p);
   if (!parsed.ok || parsed.claim.type !== 'eq' || parsed.claim.of !== 'ang') return null;
+  const before = rows.slice(0, upto);
+  const target = angleMeasure(parsed.claim);
+  if (target) {
+    if (!(target.value > 0 && target.value < 180)) return null;
+    const checked = checkProof(p, before).results;
+    const known = new Map();
+    const remember = (claim, source) => {
+      const m = angleMeasure(claim);
+      if (m && m.key !== target.key && m.term.p[1] === target.term.p[1] && m.value > 0 && m.value < 180) {
+        known.set(m.key, { ...m, ...source });
+      }
+    };
+    p.givensParsed.forEach((g, i) => remember(g, { text: p.givens[i].claim }));
+    for (const r of checked) if (r.ok && !r.rounded && r.parsed.ok) remember(r.parsed.claim, { n: r.n });
+    for (const [a, b] of pairs([...known.values()])) {
+      if (Math.abs(target.value + a.value + b.value - 180) > 1e-8) continue;
+      const proof = threeAngleProof(p, before, checked, [a.term, b.term, target.term], text, [a, b]);
+      if (proof) return proof;
+    }
+    return null;
+  }
   const v = eqVec(parsed.claim);
   const angs = [...v.keys()].filter((k) => k.startsWith('a:'));
   const c = v.get(angs[0]);
   if (angs.length < 2 || v.size !== angs.length + 1 || angs.some((k) => Math.abs(v.get(k) - c) > 1e-9)
     || Math.abs((v.get('1') || 0) + 180 * c) > 1e-6) return null;
+  if (angs.length === 3) {
+    const atoms = new Map();
+    atomsOf(parsed.claim, atoms);
+    return threeAngleProof(p, before, checkProof(p, before).results, angs.map(k => atoms.get(k)), text);
+  }
   const say = { theorem: true, line: 'straightLine', done: 'straightDone' };
   const one = { text, reason: 'adj_angles', refs: [], auto: true };
   if (checkProof(p, [...rows.slice(0, upto), one]).results[upto].ok) return { rows: [one], ...say };

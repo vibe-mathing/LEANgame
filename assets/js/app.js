@@ -1104,6 +1104,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const { results } = result;
     dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
     variables.update(p, results);
+    const openGroups = new Set([...rowsEl.querySelectorAll('details[data-straight-group][open]')].map(el => el.dataset.straightGroup));
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
       const cls = r.ok ? 'ok' : 'bad';
@@ -1123,6 +1124,31 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
         ${state.showLean && r.lean ? `<code class="plean${r.ok ? '' : ' is-err'}" dir="ltr">${leanHTML(r.lean)}</code>` : ''}
       </li>`;
     }).join('');
+    // Keep the student's claim on one line. The numbered intermediate rows
+    // remain available for inspection, editing, citations and Lean checking.
+    const items = [...rowsEl.children];
+    state.rows.forEach((row, last) => {
+      if (!row.straightEnd || !row.straightGroup || !results[last].ok) return;
+      let first = last;
+      while (first > 0 && state.rows[first - 1].straightGroup === row.straightGroup && results[first - 1].ok) first--;
+      if (first === last) return;
+      const details = document.createElement('details');
+      details.className = 'straight-steps';
+      details.dataset.straightGroup = String(row.straightGroup);
+      const label = document.createElement('summary');
+      label.textContent = PX('straightDetails');
+      const list = document.createElement('ol');
+      list.className = 'prows';
+      list.append(...items.slice(first, last));
+      details.append(label, list);
+      items[last].append(details);
+      details.open = openGroups.has(details.dataset.straightGroup) || (state.editing != null && state.editing >= first && state.editing < last);
+      const number = items[last].querySelector('.pnum');
+      number.dir = 'ltr';
+      const numberRows = () => { number.textContent = details.open ? String(last + 1) : `${first + 1}–${last + 1}`; };
+      details.addEventListener('toggle', numberRows);
+      numberRows();
+    });
     const empty = $('#empty', root);
     if (empty) empty.hidden = state.rows.length > 0;
     $('#blocked', root).hidden = !result.blocked;
@@ -1356,7 +1382,10 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       let val = null;
       // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge),
       // or angles that fill a straight angle, with no reason or "straight angle" (findStraightSum)
-      try { val = (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v)) || findStraightSum(p, state.rows, upto(), v, state.reason); } catch (e) { console.warn('[addition]', e); }
+      try {
+        val = findStraightSum(p, state.rows, upto(), v, state.reason)
+          || (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v));
+      } catch (e) { console.warn('[addition]', e); }
       addMemo = { key, val };
     }
     return addMemo.val;
@@ -1589,7 +1618,13 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const editing = state.editing != null;
     const extra = sk.rows.length - (editing ? 1 : 0);
     const later = state.rows.slice(editing ? at + 1 : at).map((r) => ({ ...r, refs: (r.refs || []).map((k) => (k > at ? k + extra : k)) }));
-    state.rows = [...state.rows.slice(0, at), ...sk.rows.map((r) => ({ ...r })), ...later];
+    const added = sk.rows.map(r => ({ ...r }));
+    if (sk.straightGroup) {
+      const group = 1 + state.rows.reduce((max, row) => Math.max(max, row.straightGroup || 0), 0);
+      added.forEach(r => { r.straightGroup = group; });
+      added[added.length - 1] = variables.proofRow({ ...added.at(-1), text: input.value.trim(), straightEnd: true });
+    }
+    state.rows = [...state.rows.slice(0, at), ...added, ...later];
     const note = `${icon('spark')} <span>${PX(done, { steps: skipStepsHTML(sk, at + 1) })}</span>`;
     resetComposer();
     renderRows();
@@ -1837,6 +1872,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       if (at >= 0) {
         showMsg(`${icon('info')} ${t('tool.clickFacts.already', { n: at + 1 })}`);
         const row = rowsEl.querySelector(`.prow[data-i="${at}"]`);
+        const details = row?.closest('details.straight-steps');
+        if (details) details.open = true;
         if (row) { row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
         return;
       }

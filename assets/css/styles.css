@@ -615,6 +615,8 @@ a.pager-btn:hover { border-color: var(--pen); color: var(--pen); }
 .prow { display: grid; grid-template-columns: 2rem minmax(0, 1.25fr) minmax(0, 1fr) 2rem auto; gap: 4px 12px; align-items: center; }
 .phead { font-size: .76rem; font-weight: 700; color: var(--muted); letter-spacing: .05em; padding: 6px 0; border-bottom: 2px solid var(--ink); }
 .prows { list-style: none; margin: 0; padding: 0; }
+.straight-steps { grid-column: 1 / -1; min-width: 0; }
+.straight-steps > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: .85rem; }
 .prows .prow { min-height: 50px; padding: 6px 0; border-bottom: 1px solid var(--line-2); position: relative; animation: rowin .3s ease; }
 @keyframes rowin { from { opacity: 0; transform: translateY(-4px); } }
 .prows .prow:focus { outline: none; background: var(--pen-soft); }
