@@ -922,6 +922,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // A theorem the student proves in its own problem stays out of their toolbox until then (tools.js).
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
   if (bank?.bagrut) p.examMode = true;
+  const examContext = bank?.bagrut ? { ...p } : null;
   p.allowedAll = p.allowedAll || p.allowed;
   const earnReasons = () => {
     p.allowed = problemReasons(p, id => reasonEarned(id, isSolved), fullAccess() || !!bank?.bagrut);
@@ -1129,8 +1130,41 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   let leanTimer = 0;
   const leanStatusEl = $('#leanStatus', root);
   const rowsKey = () => JSON.stringify(state.rows.map((r) => [r.text, r.reason || null, r.refs || []]));
+  let examJudge, examKey, examDone = false;
+  const examStatus = examContext && document.createElement('div');
+  if (examStatus) leanStatusEl.after(examStatus);
+
+  function scheduleExam(key, local) {
+    if (examKey === key) return;
+    examKey = key;
+    examDone = false;
+    if (!state.rows.length) {
+      examJudge?.then(judge => { if (rowsKey() === key) judge.reset(); }).catch(() => {});
+      return;
+    }
+    const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
+    const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
+    const route = new URL('../../../bagrut/assets/js/exam-lean.js', import.meta.url);
+    examJudge ??= import(route).then(m => m.examLean({ parseClaim }, [examContext], examStatus));
+    examJudge.then(judge => {
+      if (!examStatus.isConnected || rowsKey() !== key) return;
+      return judge.check(snapshot, evidence, true, 0, ([done]) => {
+        if (!examStatus.isConnected || rowsKey() !== key || done === examDone) return;
+        examDone = done;
+        queueMicrotask(() => { if (examStatus.isConnected && rowsKey() === key) renderRows(); });
+      });
+    }).catch(() => {
+      if (!examStatus.isConnected || rowsKey() !== key) return;
+      examStatus.textContent = L({ he: 'בודק הבגרות לא נטען. לחצו כאן כדי לנסות שוב.', en: 'The exam checker could not load. Click here to retry.' });
+      const retry = document.createElement('button');
+      retry.textContent = L({he:'בדיקה חוזרת',en:'Retry check'});
+      retry.onclick = () => { examJudge = examKey = null; examStatus.replaceChildren(); renderRows(); };
+      examStatus.append(retry);
+    });
+  }
 
   function showLeanStatus() {
+    if (examContext) { leanStatusEl.hidden = true; $('#protoBadge', root).hidden = true; return; }
     leanStatusEl.hidden = !leanEnabled();
     // "checking is simulated in the browser" is only true while Lean isn't answering
     $('#protoBadge', root).hidden = leanEnabled() && leanState() === 'online';
@@ -1170,14 +1204,17 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   }
 
   function persist() {
-    save({ rows: state.rows, solved: result.solvedAt >= 0 || solvedHere() });
+    save({ rows: state.rows, solved: result.solvedAt >= 0 || (!examContext && solvedHere()) });
   }
 
   function renderRows() {
     syncConstructions(p, state.rows);
     dg.sync(p);
     result = checkProof(p, state.rows);
-    if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows, p);
+    if (examContext) {
+      scheduleExam(rowsKey(), result);
+      result.solvedAt = examDone ? (result.solvedAt >= 0 ? result.solvedAt : state.rows.length - 1) : -1;
+    } else if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows, p);
     else scheduleLean();
     if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
     const { results } = result;
