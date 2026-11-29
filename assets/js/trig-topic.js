@@ -22,12 +22,10 @@ export function trigRoute(parts) {
 export function viewTrig(level, isSolved, saved = {}, selectedTopic) {
   const questions = trigList(level);
   const units = n => t('cur.units', { n });
-  const bagrut = (location.pathname.startsWith('/website/') ? '../bagrut/' : 'https://vibe-mathing.github.io/bagrut/') + '#/trigonometry';
   return `<section class="topic-hero"><div class="wrap">
     <nav class="crumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${word('תיכון', 'High school')}</nav>
     <h1 class="display">${t('nav.trigonometry')}</h1>
     <p class="lead">${word('בחרו נושא ופתרו תרגילים. אפשר גם לתרגל הוכחות בטבלת טענה ונימוק.', 'Choose a topic to solve exercises, or practise proofs in a claim-and-reason table.')}</p>
-    <a class="btn btn-ghost" href="${bagrut}">${word('לשאלות הטריגונומטריה בבגרויות', 'Trigonometry in Bagrut exams')}</a>
   </div></section>
   <section class="section"><div class="wrap"><div class="section-head compact">
     <h2 class="h2">${word('תרגול לפי נושא', 'Practice by topic')}</h2>
