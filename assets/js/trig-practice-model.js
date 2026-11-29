@@ -1,0 +1,62 @@
+import { numberValue } from './numeric-expression.js';
+import { topics } from './trig-catalog.js';
+
+export const types = ['number', 'rounded', 'tuple', 'set', 'any', 'choice', 'graph'];
+export const isPractice = q => q?.kind === 'trig-practice';
+export const practiceCount = topics.reduce((sum, topic) => sum + topic.items.length, 0);
+export const practiceHref = (id, level) => '#/hs/trigonometry/' + (level || 'all') + '/practice/' + encodeURIComponent(id);
+export const editorHref = id => '#/author/trigonometry' + (id ? '/' + encodeURIComponent(id) : '');
+export const readValues = step => String(step.value || '').split(';').map(v => v.trim());
+export const width = step => ['tuple', 'set', 'graph'].includes(step.type) ? readValues(step).length : 1;
+export const exampleAnswer = step => step.type === 'choice' ? String(step.correct) : readValues(step).slice(0, width(step));
+
+let catalogue;
+export function loadPractice() {
+  return catalogue ||= fetch(new URL('../../trigonometry/practice.json', import.meta.url)).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }).catch(e => { catalogue = null; throw e; });
+}
+
+const close = (actual, expected) => Number.isFinite(actual) && Number.isFinite(expected) &&
+  Math.abs(actual - expected) <= 32 * Number.EPSILON * Math.max(1, Math.abs(expected));
+function normalise(value, step) {
+  let source = String(value ?? '').trim().replace(/arcsin|arccos|arctan/gi, fn => 'a' + fn.slice(3).toLowerCase());
+  if (/מעלות|degrees/i.test(step.ask?.he + ' ' + step.ask?.en)) source = source.replace(/[°º]$/, '');
+  return source;
+}
+export function correct(step, answer) {
+  if (step.type === 'choice') return answer === String(step.correct);
+  if (!Array.isArray(answer) || answer.length !== width(step)) return false;
+  const targets = readValues(step).map(v => numberValue(v));
+  const inputs = answer.map(v => normalise(v, step));
+  const actual = inputs.map(v => numberValue(v));
+  if (!actual.every(Number.isFinite)) return false;
+  if (step.type === 'any') return targets.some(v => close(actual[0], v));
+  if (step.type === 'set') {
+    targets.sort((a,b) => a-b);
+    actual.sort((a,b) => a-b);
+  }
+  if (actual.every((v,i) => close(v, targets[i]))) return true;
+  if (step.type !== 'rounded') return false;
+  const decimal = /^[+-]?(?:\d*)[.,](\d{2,})$/.exec(inputs[0].replace('−','-'));
+  return !!decimal && Math.abs(actual[0]-targets[0]) <= 10 ** -decimal[1].length + 8*Number.EPSILON*Math.max(1,Math.abs(targets[0]));
+}
+
+const bilingual = field => typeof field?.he === 'string' && !!field.he.trim() && typeof field.en === 'string';
+export function validExercise(q) {
+  if (!isPractice(q) || !topics.some(t => t.id === q.topic) || ![q.title,q.prompt,q.worked].every(bilingual) ||
+      !Array.isArray(q.steps) || q.steps.length < 1 || q.steps.length > 40) return false;
+  return q.steps.every(s => {
+    if (!types.includes(s?.type) || !bilingual(s.ask)) return false;
+    if (s.type === 'choice') return Array.isArray(s.options) && s.options.length >= 2 && s.options.length <= 12 &&
+      s.options.every(bilingual) && ['he','en'].every(lang =>
+        new Set(s.options.map(o => (o[lang] || o.he).trim())).size === s.options.length) &&
+      Number.isInteger(s.correct) && s.correct >= 0 && s.correct < s.options.length;
+    const items = readValues(s), numbers = items.map(v => numberValue(v));
+    if (!numbers.every(Number.isFinite) || items.length > 40) return false;
+    if (s.type === 'graph') return numbers.length === 10 && numbers.every((v,i) => i % 2 || i === 0 || v > numbers[i-2]);
+    if (s.type === 'set' && new Set(numbers).size !== numbers.length) return false;
+    return ['number','rounded'].includes(s.type) ? items.length === 1 : items.length >= 2;
+  });
+}

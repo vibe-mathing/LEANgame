@@ -6,6 +6,7 @@
 // The reading and checking is in qparse.js, the storage in qbank.js. Strings live here, like account.js.
 
 import { getLang, esc, L, rich, mathSpan, t as siteT } from './i18n.js';
+import { editorHref, isPractice } from './trig-practice-model.js';
 import { STAGES, REASONS, stageNumber } from './data.js';
 import { parseClaim, leanClaim, prepareProblem } from './geo.js';
 import { renderDiagram, claimToItems, upperSemicirclePath } from './diagram.js';
@@ -656,7 +657,7 @@ async function pageBank(host, parts, alive) {
       <article class="au-card paper" data-id="${esc(x.id)}">
         <div class="au-card-fig" data-fig="${esc(x.id)}"></div>
         <div class="au-card-body">
-          <p class="au-card-stage">${esc(stageName(x.stage))}${x.status === 'draft' ? ` <span class="badge au-draft">${esc(tt('bank.draft'))}</span>` : ''}</p>
+          <p class="au-card-stage">${esc(isTrigRecord(x) ? siteT('nav.trigonometry') : stageName(x.stage))}${x.status === 'draft' ? ` <span class="badge au-draft">${esc(tt('bank.draft'))}</span>` : ''}</p>
           <h2 class="au-card-title">${esc(x.title)}</h2>
           <p class="muted au-card-by">${esc(x.authorName)}${x.updatedAt ? ` · ${esc(fmtDate(x.updatedAt))}` : ''}</p>
           <div class="au-card-actions">
@@ -670,6 +671,7 @@ async function pageBank(host, parts, alive) {
     // small diagrams
     for (const x of items) {
       const el = list.querySelector(`[data-fig="${CSS.escape(x.id)}"]`);
+      if (isTrigRecord(x)) { el.hidden=true; continue; }
       try {
         const record=JSON.parse(x.data).collectionProof;
         if(record){
@@ -777,6 +779,9 @@ function textLetters(text) {
 
 // ---------------------------------------------------------------- #/author
 
+function isTrigRecord(q) {
+  try { return isPractice(JSON.parse(q.data)); } catch { return false; }
+}
 async function pageEditor(host, parts, alive) {
   const key = parts[1] ? decodeURIComponent(parts[1]) : 'new';
   if (auth.mode === 'off') { host.innerHTML = `<div class="acct-card paper acct-narrow"><p class="au-msg">${esc(tt('be.off'))}</p></div>`; return; }
@@ -795,6 +800,11 @@ async function pageEditor(host, parts, alive) {
     if (alive()) return mountCollectionEditor(host);
     return;
   }
+  if (parts[1] === 'trigonometry') {
+    const m=await import('./trig-practice-author.js');
+    if(alive()) return m.practiceAuthor(host,{template:parts[2],alive});
+    return;
+  }
   if (ED && ED.step === 3) ED = null; // after a save, coming back starts over
   if (!ED || ED.key !== key) {
     ED = newState(key);
@@ -805,6 +815,12 @@ async function pageEditor(host, parts, alive) {
       if (!alive()) return;
       if (!q) { host.innerHTML = `<p class="au-msg is-err">${esc(tt('be.notFound'))}</p>`; ED = null; return; }
       if (!bank.canEdit(q)) { host.innerHTML = `<div class="acct-card paper acct-narrow"><p class="au-msg">${esc(tt('acc.notYours'))}</p></div>`; ED = null; return; }
+      if (isTrigRecord(q)) {
+        ED=null;
+        const m=await import('./trig-practice-author.js');
+        if(alive()) return m.practiceAuthor(host,{record:q,alive});
+        return;
+      }
       let src = {};
       try { src = JSON.parse(q.source || '{}'); } catch { src = {}; }
       if (src.collectionProof) {
@@ -854,6 +870,7 @@ function shellHTML() {
       <p class="kicker"><a href="#/bank">${esc(tt('ed.kicker'))}</a></p>
       <h1 class="acct-h">${esc(ED.id ? tt('ed.titleEdit') : tt('ed.titleNew'))}</h1>
       <a class="tool-btn" href="#/author/collection">${getLang()==='he'?'עריכת אסופת שאלות':'Edit a question collection'}</a>
+      ${!ED.id && ED.step === 1 ? `<p><a class="btn btn-ghost" href="${editorHref()}">${esc(L({he:'כתיבת תרגיל בטריגונומטריה',en:'Write a trigonometry exercise'}))}</a></p>` : ''}
       <ol class="au-steps" aria-label="steps">${steps}</ol>
       ${ED.restored && ED.step !== 3 ? `<p class="au-restored">${icon('info')} <span>${esc(tt('ed.restored'))}</span> <button type="button" class="linkish" id="auStartOver">${esc(tt('ed.startOver'))}</button></p>` : ''}
     </header>

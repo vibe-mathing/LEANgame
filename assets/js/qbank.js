@@ -22,6 +22,7 @@
 import * as auth from './auth.js';
 import { playable } from './qparse.js';
 import { getLang } from './i18n.js';
+import { isPractice } from './trig-practice-model.js';
 
 // The few words the player needs for a bank question (app.js shows them in the breadcrumbs).
 const WORDS = {
@@ -126,12 +127,14 @@ export async function loadPlayable(id) {
     if (d.problem.collectionProof) return {collectionProof:d.problem.collectionProof,meta:{id:'draft',draft:true,back:/^#\/author(?:\/[\w-]+)?$/.test(d.back)?d.back:'#/author'}};
     const bagrut = bagrutPart(d);
     const data = bagrut && Array.isArray(d.hints) ? { ...d.problem, hints: d.hints } : d.problem;
-    return { stage: d.stage, problem: playable({ data }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut } };
+    return { stage: d.stage, problem: isPractice(data) ? data : playable({ data }, 'draft'), meta: { id: 'draft', draft: true, back: d.back || '#/author', bagrut } };
   }
   const q = await getQuestion(id);
   if (!q) return null;
-  const collectionProof = JSON.parse(q.data).collectionProof;
+  const data=JSON.parse(q.data);
+  const collectionProof = data.collectionProof;
   if (collectionProof) return {collectionProof,meta:{id,back:'#/bank'}};
+  if (isPractice(data)) return {stage:q.stage,problem:data,meta:{id,title:q.title,author:q.authorName,status:q.status}};
   const problem = playable(q, id);
   problem.requiredReasons = (parseRows(q.solution) || []).map(row => row?.reason);
   return { stage: q.stage, problem, meta: { id, title: q.title, author: q.authorName, status: q.status } };

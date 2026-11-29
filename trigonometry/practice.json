@@ -1,0 +1,3462 @@
+{
+  "right-triangles-1": {
+    "kind": "trig-practice",
+    "topic": "right-triangles",
+    "title": {
+      "he": "שלושת היחסים בזווית A",
+      "en": "Three ratios at A"
+    },
+    "prompt": {
+      "he": "במשולש $ABC$ הזווית $C$ ישרה. נתון $AC=9$ ו־$AB=15$. מצאו את הסינוס, הקוסינוס והטנגנס של הזווית $A$.",
+      "en": "Triangle $ABC$ is right-angled at $C$, with $AC=9$ and $AB=15$. Find the sine, cosine and tangent of $A$."
+    },
+    "worked": {
+      "he": "$BC=12$ לפי פיתגורס. מכאן $\\sin A=4/5$, $\\cos A=3/5$, $\\tan A=4/3$.",
+      "en": "Pythagoras gives $BC=12$. Thus $\\sin A=4/5$, $\\cos A=3/5$ and $\\tan A=4/3$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\sin A$",
+          "en": "$\\sin A$"
+        },
+        "value": "4/5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos A$",
+          "en": "$\\cos A$"
+        },
+        "value": "3/5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\tan A$",
+          "en": "$\\tan A$"
+        },
+        "value": "4/3"
+      }
+    ]
+  },
+  "right-triangles-2": {
+    "kind": "trig-practice",
+    "topic": "right-triangles",
+    "title": {
+      "he": "מהפרש ניצבים להיקף",
+      "en": "From a difference to a perimeter"
+    },
+    "prompt": {
+      "he": "הניצבים במשולש ישר זווית נבדלים ב־7 ס״מ. הטנגנס של הזווית החדה הקטנה הוא $5/12$. מצאו את היקף המשולש.",
+      "en": "The legs of a right triangle differ by 7 cm. The tangent of its smaller acute angle is $5/12$. Find its perimeter."
+    },
+    "worked": {
+      "he": "הניצבים הם $5k,12k$. ההפרש נותן $k=1$, ולכן אורכי הצלעות הם 5, 12 ו־13 ס״מ וההיקף 30 ס״מ.",
+      "en": "The legs are $5k,12k$. Their difference gives $k=1$, so the sides are 5, 12 and 13 cm and the perimeter is 30 cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הניצב הקצר (ס״מ)",
+          "en": "Short leg (cm)"
+        },
+        "value": "5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "היקף (ס״מ)",
+          "en": "Perimeter (cm)"
+        },
+        "value": "30"
+      }
+    ]
+  },
+  "right-triangles-3": {
+    "kind": "trig-practice",
+    "topic": "right-triangles",
+    "title": {
+      "he": "איזה ניצב קרוב ל־15?",
+      "en": "Which leg is closer to 15?"
+    },
+    "prompt": {
+      "he": "במשולש ישר זווית היתר באורך 20 ס״מ ואחת הזוויות החדות היא $37^\\circ$. איזה ניצב קרוב יותר באורכו ל־15 ס״מ? נמקו בחישוב.",
+      "en": "A right triangle has a 20 cm hypotenuse and a $37^\\circ$ angle. Which leg is closer in length to 15 cm? Justify by calculation."
+    },
+    "worked": {
+      "he": "הניצב שליד הזווית. אורכו $20\\cos37^\\circ\\approx15.97$ ס״מ, לעומת $20\\sin37^\\circ\\approx12.04$ ס״מ לניצב שמולה.",
+      "en": "The adjacent leg is closer. Its length is $20\\cos37^\\circ\\approx15.97$ cm, compared with $20\\sin37^\\circ\\approx12.04$ cm for the opposite leg."
+    },
+    "steps": [
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הניצב שמול הזווית (ס״מ)",
+          "en": "Opposite leg (cm)"
+        },
+        "value": "20*sind(37)"
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הניצב שליד הזווית (ס״מ)",
+          "en": "Adjacent leg (cm)"
+        },
+        "value": "20*cosd(37)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה ניצב קרוב יותר ל־15?",
+          "en": "Which leg is closer to 15?"
+        },
+        "options": [
+          {
+            "he": "שניהם באותו מרחק",
+            "en": "Both are equally close"
+          },
+          {
+            "he": "הניצב שליד הזווית",
+            "en": "Adjacent leg"
+          },
+          {
+            "he": "הניצב שמול הזווית",
+            "en": "Opposite leg"
+          }
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "right-triangles-4": {
+    "kind": "trig-practice",
+    "topic": "right-triangles",
+    "title": {
+      "he": "שתי זוויות משלימות",
+      "en": "Two complementary angles"
+    },
+    "prompt": {
+      "he": "במשולש ישר זווית $\\alpha,\\beta$ הן הזוויות החדות. נתון $\\cos\\alpha=7/25$. מצאו את $\\sin\\beta$ ואת $\\tan\\beta$ בלי למצוא את הזוויות.",
+      "en": "The acute angles of a right triangle are $\\alpha,\\beta$, and $\\cos\\alpha=7/25$. Find $\\sin\\beta$ and $\\tan\\beta$ without finding the angles."
+    },
+    "worked": {
+      "he": "$\\sin\\beta=7/25$ כי הזוויות משלימות ל־$90^\\circ$. יחסי הצלעות הם $7:24:25$, ולכן $\\tan\\beta=7/24$.",
+      "en": "$\\sin\\beta=7/25$ because the angles are complementary. The side ratios are $7:24:25$, so $\\tan\\beta=7/24$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\sin\\beta$",
+          "en": "$\\sin\\beta$"
+        },
+        "value": "7/25"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\tan\\beta$",
+          "en": "$\\tan\\beta$"
+        },
+        "value": "7/24"
+      }
+    ]
+  },
+  "right-triangles-5": {
+    "kind": "trig-practice",
+    "topic": "right-triangles",
+    "title": {
+      "he": "אותה זווית בשני משולשים",
+      "en": "One angle in two triangles"
+    },
+    "prompt": {
+      "he": "לשני משולשים ישרי זווית אותה זווית חדה $\\alpha$. במשולש הראשון אורך הניצב שמולה 6 ס״מ והיתר 10 ס״מ. במשולש השני אורך הניצב שלידה 14 ס״מ. מצאו את היתר השני.",
+      "en": "Two right triangles share an acute angle measure $\\alpha$. In the first, its opposite leg is 6 cm and the hypotenuse is 10 cm. In the second, its adjacent leg is 14 cm. Find the second hypotenuse."
+    },
+    "worked": {
+      "he": "הניצב שליד $\\alpha$ במשולש הראשון הוא 8 ס״מ. לכן $\\cos\\alpha=4/5$, והיתר השני הוא $14/(4/5)=17.5$ ס״מ.",
+      "en": "The first adjacent leg is 8 cm, giving $\\cos\\alpha=4/5$. The second hypotenuse is $14/(4/5)=17.5$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos\\alpha$",
+          "en": "$\\cos\\alpha$"
+        },
+        "value": "4/5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "היתר השני (ס״מ)",
+          "en": "Second hypotenuse (cm)"
+        },
+        "value": "17.5"
+      }
+    ]
+  },
+  "surveying-1": {
+    "kind": "trig-practice",
+    "topic": "surveying",
+    "title": {
+      "he": "גובה המכשיר וגובה המגדל",
+      "en": "Instrument and tower heights"
+    },
+    "prompt": {
+      "he": "מכשיר מדידה בגובה 1.60 מ׳ נמצא 24 מ׳ אופקית מבסיס מגדל אנכי. זווית הגובה לראש המגדל היא $32^\\circ$. מה גובה המגדל מעל הקרקע האופקית?",
+      "en": "A surveying instrument 1.60 m above level ground is 24 m horizontally from the foot of a vertical tower. The angle of elevation to its top is $32^\\circ$. How tall is the tower?"
+    },
+    "worked": {
+      "he": "$1.60+24\\tan32^\\circ\\approx16.60$ מ׳. הטנגנס נותן את הפרש הגבהים בין המכשיר לראש המגדל.",
+      "en": "$1.60+24\\tan32^\\circ\\approx16.60$ m. The tangent gives the height difference from the instrument to the top."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מה מוסיפים לגובה המכשיר?",
+          "en": "What is added to the instrument height?"
+        },
+        "options": [
+          {
+            "he": "$24\\tan32^\\circ$",
+            "en": "$24\\tan32^\\circ$"
+          },
+          {
+            "he": "$24/\\tan32^\\circ$",
+            "en": "$24/\\tan32^\\circ$"
+          },
+          {
+            "he": "$24\\cos32^\\circ$",
+            "en": "$24\\cos32^\\circ$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "גובה המגדל (מ׳)",
+          "en": "Tower height (m)"
+        },
+        "value": "1.6+24*tand(32)"
+      }
+    ]
+  },
+  "surveying-2": {
+    "kind": "trig-practice",
+    "topic": "surveying",
+    "title": {
+      "he": "שתי נקודות מתחת למרפסת",
+      "en": "Two points below a balcony"
+    },
+    "prompt": {
+      "he": "ממרפסת בגובה 18 מ׳ נמדדות זוויות עומק של $30^\\circ$ ושל $60^\\circ$ אל שתי נקודות על אותה קרן אופקית היוצאת מבסיס הבניין. מה המרחק בין הנקודות?",
+      "en": "From a balcony 18 m high, the angles of depression to two points on the same horizontal ray from the foot of the building are $30^\\circ$ and $60^\\circ$. How far apart are the points?"
+    },
+    "worked": {
+      "he": "המרחקים מהבסיס הם $18\\sqrt3$ ו־$6\\sqrt3$ מ׳. ההפרש הוא $12\\sqrt3$ מ׳.",
+      "en": "Their distances from the base are $18\\sqrt3$ and $6\\sqrt3$ m. Their separation is $12\\sqrt3$ m."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרחק האופקי לנקודה הרחוקה (מ׳)",
+          "en": "Horizontal distance to the far point (m)"
+        },
+        "value": "18sqrt(3)"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרחק בין הנקודות (מ׳)",
+          "en": "Separation (m)"
+        },
+        "value": "12sqrt(3)"
+      }
+    ]
+  },
+  "surveying-3": {
+    "kind": "trig-practice",
+    "topic": "surveying",
+    "title": {
+      "he": "מתקרבים למגדל",
+      "en": "Approaching a tower"
+    },
+    "prompt": {
+      "he": "בדרך אופקית המובילה ישר אל בסיס מגדל נמדדת מהקרקע זווית גובה של $30^\\circ$ אל ראשו. מתקדמים 20 מ׳ וזווית הגובה נעשית $60^\\circ$. מצאו את גובה המגדל.",
+      "en": "On level ground, the angle of elevation to a tower top is $30^\\circ$. After walking 20 m directly towards its base, the angle from ground level is $60^\\circ$. Find the tower height."
+    },
+    "worked": {
+      "he": "אם $d$ הוא המרחק מהנקודה הקרובה לבסיס, אז $d\\tan60^\\circ=(d+20)\\tan30^\\circ$. מתקבלים $d=10$ וגובה $10\\sqrt3$ מ׳.",
+      "en": "If $d$ is the near distance to the base, then $d\\tan60^\\circ=(d+20)\\tan30^\\circ$. Thus $d=10$ and the height is $10\\sqrt3$ m."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזו משוואה מתאימה אם המרחק הקרוב הוא $d$?",
+          "en": "Which equation uses the near distance $d$?"
+        },
+        "options": [
+          {
+            "he": "$d\\sin60^\\circ=(d+20)\\sin30^\\circ$",
+            "en": "$d\\sin60^\\circ=(d+20)\\sin30^\\circ$"
+          },
+          {
+            "he": "$d\\tan60^\\circ=(d+20)\\tan30^\\circ$",
+            "en": "$d\\tan60^\\circ=(d+20)\\tan30^\\circ$"
+          },
+          {
+            "he": "$d\\tan30^\\circ=(d+20)\\tan60^\\circ$",
+            "en": "$d\\tan30^\\circ=(d+20)\\tan60^\\circ$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "גובה המגדל (מ׳)",
+          "en": "Tower height (m)"
+        },
+        "value": "10sqrt(3)"
+      }
+    ]
+  },
+  "surveying-4": {
+    "kind": "trig-practice",
+    "topic": "surveying",
+    "title": {
+      "he": "שיפוע הכבש המותר",
+      "en": "Ramp design limit"
+    },
+    "prompt": {
+      "he": "כבש ישר עולה ב־1.2 מ׳ לאורך מרחק אופקי של 14 מ׳. בתכנון הזה נקבע שזווית הכבש עם האופק תהיה לכל היותר $5^\\circ$. האם הכבש עומד בדרישה? מהי העלייה המרבית לאורך אותו מרחק אופקי?",
+      "en": "A straight ramp rises 1.2 m over a horizontal run of 14 m. Its design allows an angle of at most $5^\\circ$ with the horizontal. Does the ramp meet the requirement? Find the maximum possible rise over this run."
+    },
+    "worked": {
+      "he": "כן. הזווית היא $\\arctan(1.2/14)\\approx4.90^\\circ$, והעלייה המרבית היא $14\\tan5^\\circ\\approx1.22$ מ׳.",
+      "en": "Yes. The angle is $\\arctan(1.2/14)\\approx4.90^\\circ$, and the maximum rise is $14\\tan5^\\circ\\approx1.22$ m."
+    },
+    "steps": [
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית הכבש במעלות",
+          "en": "Ramp angle in degrees"
+        },
+        "value": "atand(1.2/14)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "האם הכבש עומד בדרישה?",
+          "en": "Does the ramp meet the limit?"
+        },
+        "options": [
+          {
+            "he": "כן",
+            "en": "Yes"
+          },
+          {
+            "he": "לא",
+            "en": "No"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "עלייה מרבית (מ׳)",
+          "en": "Maximum rise (m)"
+        },
+        "value": "14*tand(5)"
+      }
+    ]
+  },
+  "surveying-5": {
+    "kind": "trig-practice",
+    "topic": "surveying",
+    "title": {
+      "he": "צל העמוד וצל העץ",
+      "en": "Pole and tree shadows"
+    },
+    "prompt": {
+      "he": "ברגע מסוים צלו של עמוד אנכי בגובה 2 מ׳ הוא 1.5 מ׳ על קרקע אופקית. באותו רגע קצה צלו של עץ על אותה קרקע נמצא 9 מ׳ מבסיסו. מצאו את זווית הגובה של השמש ואת גובה העץ, בהנחה שהעץ אנכי.",
+      "en": "At one instant a 2 m vertical pole casts a 1.5 m shadow on level ground. A vertical tree on the same ground casts a 9 m shadow at that time. Find the Sun's elevation angle and the tree height."
+    },
+    "worked": {
+      "he": "$\\tan\\alpha=2/1.5=4/3$, ולכן $\\alpha\\approx53.13^\\circ$. גובה העץ הוא $9\\cdot4/3=12$ מ׳.",
+      "en": "$\\tan\\alpha=2/1.5=4/3$, so $\\alpha\\approx53.13^\\circ$. The tree height is $9\\cdot4/3=12$ m."
+    },
+    "steps": [
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית הגובה של השמש במעלות",
+          "en": "Sun elevation in degrees"
+        },
+        "value": "atand(4/3)"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "גובה העץ (מ׳)",
+          "en": "Tree height (m)"
+        },
+        "value": "12"
+      }
+    ]
+  },
+  "slopes-1": {
+    "kind": "trig-practice",
+    "topic": "slopes",
+    "title": {
+      "he": "משתי נקודות לזווית נטייה",
+      "en": "Inclination from two points"
+    },
+    "prompt": {
+      "he": "הישר עובר בנקודות $(-2,1)$ ו־$(4,4)$. מצאו את זווית הנטייה שלו, הנמדדת נגד כיוון השעון מן הכיוון החיובי של ציר $x$ בתחום $[0^\\circ,180^\\circ)$.",
+      "en": "A line passes through $(-2,1)$ and $(4,4)$. Find its inclination, measured counterclockwise from the positive $x$-axis in $[0^\\circ,180^\\circ)$."
+    },
+    "worked": {
+      "he": "השיפוע הוא $3/6=1/2$, ולכן הזווית היא $\\arctan(1/2)\\approx26.57^\\circ$.",
+      "en": "The slope is $3/6=1/2$, giving $\\arctan(1/2)\\approx26.57^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "שיפוע הישר",
+          "en": "Slope"
+        },
+        "value": "1/2"
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית הנטייה במעלות",
+          "en": "Inclination in degrees"
+        },
+        "value": "atand(1/2)"
+      }
+    ]
+  },
+  "slopes-2": {
+    "kind": "trig-practice",
+    "topic": "slopes",
+    "title": {
+      "he": "ישר בזווית של 150°",
+      "en": "A line inclined at 150°"
+    },
+    "prompt": {
+      "he": "ישר דרך $(3,-2)$ יוצר זווית נטייה של $150^\\circ$. כתבו את משוואתו ומצאו היכן הוא חותך את ציר $x$.",
+      "en": "A line through $(3,-2)$ has inclination $150^\\circ$. Write its equation and find its $x$-intercept."
+    },
+    "worked": {
+      "he": "$y+2=-(x-3)/\\sqrt3$, כי $\\tan150^\\circ=-1/\\sqrt3$. נקודת החיתוך היא $(3-2\\sqrt3,0)$.",
+      "en": "$y+2=-(x-3)/\\sqrt3$ since $\\tan150^\\circ=-1/\\sqrt3$. The intercept is $(3-2\\sqrt3,0)$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$m\\quad [\\,y+2=m(x-3)\\,]$",
+          "en": "$m\\quad [\\,y+2=m(x-3)\\,]$"
+        },
+        "value": "-1/sqrt(3)"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת החיתוך עם ציר $x$ לפי הסדר $(x,y)$",
+          "en": "The $x$-intercept in $(x,y)$ order"
+        },
+        "value": "3-2sqrt(3);0"
+      }
+    ]
+  },
+  "slopes-3": {
+    "kind": "trig-practice",
+    "topic": "slopes",
+    "title": {
+      "he": "הזווית בין שני ישרים",
+      "en": "Angle between two lines"
+    },
+    "prompt": {
+      "he": "מצאו את הזווית החדה בין הישרים $y=2x+1$ ו־$y=x/3-4$. הוכיחו שהתוצאה מדויקת בלי לעגל את זוויות הנטייה.",
+      "en": "Find the acute angle between $y=2x+1$ and $y=x/3-4$. Establish its exact value without rounding either inclination."
+    },
+    "worked": {
+      "he": "מנוסחת הטנגנס להפרש זוויות מתקבל $\\tan\\theta=(2-1/3)/(1+2/3)=1$, ולכן $\\theta=45^\\circ$.",
+      "en": "The tangent subtraction formula gives $\\tan\\theta=(2-1/3)/(1+2/3)=1$, so $\\theta=45^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה ביטוי נותן את טנגנס ההפרש?",
+          "en": "Which expression gives the tangent of the difference?"
+        },
+        "options": [
+          {
+            "he": "$(2-1/3)/(1-2/3)$",
+            "en": "$(2-1/3)/(1-2/3)$"
+          },
+          {
+            "he": "$(2+1/3)/(1+2/3)$",
+            "en": "$(2+1/3)/(1+2/3)$"
+          },
+          {
+            "he": "$(2-1/3)/(1+2/3)$",
+            "en": "$(2-1/3)/(1+2/3)$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית החדה במעלות",
+          "en": "Acute angle in degrees"
+        },
+        "value": "45"
+      }
+    ]
+  },
+  "slopes-4": {
+    "kind": "trig-practice",
+    "topic": "slopes",
+    "title": {
+      "he": "שש יחידות לאורך קרן",
+      "en": "Six units along a ray"
+    },
+    "prompt": {
+      "he": "קרן יוצאת מן הנקודה $(2,1)$ בכיוון היוצר זווית של $120^\\circ$ עם הכיוון החיובי של ציר $x$, נגד כיוון השעון. על הקרן מסמנים נקודה במרחק 6 מראשיתה. מצאו את שיעוריה.",
+      "en": "A ray starts at $(2,1)$ and points $120^\\circ$ counterclockwise from the positive $x$-axis. Find the coordinates of the point 6 units along the ray."
+    },
+    "worked": {
+      "he": "מוסיפים את ההעתק $(6\\cos120^\\circ,6\\sin120^\\circ)=(-3,3\\sqrt3)$ ומקבלים $(-1,1+3\\sqrt3)$.",
+      "en": "Add the displacement $(6\\cos120^\\circ,6\\sin120^\\circ)=(-3,3\\sqrt3)$ to obtain $(-1,1+3\\sqrt3)$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "רכיבי ההעתק $(\\Delta x,\\Delta y)$",
+          "en": "Displacement components $(\\Delta x,\\Delta y)$"
+        },
+        "value": "-3;3sqrt(3)"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "שיעורי נקודת הקצה $(x,y)$",
+          "en": "Endpoint $(x,y)$"
+        },
+        "value": "-1;1+3sqrt(3)"
+      }
+    ]
+  },
+  "slopes-5": {
+    "kind": "trig-practice",
+    "topic": "slopes",
+    "title": {
+      "he": "שני ישרים סביב ציר y",
+      "en": "Two lines around the y-axis"
+    },
+    "prompt": {
+      "he": "שני ישרים דרך הראשית יוצרים כל אחד זווית חדה של $30^\\circ$ עם ציר $y$. מצאו את שתי משוואותיהם ואת המרחק בין נקודות החיתוך שלהם עם הישר $y=6$.",
+      "en": "Two lines through the origin each make an acute $30^\\circ$ angle with the $y$-axis. Find both equations and the distance between their intersections with $y=6$."
+    },
+    "worked": {
+      "he": "זוויות הנטייה הן $60^\\circ,120^\\circ$, ולכן $y=\\pm\\sqrt3\\,x$. נקודות החיתוך נמצאות ב־$x=\\pm2\\sqrt3$ והמרחק הוא $4\\sqrt3$.",
+      "en": "The inclinations are $60^\\circ,120^\\circ$, giving $y=\\pm\\sqrt3\\,x$. The intersections have $x=\\pm2\\sqrt3$, so their distance is $4\\sqrt3$."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "שני השיפועים בנוסחה $y=mx$",
+          "en": "Both slopes in $y=mx$"
+        },
+        "value": "sqrt(3);-sqrt(3)"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרחק בין נקודות החיתוך",
+          "en": "Distance between intersections"
+        },
+        "value": "4sqrt(3)"
+      }
+    ]
+  },
+  "sine-rule-1": {
+    "kind": "trig-practice",
+    "topic": "sine-rule",
+    "title": {
+      "he": "הצלע מול הזווית השלישית",
+      "en": "The side opposite the third angle"
+    },
+    "prompt": {
+      "he": "במשולש $ABC$ נתון $A=45^\\circ$, $B=75^\\circ$ ו־$BC=8$. מצאו את $AB$ בדיוק.",
+      "en": "In triangle $ABC$, $A=45^\\circ$, $B=75^\\circ$ and $BC=8$. Find $AB$ exactly."
+    },
+    "worked": {
+      "he": "$C=60^\\circ$. ממשפט הסינוסים $AB=8\\sin60^\\circ/\\sin45^\\circ=4\\sqrt6$.",
+      "en": "$C=60^\\circ$. The sine rule gives $AB=8\\sin60^\\circ/\\sin45^\\circ=4\\sqrt6$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית $C$ במעלות",
+          "en": "Angle $C$ in degrees"
+        },
+        "value": "60"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$AB$",
+          "en": "$AB$"
+        },
+        "value": "4sqrt(6)"
+      }
+    ]
+  },
+  "sine-rule-2": {
+    "kind": "trig-practice",
+    "topic": "sine-rule",
+    "title": {
+      "he": "תחנות המדידה על גדת הנהר",
+      "en": "Survey stations on a riverbank"
+    },
+    "prompt": {
+      "he": "שתי תחנות $A,B$ מרוחקות 80 מ׳ זו מזו. עבור נקודה $P$ שמעבר לנהר נמדדו $\\angle PAB=45^\\circ$ ו־$\\angle PBA=105^\\circ$. מצאו את המרחק מהתחנה $B$ אל $P$.",
+      "en": "Two stations $A,B$ are 80 m apart. For a point $P$ across a river, $\\angle PAB=45^\\circ$ and $\\angle PBA=105^\\circ$. Find the distance from $B$ to $P$."
+    },
+    "worked": {
+      "he": "הזווית ב־$P$ היא $30^\\circ$, ולכן $BP=80\\sin45^\\circ/\\sin30^\\circ=80\\sqrt2$ מ׳.",
+      "en": "The angle at $P$ is $30^\\circ$, hence $BP=80\\sin45^\\circ/\\sin30^\\circ=80\\sqrt2$ m."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\angle APB$ במעלות",
+          "en": "$\\angle APB$ in degrees"
+        },
+        "value": "30"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$BP$ במטרים",
+          "en": "$BP$ in metres"
+        },
+        "value": "80sqrt(2)"
+      }
+    ]
+  },
+  "sine-rule-3": {
+    "kind": "trig-practice",
+    "topic": "sine-rule",
+    "title": {
+      "he": "שני פתרונות לאותם נתונים",
+      "en": "Two triangles from the same data"
+    },
+    "prompt": {
+      "he": "במשולש $A=30^\\circ$, $a=6$ ו־$b=6\\sqrt2$. כמה משולשים שונים עד כדי חפיפה מתאימים לנתונים? מצאו את כל הערכים האפשריים של $B$ ושל $C$.",
+      "en": "In a triangle $A=30^\\circ$, $a=6$ and $b=6\\sqrt2$. How many noncongruent triangles fit the data? Find every possible pair $(B,C)$."
+    },
+    "worked": {
+      "he": "$\\sin B=\\sqrt2/2$. שני הזוגות $(45^\\circ,105^\\circ)$ ו־$(135^\\circ,15^\\circ)$ נותנים משולשים, ולכן יש שניים.",
+      "en": "$\\sin B=\\sqrt2/2$. Both $(45^\\circ,105^\\circ)$ and $(135^\\circ,15^\\circ)$ give triangles, so there are two."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "מספר המשולשים",
+          "en": "Number of triangles"
+        },
+        "value": "2"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(B,C)$ במעלות במשולש שבו $B$ חדה",
+          "en": "$(B,C)$ in degrees when $B$ is acute"
+        },
+        "value": "45;105"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(B,C)$ במעלות במשולש שבו $B$ קהה",
+          "en": "$(B,C)$ in degrees when $B$ is obtuse"
+        },
+        "value": "135;15"
+      }
+    ]
+  },
+  "sine-rule-4": {
+    "kind": "trig-practice",
+    "topic": "sine-rule",
+    "title": {
+      "he": "היקף ויחס הסינוסים",
+      "en": "Perimeter and sine ratios"
+    },
+    "prompt": {
+      "he": "זוויות משולש הן $30^\\circ,60^\\circ,90^\\circ$ והיקפו $9+3\\sqrt3$ ס״מ. השתמשו במשפט הסינוסים כדי לחשב את אורכי שלוש הצלעות.",
+      "en": "A triangle has angles $30^\\circ,60^\\circ,90^\\circ$ and perimeter $9+3\\sqrt3$ cm. Use the sine rule to find all three side lengths."
+    },
+    "worked": {
+      "he": "יחסי הסינוסים הם $1:\\sqrt3:2$. סכום הצלעות הוא $k(3+\\sqrt3)$, ולכן אורכיהן $3,3\\sqrt3,6$ ס״מ.",
+      "en": "The sines are in the ratio $1:\\sqrt3:2$. Their side sum is $k(3+\\sqrt3)$, giving $3,3\\sqrt3,6$ cm."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "יחס הצלעות מהקצרה לארוכה לפי משפט הסינוסים",
+          "en": "Side ratio, shortest first, from the sine rule"
+        },
+        "options": [
+          {
+            "he": "$1:2:\\sqrt3$",
+            "en": "$1:2:\\sqrt3$"
+          },
+          {
+            "he": "$1:\\sqrt2:2$",
+            "en": "$1:\\sqrt2:2$"
+          },
+          {
+            "he": "$1:\\sqrt3:2$",
+            "en": "$1:\\sqrt3:2$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "שלוש הצלעות בס״מ",
+          "en": "All three side lengths in cm"
+        },
+        "value": "3;3sqrt(3);6"
+      }
+    ]
+  },
+  "sine-rule-5": {
+    "kind": "trig-practice",
+    "topic": "sine-rule",
+    "title": {
+      "he": "מתי יש משולש אחד?",
+      "en": "When is there exactly one triangle?"
+    },
+    "prompt": {
+      "he": "נתון $A=30^\\circ$ ו־$b=10$. עבור אילו ערכי $a>0$ מתקבלים אפס משולשים, משולש אחד או שני משולשים? ספרו משולשים עד כדי חפיפה.",
+      "en": "Given $A=30^\\circ$ and $b=10$, determine which values of $a>0$ produce zero, one or two noncongruent triangles."
+    },
+    "worked": {
+      "he": "$\\sin B=5/a$. אין משולש אם $0<a<5$. יש אחד אם $a=5$ או $a\\ge10$. יש שניים אם $5<a<10$. ב־$a=10$ הבחירה $B=150^\\circ$ הייתה משאירה $C=0^\\circ$.",
+      "en": "$\\sin B=5/a$. There are none for $0<a<5$, one for $a=5$ or $a\\ge10$, and two for $5<a<10$. At $a=10$, the choice $B=150^\\circ$ would leave $C=0^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "אין משולש כאשר",
+          "en": "No triangle when"
+        },
+        "options": [
+          {
+            "he": "$a>10$",
+            "en": "$a>10$"
+          },
+          {
+            "he": "$0<a<5$",
+            "en": "$0<a<5$"
+          },
+          {
+            "he": "$0<a\\le5$",
+            "en": "$0<a\\le5$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "משולש אחד כאשר",
+          "en": "Exactly one triangle when"
+        },
+        "options": [
+          {
+            "he": "$a=5$ או $a\\ge10$",
+            "en": "$a=5$ or $a\\ge10$"
+          },
+          {
+            "he": "$a>10$",
+            "en": "$a>10$"
+          },
+          {
+            "he": "$5\\le a\\le10$",
+            "en": "$5\\le a\\le10$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "שני משולשים כאשר",
+          "en": "Exactly two triangles when"
+        },
+        "options": [
+          {
+            "he": "$5\\le a<10$",
+            "en": "$5\\le a<10$"
+          },
+          {
+            "he": "$a\\ge10$",
+            "en": "$a\\ge10$"
+          },
+          {
+            "he": "$5<a<10$",
+            "en": "$5<a<10$"
+          }
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "cosine-rule-1": {
+    "kind": "trig-practice",
+    "topic": "cosine-rule",
+    "title": {
+      "he": "הצלע שמול 60°",
+      "en": "The side opposite 60°"
+    },
+    "prompt": {
+      "he": "שתי צלעות משולש באורך 5 ו־8 ס״מ כולאות זווית של $60^\\circ$. מצאו את אורך הצלע השלישית.",
+      "en": "Two sides of lengths 5 and 8 cm enclose a $60^\\circ$ angle. Find the third side."
+    },
+    "worked": {
+      "he": "$c^2=25+64-80\\cos60^\\circ=49$, ולכן $c=7$ ס״מ.",
+      "en": "$c^2=25+64-80\\cos60^\\circ=49$, so $c=7$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "ריבוע הצלע השלישית",
+          "en": "Square of the third side"
+        },
+        "value": "49"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "אורך הצלע בס״מ",
+          "en": "Side length in cm"
+        },
+        "value": "7"
+      }
+    ]
+  },
+  "cosine-rule-2": {
+    "kind": "trig-practice",
+    "topic": "cosine-rule",
+    "title": {
+      "he": "האם הזווית הגדולה קהה?",
+      "en": "Is the largest angle obtuse?"
+    },
+    "prompt": {
+      "he": "צלעות משולש הן 4, 5 ו־7. מצאו את הקוסינוס של הזווית הגדולה ביותר והכריעו אם היא קהה.",
+      "en": "A triangle has sides 4, 5 and 7. Find the cosine of its largest angle and decide whether it is obtuse."
+    },
+    "worked": {
+      "he": "מול הצלע 7 מתקבל $\\cos C=(16+25-49)/40=-1/5$. הזווית קהה.",
+      "en": "Opposite side 7, $\\cos C=(16+25-49)/40=-1/5$. The angle is obtuse."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "קוסינוס הזווית הגדולה",
+          "en": "Cosine of the largest angle"
+        },
+        "value": "-1/5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "סוג הזווית לפי סימן הקוסינוס",
+          "en": "Angle type from the cosine sign"
+        },
+        "options": [
+          {
+            "he": "חדה",
+            "en": "Acute"
+          },
+          {
+            "he": "קהה",
+            "en": "Obtuse"
+          },
+          {
+            "he": "ישרה",
+            "en": "Right"
+          }
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "cosine-rule-3": {
+    "kind": "trig-practice",
+    "topic": "cosine-rule",
+    "title": {
+      "he": "המרחק בין שתי סירות",
+      "en": "Distance between two boats"
+    },
+    "prompt": {
+      "he": "שתי סירות יוצאות מאותו נמל בכיוונים שנבדלים ב־$120^\\circ$ ושטות בקווים ישרים. כשהראשונה עברה 4 ק״מ והשנייה 6 ק״מ, מה המרחק ביניהן?",
+      "en": "Two boats leave the same harbour on straight courses separated by $120^\\circ$. When one has travelled 4 km and the other 6 km, how far apart are they?"
+    },
+    "worked": {
+      "he": "$d^2=16+36-48\\cos120^\\circ=76$, ולכן $d=2\\sqrt{19}$ ק״מ.",
+      "en": "$d^2=16+36-48\\cos120^\\circ=76$, giving $d=2\\sqrt{19}$ km."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos120^\\circ$",
+          "en": "$\\cos120^\\circ$"
+        },
+        "value": "-1/2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מרחק (ק״מ)",
+          "en": "Distance (km)"
+        },
+        "value": "2sqrt(19)"
+      }
+    ]
+  },
+  "cosine-rule-4": {
+    "kind": "trig-practice",
+    "topic": "cosine-rule",
+    "title": {
+      "he": "שני אלכסוני מקבילית",
+      "en": "Two parallelogram diagonals"
+    },
+    "prompt": {
+      "he": "צלעות מקבילית הן 5 ו־9 ס״מ. אורך אחד מאלכסוניה $\\sqrt{61}$ ס״מ. מצאו את הזווית החדה של המקבילית ואת אורך האלכסון השני.",
+      "en": "A parallelogram has sides 5 and 9 cm and a diagonal of length $\\sqrt{61}$ cm. Find its acute angle and the other diagonal."
+    },
+    "worked": {
+      "he": "$61=106-90\\cos\\alpha$, ולכן $\\alpha=60^\\circ$. ריבוע האלכסון השני הוא $106+90\\cos60^\\circ=151$, ולכן אורכו $\\sqrt{151}$ ס״מ.",
+      "en": "$61=106-90\\cos\\alpha$, so $\\alpha=60^\\circ$. The other diagonal has square $106+90\\cos60^\\circ=151$ and length $\\sqrt{151}$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית החדה במעלות",
+          "en": "Acute angle in degrees"
+        },
+        "value": "60"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "האלכסון השני (ס״מ)",
+          "en": "Other diagonal (cm)"
+        },
+        "value": "sqrt(151)"
+      }
+    ]
+  },
+  "cosine-rule-5": {
+    "kind": "trig-practice",
+    "topic": "cosine-rule",
+    "title": {
+      "he": "אורך התיכון",
+      "en": "Length of a median"
+    },
+    "prompt": {
+      "he": "במשולש $AB=7$, $AC=9$, $BC=8$. הנקודה $M$ היא אמצע $BC$. חשבו את $AM$ בעזרת משפט הקוסינוסים.",
+      "en": "In a triangle $AB=7$, $AC=9$ and $BC=8$. Point $M$ is the midpoint of $BC$. Use the cosine rule to find $AM$."
+    },
+    "worked": {
+      "he": "במשולש $ABC$ מתקבל $\\cos B=(49+64-81)/112=2/7$. במשולש $ABM$ מתקבל $AM^2=49+16-56\\cdot2/7=49$, ולכן $AM=7$.",
+      "en": "Triangle $ABC$ gives $\\cos B=(49+64-81)/112=2/7$. In $ABM$, $AM^2=49+16-56\\cdot2/7=49$, so $AM=7$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos B$",
+          "en": "$\\cos B$"
+        },
+        "value": "2/7"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$AM$",
+          "en": "$AM$"
+        },
+        "value": "7"
+      }
+    ]
+  },
+  "areas-1": {
+    "kind": "trig-practice",
+    "topic": "areas",
+    "title": {
+      "he": "מזווית קהה לגובה",
+      "en": "From an obtuse angle to an altitude"
+    },
+    "prompt": {
+      "he": "שתי צלעות במשולש הן 7 ו־12 ס״מ והזווית הכלואה ביניהן היא $150^\\circ$. מצאו את השטח ואת הגובה לצלע שאורכה 12 ס״מ.",
+      "en": "Two sides of a triangle are 7 and 12 cm and their included angle is $150^\\circ$. Find the area and the altitude to the 12 cm side."
+    },
+    "worked": {
+      "he": "השטח הוא $\\tfrac12\\cdot7\\cdot12\\sin150^\\circ=21$ סמ״ר. הגובה הוא $2\\cdot21/12=3.5$ ס״מ.",
+      "en": "The area is $\\tfrac12\\cdot7\\cdot12\\sin150^\\circ=21$ cm². The altitude is $2\\cdot21/12=3.5$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "שטח המשולש (סמ״ר)",
+          "en": "Triangle area (cm²)"
+        },
+        "value": "21"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "הגובה לצלע 12 (ס״מ)",
+          "en": "Altitude to side 12 (cm)"
+        },
+        "value": "3.5"
+      }
+    ]
+  },
+  "areas-2": {
+    "kind": "trig-practice",
+    "topic": "areas",
+    "title": {
+      "he": "מהשטח לזוויות המקבילית",
+      "en": "Parallelogram angles from its area"
+    },
+    "prompt": {
+      "he": "במקבילית שצלעותיה 8 ו־10 ס״מ, השטח הוא 40 סמ״ר. מצאו את שתי הזוויות הסמוכות ואת הגובה לצלע שאורכה 8 ס״מ.",
+      "en": "A parallelogram with sides 8 and 10 cm has area 40 cm². Find its adjacent angles and its altitude to the 8 cm side."
+    },
+    "worked": {
+      "he": "$80\\sin\\alpha=40$, ולכן הזוויות הן $30^\\circ,150^\\circ$. הגובה הוא $40/8=5$ ס״מ.",
+      "en": "$80\\sin\\alpha=40$, so the angles are $30^\\circ,150^\\circ$. The altitude is $40/8=5$ cm."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "שתי הזוויות במעלות",
+          "en": "Both angles in degrees"
+        },
+        "value": "30;150"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "גובה לצלע 8 (ס״מ)",
+          "en": "Altitude to side 8 (cm)"
+        },
+        "value": "5"
+      }
+    ]
+  },
+  "areas-3": {
+    "kind": "trig-practice",
+    "topic": "areas",
+    "title": {
+      "he": "שטח מרובע לפי האלכסונים",
+      "en": "Quadrilateral area from diagonals"
+    },
+    "prompt": {
+      "he": "אלכסוני מרובע קמור באורך 10 ו־14 ס״מ נחתכים בזווית חדה של $45^\\circ$. מצאו את שטח המרובע והסבירו מדוע אין צורך לדעת היכן כל אלכסון נחלק.",
+      "en": "The diagonals of a convex quadrilateral have lengths 10 and 14 cm and intersect at an acute angle of $45^\\circ$. Find its area and explain why their division ratios are unnecessary."
+    },
+    "worked": {
+      "he": "חיבור שטחי ארבעת המשולשים נותן $\\tfrac12(d_1d_2)\\sin45^\\circ$, כי לזוויות המשלימות ל־$180^\\circ$ אותו סינוס. השטח הוא $35\\sqrt2$ סמ״ר.",
+      "en": "Adding the four triangle areas gives $\\tfrac12(d_1d_2)\\sin45^\\circ$ because supplementary angles have the same sine. The area is $35\\sqrt2$ cm²."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מדוע חלקי האלכסונים מתחברים למכפלת האורכים?",
+          "en": "Why do the four contributions combine?"
+        },
+        "options": [
+          {
+            "he": "האלכסונים בהכרח חוצים זה את זה",
+            "en": "The diagonals must bisect each other"
+          },
+          {
+            "he": "כל ארבעת השטחים שווים",
+            "en": "All four areas are equal"
+          },
+          {
+            "he": "לזוויות המשלימות ל־180° אותו סינוס",
+            "en": "Supplementary angles have equal sines"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "שטח המרובע (סמ״ר)",
+          "en": "Quadrilateral area (cm²)"
+        },
+        "value": "35sqrt(2)"
+      }
+    ]
+  },
+  "areas-4": {
+    "kind": "trig-practice",
+    "topic": "areas",
+    "title": {
+      "he": "חלק משטח המשולש",
+      "en": "A portion of a triangle"
+    },
+    "prompt": {
+      "he": "במשולש $ABC$ נתון $AB=12$, $AC=9$ ו־$\\angle BAC=60^\\circ$. נקודה $D$ על $AB$ מקיימת $AD=4$. מצאו את שטח המשולש $BDC$.",
+      "en": "In triangle $ABC$, $AB=12$, $AC=9$ and $\\angle BAC=60^\\circ$. Point $D$ lies on $AB$ with $AD=4$. Find the area of triangle $BDC$."
+    },
+    "worked": {
+      "he": "גובה $C$ לישר $AB$ הוא $9\\sin60^\\circ$, והבסיס $BD=8$. לכן השטח הוא $18\\sqrt3$.",
+      "en": "The altitude from $C$ to line $AB$ is $9\\sin60^\\circ$, and $BD=8$. The area is $18\\sqrt3$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$BD$",
+          "en": "$BD$"
+        },
+        "value": "8"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "שטח $BDC$",
+          "en": "Area of $BDC$"
+        },
+        "value": "18sqrt(3)"
+      }
+    ]
+  },
+  "areas-5": {
+    "kind": "trig-practice",
+    "topic": "areas",
+    "title": {
+      "he": "חצי מהשטח המרבי",
+      "en": "Half the maximum area"
+    },
+    "prompt": {
+      "he": "שתי צלעות במשולש הן 6 ו־10 ס״מ, והזווית ביניהן משתנה. לאילו שתי זוויות שווה השטח למחצית מהשטח המרבי האפשרי?",
+      "en": "A triangle has two fixed sides of 6 and 10 cm and a variable included angle. At which two angles is the area half its largest possible value?"
+    },
+    "worked": {
+      "he": "$S=30\\sin\\alpha$. המקסימום הוא 30 סמ״ר. חצי ממנו מתקבל כאשר $\\sin\\alpha=1/2$, כלומר ב־$30^\\circ$ או ב־$150^\\circ$.",
+      "en": "$S=30\\sin\\alpha$ has maximum 30 cm². Half that requires $\\sin\\alpha=1/2$, giving $30^\\circ$ or $150^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "השטח המרבי (סמ״ר)",
+          "en": "Maximum area (cm²)"
+        },
+        "value": "30"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "שתי הזוויות במעלות",
+          "en": "Both angles in degrees"
+        },
+        "value": "30;150"
+      }
+    ]
+  },
+  "circles-1": {
+    "kind": "trig-practice",
+    "topic": "circles",
+    "title": {
+      "he": "מיתר והמרחק מהמרכז",
+      "en": "A chord and its distance from the centre"
+    },
+    "prompt": {
+      "he": "מיתר במעגל שרדיוסו 9 ס״מ נשען על זווית מרכזית של $120^\\circ$. מצאו את אורכו ואת מרחקו ממרכז המעגל.",
+      "en": "A chord in a circle of radius 9 cm subtends a $120^\\circ$ central angle. Find the chord length and its distance from the centre."
+    },
+    "worked": {
+      "he": "האנך מהמרכז חוצה את המיתר ואת הזווית. האורך הוא $18\\sin60^\\circ=9\\sqrt3$ ס״מ, והמרחק הוא $9\\cos60^\\circ=4.5$ ס״מ.",
+      "en": "The perpendicular from the centre bisects the chord and the angle. The length is $18\\sin60^\\circ=9\\sqrt3$ cm and the distance is $9\\cos60^\\circ=4.5$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "אורך המיתר (ס״מ)",
+          "en": "Chord length (cm)"
+        },
+        "value": "9sqrt(3)"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרחק מהמרכז (ס״מ)",
+          "en": "Distance from the centre (cm)"
+        },
+        "value": "4.5"
+      }
+    ]
+  },
+  "circles-2": {
+    "kind": "trig-practice",
+    "topic": "circles",
+    "title": {
+      "he": "המעגל החוסם משולש",
+      "en": "A triangle's circumcircle"
+    },
+    "prompt": {
+      "he": "צלע באורך 10 ס״מ במשולש חסום נמצאת מול זווית של $45^\\circ$. מצאו את היקף המעגל החוסם.",
+      "en": "In an inscribed triangle, a 10 cm side is opposite a $45^\\circ$ angle. Find the circumference of the circumcircle."
+    },
+    "worked": {
+      "he": "לפי משפט הסינוסים המורחב הקוטר הוא $10/\\sin45^\\circ=10\\sqrt2$ ס״מ. ההיקף הוא $10\\sqrt2\\,\\pi$ ס״מ.",
+      "en": "By the extended sine rule the diameter is $10/\\sin45^\\circ=10\\sqrt2$ cm. The circumference is $10\\sqrt2\\,\\pi$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "קוטר (ס״מ)",
+          "en": "Diameter (cm)"
+        },
+        "value": "10sqrt(2)"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "היקף המעגל (ס״מ)",
+          "en": "Circumference (cm)"
+        },
+        "value": "10sqrt(2)*pi"
+      }
+    ]
+  },
+  "circles-3": {
+    "kind": "trig-practice",
+    "topic": "circles",
+    "title": {
+      "he": "שמונה משולשים במתומן",
+      "en": "Eight triangles in an octagon"
+    },
+    "prompt": {
+      "he": "מתומן משוכלל חסום במעגל שרדיוסו 4 ס״מ. חלקו אותו למשולשים שמפגשם במרכז וחשבו את שטחו.",
+      "en": "A regular octagon is inscribed in a circle of radius 4 cm. Divide it into triangles meeting at the centre and find its area."
+    },
+    "worked": {
+      "he": "בכל אחד משמונת המשולשים הזווית המרכזית היא $45^\\circ$. השטח הכולל הוא $8\\cdot\\tfrac12\\cdot4^2\\sin45^\\circ=32\\sqrt2$ סמ״ר.",
+      "en": "Each of the eight triangles has central angle $45^\\circ$. The total area is $8\\cdot\\tfrac12\\cdot4^2\\sin45^\\circ=32\\sqrt2$ cm²."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית המרכזית במעלות",
+          "en": "Central angle in degrees"
+        },
+        "value": "45"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "שטח המתומן (סמ״ר)",
+          "en": "Octagon area (cm²)"
+        },
+        "value": "32sqrt(2)"
+      }
+    ]
+  },
+  "circles-4": {
+    "kind": "trig-practice",
+    "topic": "circles",
+    "title": {
+      "he": "מיתר אחד ושתי קשתות",
+      "en": "One chord and two arcs"
+    },
+    "prompt": {
+      "he": "הנקודות $A,B,C$ על מעגל, והזווית $\\angle ACB$ היא $120^\\circ$. הנקודה $D$ נמצאת על הקשת $AB$ שאינה מכילה את $C$, ושונה מקצותיה. מהי $\\angle ADB$? אם $AB=6\\sqrt3$ ס״מ, מה הרדיוס?",
+      "en": "Points $A,B,C$ lie on a circle and $\\angle ACB=120^\\circ$. Point $D$ is on the arc $AB$ that excludes $C$, strictly between its endpoints. Find $\\angle ADB$. If $AB=6\\sqrt3$ cm, find the radius."
+    },
+    "worked": {
+      "he": "הזוויות ההיקפיות נשענות על קשתות משלימות, ולכן $\\angle ADB=60^\\circ$. מתקבל $R=6\\sqrt3/(2\\sin60^\\circ)=6$ ס״מ.",
+      "en": "The inscribed angles intercept complementary arcs of the full circle, so $\\angle ADB=60^\\circ$. Then $R=6\\sqrt3/(2\\sin60^\\circ)=6$ cm."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\angle ADB$ במעלות",
+          "en": "$\\angle ADB$ in degrees"
+        },
+        "value": "60"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "רדיוס (ס״מ)",
+          "en": "Radius (cm)"
+        },
+        "value": "6"
+      }
+    ]
+  },
+  "circles-5": {
+    "kind": "trig-practice",
+    "topic": "circles",
+    "title": {
+      "he": "מצולע שצלעו כרדיוס",
+      "en": "A polygon with side equal to its radius"
+    },
+    "prompt": {
+      "he": "במצולע משוכלל החסום במעגל כל צלע שווה באורכה לרדיוס המעגל. השתמשו בקשר בין מיתר לזווית מרכזית כדי למצוא כמה צלעות יש למצולע.",
+      "en": "Each side of a regular polygon inscribed in a circle equals the circle's radius. Use the chord and central angle relationship to find the number of sides."
+    },
+    "worked": {
+      "he": "אם $n\\ge3$ הוא מספר הצלעות, אז $2R\\sin(180^\\circ/n)=R$. הזווית $180^\\circ/n$ חדה, ולכן היא $30^\\circ$ ומתקבל $n=6$.",
+      "en": "For $n\\ge3$ sides, $2R\\sin(180^\\circ/n)=R$. The angle $180^\\circ/n$ is acute, so it is $30^\\circ$ and $n=6$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "הקשר בין הצלע לרדיוס",
+          "en": "Relation between side and radius"
+        },
+        "options": [
+          {
+            "he": "$2R\\cos(360^\\circ/n)=2R$",
+            "en": "$2R\\cos(360^\\circ/n)=2R$"
+          },
+          {
+            "he": "$2R\\sin(180^\\circ/n)=R$",
+            "en": "$2R\\sin(180^\\circ/n)=R$"
+          },
+          {
+            "he": "$R\\sin(180^\\circ/n)=2R$",
+            "en": "$R\\sin(180^\\circ/n)=2R$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מספר הצלעות",
+          "en": "Number of sides"
+        },
+        "value": "6"
+      }
+    ]
+  },
+  "unit-circle-1": {
+    "kind": "trig-practice",
+    "topic": "unit-circle",
+    "title": {
+      "he": "סיבוב שלילי על מעגל היחידה",
+      "en": "A negative rotation on the unit circle"
+    },
+    "prompt": {
+      "he": "המירו את הזווית $-225^\\circ$ לרדיאנים. תנו גם זווית בין $0$ ל־$2\\pi$ שמסתיימת באותה נקודה במעגל היחידה, ואת שיעורי הנקודה.",
+      "en": "Convert $-225^\\circ$ to radians. Give a coterminal angle between $0$ and $2\\pi$ and the coordinates of the terminal point on the unit circle."
+    },
+    "worked": {
+      "he": "$-5\\pi/4$ רדיאנים. אחרי הוספת סיבוב שלם מתקבל $3\\pi/4$, ושיעורי הנקודה הם $(-\\sqrt2/2,\\sqrt2/2)$.",
+      "en": "The angle is $-5\\pi/4$. Adding one turn gives $3\\pi/4$, with terminal point $(-\\sqrt2/2,\\sqrt2/2)$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית המקורית ברדיאנים",
+          "en": "Original angle in radians"
+        },
+        "value": "-5pi/4"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית בתחום המבוקש",
+          "en": "Coterminal angle in the requested range"
+        },
+        "value": "3pi/4"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת הקצה $(x,y)$",
+          "en": "Terminal point $(x,y)$"
+        },
+        "value": "-sqrt(2)/2;sqrt(2)/2"
+      }
+    ]
+  },
+  "unit-circle-2": {
+    "kind": "trig-practice",
+    "topic": "unit-circle",
+    "title": {
+      "he": "נקודה ברביע הרביעי",
+      "en": "A point in quadrant IV"
+    },
+    "prompt": {
+      "he": "נקודה ברביע הרביעי על מעגל היחידה מקיימת $x=5/13$. מצאו את $y$ ואת טנגנס הזווית מן הכיוון החיובי של ציר $x$ אל הרדיוס שלה.",
+      "en": "A point in quadrant IV on the unit circle satisfies $x=5/13$. Find $y$ and the tangent of the angle from the positive $x$-axis to its radius."
+    },
+    "worked": {
+      "he": "$y=-\\sqrt{1-(5/13)^2}=-12/13$. הטנגנס הוא $y/x=-12/5$.",
+      "en": "$y=-\\sqrt{1-(5/13)^2}=-12/13$. The tangent is $y/x=-12/5$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$y$",
+          "en": "$y$"
+        },
+        "value": "-12/13"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\tan\\theta$",
+          "en": "$\\tan\\theta$"
+        },
+        "value": "-12/5"
+      }
+    ]
+  },
+  "unit-circle-3": {
+    "kind": "trig-practice",
+    "topic": "unit-circle",
+    "title": {
+      "he": "אורך קשת של גלגל",
+      "en": "Arc travelled by a wheel"
+    },
+    "prompt": {
+      "he": "גלגל שרדיוסו 18 ס״מ מסתובב סביב מרכז קבוע. נקודה על השפה עוברת קשת באורך 15 ס״מ. מה גודל זווית הסיבוב ברדיאנים ובמעלות?",
+      "en": "A wheel of radius 18 cm turns about its fixed centre. A point on the rim travels along an arc of length 15 cm. Find the magnitude of the rotation in radians and degrees."
+    },
+    "worked": {
+      "he": "$\\theta=s/r=5/6$ רדיאן, שהם $150/\\pi$ מעלות, בקירוב $47.75^\\circ$.",
+      "en": "$\\theta=s/r=5/6$ radian, or $150/\\pi$ degrees, approximately $47.75^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "גודל הזווית ברדיאנים",
+          "en": "Angle magnitude in radians"
+        },
+        "value": "5/6"
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "גודל הזווית במעלות",
+          "en": "Angle magnitude in degrees"
+        },
+        "value": "150/pi"
+      }
+    ]
+  },
+  "unit-circle-4": {
+    "kind": "trig-practice",
+    "topic": "unit-circle",
+    "title": {
+      "he": "שלושה ערכים בשלושה רביעים",
+      "en": "Three values in three quadrants"
+    },
+    "prompt": {
+      "he": "חשבו בלי מחשבון את $\\cos(7\\pi/6)+\\sin(5\\pi/3)-\\tan(3\\pi/4)$. הסבירו את סימני האיברים לפי הרביעים.",
+      "en": "Evaluate $\\cos(7\\pi/6)+\\sin(5\\pi/3)-\\tan(3\\pi/4)$ without a calculator. Use the quadrants to explain the signs."
+    },
+    "worked": {
+      "he": "הקוסינוס ברביע השלישי והסינוס ברביע הרביעי שליליים, ושניהם $-\\sqrt3/2$. הטנגנס ברביע השני הוא $-1$. מתקבל $1-\\sqrt3$.",
+      "en": "Cosine in quadrant III and sine in quadrant IV are both $-\\sqrt3/2$. The tangent in quadrant II is $-1$. The result is $1-\\sqrt3$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "ערכי הקוסינוס, הסינוס והטנגנס לפי סדר הופעתם, לפני החיסור",
+          "en": "Cosine, sine and tangent in their given order, before subtraction"
+        },
+        "value": "-sqrt(3)/2;-sqrt(3)/2;-1"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מדוע הטנגנס שלילי?",
+          "en": "Why is the tangent negative?"
+        },
+        "options": [
+          {
+            "he": "ברביע השני שניהם שליליים",
+            "en": "Both are negative in quadrant II"
+          },
+          {
+            "he": "טנגנס של כל זווית קהה חיובי",
+            "en": "The tangent of any obtuse angle is positive"
+          },
+          {
+            "he": "ברביע השני לקוסינוס ולסינוס סימנים שונים",
+            "en": "Sine and cosine have opposite signs in quadrant II"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "ערך הביטוי",
+          "en": "Value of the expression"
+        },
+        "value": "1-sqrt(3)"
+      }
+    ]
+  },
+  "unit-circle-5": {
+    "kind": "trig-practice",
+    "topic": "unit-circle",
+    "title": {
+      "he": "סיבוב ואחריו שיקוף",
+      "en": "Rotation followed by reflection"
+    },
+    "prompt": {
+      "he": "הנקודה $P=(\\cos t,\\sin t)$ מסתובבת סביב הראשית בזווית $\\pi/2$ נגד כיוון השעון, ואחר כך משתקפת בציר $x$. כתבו את שיעורי הנקודה הסופית בעזרת $t$.",
+      "en": "Point $P=(\\cos t,\\sin t)$ is rotated counterclockwise about the origin by $\\pi/2$ and then reflected in the $x$-axis. Express the final coordinates in terms of $t$."
+    },
+    "worked": {
+      "he": "אחרי הסיבוב מתקבל $(-\\sin t,\\cos t)$. השיקוף משנה את סימן השיעור השני, ולכן התוצאה היא $(-\\sin t,-\\cos t)$.",
+      "en": "Rotation gives $(-\\sin t,\\cos t)$. Reflection changes the sign of the second coordinate, giving $(-\\sin t,-\\cos t)$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "אחרי הסיבוב",
+          "en": "After rotation"
+        },
+        "options": [
+          {
+            "he": "$(\\sin t,-\\cos t)$",
+            "en": "$(\\sin t,-\\cos t)$"
+          },
+          {
+            "he": "$(-\\cos t,-\\sin t)$",
+            "en": "$(-\\cos t,-\\sin t)$"
+          },
+          {
+            "he": "$(-\\sin t,\\cos t)$",
+            "en": "$(-\\sin t,\\cos t)$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "אחרי השיקוף",
+          "en": "After reflection"
+        },
+        "options": [
+          {
+            "he": "$(-\\sin t,\\cos t)$",
+            "en": "$(-\\sin t,\\cos t)$"
+          },
+          {
+            "he": "$(-\\sin t,-\\cos t)$",
+            "en": "$(-\\sin t,-\\cos t)$"
+          },
+          {
+            "he": "$(\\sin t,\\cos t)$",
+            "en": "$(\\sin t,\\cos t)$"
+          }
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "identities-1": {
+    "kind": "trig-practice",
+    "topic": "identities",
+    "title": {
+      "he": "פישוט עם תחום הגדרה",
+      "en": "Simplification with a domain"
+    },
+    "prompt": {
+      "he": "פשטו את $\\dfrac{1-\\cos^2 x}{\\sin x}$ וציינו בדיוק באילו ערכי $x$ הביטוי המקורי מוגדר.",
+      "en": "Simplify $\\dfrac{1-\\cos^2 x}{\\sin x}$ and state exactly where the original expression is defined."
+    },
+    "worked": {
+      "he": "המונה הוא $\\sin^2 x$, ולכן המנה היא $\\sin x$ עבור $x\\ne k\\pi$, כאשר $k$ שלם.",
+      "en": "The numerator is $\\sin^2 x$, so the quotient is $\\sin x$ for $x\\ne k\\pi$, with $k$ an integer."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "הביטוי המצומצם",
+          "en": "Simplified expression"
+        },
+        "options": [
+          {
+            "he": "$\\sin^2x$",
+            "en": "$\\sin^2x$"
+          },
+          {
+            "he": "$\\sin x$",
+            "en": "$\\sin x$"
+          },
+          {
+            "he": "$\\cos x$",
+            "en": "$\\cos x$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "תחום ההגדרה המקורי ($k$ שלם)",
+          "en": "Original domain ($k$ an integer)"
+        },
+        "options": [
+          {
+            "he": "$x\\ne k\\pi$",
+            "en": "$x\\ne k\\pi$"
+          },
+          {
+            "he": "$x\\ne\\pi/2+k\\pi$",
+            "en": "$x\\ne\\pi/2+k\\pi$"
+          },
+          {
+            "he": "כל הממשיים",
+            "en": "All real numbers"
+          }
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "identities-2": {
+    "kind": "trig-practice",
+    "topic": "identities",
+    "title": {
+      "he": "סינוס וקוסינוס של 75°",
+      "en": "Sine and cosine of 75°"
+    },
+    "prompt": {
+      "he": "חשבו את $\\sin75^\\circ$ ואת $\\cos75^\\circ$ בעזרת הזוויות $30^\\circ$ ו־$45^\\circ$, בלי מחשבון.",
+      "en": "Find $\\sin75^\\circ$ and $\\cos75^\\circ$ from $30^\\circ$ and $45^\\circ$, without a calculator."
+    },
+    "worked": {
+      "he": "בנוסחאות החיבור עבור $45^\\circ+30^\\circ$ מתקבלים $\\sin75^\\circ=(\\sqrt6+\\sqrt2)/4$ ו־$\\cos75^\\circ=(\\sqrt6-\\sqrt2)/4$.",
+      "en": "Using the addition formulas at $45^\\circ+30^\\circ$ gives $\\sin75^\\circ=(\\sqrt6+\\sqrt2)/4$ and $\\cos75^\\circ=(\\sqrt6-\\sqrt2)/4$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "פירוק הסינוס לפי נוסחת החיבור",
+          "en": "Sine addition formula"
+        },
+        "options": [
+          {
+            "he": "$\\sin45^\\circ\\cos30^\\circ+\\cos45^\\circ\\sin30^\\circ$",
+            "en": "$\\sin45^\\circ\\cos30^\\circ+\\cos45^\\circ\\sin30^\\circ$"
+          },
+          {
+            "he": "$\\sin45^\\circ\\sin30^\\circ+\\cos45^\\circ\\cos30^\\circ$",
+            "en": "$\\sin45^\\circ\\sin30^\\circ+\\cos45^\\circ\\cos30^\\circ$"
+          },
+          {
+            "he": "$\\sin45^\\circ+\\sin30^\\circ$",
+            "en": "$\\sin45^\\circ+\\sin30^\\circ$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\sin75^\\circ$",
+          "en": "$\\sin75^\\circ$"
+        },
+        "value": "(sqrt(6)+sqrt(2))/4"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos75^\\circ$",
+          "en": "$\\cos75^\\circ$"
+        },
+        "value": "(sqrt(6)-sqrt(2))/4"
+      }
+    ]
+  },
+  "identities-3": {
+    "kind": "trig-practice",
+    "topic": "identities",
+    "title": {
+      "he": "הזווית הכפולה והרביע שלה",
+      "en": "The double angle and its quadrant"
+    },
+    "prompt": {
+      "he": "נתון $\\cos\\alpha=-3/5$ ו־$\\pi/2<\\alpha<\\pi$. חשבו את $\\sin(2\\alpha)$ ואת $\\cos(2\\alpha)$ וקבעו באיזה רביע מסתיימת הזווית $2\\alpha$.",
+      "en": "Given $\\cos\\alpha=-3/5$ and $\\pi/2<\\alpha<\\pi$, find $\\sin(2\\alpha)$ and $\\cos(2\\alpha)$ and identify the terminal quadrant of $2\\alpha$."
+    },
+    "worked": {
+      "he": "$\\sin\\alpha=4/5$, ולכן $\\sin(2\\alpha)=-24/25$ ו־$\\cos(2\\alpha)=-7/25$. שני הסימנים שליליים, לכן זה הרביע השלישי.",
+      "en": "$\\sin\\alpha=4/5$, hence $\\sin(2\\alpha)=-24/25$ and $\\cos(2\\alpha)=-7/25$. Both are negative, so the terminal point is in quadrant III."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\sin(2\\alpha)$",
+          "en": "$\\sin(2\\alpha)$"
+        },
+        "value": "-24/25"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\cos(2\\alpha)$",
+          "en": "$\\cos(2\\alpha)$"
+        },
+        "value": "-7/25"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מספר הרביע (1 עד 4)",
+          "en": "Quadrant number (1 to 4)"
+        },
+        "value": "3"
+      }
+    ]
+  },
+  "identities-4": {
+    "kind": "trig-practice",
+    "topic": "identities",
+    "title": {
+      "he": "הוכחת זהות עם שני מכנים",
+      "en": "Proving an identity with two denominators"
+    },
+    "prompt": {
+      "he": "הוכיחו כי $\\dfrac{\\sin x}{1+\\cos x}=\\dfrac{1-\\cos x}{\\sin x}$ בכל תחום ההגדרה המשותף של האגפים. כתבו מהו התחום.",
+      "en": "Prove $\\dfrac{\\sin x}{1+\\cos x}=\\dfrac{1-\\cos x}{\\sin x}$ on the common domain of the two sides. Specify the domain."
+    },
+    "worked": {
+      "he": "התחום המשותף הוא $x\\ne k\\pi$ עבור $k$ שלם. כפל במכנים נותן $\\sin^2x=(1-\\cos x)(1+\\cos x)$, הנובע מזהות פיתגורס.",
+      "en": "The common domain is $x\\ne k\\pi$ for integer $k$. Multiplying through gives $\\sin^2x=(1-\\cos x)(1+\\cos x)$, the Pythagorean identity."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "בתחום המשותף, עבור $k$ שלם",
+          "en": "On the common domain, for integer $k$"
+        },
+        "options": [
+          {
+            "he": "$x\\ne\\pi/2+k\\pi$",
+            "en": "$x\\ne\\pi/2+k\\pi$"
+          },
+          {
+            "he": "$x\\ne k\\pi$",
+            "en": "$x\\ne k\\pi$"
+          },
+          {
+            "he": "$x\\ne2k\\pi$",
+            "en": "$x\\ne2k\\pi$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מה מתקבל מכפל במכנים?",
+          "en": "What follows on clearing denominators?"
+        },
+        "options": [
+          {
+            "he": "$\\sin^2x=(1-\\cos x)(1+\\cos x)$",
+            "en": "$\\sin^2x=(1-\\cos x)(1+\\cos x)$"
+          },
+          {
+            "he": "$\\sin^2x=(1-\\cos x)^2$",
+            "en": "$\\sin^2x=(1-\\cos x)^2$"
+          },
+          {
+            "he": "$\\sin x=1-\\cos^2x$",
+            "en": "$\\sin x=1-\\cos^2x$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזו זהות מוכיחה את השוויון שהתקבל?",
+          "en": "Which identity proves the resulting equality?"
+        },
+        "options": [
+          {
+            "he": "$\\sin(2x)=2\\sin x\\cos x$",
+            "en": "$\\sin(2x)=2\\sin x\\cos x$"
+          },
+          {
+            "he": "$\\cos(2x)=2\\cos^2x-1$",
+            "en": "$\\cos(2x)=2\\cos^2x-1$"
+          },
+          {
+            "he": "$\\sin^2x+\\cos^2x=1$",
+            "en": "$\\sin^2x+\\cos^2x=1$"
+          }
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "identities-5": {
+    "kind": "trig-practice",
+    "topic": "identities",
+    "title": {
+      "he": "איחוד ביטוי לסינוס יחיד",
+      "en": "Combining terms into one sine"
+    },
+    "prompt": {
+      "he": "מצאו $R>0$ ו־$0<\\varphi<\\pi/2$ כך שלכל $x$ יתקיים $3\\sin x+3\\sqrt3\\cos x=R\\sin(x+\\varphi)$.",
+      "en": "Find $R>0$ and $0<\\varphi<\\pi/2$ such that $3\\sin x+3\\sqrt3\\cos x=R\\sin(x+\\varphi)$ for all $x$."
+    },
+    "worked": {
+      "he": "השוואת מקדמים נותנת $R\\cos\\varphi=3$, $R\\sin\\varphi=3\\sqrt3$. מכאן $R=6$ ו־$\\varphi=\\pi/3$.",
+      "en": "Comparing coefficients gives $R\\cos\\varphi=3$ and $R\\sin\\varphi=3\\sqrt3$. Thus $R=6$ and $\\varphi=\\pi/3$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה זוג מקדמים מתקבל מפיתוח אגף ימין?",
+          "en": "Which coefficients follow on expanding the right-hand side?"
+        },
+        "options": [
+          {
+            "he": "$R\\cos\\varphi=3,\\ R\\sin\\varphi=3\\sqrt3$",
+            "en": "$R\\cos\\varphi=3,\\ R\\sin\\varphi=3\\sqrt3$"
+          },
+          {
+            "he": "$R\\sin\\varphi=3,\\ R\\cos\\varphi=3\\sqrt3$",
+            "en": "$R\\sin\\varphi=3,\\ R\\cos\\varphi=3\\sqrt3$"
+          },
+          {
+            "he": "$R\\cos\\varphi=3,\\ R\\sin\\varphi=-3\\sqrt3$",
+            "en": "$R\\cos\\varphi=3,\\ R\\sin\\varphi=-3\\sqrt3$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$R$",
+          "en": "$R$"
+        },
+        "value": "6"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\varphi$",
+          "en": "$\\varphi$"
+        },
+        "value": "pi/3"
+      }
+    ]
+  },
+  "equations-1": {
+    "kind": "trig-practice",
+    "topic": "equations",
+    "title": {
+      "he": "ארבע זוויות במחזור כפול",
+      "en": "Four angles in a double cycle"
+    },
+    "prompt": {
+      "he": "פתרו $\\cos(2x)=-1/2$ בתחום $0\\le x<2\\pi$. רשמו את כל הפתרונות.",
+      "en": "Solve $\\cos(2x)=-1/2$ on $0\\le x<2\\pi$. List every solution."
+    },
+    "worked": {
+      "he": "בתחום $0\\le 2x<4\\pi$ יש ארבע זוויות מתאימות. אחרי חלוקה בשתיים מתקבל $x\\in\\{\\pi/3,2\\pi/3,4\\pi/3,5\\pi/3\\}$.",
+      "en": "There are four possible angles in $0\\le 2x<4\\pi$. Halving gives $x\\in\\{\\pi/3,2\\pi/3,4\\pi/3,5\\pi/3\\}$."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "כל ערכי $x$ ברדיאנים",
+          "en": "All values of $x$ in radians"
+        },
+        "value": "pi/3;2pi/3;4pi/3;5pi/3"
+      }
+    ]
+  },
+  "equations-2": {
+    "kind": "trig-practice",
+    "topic": "equations",
+    "title": {
+      "he": "משוואה ריבועית בסינוס",
+      "en": "A quadratic in sine"
+    },
+    "prompt": {
+      "he": "פתרו $2\\sin^2x+\\sin x-1=0$ בתחום $-\\pi\\le x\\le\\pi$.",
+      "en": "Solve $2\\sin^2x+\\sin x-1=0$ on $-\\pi\\le x\\le\\pi$."
+    },
+    "worked": {
+      "he": "הפירוק הוא $(2\\sin x-1)(\\sin x+1)=0$. הפתרונות הם $-\\pi/2,\\pi/6,5\\pi/6$.",
+      "en": "Factoring gives $(2\\sin x-1)(\\sin x+1)=0$. The solutions are $-\\pi/2,\\pi/6,5\\pi/6$."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "הערכים האפשריים של $\\sin x$",
+          "en": "Possible values of $\\sin x$"
+        },
+        "value": "1/2;-1"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "כל ערכי $x$",
+          "en": "All values of $x$"
+        },
+        "value": "-pi/2;pi/6;5pi/6"
+      }
+    ]
+  },
+  "equations-3": {
+    "kind": "trig-practice",
+    "topic": "equations",
+    "title": {
+      "he": "מתי סינוס וקוסינוס שווים?",
+      "en": "When do sine and cosine agree?"
+    },
+    "prompt": {
+      "he": "מצאו את כל הפתרונות הממשיים של $\\sin x=\\cos x$. נמקו מדוע אפשר לחלק ב־$\\cos x$ כאן.",
+      "en": "Find all real solutions of $\\sin x=\\cos x$. Justify dividing by $\\cos x$ in this equation."
+    },
+    "worked": {
+      "he": "אם $\\cos x=0$ אז $\\sin x=\\pm1$, ולכן אין שם פתרון. מתקבל $\\tan x=1$, כלומר $x=\\pi/4+k\\pi$ לכל $k$ שלם.",
+      "en": "At $\\cos x=0$ we have $\\sin x=\\pm1$, so such points cannot solve the equation. Thus $\\tan x=1$, giving $x=\\pi/4+k\\pi$ for every integer $k$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מדוע החלוקה בקוסינוס מותרת?",
+          "en": "Why is division by cosine valid?"
+        },
+        "options": [
+          {
+            "he": "כשקוסינוס אפס, הסינוס הוא 1 או ‎−1",
+            "en": "Where cosine vanishes, sine is 1 or −1"
+          },
+          {
+            "he": "קוסינוס חיובי לכל מספר ממשי",
+            "en": "Cosine is positive on the real line"
+          },
+          {
+            "he": "סינוס וקוסינוס מתאפסים יחד",
+            "en": "Sine and cosine vanish together"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "פתרון ראשון ב־$[0,\\pi)$",
+          "en": "First solution in $[0,\\pi)$"
+        },
+        "value": "pi/4"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרווח החיובי הקטן ביותר בין פתרונות עוקבים בנוסחה $x=x_0+kT$, לכל $k$ שלם",
+          "en": "Smallest positive spacing $T$ in $x=x_0+kT$ for all integers $k$"
+        },
+        "value": "pi"
+      }
+    ]
+  },
+  "equations-4": {
+    "kind": "trig-practice",
+    "topic": "equations",
+    "title": {
+      "he": "מעל סף הסינוס",
+      "en": "Above a sine threshold"
+    },
+    "prompt": {
+      "he": "פתרו $\\sin x\\ge\\sqrt3/2$ בתחום $-\\pi\\le x\\le2\\pi$. ציינו אילו נקודות קצה נכללות.",
+      "en": "Solve $\\sin x\\ge\\sqrt3/2$ on $-\\pi\\le x\\le2\\pi$. Identify which endpoints are included."
+    },
+    "worked": {
+      "he": "הסינוס מגיע לסף ב־$\\pi/3,2\\pi/3$ ועובר מעליו ביניהם. הפתרון הוא $[\\pi/3,2\\pi/3]$ כולל שני הקצוות.",
+      "en": "The sine reaches the threshold at $\\pi/3,2\\pi/3$ and exceeds it between them. The solution is $[\\pi/3,2\\pi/3]$, including both endpoints."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "קצות קטע הפתרון משמאל לימין",
+          "en": "Solution interval endpoints, left to right"
+        },
+        "value": "pi/3;2pi/3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "אילו קצוות נכללים?",
+          "en": "Which endpoints are included?"
+        },
+        "options": [
+          {
+            "he": "אף אחד",
+            "en": "Neither"
+          },
+          {
+            "he": "שניהם",
+            "en": "Both"
+          },
+          {
+            "he": "רק השמאלי",
+            "en": "Left only"
+          }
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "equations-5": {
+    "kind": "trig-practice",
+    "topic": "equations",
+    "title": {
+      "he": "כמה פתרונות יש לפי הפרמטר?",
+      "en": "Counting roots as a parameter varies"
+    },
+    "prompt": {
+      "he": "עבור אילו ערכי $m$ יש למשוואה $\\cos(2x)=m$ בדיוק שני פתרונות בתחום הסגור $0\\le x\\le\\pi$? בדקו בנפרד את ערכי הקצה של הקוסינוס.",
+      "en": "For which values of $m$ does $\\cos(2x)=m$ have exactly two solutions on the closed interval $0\\le x\\le\\pi$? Examine the extreme cosine values separately."
+    },
+    "worked": {
+      "he": "כל $-1<m<1$ מתקבל פעמיים. גם $m=1$ מתקבל פעמיים, ב־$0,\\pi$. עבור $m=-1$ יש רק $x=\\pi/2$, ומחוץ ל־$[-1,1]$ אין פתרון. לכן $-1<m\\le1$.",
+      "en": "Every $-1<m<1$ occurs twice. So does $m=1$, at $0,\\pi$. The value $m=-1$ occurs only at $x=\\pi/2$, and values outside $[-1,1]$ never occur. Thus $-1<m\\le1$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "מספרי הפתרונות עבור $m=-1$ ואז $m=1$",
+          "en": "Solution counts for $m=-1$ then $m=1$"
+        },
+        "value": "1;2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "תחום הפרמטר שבו בדיוק שני פתרונות",
+          "en": "Parameter range giving exactly two solutions"
+        },
+        "options": [
+          {
+            "he": "$-1\\le m\\le1$",
+            "en": "$-1\\le m\\le1$"
+          },
+          {
+            "he": "$-1<m\\le1$",
+            "en": "$-1<m\\le1$"
+          },
+          {
+            "he": "$-1\\le m<1$",
+            "en": "$-1\\le m<1$"
+          },
+          {
+            "he": "$-1<m<1$",
+            "en": "$-1<m<1$"
+          }
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "graphs-1": {
+    "kind": "trig-practice",
+    "topic": "graphs",
+    "title": {
+      "he": "טווח ושיא ראשון",
+      "en": "Range and first peak"
+    },
+    "prompt": {
+      "he": "עבור $f(x)=2-3\\cos(2x)$ מצאו את הטווח, את המחזור החיובי הקטן ביותר ואת ערך $x$ החיובי הראשון שבו מתקבל המקסימום.",
+      "en": "For $f(x)=2-3\\cos(2x)$ find the range, the smallest positive period and the first positive $x$ at which the maximum occurs."
+    },
+    "worked": {
+      "he": "הטווח $[-1,5]$, המחזור $\\pi$, והמקסימום הראשון ב־$x=\\pi/2$ כי $\\cos(2x)=-1$.",
+      "en": "The range is $[-1,5]$, the period is $\\pi$, and the first maximum is at $x=\\pi/2$, where $\\cos(2x)=-1$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "קצות הטווח מהקטן לגדול",
+          "en": "Range endpoints in increasing order"
+        },
+        "value": "-1;5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המחזור החיובי הקטן ביותר",
+          "en": "Least positive period"
+        },
+        "value": "pi"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$x$ החיובי הראשון של מקסימום",
+          "en": "First positive maximiser $x$"
+        },
+        "value": "pi/2"
+      }
+    ]
+  },
+  "graphs-2": {
+    "kind": "trig-practice",
+    "topic": "graphs",
+    "title": {
+      "he": "שחזור גרף מתוך השיאים",
+      "en": "Recovering a graph from its peaks"
+    },
+    "prompt": {
+      "he": "גרף מהצורה $f(x)=d+a\\sin(bx)$, עם $a,b>0$, נע בין $-2$ ל־6. המרחק האופקי בין שני שיאים סמוכים הוא $\\pi$. מצאו את $a,b,d$.",
+      "en": "A graph of the form $f(x)=d+a\\sin(bx)$, with $a,b>0$, ranges from $-2$ to 6. Adjacent peaks are $\\pi$ apart. Find $a,b,d$."
+    },
+    "worked": {
+      "he": "קו האמצע נותן $d=2$, מחצית טווח הערכים נותנת $a=4$, ומהמחזור $2\\pi/b=\\pi$ מתקבל $b=2$.",
+      "en": "The midline gives $d=2$, half the vertical span gives $a=4$, and the period equation $2\\pi/b=\\pi$ gives $b=2$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(a,b,d)$",
+          "en": "$(a,b,d)$"
+        },
+        "value": "4;2;2"
+      }
+    ]
+  },
+  "graphs-3": {
+    "kind": "trig-practice",
+    "topic": "graphs",
+    "title": {
+      "he": "שרטוט מחזור של סינוס מוזז",
+      "en": "Sketching a shifted sine cycle"
+    },
+    "prompt": {
+      "he": "שרטטו מחזור אחד של $y=1+\\sin(x-\\pi/4)$ החל מ־$x=\\pi/4$. סמנו את חמש הנקודות המפרידות את המחזור לארבעה רבעים שווים.",
+      "en": "Sketch one cycle of $y=1+\\sin(x-\\pi/4)$ starting at $x=\\pi/4$. Label the five points dividing the cycle into four equal quarters."
+    },
+    "worked": {
+      "he": "הנקודות לפי הסדר הן $(\\pi/4,1)$, $(3\\pi/4,2)$, $(5\\pi/4,1)$, $(7\\pi/4,0)$, $(9\\pi/4,1)$. מחברים בעקומת סינוס חלקה.",
+      "en": "In order the points are $(\\pi/4,1)$, $(3\\pi/4,2)$, $(5\\pi/4,1)$, $(7\\pi/4,0)$, $(9\\pi/4,1)$. Join them with a smooth sine curve."
+    },
+    "steps": [
+      {
+        "type": "graph",
+        "ask": {
+          "he": "שרטטו את המחזור על ידי סימון חמש הנקודות בסדר עולה של $x$. הגרף נבנה מהנקודות שלכם.",
+          "en": "Plot the cycle by entering its five points in increasing $x$ order. The graph is drawn from your points."
+        },
+        "value": "pi/4;1;3pi/4;2;5pi/4;1;7pi/4;0;9pi/4;1"
+      }
+    ]
+  },
+  "graphs-4": {
+    "kind": "trig-practice",
+    "topic": "graphs",
+    "title": {
+      "he": "אסימפטוטות ואפסים של טנגנס",
+      "en": "Tangent asymptotes and zeros"
+    },
+    "prompt": {
+      "he": "מצאו את האסימפטוטות האנכיות ואת האפסים של $y=\\tan(2x)$ בתחום $0\\le x\\le\\pi$. מה המרחק בין שתי אסימפטוטות סמוכות?",
+      "en": "Find the vertical asymptotes and zeros of $y=\\tan(2x)$ on $0\\le x\\le\\pi$. What is the spacing of adjacent asymptotes?"
+    },
+    "worked": {
+      "he": "האסימפטוטות הן $x=\\pi/4,3\\pi/4$ והמרחק ביניהן $\\pi/2$. האפסים הם $x=0,\\pi/2,\\pi$.",
+      "en": "The asymptotes are $x=\\pi/4,3\\pi/4$, spaced $\\pi/2$ apart. The zeros are $x=0,\\pi/2,\\pi$."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "ערכי $x$ של האסימפטוטות",
+          "en": "Asymptote positions"
+        },
+        "value": "pi/4;3pi/4"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "ערכי $x$ של האפסים",
+          "en": "Zeros"
+        },
+        "value": "0;pi/2;pi"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "המרחק בין אסימפטוטות",
+          "en": "Asymptote spacing"
+        },
+        "value": "pi/2"
+      }
+    ]
+  },
+  "graphs-5": {
+    "kind": "trig-practice",
+    "topic": "graphs",
+    "title": {
+      "he": "משיא ומשפל לפונקציה",
+      "en": "A cosine from a peak and trough"
+    },
+    "prompt": {
+      "he": "מצאו נוסחה לפונקציית קוסינוס שהמקסימום שלה 7 ב־$x=\\pi/6$ והמינימום הבא אחריו 1 ב־$x=2\\pi/3$. מהו המחזור?",
+      "en": "Find a cosine function with maximum 7 at $x=\\pi/6$ and the next minimum 1 at $x=2\\pi/3$. What is the period?"
+    },
+    "worked": {
+      "he": "הזמן משיא לשפל הוא $\\pi/2$, כלומר חצי מחזור. המחזור $\\pi$, וקו האמצע הוא 4. נוסחה מתאימה היא $4+3\\cos(2(x-\\pi/6))$.",
+      "en": "The peak-to-trough interval is $\\pi/2$, half a cycle. The period is $\\pi$ and the midline is 4. One formula is $4+3\\cos(2(x-\\pi/6))$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "השלימו את $(D,A,B)$ בנוסחה $D+A\\cos(B(x-\\pi/6))$, עם $A,B>0$",
+          "en": "Complete $(D,A,B)$ in $D+A\\cos(B(x-\\pi/6))$, with $A,B>0$"
+        },
+        "value": "4;3;2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מחזור",
+          "en": "Period"
+        },
+        "value": "pi"
+      }
+    ]
+  },
+  "models-1": {
+    "kind": "trig-practice",
+    "topic": "models",
+    "title": {
+      "he": "מושב בגלגל ענק",
+      "en": "A Ferris wheel seat"
+    },
+    "prompt": {
+      "he": "גובה מושב בגלגל ענק נע בין 2 ל־26 מ׳. כל סיבוב אורך 48 שניות, ובזמן $t=0$ המושב בתחתית. כתבו נוסחה לגובהו ומצאו מתי יגיע לראשונה לגובה 20 מ׳.",
+      "en": "A Ferris wheel seat ranges from 2 to 26 m high. A turn takes 48 seconds, and the seat is at the bottom at $t=0$. Model its height and find the first time it reaches 20 m."
+    },
+    "worked": {
+      "he": "$h(t)=14-12\\cos(\\pi t/24)$. בהצבת 20 מתקבל $\\cos(\\pi t/24)=-1/2$. הפעם הראשונה היא $t=16$ שניות.",
+      "en": "$h(t)=14-12\\cos(\\pi t/24)$. Setting $h=20$ gives $\\cos(\\pi t/24)=-1/2$. The first time is $t=16$ seconds."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "השלימו $(D,A,B)$ במודל $h(t)=D+A\\cos(Bt)$, עם $B>0$",
+          "en": "Complete $(D,A,B)$ in $h(t)=D+A\\cos(Bt)$ with $B>0$"
+        },
+        "value": "14;-12;pi/24"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "זמן ראשון לגובה 20 מ׳ בשניות",
+          "en": "First time at 20 m in seconds"
+        },
+        "value": "16"
+      }
+    ]
+  },
+  "models-2": {
+    "kind": "trig-practice",
+    "topic": "models",
+    "title": {
+      "he": "עומק המים בנמל",
+      "en": "Harbour depth"
+    },
+    "prompt": {
+      "he": "עומק המים בנמל מתואר במטרים על ידי $d(t)=5+2\\cos(\\pi t/6)$, כאשר $t$ נמדד בשעות מהגאות. במשך כמה שעות מתוך 12 השעות הראשונות העומק הוא לפחות 6 מ׳?",
+      "en": "Water depth in a harbour is $d(t)=5+2\\cos(\\pi t/6)$ metres, where $t$ is hours since high tide. For how many of the first 12 hours is the depth at least 6 m?"
+    },
+    "worked": {
+      "he": "נדרש $\\cos(\\pi t/6)\\ge1/2$. פרקי הזמן הם $[0,2]$ ו־$[10,12]$ שעות, ובסך הכול 4 שעות.",
+      "en": "We need $\\cos(\\pi t/6)\\ge1/2$. The intervals are $[0,2]$ and $[10,12]$ hours, totalling 4 hours."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "קצה פרק הזמן הראשון ותחילת השני בשעות",
+          "en": "End of the first interval and start of the second in hours"
+        },
+        "value": "2;10"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מספר שעות כולל",
+          "en": "Total hours"
+        },
+        "value": "4"
+      }
+    ]
+  },
+  "models-3": {
+    "kind": "trig-practice",
+    "topic": "models",
+    "title": {
+      "he": "קפיץ יוצא מנקודת שיווי משקל",
+      "en": "A spring leaving equilibrium"
+    },
+    "prompt": {
+      "he": "תנודת קפיץ מתחילה במעבר כלפי מעלה דרך נקודת שיווי המשקל. ההעתק המרבי הוא 8 ס״מ ומשך המחזור 0.6 שנייה. כתבו נוסחה להעתק החתום ומצאו אותו אחרי 0.45 שנייה.",
+      "en": "A spring begins by passing upwards through equilibrium. Its amplitude is 8 cm and its period is 0.6 seconds. Model its signed displacement, taking upwards as positive, and find it at 0.45 seconds."
+    },
+    "worked": {
+      "he": "כשמעלה הוא הכיוון החיובי, $s(t)=8\\sin(2\\pi t/0.6)$ בס״מ. אחרי שלושה רבעי מחזור ההעתק הוא $-8$ ס״מ.",
+      "en": "With upwards positive, $s(t)=8\\sin(2\\pi t/0.6)$ cm. At three quarters of a cycle, the displacement is $-8$ cm."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(A,B)$ במודל $s(t)=A\\sin(Bt)$, עם כיוון חיובי כלפי מעלה ו־$B>0$",
+          "en": "$(A,B)$ in $s(t)=A\\sin(Bt)$, upwards positive and $B>0$"
+        },
+        "value": "8;2pi/0.6"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "העתק אחרי 0.45 שנייה (ס״מ)",
+          "en": "Displacement after 0.45 seconds (cm)"
+        },
+        "value": "-8"
+      }
+    ]
+  },
+  "models-4": {
+    "kind": "trig-practice",
+    "topic": "models",
+    "title": {
+      "he": "טמפרטורה לאורך היממה",
+      "en": "Temperature over a day"
+    },
+    "prompt": {
+      "he": "במודל יומי סינוסואידלי הטמפרטורה הנמוכה ביותר, $12^\\circ$ צלזיוס, מתקבלת ב־04:00. הגבוהה ביותר, $28^\\circ$ צלזיוס, מתקבלת ב־16:00. כתבו מודל לפי מספר השעות מחצות ומצאו באילו שעות באותו יום הטמפרטורה היא $24^\\circ$ צלזיוס.",
+      "en": "In a daily sinusoidal model, the minimum temperature of $12^\\circ$C occurs at 04:00 and the maximum of $28^\\circ$C at 16:00. Model the temperature as a function of hours after midnight. When that day is it $24^\\circ$C?"
+    },
+    "worked": {
+      "he": "מודל מתאים הוא $T(t)=20+8\\cos(\\pi(t-16)/12)$. עבור $T=24$ הארגומנט שווה ל־$\\pm\\pi/3$ סביב השיא, ולכן השעות הן 12:00 ו־20:00.",
+      "en": "One model is $T(t)=20+8\\cos(\\pi(t-16)/12)$. At $T=24$ the phase is $\\pm\\pi/3$ about the peak, giving 12:00 and 20:00."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(D,A,B)$ במודל $T(t)=D+A\\cos(B(t-16))$, עם $B>0$",
+          "en": "$(D,A,B)$ in $T(t)=D+A\\cos(B(t-16))$ with $B>0$"
+        },
+        "value": "20;8;pi/12"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "השעות מחצות שבהן הטמפרטורה 24°",
+          "en": "Hours after midnight when the temperature is 24°"
+        },
+        "value": "12;20"
+      }
+    ]
+  },
+  "models-5": {
+    "kind": "trig-practice",
+    "topic": "models",
+    "title": {
+      "he": "מתי שני החיישנים מסכימים?",
+      "en": "When do two sensors agree?"
+    },
+    "prompt": {
+      "he": "שני חיישנים באותו גובה ייחוס מודדים $h_1(t)=3+\\sin(\\pi t/4)$ ו־$h_2(t)=3+\\cos(\\pi t/4)$, כאשר $t$ בדקות. מתי הם מראים אותו גובה בתחום $0\\le t<8$? מהו הגובה בכל פעם?",
+      "en": "Two sensors with the same reference level report $h_1(t)=3+\\sin(\\pi t/4)$ and $h_2(t)=3+\\cos(\\pi t/4)$, where $t$ is in minutes. When on $0\\le t<8$ do they agree, and what is the height each time?"
+    },
+    "worked": {
+      "he": "השוויון מתקיים כאשר $\\pi t/4=\\pi/4+k\\pi$. ב־$t=1$ הגובה $3+\\sqrt2/2$, וב־$t=5$ הגובה $3-\\sqrt2/2$.",
+      "en": "Equality occurs when $\\pi t/4=\\pi/4+k\\pi$. At $t=1$ the height is $3+\\sqrt2/2$, and at $t=5$ it is $3-\\sqrt2/2$."
+    },
+    "steps": [
+      {
+        "type": "set",
+        "ask": {
+          "he": "שני הזמנים בדקות",
+          "en": "Both times in minutes"
+        },
+        "value": "1;5"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "גובה במפגש הראשון",
+          "en": "Height at the first meeting"
+        },
+        "value": "3+sqrt(2)/2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "גובה במפגש השני",
+          "en": "Height at the second meeting"
+        },
+        "value": "3-sqrt(2)/2"
+      }
+    ]
+  },
+  "derivatives-1": {
+    "kind": "trig-practice",
+    "topic": "derivatives",
+    "title": {
+      "he": "המשיק לסינוס של זווית כפולה",
+      "en": "Tangent to a double-angle sine"
+    },
+    "prompt": {
+      "he": "מצאו את משוואת המשיק לגרף $f(x)=\\sin(2x)$ בנקודה שבה $x=\\pi/6$.",
+      "en": "Find the tangent line to $f(x)=\\sin(2x)$ at $x=\\pi/6$."
+    },
+    "worked": {
+      "he": "$f'(x)=2\\cos(2x)$, ולכן שיפוע המשיק 1. המשוואה היא $y-\\sqrt3/2=x-\\pi/6$.",
+      "en": "$f'(x)=2\\cos(2x)$, so the slope is 1. The line is $y-\\sqrt3/2=x-\\pi/6$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "שיפוע המשיק",
+          "en": "Tangent slope"
+        },
+        "value": "1"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "השלימו $c$ במשוואת המשיק $y=x+c$",
+          "en": "Complete $c$ in the tangent line $y=x+c$"
+        },
+        "value": "sqrt(3)/2-pi/6"
+      }
+    ]
+  },
+  "derivatives-2": {
+    "kind": "trig-practice",
+    "topic": "derivatives",
+    "title": {
+      "he": "קיצון מוחלט בקטע סגור",
+      "en": "Absolute extrema on a closed interval"
+    },
+    "prompt": {
+      "he": "מצאו את נקודות המקסימום והמינימום המוחלטות של $f(x)=\\sin x+\\cos x$ בתחום $[0,\\pi]$. בדקו גם את קצות התחום.",
+      "en": "Find the absolute maximum and minimum points of $f(x)=\\sin x+\\cos x$ on $[0,\\pi]$. Check the endpoints."
+    },
+    "worked": {
+      "he": "$f'(x)=\\cos x-\\sin x$ מתאפסת רק ב־$\\pi/4$ בתוך התחום. ערכי הקצה הם $1,-1$. המקסימום $(\\pi/4,\\sqrt2)$ והמינימום $(\\pi,-1)$.",
+      "en": "$f'(x)=\\cos x-\\sin x$ vanishes only at $\\pi/4$ in the interior. The endpoint values are $1,-1$. The maximum is $(\\pi/4,\\sqrt2)$ and the minimum is $(\\pi,-1)$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(f(0),f(\\pi))$",
+          "en": "$(f(0),f(\\pi))$"
+        },
+        "value": "1;-1"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת המקסימום $(x,y)$",
+          "en": "Maximum point $(x,y)$"
+        },
+        "value": "pi/4;sqrt(2)"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת המינימום $(x,y)$",
+          "en": "Minimum point $(x,y)$"
+        },
+        "value": "pi;-1"
+      }
+    ]
+  },
+  "derivatives-3": {
+    "kind": "trig-practice",
+    "topic": "derivatives",
+    "title": {
+      "he": "עלייה, ירידה ופיתול",
+      "en": "Increase, decrease and inflection"
+    },
+    "prompt": {
+      "he": "עבור $f(x)=\\sin^2x$ בתחום $[0,\\pi]$, מצאו את תחומי העלייה והירידה ואת נקודות הפיתול הפנימיות.",
+      "en": "For $f(x)=\\sin^2x$ on $[0,\\pi]$, find the intervals of increase and decrease and the interior inflection points."
+    },
+    "worked": {
+      "he": "$f'=\\sin(2x)$, ולכן הפונקציה עולה ב־$[0,\\pi/2]$ ויורדת ב־$[\\pi/2,\\pi]$. הנגזרת השנייה $2\\cos(2x)$ מחליפה סימן ב־$\\pi/4,3\\pi/4$. נקודות הפיתול הן $(\\pi/4,1/2)$ ו־$(3\\pi/4,1/2)$.",
+      "en": "$f'=\\sin(2x)$ gives increase on $[0,\\pi/2]$ and decrease on $[\\pi/2,\\pi]$. The second derivative $2\\cos(2x)$ changes sign at $\\pi/4,3\\pi/4$, giving inflection points $(\\pi/4,1/2)$ and $(3\\pi/4,1/2)$."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "קצות תחום העלייה משמאל לימין",
+          "en": "Endpoints of the increasing interval, left to right"
+        },
+        "value": "0;pi/2"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "קצות תחום הירידה משמאל לימין",
+          "en": "Endpoints of the decreasing interval, left to right"
+        },
+        "value": "pi/2;pi"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת הפיתול השמאלית $(x,y)$",
+          "en": "Left inflection point $(x,y)$"
+        },
+        "value": "pi/4;1/2"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "נקודת הפיתול הימנית $(x,y)$",
+          "en": "Right inflection point $(x,y)$"
+        },
+        "value": "3pi/4;1/2"
+      }
+    ]
+  },
+  "derivatives-4": {
+    "kind": "trig-practice",
+    "topic": "derivatives",
+    "title": {
+      "he": "פרמטר של משיק אופקי",
+      "en": "Parameter for a horizontal tangent"
+    },
+    "prompt": {
+      "he": "נתונה המשפחה $f_a(x)=a\\sin x+\\cos(2x)$. מצאו את $a$ שעבורו המשיק בנקודה $x=\\pi/6$ אופקי, וקבעו את סוג נקודת הקיצון.",
+      "en": "For $f_a(x)=a\\sin x+\\cos(2x)$, find the value of $a$ for which the tangent is horizontal at $x=\\pi/6$ and classify the extremum."
+    },
+    "worked": {
+      "he": "$f'_a(\\pi/6)=a\\sqrt3/2-\\sqrt3$, ולכן $a=2$. אז $f''_2(\\pi/6)=-3<0$, ומתקבל מקסימום מקומי.",
+      "en": "$f'_a(\\pi/6)=a\\sqrt3/2-\\sqrt3$, hence $a=2$. Then $f''_2(\\pi/6)=-3<0$, giving a local maximum."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$a$",
+          "en": "$a$"
+        },
+        "value": "2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$f''_a(\\pi/6)$",
+          "en": "$f''_a(\\pi/6)$"
+        },
+        "value": "-3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "סוג נקודת הקיצון",
+          "en": "Type of extremum"
+        },
+        "options": [
+          {
+            "he": "מקסימום מקומי",
+            "en": "Local maximum"
+          },
+          {
+            "he": "מינימום מקומי",
+            "en": "Local minimum"
+          },
+          {
+            "he": "אין קיצון",
+            "en": "No extremum"
+          }
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "derivatives-5": {
+    "kind": "trig-practice",
+    "topic": "derivatives",
+    "title": {
+      "he": "המלבן הגדול בחצי המעגל",
+      "en": "Largest rectangle in a semicircle"
+    },
+    "prompt": {
+      "he": "מלבן סימטרי ביחס לציר $y$ חסום בחצי מעגל עליון שמרכזו בראשית ורדיוסו 5 ס״מ. בסיס המלבן מונח על הקוטר. הרדיוס העובר בפינה הימנית העליונה יוצר זווית $t$ עם הכיוון החיובי של ציר $x$. בטאו את שטח המלבן בעזרת $t$ ומצאו את ממדיו כאשר השטח מרבי.",
+      "en": "A rectangle symmetric about the $y$-axis is inscribed in the upper semicircle of radius 5 cm centred at the origin, with its base on the diameter. Let $t$ be the angle from the positive $x$-axis to the radius through the top right corner. Express the area in terms of $t$ and find the dimensions at maximum area."
+    },
+    "worked": {
+      "he": "הרוחב $10\\cos t$ והגובה $5\\sin t$, ולכן $S=25\\sin(2t)$. ב־$0<t<\\pi/2$ השטח מרבי ב־$t=\\pi/4$. הרוחב $5\\sqrt2$ ס״מ והגובה $5\\sqrt2/2$ ס״מ.",
+      "en": "The width is $10\\cos t$ and height $5\\sin t$, so $S=25\\sin(2t)$. On $0<t<\\pi/2$ the maximum is at $t=\\pi/4$, with width $5\\sqrt2$ cm and height $5\\sqrt2/2$ cm."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "פונקציית השטח",
+          "en": "Area function"
+        },
+        "options": [
+          {
+            "he": "$50\\cos(2t)$",
+            "en": "$50\\cos(2t)$"
+          },
+          {
+            "he": "$25\\sin(2t)$",
+            "en": "$25\\sin(2t)$"
+          },
+          {
+            "he": "$25\\sin^2t$",
+            "en": "$25\\sin^2t$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "הזווית בשטח מרבי",
+          "en": "Angle giving maximum area"
+        },
+        "value": "pi/4"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "רוחב וגובה בס״מ, לפי הסדר",
+          "en": "Width then height in cm"
+        },
+        "value": "5sqrt(2);5sqrt(2)/2"
+      }
+    ]
+  },
+  "integrals-1": {
+    "kind": "trig-practice",
+    "topic": "integrals",
+    "title": {
+      "he": "מציאת קדומה מתנאי התחלתי",
+      "en": "An antiderivative with an initial condition"
+    },
+    "prompt": {
+      "he": "מצאו את הפונקציה $F$ המקיימת $F'(x)=3\\cos(3x)$ ו־$F(0)=2$.",
+      "en": "Find $F$ given $F'(x)=3\\cos(3x)$ and $F(0)=2$."
+    },
+    "worked": {
+      "he": "פונקציה קדומה היא $\\sin(3x)+C$. ההצבה ב־0 נותנת $C=2$, ולכן $F(x)=\\sin(3x)+2$.",
+      "en": "An antiderivative is $\\sin(3x)+C$. At zero the condition gives $C=2$, hence $F(x)=\\sin(3x)+2$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "צורת הפונקציה הקדומה",
+          "en": "Form of the antiderivative"
+        },
+        "options": [
+          {
+            "he": "$\\sin(3x)+C$",
+            "en": "$\\sin(3x)+C$"
+          },
+          {
+            "he": "$3\\sin(3x)+C$",
+            "en": "$3\\sin(3x)+C$"
+          },
+          {
+            "he": "$-\\sin(3x)+C$",
+            "en": "$-\\sin(3x)+C$"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$C$",
+          "en": "$C$"
+        },
+        "value": "2"
+      }
+    ]
+  },
+  "integrals-2": {
+    "kind": "trig-practice",
+    "topic": "integrals",
+    "title": {
+      "he": "אינטגרל בשתי דרכים",
+      "en": "One integral in two ways"
+    },
+    "prompt": {
+      "he": "חשבו את $\\int_0^{\\pi/2}\\sin x\\cos x\\,dx$ בשתי דרכים, בעזרת הצבה ובעזרת זווית כפולה.",
+      "en": "Evaluate $\\int_0^{\\pi/2}\\sin x\\cos x\\,dx$ in two ways, by substitution and by the double-angle formula."
+    },
+    "worked": {
+      "he": "בהצבה $u=\\sin x$ מתקבל $\\int_0^1u\\,du=1/2$. לחלופין האינטגרנד שווה ל־$\\tfrac12\\sin(2x)$, ופונקציה קדומה שלו היא $-\\tfrac14\\cos(2x)$, שנותנת אותו ערך.",
+      "en": "Substituting $u=\\sin x$ gives $\\int_0^1u\\,du=1/2$. Alternatively the integrand is $\\tfrac12\\sin(2x)$ with antiderivative $-\\tfrac14\\cos(2x)$, giving the same value."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "בהצבה $u=\\sin x$ מתקבל",
+          "en": "Substituting $u=\\sin x$ gives"
+        },
+        "options": [
+          {
+            "he": "$\\int_0^1 (1-u^2)\\,du$",
+            "en": "$\\int_0^1 (1-u^2)\\,du$"
+          },
+          {
+            "he": "$\\int_0^1 2u\\,du$",
+            "en": "$\\int_0^1 2u\\,du$"
+          },
+          {
+            "he": "$\\int_0^1 u\\,du$",
+            "en": "$\\int_0^1 u\\,du$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "קדומה לפי נוסחת הזווית הכפולה",
+          "en": "An antiderivative from the double-angle formula"
+        },
+        "options": [
+          {
+            "he": "$-\\cos(2x)/2$",
+            "en": "$-\\cos(2x)/2$"
+          },
+          {
+            "he": "$-\\cos(2x)/4$",
+            "en": "$-\\cos(2x)/4$"
+          },
+          {
+            "he": "$\\cos(2x)/4$",
+            "en": "$\\cos(2x)/4$"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "ערך האינטגרל",
+          "en": "Value of the integral"
+        },
+        "value": "1/2"
+      }
+    ]
+  },
+  "integrals-3": {
+    "kind": "trig-practice",
+    "topic": "integrals",
+    "title": {
+      "he": "אינטגרל חתום ושטח גאומטרי",
+      "en": "Signed integral and geometric area"
+    },
+    "prompt": {
+      "he": "חשבו הן את האינטגרל של $\\cos x$ והן את השטח הגאומטרי שבין גרף הפונקציה לציר $x$ בתחום $[0,\\pi]$. הסבירו את ההבדל בין התוצאות.",
+      "en": "Find both the integral of $\\cos x$ and the geometric area between its graph and the $x$-axis on $[0,\\pi]$. Explain why the values differ."
+    },
+    "worked": {
+      "he": "האינטגרל הוא $\\sin\\pi-\\sin0=0$. ב־$\\pi/2$ הפונקציה מחליפה סימן. כל חלק תורם שטח 1, לכן השטח הגאומטרי הוא 2.",
+      "en": "The integral is $\\sin\\pi-\\sin0=0$. The function changes sign at $\\pi/2$. Each part has area 1, giving geometric area 2."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "האינטגרל",
+          "en": "Integral"
+        },
+        "value": "0"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "השטח הגאומטרי",
+          "en": "Geometric area"
+        },
+        "value": "2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מה מסביר את ההבדל?",
+          "en": "What accounts for the difference?"
+        },
+        "options": [
+          {
+            "he": "הקוסינוס חיובי בכל הקטע",
+            "en": "Cosine is positive throughout"
+          },
+          {
+            "he": "הגרף משיק לציר בלי לחצות אותו",
+            "en": "The curve touches the axis without crossing it"
+          },
+          {
+            "he": "שני חלקים בעלי שטחים שווים וסימנים מנוגדים",
+            "en": "Equal areas have opposite signs in the integral"
+          }
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "integrals-4": {
+    "kind": "trig-practice",
+    "topic": "integrals",
+    "title": {
+      "he": "השטח בין סינוס לקוסינוס",
+      "en": "Area between sine and cosine"
+    },
+    "prompt": {
+      "he": "מצאו את השטח שבין הגרפים $y=\\sin x$ ו־$y=\\cos x$ בקטע $[0,\\pi/2]$. הראו היכן צריך להחליף את סדר החיסור.",
+      "en": "Find the area between $y=\\sin x$ and $y=\\cos x$ on $[0,\\pi/2]$. Show where the order of subtraction changes."
+    },
+    "worked": {
+      "he": "עד $\\pi/4$ הקוסינוס גדול יותר, ואחר כך הסינוס גדול יותר. כל אחד משני האינטגרלים של ההפרש החיובי שווה $\\sqrt2-1$, והשטח הכולל $2\\sqrt2-2$.",
+      "en": "Cosine is larger up to $\\pi/4$, and sine is larger afterwards. Each integral of the positive difference is $\\sqrt2-1$, giving total area $2\\sqrt2-2$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "איפה הגרפים מתחלפים בסדרם? ערך $x$",
+          "en": "Where does the order switch? Enter $x$"
+        },
+        "value": "pi/4"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה הפרש משלבים בקטע הראשון?",
+          "en": "Which difference is integrated first?"
+        },
+        "options": [
+          {
+            "he": "$\\sin x-\\cos x$",
+            "en": "$\\sin x-\\cos x$"
+          },
+          {
+            "he": "$\\sin x+\\cos x$",
+            "en": "$\\sin x+\\cos x$"
+          },
+          {
+            "he": "$\\cos x-\\sin x$",
+            "en": "$\\cos x-\\sin x$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "השטח הכולל",
+          "en": "Total area"
+        },
+        "value": "2sqrt(2)-2"
+      }
+    ]
+  },
+  "integrals-5": {
+    "kind": "trig-practice",
+    "topic": "integrals",
+    "title": {
+      "he": "ערך ממוצע ונקודה מתאימה",
+      "en": "An average and a point attaining it"
+    },
+    "prompt": {
+      "he": "מהו הערך הממוצע של $f(x)=2+\\sin x$ בקטע $[0,\\pi]$? מצאו נקודה אחת בקטע שבה הפונקציה מקבלת את הערך הזה.",
+      "en": "What is the average value of $f(x)=2+\\sin x$ on $[0,\\pi]$? Give one point in the interval where the function takes that value."
+    },
+    "worked": {
+      "he": "הממוצע הוא $(2\\pi+2)/\\pi=2+2/\\pi$. למשל, עבור $x=\\arcsin(2/\\pi)$ הפונקציה מקבלת ערך זה.",
+      "en": "The average is $(2\\pi+2)/\\pi=2+2/\\pi$. For example, the function takes this value at $x=\\arcsin(2/\\pi)$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הערך הממוצע",
+          "en": "Average value"
+        },
+        "value": "2+2/pi"
+      },
+      {
+        "type": "any",
+        "ask": {
+          "he": "תנו ערך $x$ אחד בקטע המבוקש",
+          "en": "Give one suitable $x$ in the specified interval"
+        },
+        "value": "asin(2/pi);pi-asin(2/pi)"
+      }
+    ]
+  },
+  "space-1": {
+    "kind": "trig-practice",
+    "topic": "space",
+    "title": {
+      "he": "אלכסון התיבה והיטל על הבסיס",
+      "en": "A box diagonal and its projection"
+    },
+    "prompt": {
+      "he": "לתיבה ישרה בסיס מלבני שצלעותיו 6 ו־8 ס״מ וגובה 5 ס״מ. מצאו את הזווית בין אלכסון התיבה למישור הבסיס. איזה קטע הוא היטל האלכסון על הבסיס?",
+      "en": "A right rectangular box has a 6 by 8 cm base and height 5 cm. Find the angle between its space diagonal and the base plane. Identify the projection of the diagonal onto the base."
+    },
+    "worked": {
+      "he": "ההיטל הוא אלכסון הבסיס, שאורכו 10 ס״מ. לכן $\\tan\\alpha=5/10$ ו־$\\alpha\\approx26.57^\\circ$.",
+      "en": "The projection is the base diagonal, of length 10 cm. Thus $\\tan\\alpha=5/10$, giving $\\alpha\\approx26.57^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "ההיטל על הבסיס",
+          "en": "Projection onto the base"
+        },
+        "options": [
+          {
+            "he": "המקצוע האנכי",
+            "en": "Vertical edge"
+          },
+          {
+            "he": "אלכסון הבסיס",
+            "en": "Base diagonal"
+          },
+          {
+            "he": "צלע הבסיס הקצרה",
+            "en": "Short base edge"
+          }
+        ],
+        "correct": 1
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "אורך ההיטל (ס״מ)",
+          "en": "Projection length (cm)"
+        },
+        "value": "10"
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הזווית במעלות",
+          "en": "Angle in degrees"
+        },
+        "value": "atand(1/2)"
+      }
+    ]
+  },
+  "space-2": {
+    "kind": "trig-practice",
+    "topic": "space",
+    "title": {
+      "he": "הזווית בין פאה לבסיס",
+      "en": "Angle between a lateral face and the base"
+    },
+    "prompt": {
+      "he": "בסיסה של פירמידה ישרה הוא ריבוע שצלעו 10 ס״מ. הקודקוד נמצא בגובה 12 ס״מ מעל מרכז הבסיס. מצאו את הזווית בין פאה צדדית למישור הבסיס בעזרת חתך הניצב למקצוע המשותף.",
+      "en": "A right square pyramid has base side 10 cm and its apex is 12 cm above the centre. Use a cross-section perpendicular to a base edge to find the angle between its lateral face and the base plane."
+    },
+    "worked": {
+      "he": "החתך עובר בקודקוד, במרכז הבסיס ובאמצע המקצוע המשותף. המרחק מהמרכז לאמצע המקצוע הוא 5 ס״מ, ולכן $\\alpha=\\arctan(12/5)\\approx67.38^\\circ$.",
+      "en": "Take the section through the apex, base centre and edge midpoint. The centre-to-midpoint distance is 5 cm, so $\\alpha=\\arctan(12/5)\\approx67.38^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "דרך אילו נקודות עובר החתך המאונך?",
+          "en": "Which points define the perpendicular section?"
+        },
+        "options": [
+          {
+            "he": "קודקוד הפירמידה, מרכז הבסיס ואמצע המקצוע",
+            "en": "Apex, base centre and edge midpoint"
+          },
+          {
+            "he": "קודקוד הפירמידה ושני קצות המקצוע",
+            "en": "Apex and both ends of the edge"
+          },
+          {
+            "he": "שלושה קודקודים בבסיס",
+            "en": "Three base vertices"
+          }
+        ],
+        "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הזווית בין המישורים במעלות",
+          "en": "Angle between the planes in degrees"
+        },
+        "value": "atand(12/5)"
+      }
+    ]
+  },
+  "space-3": {
+    "kind": "trig-practice",
+    "topic": "space",
+    "title": {
+      "he": "שני אלכסונים בקובייה",
+      "en": "Two diagonals in a cube"
+    },
+    "prompt": {
+      "he": "נתונה קובייה. מפינה אחת יוצאים אלכסון של פאה ואלכסון של הקובייה. ההיטל של אלכסון הקובייה על אותה פאה הוא אלכסון הפאה שבחרנו. מצאו את הקוסינוס של הזווית ביניהם והראו שאינו תלוי באורך המקצוע.",
+      "en": "From one vertex of a cube take a face diagonal and the space diagonal whose projection on that face is the chosen diagonal. Find the cosine of the angle between them and show that it is independent of the edge length."
+    },
+    "worked": {
+      "he": "אם אורך המקצוע $s$, אז אורך ההיטל $s\\sqrt2$ ואורך אלכסון הקובייה $s\\sqrt3$. המנה היא $\\cos\\alpha=\\sqrt{2/3}$.",
+      "en": "For edge length $s$, the projection is $s\\sqrt2$ and the space diagonal is $s\\sqrt3$. Their ratio is $\\cos\\alpha=\\sqrt{2/3}$."
+    },
+    "steps": [
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מהו היחס כאשר המקצוע הוא $s$?",
+          "en": "Which ratio uses edge length $s$?"
+        },
+        "options": [
+          {
+            "he": "$s\\sqrt3/(s\\sqrt2)$",
+            "en": "$s\\sqrt3/(s\\sqrt2)$"
+          },
+          {
+            "he": "$s/(s\\sqrt3)$",
+            "en": "$s/(s\\sqrt3)$"
+          },
+          {
+            "he": "$s\\sqrt2/(s\\sqrt3)$",
+            "en": "$s\\sqrt2/(s\\sqrt3)$"
+          }
+        ],
+        "correct": 2
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "קוסינוס הזווית לאחר הצמצום",
+          "en": "Cosine after cancellation"
+        },
+        "value": "sqrt(2/3)"
+      }
+    ]
+  },
+  "space-4": {
+    "kind": "trig-practice",
+    "topic": "space",
+    "title": {
+      "he": "הזווית בין שני וקטורים",
+      "en": "Angle between two vectors"
+    },
+    "prompt": {
+      "he": "הווקטורים $\\vec u=(1,2,2)$ ו־$\\vec v=(2,-1,2)$ יוצאים מאותה נקודה. חשבו את הזווית ביניהם והכריעו אם היא חדה.",
+      "en": "Vectors $\\vec u=(1,2,2)$ and $\\vec v=(2,-1,2)$ have a common initial point. Find the angle between them and decide whether it is acute."
+    },
+    "worked": {
+      "he": "המכפלה הסקלרית היא 4, ואורך כל וקטור 3. לכן $\\cos\\theta=4/9$ ו־$\\theta\\approx63.61^\\circ$, זווית חדה.",
+      "en": "The dot product is 4 and both lengths are 3. Thus $\\cos\\theta=4/9$, giving an acute angle of approximately $63.61^\\circ$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "המכפלה הסקלרית",
+          "en": "Dot product"
+        },
+        "value": "4"
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הזווית במעלות",
+          "en": "Angle in degrees"
+        },
+        "value": "acosd(4/9)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "סוג הזווית",
+          "en": "Angle type"
+        },
+        "options": [
+          {
+            "he": "קהה",
+            "en": "Obtuse"
+          },
+          {
+            "he": "ישרה",
+            "en": "Right"
+          },
+          {
+            "he": "חדה",
+            "en": "Acute"
+          }
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "space-5": {
+    "kind": "trig-practice",
+    "topic": "space",
+    "title": {
+      "he": "מן האלכסון לנפח התיבה",
+      "en": "From the diagonal to the box volume"
+    },
+    "prompt": {
+      "he": "אלכסון חלל באורך 20 ס״מ בתיבה ישרה יוצר זווית של $30^\\circ$ עם הבסיס המלבני. ההיטל של האלכסון על הבסיס יוצר זווית של $60^\\circ$ עם אחת מצלעות הבסיס. מצאו את גובה התיבה, את אורכי צלעות הבסיס ואת נפחה.",
+      "en": "A 20 cm space diagonal in a right rectangular box makes a $30^\\circ$ angle with the base. Its projection on the base makes a $60^\\circ$ angle with one base edge. Find the height, both base dimensions and the volume."
+    },
+    "worked": {
+      "he": "הגובה $20\\sin30^\\circ=10$ ס״מ ואורך ההיטל $10\\sqrt3$ ס״מ. צלעות הבסיס הן $5\\sqrt3$ ו־15 ס״מ, ולכן הנפח $750\\sqrt3$ סמ״ק.",
+      "en": "The height is $20\\sin30^\\circ=10$ cm and the projection length is $10\\sqrt3$ cm. The base edges are $5\\sqrt3$ and 15 cm, giving volume $750\\sqrt3$ cm³."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הגובה (ס״מ)",
+          "en": "Height (cm)"
+        },
+        "value": "10"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "שתי צלעות הבסיס (ס״מ)",
+          "en": "Both base dimensions (cm)"
+        },
+        "value": "5sqrt(3);15"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "הנפח (סמ״ק)",
+          "en": "Volume (cm³)"
+        },
+        "value": "750sqrt(3)"
+      }
+    ]
+  },
+  "complex-1": {
+    "kind": "trig-practice",
+    "topic": "complex",
+    "title": {
+      "he": "מעבר להצגה קוטבית",
+      "en": "Conversion to polar form"
+    },
+    "prompt": {
+      "he": "כתבו את $z=-3+3\\sqrt3\\,i$ בצורה $r(\\cos\\theta+i\\sin\\theta)$ עם $0\\le\\theta<2\\pi$. הסבירו כיצד בחרתם את הרביע.",
+      "en": "Write $z=-3+3\\sqrt3\\,i$ as $r(\\cos\\theta+i\\sin\\theta)$ with $0\\le\\theta<2\\pi$. Explain your choice of quadrant."
+    },
+    "worked": {
+      "he": "הערך המוחלט $r=6$. החלק הממשי שלילי והמדומה חיובי, לכן הזווית ברביע השני והיא $2\\pi/3$. מתקבל $6(\\cos(2\\pi/3)+i\\sin(2\\pi/3))$.",
+      "en": "The modulus is 6. The real part is negative and the imaginary part positive, so the angle is in quadrant II, at $2\\pi/3$. The form is $6(\\cos(2\\pi/3)+i\\sin(2\\pi/3))$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "$r$",
+          "en": "$r$"
+        },
+        "value": "6"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "$\\theta$",
+          "en": "$\\theta$"
+        },
+        "value": "2pi/3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מדוע ברביע הזה?",
+          "en": "Why this quadrant?"
+        },
+        "options": [
+          {
+            "he": "החלק הממשי שלילי והמדומה חיובי",
+            "en": "Negative real part and positive imaginary part"
+          },
+          {
+            "he": "שני החלקים שליליים",
+            "en": "Both parts are negative"
+          },
+          {
+            "he": "החלק הממשי חיובי והמדומה שלילי",
+            "en": "Positive real part and negative imaginary part"
+          }
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "complex-2": {
+    "kind": "trig-practice",
+    "topic": "complex",
+    "title": {
+      "he": "חילוק מספרים בהצגה קוטבית",
+      "en": "Division in polar form"
+    },
+    "prompt": {
+      "he": "נסמן $\\operatorname{cis}(t)=\\cos t+i\\sin t$. נתון $z=4\\operatorname{cis}(\\pi/6)$ ו־$w=2\\operatorname{cis}(2\\pi/3)$. חשבו את $z/w$ בצורה קרטזית.",
+      "en": "Let $\\operatorname{cis}(t)=\\cos t+i\\sin t$. Given $z=4\\operatorname{cis}(\\pi/6)$ and $w=2\\operatorname{cis}(2\\pi/3)$, find $z/w$ in Cartesian form."
+    },
+    "worked": {
+      "he": "מחלקים את הערכים המוחלטים ומחסרים את הזוויות. מתקבל $2\\operatorname{cis}(-\\pi/2)=-2i$.",
+      "en": "Divide the moduli and subtract the arguments to get $2\\operatorname{cis}(-\\pi/2)=-2i$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הערך המוחלט של המנה",
+          "en": "Modulus of the quotient"
+        },
+        "value": "2"
+      },
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(a,b)$ עבור המנה $a+bi$",
+          "en": "$(a,b)$ for the quotient $a+bi$"
+        },
+        "value": "0;-2"
+      }
+    ]
+  },
+  "complex-3": {
+    "kind": "trig-practice",
+    "topic": "complex",
+    "title": {
+      "he": "חזקה לפי דה־מואבר",
+      "en": "A power by De Moivre's theorem"
+    },
+    "prompt": {
+      "he": "חשבו את $(\\sqrt3+i)^6$ בעזרת משפט דה־מואבר. באיזה מקום במישור המרוכב נמצאת התוצאה?",
+      "en": "Use De Moivre's theorem to find $(\\sqrt3+i)^6$. Locate the result in the complex plane."
+    },
+    "worked": {
+      "he": "הבסיס הוא $2\\operatorname{cis}(\\pi/6)$. החזקה היא $64\\operatorname{cis}(\\pi)=-64$, על הציר הממשי השלילי.",
+      "en": "The base is $2\\operatorname{cis}(\\pi/6)$. Its sixth power is $64\\operatorname{cis}(\\pi)=-64$, on the negative real axis."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(a,b)$ עבור תוצאת החזקה $a+bi$",
+          "en": "$(a,b)$ for the power $a+bi$"
+        },
+        "value": "-64;0"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "מיקום הנקודה",
+          "en": "Location of the point"
+        },
+        "options": [
+          {
+            "he": "על הציר המדומה השלילי",
+            "en": "On the negative imaginary axis"
+          },
+          {
+            "he": "על הציר הממשי החיובי",
+            "en": "On the positive real axis"
+          },
+          {
+            "he": "על הציר הממשי השלילי",
+            "en": "On the negative real axis"
+          }
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "complex-4": {
+    "kind": "trig-practice",
+    "topic": "complex",
+    "title": {
+      "he": "שורשים שלישיים ושטח משולש",
+      "en": "Cube roots and triangle area"
+    },
+    "prompt": {
+      "he": "מצאו את כל הפתרונות של $z^3=-8i$ בהצגה טריגונומטרית עם ארגומנט בתחום $[0,2\\pi)$. מהו שטח המשולש שקודקודיו הם שלושת הפתרונות במישור המרוכב?",
+      "en": "Find all solutions of $z^3=-8i$ in polar form with arguments in $[0,2\\pi)$. What is the area of the triangle whose vertices are these three roots?"
+    },
+    "worked": {
+      "he": "הפתרונות הם $2\\operatorname{cis}(\\pi/2)$, $2\\operatorname{cis}(7\\pi/6)$ ו־$2\\operatorname{cis}(11\\pi/6)$. מחברים את הראשית לשלושת הקודקודים. הזווית בראשית בכל אחד מהמשולשים שהתקבלו היא $2\\pi/3$, ולכן השטח הכולל הוא $3\\cdot\\tfrac12\\cdot2^2\\sin(2\\pi/3)=3\\sqrt3$.",
+      "en": "The roots are $2\\operatorname{cis}(\\pi/2)$, $2\\operatorname{cis}(7\\pi/6)$ and $2\\operatorname{cis}(11\\pi/6)$. The angular gaps are $2\\pi/3$, so the three triangles meeting at the origin give total area $3\\cdot\\tfrac12\\cdot2^2\\sin(2\\pi/3)=3\\sqrt3$."
+    },
+    "steps": [
+      {
+        "type": "number",
+        "ask": {
+          "he": "הערך המוחלט המשותף לשורשים",
+          "en": "Common modulus of the roots"
+        },
+        "value": "2"
+      },
+      {
+        "type": "set",
+        "ask": {
+          "he": "כל הארגומנטים בתחום המבוקש",
+          "en": "All arguments in the specified range"
+        },
+        "value": "pi/2;7pi/6;11pi/6"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "שטח משולש השורשים",
+          "en": "Area of the triangle of roots"
+        },
+        "value": "3sqrt(3)"
+      }
+    ]
+  },
+  "complex-5": {
+    "kind": "trig-practice",
+    "topic": "complex",
+    "title": {
+      "he": "מהכפלה מרוכבת להעתקה במישור",
+      "en": "Complex multiplication as a transformation"
+    },
+    "prompt": {
+      "he": "מכפילים מספר מרוכב $z$ במספר קבוע $w$. הנקודה $1+i$ עוברת כך לנקודה $-2+2i$. מצאו את $w$ ותארו את השינוי הגאומטרי שיחול על כל נקודה במישור.",
+      "en": "Multiplication by a fixed complex number $w$ maps $1+i$ to $-2+2i$. Find $w$ and describe the geometric transformation of the whole plane."
+    },
+    "worked": {
+      "he": "מתקבל $w=(-2+2i)/(1+i)=2i$. זהו סיבוב נגד כיוון השעון סביב הראשית ב־$\\pi/2$, בשילוב הגדלת כל מרחק מן הראשית פי 2.",
+      "en": "Here $w=(-2+2i)/(1+i)=2i$. This rotates by $\\pi/2$ counterclockwise about the origin and doubles every distance from the origin."
+    },
+    "steps": [
+      {
+        "type": "tuple",
+        "ask": {
+          "he": "$(a,b)$ עבור $w=a+bi$",
+          "en": "$(a,b)$ for $w=a+bi$"
+        },
+        "value": "0;2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "מקדם ההגדלה",
+          "en": "Scale factor"
+        },
+        "value": "2"
+      },
+      {
+        "type": "number",
+        "ask": {
+          "he": "זווית הסיבוב נגד כיוון השעון ב־$[0,2\\pi)$",
+          "en": "Counterclockwise rotation angle in $[0,2\\pi)$"
+        },
+        "value": "pi/2"
+      }
+    ]
+  }
+}

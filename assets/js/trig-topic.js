@@ -1,6 +1,8 @@
 import { L, esc, mathSpan, rich, t } from './i18n.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { fmtClaim, parseClaim } from './geo.js';
+import { topics } from './trig-catalog.js';
+import { practiceHref } from './trig-practice-model.js';
 
 const word = (he, en) => L({ he, en });
 const levels = [3, 4, 5];
@@ -11,25 +13,29 @@ export const trigHref = (level, q) => `${trigRoot}/${level || 'all'}/${encodeURI
 
 export function trigRoute(parts) {
   const level = levels.includes(Number(parts[2])) ? Number(parts[2]) : null;
+  if (parts[3] === 'practice' && parts[4]) return {name:'trigPractice',trig:true,level,id:parts[4]};
   const problem = parts[3] && trigList(level).find(q => q.key === parts[3]);
   return problem ? { name: 'problem', trig: true, level, problem, stage: 'L11', n: problem.n }
-    : { name: 'trigonometry', level };
+    : { name: 'trigonometry', level, topic:parts[3] === 'topic' ? parts[4] : null };
 }
 
-export function viewTrig(level, isSolved) {
+export function viewTrig(level, isSolved, saved = {}, selectedTopic) {
   const questions = trigList(level);
   const units = n => t('cur.units', { n });
   const bagrut = (location.pathname.startsWith('/website/') ? '../bagrut/' : 'https://vibe-mathing.github.io/bagrut/') + '#/trigonometry';
   return `<section class="topic-hero"><div class="wrap">
     <nav class="crumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${word('תיכון', 'High school')}</nav>
     <h1 class="display">${t('nav.trigonometry')}</h1>
-    <p class="lead">${word('איך מוצאים גובה, מרחק או שטח בעזרת זווית? בחרו שאלה ובנו פתרון בטבלת טענה ונימוק.', 'How can an angle tell you a height, distance or area? Choose a question and build a claim and reason proof.')}</p>
+    <p class="lead">${word('בחרו נושא ופתרו תרגילים. אפשר גם לתרגל הוכחות בטבלת טענה ונימוק.', 'Choose a topic to solve exercises, or practise proofs in a claim-and-reason table.')}</p>
     <a class="btn btn-ghost" href="${bagrut}">${word('לשאלות הטריגונומטריה בבגרויות', 'Trigonometry in Bagrut exams')}</a>
   </div></section>
   <section class="section"><div class="wrap"><div class="section-head compact">
-    <h2 class="h2">${word('תרגול', 'Practice')}</h2>
+    <h2 class="h2">${word('תרגול לפי נושא', 'Practice by topic')}</h2>
     <nav class="tabs trig-levels" aria-label="${t('cur.filter')}">${[null, ...levels].map(n => `<a class="tab" aria-current="${level === n ? 'page' : 'false'}" href="${trigMap(n)}">${n ? units(n) : t('cur.allLevels')}</a>`).join('')}</nav>
-  </div><div class="catalog">${questions.map(q => `<a class="reason-card" href="${trigHref(level, q)}">
+  </div><div class="catalog">${topics.filter(topic=>!level || topic.units.includes(level)).map(topic=>`<details class="reason-card" data-topic-id="${topic.id}" ${topic.id===selectedTopic?'open':''}>
+    <summary>${esc(L(topic.title))} <small>${topic.items.filter(q=>saved['trig-'+q.id]?.solved).length}/${topic.items.length}</small></summary>
+    <ol>${topic.items.map(q=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${saved['trig-'+q.id]?.solved?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
+  </div></section><section class="section"><div class="wrap"><h2 class="h2">${word('תרגילים בטבלת הוכחה','Proof-table exercises')}</h2><div class="catalog">${questions.map(q => `<a class="reason-card" href="${trigHref(level, q)}">
     <h3>${esc(L(q.title))}</h3><p>${rich(L(q.intro))}</p><span>${units(q.units.join(' · '))}${isSolved('L11', q.n) ? ' · ✓ ' + t('tp.solved') : ''}</span>
   </a>`).join('')}</div></div></section>
   <section class="section"><div class="wrap"><h2 class="h2">${word('משפטים ונוסחאות', 'Theorems and formulas')}</h2>

@@ -1,0 +1,24 @@
+.trig-work { max-width: 55rem; }
+.trig-work h1 { margin-block: 1rem; font-size: clamp(1.7rem, 5vw, 2.7rem); }
+.trig-work .lead { line-height: 1.85; }
+.trig-form { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 2rem); margin-block: 1.3rem; }
+.trig-form fieldset { min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line, #aaa); border-radius: .65rem; }
+.trig-form legend { padding-inline: .4rem; font-weight: 600; max-width: 100%; }
+.trig-form input:not([type=radio]), .trig-form select, .trig-form textarea { background: var(--paper); color: inherit; font: inherit; min-width: 0; padding: .5rem; border: 1px solid var(--line, #aaa); border-radius: .4rem; }
+.trig-form .au-field { display: grid; gap: .35rem; margin-block: .65rem; }
+.trig-form .btn, .trig-form > .tool-btn { justify-self: start; }
+.trig-values { display: flex; gap: .65rem; flex-wrap: wrap; justify-content: start; }
+[dir=rtl] .trig-step .trig-values { justify-content: flex-end; }
+.trig-number { display: grid; gap: .2rem; font-size: .85rem; }
+.trig-number input { width: 9rem; max-width: 100%; }
+.trig-points, [dir=rtl] .trig-step .trig-points { display: grid; grid-template-columns: repeat(2,minmax(0,9rem)); justify-content: start; }
+.trig-option { display: flex; align-items: baseline; padding: .4rem; gap: .6rem; }
+.trig-option input { flex: none; }
+.trig-graph { max-width: 28rem; margin-inline: auto; }
+.trig-graph svg { width: 100%; }
+.trig-graph text { fill: currentColor; font: 12px sans-serif; }
+.trig-step small { display: block; margin-block: .3rem; }
+.trig-step[data-result=yes] { border-color: #328158; }
+.trig-step[data-result=no] { border-color: #bd694d; }
+.trig-work bdi { max-width: 100%; display: inline-block; overflow-x: auto; vertical-align: middle; }
+.trig-work math { font-size: 1.06em; }

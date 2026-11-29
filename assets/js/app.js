@@ -16,6 +16,8 @@ import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, init
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
 import { trigRoot, trigMap, trigHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
+import { isPractice, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js';
+import { topics as trigTopics } from './trig-catalog.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { findTrigSubstitution } from './trig-substitution.js';
@@ -175,7 +177,8 @@ function render() {
       return ()=>{alive=false;off?.();};
     };
   }
-  else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
+  else if (route.name === 'trigonometry') { app.innerHTML = viewTrig(route.level, isSolved, progress(), route.topic); after = root => bindTrig(root, route.level); document.title = `${t('nav.trigonometry')} · LEANgame`; }
+  else if (route.name === 'trigPractice') { app.innerHTML=''; after=root=>mountTopicPractice(root,route); }
   else if (route.name === 'acct') { app.innerHTML = viewAccount(route); after = (root) => bindAccount(root, route); document.title = accountTitle(route); }
   else if (route.name === 'author') { app.innerHTML = ''; after = (root) => mountAuthor(root, route); } // teacher question bank
   else if (route.name === 'tq') { app.innerHTML = '<div class="wrap" style="padding-block:48px"><div class="acct-wait" aria-busy="true"></div></div>'; after = (root) => mountBankProblem(root, route); }
@@ -192,6 +195,20 @@ function render() {
 }
 
 window.addEventListener('hashchange', render);
+
+function mountTopicPractice(root,route) {
+  let alive=true;
+  Promise.all([loadPractice(),import('./trig-practice-ui.js')]).then(([all,ui])=>{
+    if(!alive) return;
+    const list=trigTopics.filter(t=>!route.level || t.units.includes(route.level)).flatMap(t=>t.items);
+    const index=list.findIndex(q=>q.id===route.id);
+    if(index<0 || !validExercise(all[route.id])) throw new Error();
+    const key='trig-'+route.id, next=list[index+1];
+    ui.mountPractice(root,all[route.id],{back:trigRoot+'/'+(route.level || 'all')+'/topic/'+all[route.id].topic,builtin:route.id,next:next && practiceHref(next.id,route.level),
+      saved:progress()[key],persist:data=>saveProgress(null,null,data,key)});
+  }).catch(()=>{if(alive) root.innerHTML=`<div class="wrap"><p>${L({he:'לא ניתן לפתוח את התרגיל.',en:'The exercise could not be loaded.'})}</p><a href="${trigMap(route.level)}">${t('nav.trigonometry')}</a></div>`;});
+  return ()=>{alive=false;};
+}
 
 // ---------------------------------------------------------------- teacher question bank
 // The editor and the bank page live in author.js; a bank question plays in the normal problem
@@ -223,6 +240,16 @@ function mountBankProblem(root, route) {
       document.title=q.title+' · LEANgame';
       mountCollectionQuestion(root,q,{saved:r.meta.draft?[]:progress()[key]?.rows,back:r.meta.back,preview:r.meta.draft,
         onSave:(rows,solved)=>{if(r.meta.draft){if(solved)m.markDraftSolved(rows);}else saveProgress('L12',r.meta.id,{rows,solved},key);}});
+      return;
+    }
+    if (isPractice(r.problem)) {
+      const ui=await import('./trig-practice-ui.js');
+      if (!alive) return;
+      if (!validExercise(r.problem)) throw new Error('Invalid exercise');
+      const key='tq-'+route.id, preview=!!r.meta.draft;
+      ui.mountPractice(root,r.problem,{back:preview?r.meta.back:'#/bank',preview,
+        saved:preview?{}:progress()[key],persist:preview?null:data=>saveProgress(null,null,data,key),
+        onSolved:preview?answers=>m.markDraftSolved(answers):null});
       return;
     }
     prepareProblem(r.problem, r.stage);
@@ -348,7 +375,7 @@ function viewHome() {
       <h3>${L(tp.name)}</h3>
       ${TOPIC_LEVELS[tp.id] ? `<p class="tc-levels">${levelChips(TOPIC_LEVELS[tp.id])}<span>${t('cur.unitsWord')}</span></p>` : ''}
       <p>${rich(L(tp.blurb))}</p>
-      ${open ? `<div class="tc-foot"><span>${tp.id === 'trigonometry' ? t('tp.problems', { n: trigList().length }) : t('topic.levels', { n: tp.levels })}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
+      ${open ? `<div class="tc-foot"><span>${tp.id === 'trigonometry' ? t('tp.problems', { n: practiceCount + trigList().length }) : t('topic.levels', { n: tp.levels })}</span><span class="tc-go">${t('topic.enter')} ${icon('arrow', 'dir')}</span></div>` : ''}
       ${tp === featured ? featuredArt() : ''}
     </${tag}>`;
   };

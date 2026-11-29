@@ -482,7 +482,7 @@ export function initAccounts({ rerender, routeName }) {
     if (now === pv) return;
     pv = now;
     const r = routeName();
-    if (r === 'home' || r === 'topic') rerender();
+    if (['home','topic','trigonometry','trigPractice'].includes(r)) rerender();
   });
 }
 
