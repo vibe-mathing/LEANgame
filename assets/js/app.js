@@ -926,6 +926,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
   if (bank?.bagrut) p.examMode = true;
   const examContext = bank?.bagrut ? { ...p } : null;
+  const schoolContext = !bank ? p : null;
+  if (schoolContext) schoolContext.schoolGeometry = true;
   p.allowedAll = p.allowedAll || p.allowed;
   const earnReasons = () => {
     p.allowed = problemReasons(p, id => reasonEarned(id, isSolved), fullAccess() || !!bank?.bagrut);
@@ -1132,23 +1134,33 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   let lean = null; // { key, res }: Lean's answer for the rows serialized as `key`
   let leanTimer = 0;
   const leanStatusEl = $('#leanStatus', root);
-  const rowsKey = () => JSON.stringify(state.rows.map((r) => [r.text, r.reason || null, r.refs || []]));
+  const rowsKey = () => JSON.stringify(state.rows.map((r) => [r.text, r.reason || null, r.refs || [], r.cons || null]));
   let examJudge, examKey, examDone = false;
-  const examStatus = examContext && document.createElement('div');
+  const browserContext = examContext || schoolContext;
+  const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
+  const examStatus = browserContext && document.createElement('div');
   if (examStatus) leanStatusEl.after(examStatus);
+  const checkOnDevice = schoolContext && document.createElement('button');
+  if (checkOnDevice) {
+    checkOnDevice.type = 'button';
+    checkOnDevice.className = 'btn btn-small';
+    checkOnDevice.textContent = L({he:'בדיקה ב־Lean במכשיר',en:'Check with Lean on this device'});
+    examStatus.before(checkOnDevice);
+    checkOnDevice.onclick = () => scheduleExam(rowsKey(), checkProof(p, state.rows), true);
+  }
 
-  function scheduleExam(key, local) {
-    if (examKey === key) return;
+  function scheduleExam(key, local, force = false) {
+    if (examKey === key && !force) return;
     examKey = key;
     examDone = false;
-    if (!state.rows.length) {
+    if (!state.rows.length || (schoolContext && local.solvedAt < 0 && !force)) {
       examJudge?.then(judge => { if (rowsKey() === key) judge.reset(); }).catch(() => {});
       return;
     }
     const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
     const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
     const route = new URL('../../../bagrut/assets/js/exam-lean.js', import.meta.url);
-    examJudge ??= import(route).then(m => m.examLean({ parseClaim }, [examContext], examStatus));
+    examJudge ??= import(route).then(m => m.examLean({ parseClaim, checkProof }, [browserContext], examStatus));
     examJudge.then(judge => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
       return judge.check(snapshot, evidence, true, 0, ([done]) => {
@@ -1158,16 +1170,16 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       });
     }).catch(() => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
-      examStatus.textContent = L({ he: 'בודק הבגרות לא נטען. לחצו כאן כדי לנסות שוב.', en: 'The exam checker could not load. Click here to retry.' });
+      examStatus.textContent = L({ he: 'בודק Lean לא נטען. אפשר לנסות שוב.', en: 'The Lean checker could not load. Try again.' });
       const retry = document.createElement('button');
       retry.textContent = L({he:'בדיקה חוזרת',en:'Retry check'});
-      retry.onclick = () => { examJudge = examKey = null; examStatus.replaceChildren(); renderRows(); };
+      retry.onclick = () => { examJudge = examKey = null; examStatus.replaceChildren(); scheduleExam(rowsKey(), checkProof(p, state.rows), true); };
       examStatus.append(retry);
     });
   }
 
   function showLeanStatus() {
-    if (examContext) { leanStatusEl.hidden = true; $('#protoBadge', root).hidden = true; return; }
+    if (examContext || (schoolContext && useBrowserLean())) { leanStatusEl.hidden = true; $('#protoBadge', root).hidden = true; return; }
     leanStatusEl.hidden = !leanEnabled();
     // "checking is simulated in the browser" is only true while Lean isn't answering
     $('#protoBadge', root).hidden = leanEnabled() && leanState() === 'online';
@@ -1187,6 +1199,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       showLeanStatus();
       if (res && rowsKey() === key) {
         lean = { key, res };
+        renderRows();
+      } else if (schoolContext && useBrowserLean() && rowsKey() === key && root.isConnected) {
         renderRows();
       }
     }, 250);
@@ -1215,11 +1229,19 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     syncConstructions(p, state.rows);
     dg.sync(p);
     result = checkProof(p, state.rows);
+    if (checkOnDevice) checkOnDevice.disabled = !state.rows.length;
     if (examContext) {
       scheduleExam(rowsKey(), result);
       result.solvedAt = examDone ? (result.solvedAt >= 0 ? result.solvedAt : state.rows.length - 1) : -1;
     } else if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows, p);
-    else scheduleLean();
+    else if (schoolContext && useBrowserLean()) {
+      scheduleExam(rowsKey(), result);
+      if (!examDone) result.solvedAt = -1;
+    }
+    else {
+      scheduleLean();
+      if (schoolContext && result.solvedAt >= 0) result.solvedAt = -1;
+    }
     if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
     const { results } = result;
     dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
