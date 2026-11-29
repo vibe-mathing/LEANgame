@@ -893,6 +893,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     scope: pk, draft: !!bank?.draft, onChange() { renderRows(); updatePreview(); },
   });
   const proofInput = () => variables.expand(input.value.trim());
+  const formatInput = value => liveFormat(value, variables.active || !!Object.keys(p.names || {}).length);
   const parseInput = text => parseProofRow({ text, reason:state.reason || 'algebra', refs:[...state.refs] },
     p, result.results.slice(0, upto()));
   // the construction tool (constructions-ui.js) adds its row at the end of the proof
@@ -954,7 +955,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const value = input.value.slice(0, at) + input.value.slice(input.selectionEnd ?? caret);
     const pick = insertPick(value, at, hit);
     const r = ppEl.composePhonePick?.(hit, caret, pick) ?? pick;
-    input.value = liveFormat(r.value, variables.active);
+    input.value = formatInput(r.value);
     showMsg('');
     updatePreview();
     dg.markPick(hit, true);
@@ -1545,7 +1546,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
 
   // --- events
   function formatClaimInput() {
-    const v = liveFormat(input.value, variables.active);
+    const v = formatInput(input.value);
     if (v !== input.value) {
       const a = input.selectionStart; const b = input.selectionEnd; const direction = input.selectionDirection;
       input.value = v;
