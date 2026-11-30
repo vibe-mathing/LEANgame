@@ -4,7 +4,7 @@ import { listedReasonId } from '../assets/js/listed-checker.js';
 import { applications } from '../assets/js/listed-rules.js';
 import { REASONS } from '../assets/js/data.js';
 import { REASON_ALIASES, curriculumOf } from '../assets/js/curriculum.js';
-import { prepareProblem, checkProof, parseClaim } from '../assets/js/geo.js';
+import { prepareProblem, checkProof, parseClaim, restoreReasonRows } from '../assets/js/geo.js';
 
 assert.deepEqual(
   [...new Set(geometryList.map((e) => e.n))],
@@ -14,6 +14,17 @@ assert.deepEqual(
   geometryList.filter((e) => e.n === 71).map((e) => e.part),
   [...'אבגדהוז'],
 );
+const expected = Array.from({length: 109}, (_, i) => String(i + 1))
+  .flatMap(n => n === '71' ? [...'אבגדהוז'].map(part => n + part) : [n]);
+assert.deepEqual(geometryList.map(e => e.n + e.part), expected);
+assert.equal(new Set(geometryList.map(e => listedReasonId(e.id))).size, expected.length);
+assert.deepEqual(Object.keys(REASONS).filter(id => REASONS[id].kind === 'theorem').sort(),
+  geometryList.map(e => listedReasonId(e.id)).sort());
+for (const id of ['chords_product', 'secant_tangent']) assert(!REASONS[id]);
+for (const name of ['HL', 'יתר-ניצב']) {
+  assert(REASON_ALIASES.HL.includes(name));
+  assert(!REASON_ALIASES.SSA.includes(name));
+}
 for (const e of geometryList) {
   const id = listedReasonId(e.id);
   assert(REASONS[id]?.playable && curriculumOf(id), e.id);
@@ -62,7 +73,8 @@ function figure(rule) {
     const [kind, s] = condition.split(' '),
       [a, b, c, d] = s;
     if (kind === 'tangent') cs.push({ type: 'tangent', p: a, t: b, o: c });
-    if (s === 'OT') p.T = [3, 0];
+    if (s === 'OT' || s === 'OTB') p.T = [3, 0];
+    if (s === 'OTB') Object.assign(p, { A: [0, 0], B: [3, 6] });
     if (kind === 'circle') {
       const on = [...s.slice(1)];
       cs.push({ type: 'circle', o: a, on });
@@ -161,4 +173,15 @@ assert(!parseClaim('דרך ABC עובר מעגל יחיד', { ...cyclic, points:
 test({ goal: 'AB=BC', refs: ['∢AOB=∢BOC'] }, 'central_chords', base, [
   { type: 'circle', o: 'O', on: ['A', 'B', 'C'] },
 ]);
+const supplementary = { text: '∢ABC+∢CDA=180', reason: 'given', refs: [] };
+const quad = prepareProblem({points: base, config: [], givens: [{claim: supplementary.text}],
+  goal: 'ABCD חסום במעגל'}, 'L10');
+const old = [supplementary, {text: quad.goal, reason: 'quad_cyclic', refs: [1]}];
+const restored = restoreReasonRows(old, [quad]);
+assert.equal(restored[1].reason, 'cyclic_quad');
+assert.equal(checkProof(quad, restored).solvedAt, 1);
+assert(!checkProof(quad, [supplementary, {...restored[1], refs: []}]).results[1].ok);
+for (const reason of ['secant_tangent', 'chords_product', 'par_trans']) {
+  assert(!checkProof({...quad, allowed: [...quad.allowed, reason]}, [supplementary, {...old[1], reason}]).results[1].ok);
+}
 console.log('109 numbered entries, seven parts of 71, all new rule patterns and circle controls passed.');

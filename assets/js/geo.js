@@ -982,19 +982,6 @@ const CHECKS = {
     if (sameKeys(ref.claim, [angKey(A, B, C, problem.rays), angKey(A, C, B, problem.rays)])) return { ok: true, proof };
     return { ok: false, msg: { key: 'isoConvWrong', vars: { s: `$${fmtClaim(claim)}$`, a: `$∢${A}${B}${C} = ∢${A}${C}${B}$` } }, proof };
   },
-  // A triangle whose three angles are equal is equilateral. The claim is two of its sides
-  // (AB = AC); the rows cited give ∢A = ∢B = ∢C with calculation (∢A = ∢B and ∢B = ∢C, or
-  // all three are 60°).
-  equi_sides(claim, refRows, problem) {
-    const proof = `equilateral_of_angles ${refNames(refRows)}`.trim();
-    const legs = apexOf(claim);
-    if (!legs) return { ok: false, msg: { key: 'equiNeedSides' }, proof };
-    const { A, B, C } = legs;
-    if (degenerate(problem, [A, B, C])) return { ok: false, msg: { key: 'degenerate', vars: { t: `$△${A}${B}${C}$` } }, proof };
-    const need = [`∢${B}${A}${C} = ∢${A}${B}${C}`, `∢${A}${B}${C} = ∢${A}${C}${B}`].map((s) => parseClaim(s, problem).claim);
-    if (need.every((c) => c && algebraFollows(c, refRows.map((r) => r.claim)))) return { ok: true, proof };
-    return { ok: false, msg: { key: 'equiNeedAngles', vars: { t: `$△${A}${B}${C}$` } }, proof };
-  },
   // Each angle of an equilateral triangle is 60°. The claim is ∢XYZ = 60°; the rows cited give
   // XY = YZ = ZX with calculation.
   equi_angles(claim, refRows, problem) {
@@ -1862,9 +1849,10 @@ const STAGE_CHECKS = {
   inscribed_same(claim, refRows, problem) {
     const proof = 'inscribed_same_arc';
     const strs = [];
-    for (const c of circles(problem)) {
-      for (const [A, B, C] of triples(c.on)) {
-        for (const D of c.on) {
+    const sets = [...circles(problem).map(c => c.on), ...refRows.filter(r => r.claim.kind === 'cyclic').map(r => r.claim.P)];
+    for (const points of sets) {
+      for (const [A, B, C] of triples(points)) {
+        for (const D of points) {
           if (A < B && C < D && D !== A && D !== B && sideOf(problem, A, B, C) * sideOf(problem, A, B, D) > 0) strs.push(`∢${A}${C}${B}=∢${A}${D}${B}`);
         }
       }
@@ -1977,19 +1965,6 @@ function trigDef(fn) {
 }
 
 Object.assign(CHECKS, STAGE_CHECKS);
-
-// Two lines parallel to a third line are parallel to each other.
-CHECKS.par_trans = (claim, refRows, problem) => {
-  const proof = `par_trans ${refNames(refRows)}`.trim();
-  if (claim.type !== 'par') return fail2('parConvNeedPar', proof);
-  const pars = refRows.filter((r) => r.claim.type === 'par').map((r) => [r.claim.la, r.claim.lb]);
-  if (pars.length !== 2) return fail2('needTwoPar', proof);
-  const common = pars[0].find((l) => pars[1].includes(l));
-  if (!common) return fail2('parTransNoCommon', proof);
-  const ends = [pars[0].find((l) => l !== common), pars[1].find((l) => l !== common)];
-  if (ends[0] && ends[1] && ends[0] !== ends[1] && [claim.la, claim.lb].sort().join() === ends.sort().join()) return { ok: true, proof };
-  return fail2('parTransWrong', proof);
-};
 
 // ---------- constructions (auxiliary lines) ----------
 // A construction row { cons: { kind, args, news }, reason: kind } adds points, dashed segments
@@ -2344,7 +2319,7 @@ export function checkProof(problem0, rows) {
     if (late) { res.msg = { key: 'notBuiltYet', vars: { p: `$${late}$`, n: problem.consBorn[late] + 1 } }; res.lean = `${head} sorry`; return; }
     const rid = row.reason;
     if (!rid) { res.msg = { key: 'noReason' }; res.lean = `${head} sorry`; return; }
-    if (!problem.allowed.includes(rid)) { res.msg = { key: 'reasonNotAllowed' }; res.lean = `${head} sorry`; return; }
+    if (!REASONS[rid] || !problem.allowed.includes(rid)) { res.msg = { key: 'reasonNotAllowed' }; res.lean = `${head} sorry`; return; }
     const refs = [...(row.refs || [])].sort((a, b) => a - b);
     for (const r of refs) {
       if (!Number.isSafeInteger(r) || r >= n || r < 1) { res.msg = { key: 'refFuture' }; res.lean = `${head} sorry`; return; }
@@ -2396,6 +2371,32 @@ export function checkProof(problem0, rows) {
     res.lean = `${head} ${res.ok && parts.length > 1 ? '⟨' + componentProofs.join(', ') + '⟩' : out.proof}`;
   });
   return { results, examMode: !!problem.examMode, ...proofCompletion(results, targets.length, problem.examMode), ...(targets.length > 1 && { goalCount: targets.length }) };
+}
+
+// Old drafts used combined menu entries. Select the numbered theorem that
+// actually checks this claim and its cited rows in the exercise.
+const formerReasons = {
+  quad_cyclic: ['cyclic_quad'], chords_arcs: ['arcs_chords'], par_converse: ['alt_par', 'corr_par', 'coint_par'],
+  rhombus_diag: ['rh_diag_bisect', 'rh_diag_perp'], trap_iso: ['iso_trap_angles', 'iso_trap_diag'],
+  tangents_center: ['tangents_bisect'], tangent_test: ['perp_tangent'],
+  cyclic_props: ['cyclic_quad', 'inscribed_same'], cyclic_test: ['cyclic_quad', 'right_inscribed_diameter'],
+  tangential_props: ['tangential_quad'], tangential_test: ['tangential_quad'],
+  quad_test: ['quad_test', 'para_def', 'para_test', 'par_eq_pg', 'diag_pg', 'pg_eq_diag_rect',
+    'pg_right_rect', 'pg_adj_eq_rh', 'pg_perp_rh', 'rect_adj_eq_sq', 'rh_eq_diag_sq', 'trap_diag_iso', 'trap_angles_iso'],
+};
+export function restoreReasonRows(rows, problems) {
+  const restored = [];
+  for (const row of rows) {
+    const choices = Object.hasOwn(formerReasons, row.reason) && formerReasons[row.reason];
+    if (choices) {
+      const reason = choices.find(id => problems.some(p => p.allowed.includes(id) &&
+        checkProof(p, [...restored, { ...row, reason: id }]).results.at(-1)?.ok));
+      restored.push({ ...row, reason: reason || (REASONS[row.reason] ? row.reason : null) });
+    } else if (row.reason && !REASONS[row.reason]) {
+      restored.push({ ...row, reason: null });
+    } else restored.push(row);
+  }
+  return restored;
 }
 
 export function proofCompletion(results, goalCount = 1, examMode = false) {

@@ -65,7 +65,7 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   check('names expand', parseClaim('CO = r/sinα', p).ok && fmtClaim(parseClaim('CO = r/sinα', p).claim).includes('OX'));
   proof('solving for α', p, [
     R('AC = √3CO', 'given'), R('∢OXC = 90°', 'tangent_radius'), R('sinα = r/CO', 'sin_def', [2]), R('tanα = r/CX', 'tan_def', [2]),
-    R('∢AXC = 90°', 'tangent_radius'), R('cos∢ACB = CX/AC', 'cos_def', [5]), R('∢OCX = ∢OCY', 'tangents_center'), R('∢XCO + ∢OCY = ∢XCY', 'angle_add'),
+    R('∢AXC = 90°', 'tangent_radius'), R('cos∢ACB = CX/AC', 'cos_def', [5]), R('∢OCX = ∢OCY', 'tangents_bisect'), R('∢XCO + ∢OCY = ∢XCY', 'angle_add'),
     R('α = 30°', 'algebra', [1, 3, 4, 6, 7, 8]),
   ], { rows: Array(9).fill(true), solved: true });
   proof('too few rows for α refused', p, [R('AC = √3CO', 'given'), R('∢OXC = 90°', 'tangent_radius'), R('sinα = r/CO', 'sin_def', [2]), R('α = 30°', 'algebra', [1, 3])], { rows: [true, true, true, false] });
@@ -100,24 +100,24 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
 // ---- quadrilaterals
 {
   const pg = problem({ points: { A: [0, 0], B: [5, 0], C: [8, 4], D: [3, 4] }, segments: ['AB', 'BC', 'CD', 'DA'], givens: ['ABCD מקבילית', 'AB = BC'], goal: 'ABCD מעוין' });
-  proof('rhombus test', pg, [R('ABCD מקבילית', 'given'), R('AB = BC', 'given'), R('ABCD מעוין', 'quad_test', [1, 2])], { rows: [true, true, true], solved: true });
-  proof('rhombus from a parallelogram alone refused', pg, [R('ABCD מקבילית', 'given'), R('ABCD מעוין', 'quad_test', [1])], { rows: [true, false] });
+  proof('rhombus test', pg, [R('ABCD מקבילית', 'given'), R('AB = BC', 'given'), R('ABCD מעוין', 'pg_adj_eq_rh', [1, 2])], { rows: [true, true, true], solved: true });
+  proof('rhombus from a parallelogram alone refused', pg, [R('ABCD מקבילית', 'given'), R('ABCD מעוין', 'pg_adj_eq_rh', [1])], { rows: [true, false] });
   const tr = problem({ points: { A: [0, 0], B: [10, 0], C: [7, 4], D: [3, 4] }, segments: ['AB', 'BC', 'CD', 'DA', 'AC', 'BD'], givens: ['AB ∥ DC', 'AD = BC', '∢DAB + ∢BCD = 180°'], goal: 'ABCD טרפז שווה שוקיים' });
   proof('isosceles trapezoid test', tr, [R('AB ∥ DC', 'given'), R('AD = BC', 'given'), R('ABCD טרפז שווה שוקיים', 'quad_test', [1, 2])], { rows: [true, true, true], solved: true });
-  proof('cyclic test and props', tr, [R('∢DAB + ∢BCD = 180°', 'given'), R('ABCD בר חסימה', 'cyclic_test', [1]), R('∢ACB = ∢ADB', 'cyclic_props', [2])], { rows: [true, true, true] });
+  proof('cyclic test and props', tr, [R('∢DAB + ∢BCD = 180°', 'given'), R('ABCD בר חסימה', 'cyclic_quad', [1]), R('∢ACB = ∢ADB', 'inscribed_same', [2])], { rows: [true, true, true] });
   const itr = problem({ points: { A: [0, 0], B: [10, 0], C: [7, 4], D: [3, 4] }, segments: ['AB', 'BC', 'CD', 'DA'], givens: ['ABCD טרפז שווה שוקיים'], goal: 'AD = BC' });
   proof('isosceles trapezoid legs, not bases', itr, [R('ABCD טרפז שווה שוקיים', 'given'), R('AD = BC', 'quad_props', [1]), R('AB = DC', 'quad_props', [1])], { rows: [true, true, false] });
   const rect = problem({ points: { A: [0, 0], B: [6, 0], C: [6, 4], D: [0, 4] }, segments: ['AB', 'BC', 'CD', 'DA'], givens: ['ABCD מלבן'], goal: '∢DAB = 90°' });
   proof('rectangle angle, not equal sides', rect, [R('ABCD מלבן', 'given'), R('∢DAB = 90°', 'quad_props', [1]), R('AB = BC', 'quad_props', [1])], { rows: [true, true, false] });
   const kite = problem({ points: { A: [0, 3], B: [-2, 0], C: [0, -5], D: [2, 0] }, segments: ['AB', 'BC', 'CD', 'DA'], givens: ['AB = AD', 'CB = CD'], goal: 'ABCD חוסם מעגל' });
-  proof('kite, then tangential', kite, [R('AB = AD', 'given'), R('CB = CD', 'given'), R('ABCD דלתון', 'quad_test', [1, 2]), R('ABCD חוסם מעגל', 'tangential_test', [3])], { rows: [true, true, true, true], solved: true });
+  proof('kite, then tangential', kite, [R('AB = AD', 'given'), R('CB = CD', 'given'), R('ABCD דלתון', 'quad_test', [1, 2]), R('AB + CD = AD + CB', 'algebra', [1, 2]), R('ABCD חוסם מעגל', 'tangential_quad', [4])], { rows: [true, true, true, true, true], solved: true });
 }
 
 // ---- tangency claims
 {
   const p = problem({ points: { O: [0, 0], C: [5, 0], L: [5, 4], E: [3, 4] }, segments: ['OC', 'CL', 'CE', 'OE'], config: [{ type: 'circle', o: 'O', on: ['C', 'E'] }], givens: ['∢OCL = 90°'], goal: 'CL משיק למעגל' });
-  proof('tangent from a right angle', p, [R('∢OCL = 90°', 'given'), R('CL משיק למעגל', 'tangent_test', [1])], { rows: [true, true], solved: true });
-  proof('tangent without the right angle refused', p, [R('CL משיק למעגל', 'tangent_test')], { rows: [false] });
+  proof('tangent from a right angle', p, [R('∢OCL = 90°', 'given'), R('CL משיק למעגל', 'perp_tangent', [1])], { rows: [true, true], solved: true });
+  proof('tangent without the right angle refused', p, [R('CL משיק למעגל', 'perp_tangent')], { rows: [false] });
 }
 
 // ---- analytic geometry (035471 winter 2026 Q4)

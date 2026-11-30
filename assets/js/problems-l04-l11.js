@@ -681,10 +681,9 @@ const MORE = {
       goal: '∢BED = 74°',
       marks: [...parMarks, { type: 'arc', ang: 'ABE', r: 30, label: '44°' }, { type: 'arc', ang: 'CDE', r: 30, label: '30°' }, { type: 'arc', ang: 'BED', r: 22, label: '?', goal: true }],
       hints: [
-        H('לחצו על "בנייה" ובחרו "ישר מקביל": דרך $E$, מקביל ל-$AB$. קראו לנקודות החדשות $F$ ו-$G$, ו-$G$ תהיה בצד של $B$.', 'Press "Construct" and choose "Parallel": through $E$, parallel to $AB$. Name the new points $F$ and $G$; $G$ ends up on the side of $B$.'),
-        H('שני ישרים המקבילים לישר שלישי מקבילים: $FG ∥ CD$.', 'Two lines parallel to a third are parallel: $FG ∥ CD$.'),
-        H('זוויות מתחלפות: $∢ABE = ∢BEG$ ו-$∢CDE = ∢DEG$.', 'Alternate angles: $∢ABE = ∢BEG$ and $∢CDE = ∢DEG$.'),
-        H('חיבור זוויות: $∢BEG + ∢GED = ∢BED$, והשלימו בחישוב.', 'Angle addition: $∢BEG + ∢GED = ∢BED$, then calculate.'),
+        H('חברו את $B$ עם $D$. הישר $BD$ הוא חותך של שני המקבילים. מה סכום הזוויות $ABD$ ו-$BDC$?', 'Join $B$ to $D$. What is the sum of angles $ABD$ and $BDC$ along this transversal of the parallel lines?'),
+        H('פרקו את הזוויות ליד $B$ וליד $D$ בעזרת הקרניים $BE$ ו-$DE$.', 'Split the angles at $B$ and $D$ using rays $BE$ and $DE$.'),
+        H('כתבו את סכום הזוויות במשולש $BDE$ והציבו את שתי הזוויות הנתונות.', 'Write the angle sum in triangle $BDE$ and substitute the two given angles.'),
       ],
     },
   ],

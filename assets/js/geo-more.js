@@ -13,9 +13,6 @@ import { addTo, factorsOf, keyOf, mulKeys, follows as algFollows, followsIneq } 
 //   tangent_chord   → tangent_chord (∢PTX = ∢TYX), tangent_chord_central (2∢PTX = ∢TOX, O across TX
 //                     from P), tangent_chord_central_same (= 360 − ∢TOX); IsTangent.rename lets P be
 //                     any point of the tangent line (all L10_Circle)
-//   tangents_center → tangents_center, tangents_center_O (L10, proved)
-//   chords_product  → chords_product (L10, proved)
-//   secant_tangent  → secant_tangent, secant_secant (L10, proved)
 //   law_sines_2r    → law_sines_circum (Derived, proved)
 //   arc_length, circumference → none needed: in Lean ⌒AB and P(O) are written as their formulas
 //                     (π·r·∢AOB/180, 2π·r), so these steps are `ring` (no LeanGame statement yet)
@@ -36,82 +33,58 @@ export const MORE_REASONS = {
   tangent_chord: R('L10', 'theorem', 0, 'tangent_chord',
     ['משיק ומיתר', 'הזווית בין משיק למיתר', 'הזווית בין משיק למיתר שווה לזווית ההיקפית הנשענת על המיתר מהצד השני, והיא חצי מהזווית המרכזית הנשענת על אותה קשת.'],
     ['Tangent and chord', 'Tangent–chord angle', 'The angle between a tangent and a chord equals the inscribed angle on that chord from the other side, and is half the central angle on the same arc.']),
-  tangents_center: R('L10', 'theorem', 0, 'tangents_center',
-    ['משיקים והקטע למרכז', 'קטע המחבר את מרכז המעגל לנקודה שממנה יוצאים שני משיקים למעגל, חוצה את הזווית שבין המשיקים', 'אם מנקודה יוצאים שני משיקים למעגל, הקטע מהנקודה למרכז המעגל חוצה את הזווית שבין המשיקים ואת הזווית המרכזית שבין רדיוסי ההשקה. מכאן שמרכז המעגל החסום במשולש נמצא על חוצי הזוויות.'],
-    ['Tangents and the centre', 'The segment joining the centre to the point where two tangents meet bisects the angle between the tangents', 'If two tangents leave a point, the segment from that point to the centre bisects the angle between the tangents and the central angle between the radii to the points of tangency. So the centre of the inscribed circle lies on the angle bisectors.']),
-  chords_product: R('L10', 'theorem', 0, 'chords_product',
-    ['מיתרים נחתכים', 'מכפלת קטעי מיתרים נחתכים', 'אם שני מיתרים $AB$ ו-$CD$ נחתכים בנקודה $E$, אז $AE·EB = CE·ED$.'],
-    ['Intersecting chords', 'Intersecting chords', 'If chords $AB$ and $CD$ meet at $E$, then $AE·EB = CE·ED$.']),
-  secant_tangent: R('L10', 'theorem', 0, 'secant_tangent',
-    ['חותכים ומשיק', 'חותך ומשיק מנקודה חיצונית', 'אם מנקודה $P$ מחוץ למעגל יוצאים חותך הפוגש את המעגל ב-$A$ וב-$B$ ומשיק בנקודה $T$, אז $PT² = PA·PB$. לשני חותכים: $PA·PB = PC·PD$.'],
-    ['Secant and tangent', 'Secant and tangent from a point', 'If a secant from an outside point $P$ meets the circle at $A$ and $B$, and a tangent touches it at $T$, then $PT² = PA·PB$. For two secants, $PA·PB = PC·PD$.']),
-  arc_length: R('L10', 'theorem', 0, 'arc_length',
+  arc_length: R('L10', 'formula', 0, 'arc_length',
     ['אורך קשת', 'אורך קשת', 'במעגל שרדיוסו $r$, אורך קשת שהזווית המרכזית שלה $α$ הוא $2πr·α/360$, כלומר החלק $α/360$ מהיקף המעגל. כותבים $⌒AB$ לקשת הקטנה ו-$⌒ACB$ לקשת שעוברת דרך $C$ (או "קשת AB").'],
     ['Arc length', 'Arc length', 'In a circle of radius $r$, an arc whose central angle is $α$ has length $2πr·α/360$, the part $α/360$ of the circumference. Write $⌒AB$ for the minor arc and $⌒ACB$ for the arc through $C$.']),
-  circumference: R('L10', 'theorem', 0, 'circumference',
+  circumference: R('L10', 'formula', 0, 'circumference',
     ['היקף מעגל', 'היקף מעגל', 'היקף מעגל שרדיוסו $r$ הוא $2πr$ (או $π$ כפול הקוטר). כותבים $P(O)$ להיקף המעגל שמרכזו $O$, או $P(OA)$ כשכמה מעגלים חולקים את המרכז $O$ (או "היקף המעגל O").'],
     ['Circumference', 'Circumference', 'A circle of radius $r$ has circumference $2πr$ ($π$ times the diameter). Write $P(O)$ for the circumference of the circle with centre $O$, or $P(OA)$ when several circles share the centre $O$.']),
   // L11 trigonometry and areas
-  law_sines_2r: R('L11', 'theorem', 0, 'law_sines_circum',
+  law_sines_2r: R('L11', 'formula', 0, 'law_sines_circum',
     ['משפט הסינוסים (2R)', 'משפט הסינוסים עם רדיוס המעגל החוסם', 'במשולש החסום במעגל שרדיוסו $R$, כל צלע חלקי הסינוס של הזווית שמולה שווה ל-$2R$: $a/sin α = 2R$.'],
     ['Law of sines (2R)', 'Law of sines with the circumradius', 'In a triangle inscribed in a circle of radius $R$, each side over the sine of the opposite angle is $2R$: $a/sin α = 2R$.']),
-  area_split: R('L11', 'theorem', 0, 'area_split',
+  area_split: R('L11', 'basic', 0, 'area_split',
     ['חיבור שטחים', 'חיבור שטחים של משולשים', 'אם $D$ נמצאת על הצלע $BC$, אז $S△ABC = S△ABD + S△ADC$.'],
     ['Area addition', 'Adding areas of triangles', 'If $D$ lies on side $BC$, then $S△ABC = S△ABD + S△ADC$.']),
-  same_height: R('L11', 'theorem', 'many', 'area_same_height',
+  same_height: R('L11', 'formula', 'many', 'area_same_height',
     ['גובה משותף', 'משולשים בעלי גובה משותף', 'משולשים שיש להם קודקוד משותף ובסיסים על אותו ישר הם בעלי גובה משותף, ויחס השטחים שלהם שווה ליחס הבסיסים. בבסיסים שווים (למשל תיכון) השטחים שווים.'],
     ['Same height', 'Triangles with the same height', 'Triangles with a common vertex and bases on one line have the same height, so their areas are in the ratio of the bases. Equal bases (a median, say) give equal areas.']),
   sim_area: R('L11', 'theorem', 'many', 'sim_area',
     ['יחס שטחים בדמיון', 'יחס השטחים של משולשים דומים', 'יחס השטחים של משולשים דומים שווה לריבוע יחס הדמיון.'],
     ['Area ratio of similar triangles', 'Areas of similar triangles', 'The ratio of the areas of similar triangles is the square of the ratio of similarity.']),
   // L06 quadrilaterals: how to recognise each one (the converse theorems)
-  quad_props: R('L06', 'theorem', 1, 'quad_props',
+  quad_props: R('L06', 'definition', 1, 'quad_props',
     ['תכונות מרובע', 'תכונות של מלבן, מעוין, ריבוע וטרפז שווה שוקיים', 'במלבן כל הזוויות ישרות. במעוין כל הצלעות שוות. בריבוע גם וגם. בטרפז שווה שוקיים השוקיים שוות. (ראו גם צלעות נגדיות, זוויות נגדיות ואלכסונים.)'],
     ['Quadrilateral properties', 'Properties of rectangles, rhombi and squares', 'A rectangle\'s angles are all right angles. A rhombus\'s sides are all equal. A square has both. (See also opposite sides, opposite angles and diagonals.)']),
-  quad_test: R('L06', 'theorem', 'many', 'quad_tests',
-    ['זיהוי מרובע', 'משפטי זיהוי של מרובעים', 'מקבילית: שני זוגות צלעות נגדיות מקבילות או שוות, זוג צלעות נגדיות שוות ומקבילות, או אלכסונים חוצים זה את זה. מלבן: מקבילית עם זווית ישרה או עם אלכסונים שווים. מעוין: מקבילית עם שתי צלעות סמוכות שוות או עם אלכסונים מאונכים, או מרובע שכל צלעותיו שוות. ריבוע: מלבן עם צלעות סמוכות שוות, או מעוין עם זווית ישרה. טרפז: זוג צלעות נגדיות מקבילות והזוג השני לא. טרפז שווה שוקיים: טרפז עם שוקיים שוות, זוויות בסיס שוות או אלכסונים שווים. דלתון: שני זוגות של צלעות סמוכות שוות.'],
-    ['Recognising a quadrilateral', 'Quadrilateral tests', 'Parallelogram: both pairs of opposite sides parallel or equal, one pair equal and parallel, or diagonals that bisect each other. Rectangle: a parallelogram with a right angle or equal diagonals. Rhombus: a parallelogram with two equal adjacent sides or perpendicular diagonals, or four equal sides. Square: a rectangle with equal adjacent sides, or a rhombus with a right angle. Trapezoid: one pair of opposite sides parallel and the other not. Isosceles trapezoid: a trapezoid with equal legs, equal base angles or equal diagonals. Kite: two pairs of equal adjacent sides.']),
-  tangent_test: R('L10', 'theorem', 'many', 'tangent_of_perp',
-    ['תנאי למשיק', 'ישר המאונך לרדיוס בקצהו הוא משיק למעגל', 'ישר העובר בקצה רדיוס ומאונך לו משיק למעגל. גם ישר העובר בקצה מיתר ויוצר איתו זווית השווה לזווית ההיקפית הנשענת על המיתר מהצד השני משיק למעגל. (כותבים: "CL משיק למעגל".)'],
-    ['When a line is tangent', 'A line perpendicular to a radius at its end is tangent to the circle', 'A line through the end of a radius and perpendicular to it is tangent to the circle. So is a line through the end of a chord that makes with it the inscribed angle on that chord from the other side. (Write: "CL is tangent", as "CL משיק למעגל".)']),
+  quad_test: R('L06', 'definition', 'many', 'quad_tests',
+    ['הגדרת מרובע', 'זיהוי מרובע לפי הגדרתו', 'מציינים את הצלעות או הזוויות הדרושות להגדרת המרובע.'],
+    ['Quadrilateral definition', 'Recognising a quadrilateral by its definition', 'Cite the sides or angles required by the definition of the quadrilateral.']),
   // analytic geometry (claims about coordinates; the drawing's coordinates are the question's)
-  coord_calc: R('L11', 'theorem', 'many', 'coord_calc',
+  coord_calc: R('L11', 'formula', 'many', 'coord_calc',
     ['חישוב לפי שיעורים', 'חישוב לפי שיעורי נקודות', 'אורכים, שטחים וזוויות לפי שיעורי הנקודות: נוסחת המרחק $AB² = (x_B − x_A)² + (y_B − y_A)²$ וכל חישוב שנובע מהשיעורים.'],
     ['Calculation from coordinates', 'Calculation from coordinates', 'Lengths, areas and angles from the coordinates: the distance formula $AB² = (x_B − x_A)² + (y_B − y_A)²$ and any calculation that follows from the coordinates.']),
-  coord_mid: R('L11', 'theorem', 'many', 'midpoint_coords',
+  coord_mid: R('L11', 'formula', 'many', 'midpoint_coords',
     ['אמצע לפי שיעורים', 'שיעורי אמצע קטע', 'שיעורי אמצע הקטע $AB$ הם $((x_A + x_B)/2, (y_A + y_B)/2)$.'],
     ['Midpoint from coordinates', 'Midpoint formula', 'The midpoint of $AB$ is $((x_A + x_B)/2, (y_A + y_B)/2)$.']),
-  coord_slope: R('L11', 'theorem', 'many', 'slope_coords',
+  coord_slope: R('L11', 'formula', 'many', 'slope_coords',
     ['שיפוע לפי שיעורים', 'שיפוע ישר דרך שתי נקודות', 'שיפוע הישר $AB$ הוא $m = (y_B − y_A)/(x_B − x_A)$. (כותבים: $m_AB = −3$.)'],
     ['Slope from coordinates', 'Slope through two points', 'The slope of line $AB$ is $m = (y_B − y_A)/(x_B − x_A)$. (Write: $m_AB = −3$.)']),
-  slope_perp: R('L11', 'theorem', 'many', 'slope_perp',
+  slope_perp: R('L11', 'formula', 'many', 'slope_perp',
     ['שיפועי ישרים מאונכים', 'שיפועים של ישרים מאונכים', 'ישרים מאונכים זה לזה אם ורק אם מכפלת שיפועיהם היא $-1$.'],
     ['Perpendicular slopes', 'Slopes of perpendicular lines', 'Two lines are perpendicular exactly when the product of their slopes is $-1$.']),
-  slope_par: R('L11', 'theorem', 'many', 'slope_par',
+  slope_par: R('L11', 'formula', 'many', 'slope_par',
     ['שיפועי ישרים מקבילים', 'שיפועים של ישרים מקבילים', 'ישרים מקבילים אם ורק אם שיפועיהם שווים.'],
     ['Parallel slopes', 'Slopes of parallel lines', 'Two lines are parallel exactly when their slopes are equal.']),
-  line_eq: R('L11', 'theorem', 'many', 'line_eq',
+  line_eq: R('L11', 'formula', 'many', 'line_eq',
     ['משוואת ישר', 'משוואת ישר לפי שיפוע ונקודה', 'הישר ששיפועו $m$ ועובר דרך $(x_0, y_0)$ הוא $y - y_0 = m(x - x_0)$, וכך גם ישר דרך שתי נקודות. (כותבים: $AB: y = -3x + 162$.)'],
     ['Equation of a line', 'Line from a slope and a point', 'The line with slope $m$ through $(x_0, y_0)$ is $y - y_0 = m(x - x_0)$, and likewise the line through two points. (Write: $AB: y = -3x + 162$.)']),
-  line_point: R('L11', 'theorem', 'many', 'line_point',
+  line_point: R('L11', 'formula', 'many', 'line_point',
     ['שיעורי נקודה מתנאים', 'שיעורי נקודה לפי התנאים שהיא מקיימת', 'נקודה מקיימת את המשוואות של הישרים והמעגלים שהיא עליהם, את המרחקים הנתונים שלה מנקודות ידועות, ואם היא קצה של קטע שאמצעו ידוע, את נוסחת האמצע. שיעוריה הם פתרון המערכת, והשרטוט קובע איזה פתרון (למשל "על החלק החיובי של ציר x").'],
     ['A point on lines', 'Where lines meet', 'A point on two lines (or on a line and an axis) satisfies both equations, and its coordinates solve the system.']),
-  circle_eq: R('L11', 'theorem', 'many', 'circle_eq',
+  circle_eq: R('L11', 'formula', 'many', 'circle_eq',
     ['משוואת מעגל', 'משוואת מעגל', 'המעגל שמרכזו $(a, b)$ ורדיוסו $R$ הוא $(x - a)^2 + (y - b)^2 = R^2$.'],
     ['Equation of a circle', 'Equation of a circle', 'The circle with centre $(a, b)$ and radius $R$ is $(x - a)^2 + (y - b)^2 = R^2$.']),
   // L10: quadrilaterals and circles
-  cyclic_test: R('L10', 'theorem', 'many', 'cyclic_tests',
-    ['מרובע בר חסימה', 'תנאי למרובע בר חסימה', 'מרובע שבו סכום זוג זוויות נגדיות הוא $180°$, או ששתי זוויות הנשענות על אותה צלע מאותו צד שוות, הוא בר חסימה במעגל. גם מלבן, ריבוע וטרפז שווה שוקיים בני חסימה.'],
-    ['Cyclic quadrilateral', 'When a quadrilateral is cyclic', 'A quadrilateral with a pair of opposite angles summing to $180°$, or with two equal angles on the same side looking at one side, is cyclic. Rectangles, squares and isosceles trapezoids are cyclic too.']),
-  cyclic_props: R('L10', 'theorem', 1, 'cyclic_props',
-    ['במרובע בר חסימה', 'זוויות במרובע בר חסימה', 'במרובע בר חסימה סכום כל זוג זוויות נגדיות הוא $180°$, וזוויות הנשענות על אותה צלע מאותו צד שוות.'],
-    ['In a cyclic quadrilateral', 'Angles of a cyclic quadrilateral', 'In a cyclic quadrilateral opposite angles sum to $180°$, and angles on the same side looking at one side are equal.']),
-  tangential_test: R('L10', 'theorem', 'many', 'tangential_test',
-    ['מרובע חוסם מעגל', 'תנאי למרובע חוסם מעגל', 'מרובע קמור שבו סכומי זוגות הצלעות הנגדיות שווים חוסם מעגל (אפשר לחסום בו מעגל). גם מעוין, ריבוע ודלתון חוסמים מעגל.'],
-    ['Tangential quadrilateral', 'When a circle fits inside', 'A convex quadrilateral whose two pairs of opposite sides have equal sums has an inscribed circle. So do rhombi, squares and kites.']),
-  tangential_props: R('L10', 'theorem', 1, 'pitot',
-    ['במרובע חוסם מעגל', 'סכומי צלעות נגדיות במרובע חוסם', 'במרובע החוסם מעגל סכומי זוגות הצלעות הנגדיות שווים.'],
-    ['In a tangential quadrilateral', 'Pitot\'s theorem', 'In a quadrilateral with an inscribed circle, the two pairs of opposite sides have equal sums.']),
 };
 
 // New kinds of quadrilateral claims: "ABCD בר חסימה" and "ABCD חוסם מעגל". The letter order is the
@@ -663,49 +636,6 @@ export function install(api) {
       }
       return done(fits(problem, claim, strs, refRows), 'tangent_chord', strs, proof);
     },
-    tangents_center(claim, refRows, problem) {
-      const proof = 'tangents_center';
-      const strs = [];
-      for (const t1 of tangents(problem)) {
-        for (const t2 of tangents(problem)) {
-          if (t1.t < t2.t && t1.p === t2.p && t1.o === t2.o) {
-            const P = t1.p; const O = t1.o;
-            strs.push(`∢${O}${P}${t1.t}=∢${O}${P}${t2.t}`, `∢${P}${O}${t1.t}=∢${P}${O}${t2.t}`);
-          }
-        }
-      }
-      return done(fits(problem, claim, strs, refRows), 'tangents_center', strs, proof);
-    },
-    chords_product(claim, refRows, problem) {
-      const proof = 'chords_product';
-      const strs = [];
-      for (const c of circles(problem)) {
-        for (const [A, B] of triples(c.on)) {
-          if (A > B) continue;
-          for (const E of pn(problem)) {
-            if (!between(problem, A, E, B)) continue;
-            for (const C of c.on) for (const D of c.on) if (C < D && C !== A && C !== B && D !== A && D !== B && between(problem, C, E, D)) strs.push(`${A}${E}*${E}${B}=${C}${E}*${E}${D}`);
-          }
-        }
-      }
-      return done(fits(problem, claim, strs, refRows), 'chords_product', strs, proof);
-    },
-    secant_tangent(claim, refRows, problem) {
-      const proof = 'secant_tangent';
-      const strs = [];
-      for (const c of circles(problem)) {
-        const outside = pn(problem).filter((P) => !c.on.includes(P) && P !== c.o);
-        for (const P of outside) {
-          const secants = [];
-          for (const A of c.on) for (const B of c.on) if (A < B && sideOf(problem, A, B, P) === 0 && !between(problem, A, P, B)) secants.push([A, B]);
-          for (const [A, B] of secants) {
-            for (const tg of tangents(problem)) if (tg.p === P && tg.o === c.o) strs.push(`${P}${tg.t}²=${P}${A}*${P}${B}`);
-            for (const [C, D] of secants) if (C + D > A + B) strs.push(`${P}${A}*${P}${B}=${P}${C}*${P}${D}`);
-          }
-        }
-      }
-      return done(fits(problem, claim, strs, refRows), 'secant_tangent', strs, proof);
-    },
     law_sines_2r(claim, refRows, problem) {
       const proof = 'law_sines_circum';
       const strs = [];
@@ -811,10 +741,6 @@ export function install(api) {
     const a = problem.points; const u = [a[Q][0] - a[P][0], a[Q][1] - a[P][1]]; const v = [a[Y][0] - a[X][0], a[Y][1] - a[X][1]];
     return Math.abs(u[0] * v[1] - u[1] * v[0]) > 1e-6 * Math.hypot(...u) * Math.hypot(...v);
   };
-  const convex = (problem, [A, B, C, D]) => {
-    const s = [[A, B, C], [B, C, D], [C, D, A], [D, A, B]].map(([X, Y, Z]) => sideOf(problem, X, Y, Z));
-    return s.every((x) => x === s[0] && x !== 0);
-  };
   const quadClaim = (claim, kinds) => claim.type === 'quad' && kinds.includes(claim.kind);
 
   Object.assign(CHECKS, {
@@ -825,25 +751,16 @@ export function install(api) {
       const P = claim.P.join('');
       const has = (s) => hasFact(problem, refRows, s);
       const kind = (k) => has(`${P} ${QUADS[k].he}`);
-      const pg = kind('parallelogram');
-      const right = [`∢${D}${A}${B}=90`, `∢${A}${B}${C}=90`, `∢${B}${C}${D}=90`, `∢${C}${D}${A}=90`].some(has);
-      const adjEq = [`${A}${B}=${B}${C}`, `${B}${C}=${C}${D}`, `${C}${D}=${D}${A}`, `${D}${A}=${A}${B}`].some(has);
       const allEq = has(`${A}${B}=${B}${C}`) && has(`${B}${C}=${C}${D}`) && has(`${C}${D}=${D}${A}`);
-      const diagEq = has(`${A}${C}=${B}${D}`);
-      const diagPerp = has(`${A}${C}⊥${B}${D}`);
       const parAB = has(`${A}${B}∥${D}${C}`); const parAD = has(`${A}${D}∥${B}${C}`);
-      const eqAB = has(`${A}${B}=${D}${C}`); const eqAD = has(`${A}${D}=${B}${C}`);
-      const mid = problem.pointNames.find((M) => between(problem, A, M, C) && between(problem, B, M, D));
-      const bisect = mid && has(`${A}${mid}=${mid}${C}`) && has(`${B}${mid}=${mid}${D}`);
       let ok = false;
       switch (claim.kind) {
-        case 'parallelogram': ok = (parAB && parAD) || (eqAB && eqAD) || (parAB && eqAB) || (parAD && eqAD) || bisect; break;
-        case 'rectangle': ok = (pg && (right || diagEq)) || ([`∢${D}${A}${B}=90`, `∢${A}${B}${C}=90`, `∢${B}${C}${D}=90`].every(has)); break;
-        case 'rhombus': ok = (pg && (adjEq || diagPerp)) || allEq; break;
-        case 'square': ok = (kind('rectangle') && adjEq) || (kind('rhombus') && right); break;
+        case 'parallelogram': ok = parAB && parAD; break;
+        case 'rectangle': ok = [`∢${D}${A}${B}=90`, `∢${A}${B}${C}=90`, `∢${B}${C}${D}=90`, `∢${C}${D}${A}=90`].every(has); break;
+        case 'rhombus': ok = allEq; break;
+        case 'square': ok = kind('rectangle') && kind('rhombus'); break;
         case 'trapezoid': ok = parAB && notParallel(problem, A, D, B, C); break;
-        case 'isoTrapezoid': ok = (parAB || kind('trapezoid')) && notParallel(problem, A, D, B, C)
-          && (has(`${A}${D}=${B}${C}`) || has(`∢${D}${A}${B}=∢${A}${B}${C}`) || has(`∢${A}${D}${C}=∢${B}${C}${D}`) || diagEq); break;
+        case 'isoTrapezoid': ok = (parAB || kind('trapezoid')) && notParallel(problem, A, D, B, C) && has(`${A}${D}=${B}${C}`); break;
         case 'kite': ok = has(`${A}${B}=${A}${D}`) && has(`${C}${B}=${C}${D}`); break;
         default: ok = false;
       }
@@ -860,48 +777,6 @@ export function install(api) {
       else if (q.claim.kind !== 'rhombus') strs.push(`∢${D}${A}${B}=90`, `∢${A}${B}${C}=90`, `∢${B}${C}${D}=90`, `∢${C}${D}${A}=90`);
       if (q.claim.kind === 'rhombus' || q.claim.kind === 'square') strs.push(`${A}${B}=${B}${C}`, `${B}${C}=${C}${D}`, `${C}${D}=${D}${A}`, `${D}${A}=${A}${B}`, `${A}${B}=${C}${D}`, `${B}${C}=${D}${A}`);
       return done(fits(problem, claim, strs, refRows.filter((r) => r !== q)), 'quad_props', strs, proof);
-    },
-    cyclic_test(claim, refRows, problem) {
-      const proof = `cyclic_tests ${refNames(refRows)}`.trim();
-      if (!quadClaim(claim, ['cyclic'])) return fail2('reasonNoFit', proof, { rid: 'cyclic_test' });
-      const [A, B, C, D] = claim.P;
-      const P = claim.P.join('');
-      const has = (s) => hasFact(problem, refRows, s);
-      let ok = ['rectangle', 'square', 'isoTrapezoid'].some((k) => has(`${P} ${QUADS[k].he}`))
-        || has(`∢${D}${A}${B}+∢${B}${C}${D}=180`) || has(`∢${A}${B}${C}+∢${C}${D}${A}=180`);
-      if (!ok) {
-        // two angles looking at one side from the same side of it
-        for (const [X, Y, Z, W] of [[A, B, C, D], [B, C, D, A], [C, D, A, B], [D, A, B, C], [A, C, B, D], [B, D, A, C]]) {
-          if (sideOf(problem, X, Y, Z) * sideOf(problem, X, Y, W) > 0 && has(`∢${X}${Z}${Y}=∢${X}${W}${Y}`)) { ok = true; break; }
-        }
-      }
-      return ok ? { ok: true, proof } : fail2('reasonNoFit', proof, { rid: 'cyclic_test' });
-    },
-    cyclic_props(claim, refRows, problem) {
-      const proof = `cyclic_props ${refNames(refRows)}`.trim();
-      const cyc = refRows.find((r) => r.claim.type === 'quad' && r.claim.kind === 'cyclic');
-      if (!cyc) return fail2('reasonNoFit', proof, { rid: 'cyclic_props' });
-      const [A, B, C, D] = cyc.claim.P;
-      const strs = [`∢${D}${A}${B}+∢${B}${C}${D}=180`, `∢${A}${B}${C}+∢${C}${D}${A}=180`];
-      for (const [X, Y, Z, W] of [[A, B, C, D], [B, C, D, A], [C, D, A, B], [D, A, B, C]]) strs.push(`∢${X}${Z}${Y}=∢${X}${W}${Y}`);
-      return done(fits(problem, claim, strs, refRows.filter((r) => r !== cyc)), 'cyclic_props', strs, proof);
-    },
-    tangential_test(claim, refRows, problem) {
-      const proof = `tangential_test ${refNames(refRows)}`.trim();
-      if (!quadClaim(claim, ['tangential'])) return fail2('reasonNoFit', proof, { rid: 'tangential_test' });
-      const [A, B, C, D] = claim.P;
-      const P = claim.P.join('');
-      const has = (s) => hasFact(problem, refRows, s);
-      const ok = ['rhombus', 'square', 'kite'].some((k) => has(`${P} ${QUADS[k].he}`)) || (convex(problem, claim.P) && has(`${A}${B}+${C}${D}=${A}${D}+${B}${C}`));
-      return ok ? { ok: true, proof } : fail2('reasonNoFit', proof, { rid: 'tangential_test' });
-    },
-    tangential_props(claim, refRows, problem) {
-      const proof = `pitot ${refNames(refRows)}`.trim();
-      const tq = refRows.find((r) => r.claim.type === 'quad' && r.claim.kind === 'tangential');
-      if (!tq) return fail2('reasonNoFit', proof, { rid: 'tangential_props' });
-      const [A, B, C, D] = tq.claim.P;
-      const strs = [`${A}${B}+${C}${D}=${A}${D}+${B}${C}`];
-      return done(fits(problem, claim, strs, refRows.filter((r) => r !== tq)), 'tangential_props', strs, proof);
     },
   });
 
@@ -1099,26 +974,6 @@ export function install(api) {
       return onPt || radiusRow ? { ok: true, proof } : anFail('circle_eq', proof);
     },
   });
-
-  // A line is tangent: perpendicular to the radius at its end, or (the converse of tangent–chord) it
-  // makes with a chord the inscribed angle on that chord from the other side.
-  CHECKS.tangent_test = (claim, refRows, problem) => {
-    const proof = `tangent_of_perp ${refNames(refRows)}`.trim();
-    if (claim.type !== 'tangentc') return fail2('reasonNoFit', proof, { rid: 'tangent_test' });
-    const { o, t, p } = claim;
-    const has = (s) => hasFact(problem, refRows, s);
-    let ok = has(`${o}${t}⊥${t}${p}`) || has(`∢${o}${t}${p}=90`);
-    const c = circles(problem).find((x) => x.o === o);
-    if (!ok && c) {
-      for (const X of c.on) {
-        if (X === t) continue;
-        const sp = sideOf(problem, t, X, p);
-        for (const Y of c.on) if (Y !== t && Y !== X && sideOf(problem, t, X, Y) * sp < 0 && has(`∢${p}${t}${X}=∢${t}${Y}${X}`)) ok = true;
-        if (sideOf(problem, t, X, o) * sp < 0 && has(`2∢${p}${t}${X}=∢${t}${o}${X}`)) ok = true;
-      }
-    }
-    return ok ? { ok: true, proof } : fail2('reasonNoFit', proof, { rid: 'tangent_test' });
-  };
 
   // "חשבון": when the linear check says no, try the numeric check (browser-only, see above), and in
   // a question with `rounding: { min: m }` a rounded answer (see roundedFollows).

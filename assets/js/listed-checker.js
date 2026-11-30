@@ -170,7 +170,9 @@ export function installListed(api) {
   }
   for (const entry of geometryList) {
     const id = listedReasonId(entry.id);
-    if (REASONS[id]) continue;
+    // Number 87 shares its existing forward checker with the listed converse.
+    const previous = CHECKS[id];
+    if (REASONS[id] && !applications[id]?.length) continue;
     const rules = applications[id] || [];
     if (!rules.length && !special.has(id) && !transversalTests.has(id))
       throw Error('Missing geometry list application: ' + id);
@@ -185,7 +187,7 @@ export function installListed(api) {
           ? [...counts][0]
           : 'many';
     const label = { he: entry.he.replace(/\.$/, ''), en: entry.en.replace(/\.$/, '') };
-    REASONS[id] = {
+    REASONS[id] ||= {
       stage: entry.stage,
       kind: 'theorem',
       refs,
@@ -195,7 +197,24 @@ export function installListed(api) {
       name: label,
       statement: { he: entry.he, en: entry.en },
     };
+    if (previous) REASONS[id].refs = 'many';
     CHECKS[id] = (claim, rows, p) => {
+      const existing = previous?.(claim, rows, p);
+      if (existing?.ok) return existing;
+      // The student may name either tangent ray with another point on it.
+      if (id === 'tangents_bisect' && !rows.length) {
+        const tangents = p.config.filter(f => f.type === 'tangent');
+        for (const a of tangents) for (const b of tangents) {
+          if (a.o !== b.o || a.p !== b.p || a.t >= b.t) continue;
+          if (api.matches(p, claim, [`∢${a.t}${a.p}${a.o}=∢${a.o}${a.p}${b.t}`])) {
+            return { ok: true, proof: 'tangents_center' };
+          }
+        }
+      }
+      if (id === 'rh_diag_bisect' && claim.left?.kind === 'ang' && claim.right?.kind === 'ang') {
+        const angles = CHECKS.rhombus_diag(claim, rows, p);
+        if (angles.ok) return angles;
+      }
       let ok = false;
       if (!rows.some((row) => row.rounded) && normKey(claim) !== 'eq:0') {
         if (transversalTests.has(id)) {
@@ -218,6 +237,10 @@ export function installListed(api) {
   }
   for (const entry of geometryList) {
     const reason = REASONS[listedReasonId(entry.id)];
-    (reason.listNumbers ||= []).push(entry.n + entry.part);
+    reason.listNumbers = [entry.n + entry.part];
+    reason.listNumber = entry.n;
+    reason.listPart = entry.part;
+    reason.statement = { he: entry.he, en: entry.en };
+    if (entry.n === 87 || entry.n === 94) reason.name = reason.statement;
   }
 }

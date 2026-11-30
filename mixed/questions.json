@@ -4773,7 +4773,7 @@
         ],
         [
           "OK = 13",
-          "מרחק בין מרכזי מעגלים המשיקים מבחוץ שווה לסכום הרדיוסים",
+          "לפי משפט 105 שני הרדיוסים אל נקודת המגע בין הגלגלים מאונכים למשיק שם. המרכזים נמצאים משני צדדיו, ולכן נקודת המגע ביניהם ומתקבל OK = 9 + 4",
           [
             1
           ]
@@ -4835,7 +4835,7 @@
           ],
           [
             "OK = 13",
-            "The distance between the centers of externally tangent circles is the sum of their radii"
+            "By theorem 105 both radii to the contact point are perpendicular to the tangent there. The centers are on opposite sides, so the contact point lies between them and OK = 9 + 4"
           ],
           [
             "OT ⟂ TS, KS ⟂ TS, OT ∥ KS",

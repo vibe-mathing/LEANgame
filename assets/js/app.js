@@ -4,7 +4,7 @@ import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount } from '../../analytic/topics.js';
-import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -315,7 +315,9 @@ const reasonLabel = (id) => {
 const reasonShort = reasonLabel;
 // inside a sentence (an error message) the name is never cut short
 const reasonFull = (id) => esc(L(REASONS[id]?.name));
-const reasonsOfStage = (stageId) => Object.entries(REASONS).filter(([, r]) => r.stage === stageId);
+const reasonsOfStage = (stageId) => Object.entries(REASONS)
+  .filter(([, r]) => r.stage === stageId && r.listNumber)
+  .sort((a, b) => a[1].listNumber - b[1].listNumber);
 
 // ---------------------------------------------------------------- the curriculum (curriculum.js)
 // Level chips "3 · 4 · 5": a level that studies it is lit.
@@ -669,7 +671,7 @@ function viewTopic() {
   const R = 34;
   const C = 2 * Math.PI * R;
 
-  const groups = [{ id: null, title: t('pp.groupBasic') }, ...STAGES.map((s, i) => ({ id: s.id, title: `${t('tp.stage', { n: i + 1 })} · ${L(s.name)}` }))];
+  const groups = STAGES.filter(s => reasonsOfStage(s.id).length).map(s => ({ id: s.id, title: L(s.name) }));
 
   return `
   <section class="topic-hero">
@@ -734,7 +736,7 @@ function viewTopic() {
         <div class="catalog">
           ${reasonsOfStage(g.id).map(([rid, r]) => `
             <article class="reason-card k-${r.kind}${toolboxLevel() !== 'all' && !inLevel(rid, toolboxLevel()) ? ' lv-dim' : ''}" data-rid="${rid}">
-              <div class="rc-top"><span class="rc-kind">${t('kind.' + r.kind)}</span>${r.playable ? `<span class="rc-demo">${icon('check')} ${t('tp.demoTag')}</span>` : ''}</div>
+              <div class="rc-top"><span class="rc-kind">${t('kind.theorem')} ${r.listNumbers[0]}</span>${r.playable ? `<span class="rc-demo">${icon('check')} ${t('tp.demoTag')}</span>` : ''}</div>
               ${reasonCurriculum(rid)}
               ${PROVED_IN[rid] ? `<p class="rc-proved${reasonEarned(rid, isSolved) ? ' is-done' : ''}">${icon(reasonEarned(rid, isSolved) ? 'check' : 'lock')} ${t(reasonEarned(rid, isSolved) ? 'tool.provedDone' : 'tool.provedIn', { q: provedInLabel(rid) })}</p>` : ''}
               <h4>${esc(L(r.name))}</h4>
@@ -966,7 +968,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   };
   const saved = bank && bank.draft ? null : progress()[pk];
   const state = {
-    rows: (saved && saved.rows) || [],
+    rows: restoreReasonRows(saved?.rows || [], [p]),
     reason: null,
     refs: new Set(),
     editing: null,

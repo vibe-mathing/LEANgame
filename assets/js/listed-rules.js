@@ -50,6 +50,8 @@ rule('pg_eq_diag_rect', 'ABCD מלבן', ['ABCD מקבילית', 'AC=BD']);
 rule('pg_right_rect', 'ABCD מלבן', ['ABCD מקבילית', '∢DAB=90']);
 rule('rh_diag_bisect', '∢DAC=∢CAB', ['ABCD מעוין']);
 rule('rh_diag_perp', 'AC⊥BD', ['ABCD מעוין']);
+rule('rh_diag_perp', '∢AMB=90', ['ABCD מעוין'], ['between AMC', 'between BMD']);
+rule('rh_diag_perp', '∢AMB=90', ['ABCD ריבוע'], ['between AMC', 'between BMD']);
 rule('pg_bisect_rh', 'ABCD מעוין', ['ABCD מקבילית', '∢DAC=∢CAB']);
 rule('pg_perp_rh', 'ABCD מעוין', ['ABCD מקבילית', 'AC⊥BD']);
 rule('pg_adj_eq_rh', 'ABCD מעוין', ['ABCD מקבילית', 'AB=BC']);
@@ -109,11 +111,14 @@ rule('perp_bis_concur', 'O מרכז המעגל החוסם את המשולש ABC'
 rule('altitudes_concur', 'הגבהים של △ABC נחתכים בנקודה אחת', [], triangle);
 rule('altitudes_concur', 'CH⊥AB', ['AH⊥BC', 'BH⊥AC'], triangle);
 rule('circle_3pts', 'דרך ABC עובר מעגל יחיד', [], triangle);
-rule('quad_cyclic', 'ABCD חסום במעגל', ['∢ABC+∢CDA=180'], ['convex ABCD']);
-rule('quad_cyclic', 'ABCD חסום במעגל', ['∢ABC=90', '∢CDA=90'], ['convex ABCD']);
+rule('cyclic_quad', 'ABCD חסום במעגל', ['∢ABC+∢CDA=180'], ['convex ABCD']);
+rule('cyclic_quad', 'ABCD חסום במעגל', ['∢ABC=90', '∢CDA=90'], ['convex ABCD']);
 rule('tangential_quad', 'AB+CD=AD+BC', ['ABCD חוסם מעגל'], ['convex ABCD']);
 rule('tangential_quad', 'ABCD חוסם מעגל', ['AB+CD=AD+BC'], ['convex ABCD']);
 rule('perp_tangent', 'AT משיק למעגל שמרכזו O', ['AT⊥OT'], ['circle OT']);
+rule('perp_tangent', 'AT משיק למעגל שמרכזו O', ['∢OTA=90'], ['circle OT']);
+rule('perp_tangent', 'AT משיק למעגל שמרכזו O', ['TB קוטר במעגל שמרכזו O', 'AT⊥TB'], ['circle OTB']);
+rule('perp_tangent', 'AT משיק למעגל שמרכזו O', ['BT קוטר במעגל שמרכזו O', 'AT⊥TB'], ['circle OTB']);
 rule('tangents_bisect', '∢APO=∢OPB', [], ['tangent PAO', 'tangent PBO']);
 rule('circle_3pts', 'D על המעגל החוסם את המשולש ABC', ['ABCD חסום במעגל'], triangle);
 rule(
@@ -132,7 +137,7 @@ for (const [id, premise, goal] of [
   ['central_chords', '∢AOB=∢COD', 'AB=CD'],
   ['central_chords', 'AB=CD', '∢AOB=∢COD'],
   ['arcs_chords', '⌒AB=⌒CD', 'AB=CD'],
-  ['chords_arcs', 'AB=CD', '⌒AB=⌒CD'],
+  ['arcs_chords', 'AB=CD', '⌒AB=⌒CD'],
 ])
   rule(id, goal, [premise], ['circle OABCD']);
 const chordFeet = ['circle OABCD', 'line AHB', 'line CKD'];
@@ -146,5 +151,7 @@ rule('eq_inscribed_arcs', 'AB=CD', ['∢AVB=∢CWD'], ['circle OABCDVW']);
 rule('eq_inscribed_arcs', '⌒AB=⌒CD', ['∢AVB=∢CWD'], ['circle OABCDVW']);
 rule('eq_arcs_inscribed', '∢AVB=∢CWD', ['⌒AB=⌒CD'], ['circle OABCDVW', 'sameArcKind ABVCDWO']);
 rule('right_inscribed_diameter', 'AB=2OA', ['∢AVB=90'], ['circle OABV']);
+// Both right-angle vertices lie on the unique circle with diameter AB.
+rule('right_inscribed_diameter', 'ABCD חסום במעגל', ['∢ACB=90', '∢ADB=90'], ['convex ABCD']);
 rule('right_inscribed_diameter', 'AB=2OV', ['∢AVB=90'], ['circle OABV']);
 rule('right_inscribed_diameter', 'AB=2OX', ['∢AVB=90'], ['circle OABVX']);

@@ -41,7 +41,7 @@ export const PICTURES = {
   '15x25vo8in4': [], // L04/6
   'u0m7scrpou': [], // L04/7
   '2fl5y2uxwsi': ["line[ℝ, C, D].SSameSide B E","line[ℝ, A, B].SSameSide D E","line[ℝ, B, E].SOppSide A D"], // L04/8
-  '1hedn491yri': ["line[ℝ, C, D].SSameSide A E","line[ℝ, G, H].SSameSide A C"], // L04/9
+  'q4zqejvalz': ["line[ℝ, G, H].SSameSide A C"], // L04/9
   'v36pc839z6': [], // L04/10
   '18eh5vhtaat': [], // L05/1
   '1rknospajv4': [], // L05/2

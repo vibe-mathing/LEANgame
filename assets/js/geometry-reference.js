@@ -65,7 +65,8 @@ const normalize = (s) =>
     .trim();
 function render() {
   const term = normalize(byId('query').value),
-    num = /^(?:משפט\s*|theorem\s*)?(\d+)([א-ז]?)$/.exec(term);
+    num = /^(?:משפט\s*|theorem\s*)?(\d+)([א-זa-g]?)$/.exec(term);
+  const part = num?.[2]?.replace(/[a-g]/, ch => 'אבגדהוז'[ch.charCodeAt(0) - 97]);
   let hits = 0;
   byId('list').replaceChildren();
   for (const [i, [first, he, english]] of groups.entries()) {
@@ -76,13 +77,14 @@ function render() {
       const entries = options.get(n);
       if (!entries) continue;
       const found = num
-        ? n === Number(num[1]) && entries.some((e) => !num[2] || e.part === num[2])
+        ? n === Number(num[1]) && entries.some((e) => !part || e.part === part)
         : normalize([he, english, ...entries.flatMap((e) => [e.title?.he, e.title?.en, e.he, e.en])].join(' ')).includes(term);
       if (!found) continue;
       const li = document.createElement('li');
       li.value = n;
       li.id = 'theorem-' + n;
       for (const e of entries) {
+        if (part && e.part !== part) continue;
         if (e.title?.[lang]) {
           const title = document.createElement('strong');
           title.textContent = e.title[lang];

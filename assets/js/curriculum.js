@@ -51,17 +51,16 @@ export const REASON_CURRICULUM = {
   cpct_side: C(HS, { ms: true }), cpct_angle: C(HS, { ms: true }),
 
   iso_base: C(ALL, { ms: true }), iso_converse: C(HS, { ms: true }), iso_median: C(ALL, { ms: true }),
-  equi_sides: C([], { aux: HS }), equi_angles: C([3], { aux: HS }),
+  equi_angles: C([3], { aux: HS }),
 
   alt_angles: C(ALL, { ms: true }), corr_angles: C(ALL, { ms: true }), cointerior: C(ALL, { ms: true }),
-  tri_sum: C(ALL, { ms: true }), par_converse: C(HS, { ms: true }), ext_angle: C(HS, { ms: true }),
-  par_trans: C([], { aux: HS }),
+  tri_sum: C(ALL, { ms: true }), ext_angle: C(HS, { ms: true }),
 
   side_angle: C(HS, { ms: true }), angle_side: C(HS, { ms: true }), tri_ineq: C(HS, { ms: true }),
 
   para_def: C(ALL, { ms: true }), para_sides: C(ALL, { ms: true }), para_angles: C(ALL, { ms: true }),
   para_diag: C(ALL, { ms: true }), para_test: C(HS, { ms: true }), rect_diag: C(ALL, { ms: true }),
-  rhombus_diag: C(ALL, { ms: true }), kite_diag: C(ALL, { ms: true }), trap_iso: C(ALL, { ms: true }),
+  kite_diag: C(ALL, { ms: true }),
   tri_area: C(ALL), quad_area: C(ALL, { ms: true }),
 
   midseg_tri: C(HS, { ms: true }), midseg_trap: C(HS, { ms: true }), median_hyp: C(HS, { ms: true }), tri_30: C(HS),
@@ -76,12 +75,10 @@ export const REASON_CURRICULUM = {
 
   sin_def: C(ALL), cos_def: C(ALL), tan_def: C(ALL), law_sines: C(HS), law_cosines: C([5]),
 
-  // added by geo-more.js
-  tangent_chord: C([5]), tangents_center: C(HS, { out: [4] }),
-  chords_product: C([], { practice: [5] }), secant_tangent: C([], { practice: [5] }),
-  law_sines_2r: C(HS), area_split: C(ALL), same_height: C(HS), sim_area: C(ALL, { ms: true }),
-  quad_props: C(ALL, { ms: true }), quad_test: C(HS, { ms: true }), tangent_test: C(HS),
-  cyclic_test: C(HS), cyclic_props: C(HS), tangential_test: C([5], { out: [5] }), tangential_props: C([5], { out: [5] }),
+  // Additional formulas and proof operations
+  tangent_chord: C([5]),
+  arc_length: C([5]), circumference: C(ALL), law_sines_2r: C(HS), area_split: C(ALL), same_height: C(HS), sim_area: C(ALL, { ms: true }),
+  quad_props: C(ALL, { ms: true }), quad_test: C(HS, { ms: true }),
   coord_calc: C(ALL), coord_mid: C(ALL), coord_slope: C(ALL), slope_perp: C(ALL), slope_par: C(ALL),
   line_eq: C(ALL), line_point: C(ALL), circle_eq: C(HS),
 };
@@ -95,7 +92,8 @@ export const inLevel = (id, level) => { const c = curriculumOf(id); return !c ||
 
 // Official names a student may type for a reason (matched like the reason's own names).
 export const REASON_ALIASES = {
-  SSA: ['משפט חפיפה רביעי', 'יתר ניצב', 'יתר-ניצב', 'fourth congruence theorem', 'HL', 'hypotenuse leg'],
+  SSA: ['משפט חפיפה רביעי', 'fourth congruence theorem'],
+  HL: ['יתר ניצב', 'יתר-ניצב', 'HL', 'hypotenuse leg'],
   bis_ratio: ['משפט חוצה הזווית', 'חוצה זווית ויחס', 'משפט חוצה הזווית הפנימית', 'חוצה זווית פנימית במשולש'],
   pyth_conv: ['המשפט ההפוך למשפט פיתגורס'],
   semicircle: ['זווית היקפית הנשענת על קוטר'],
@@ -109,7 +107,9 @@ export const REASON_ALIASES = {
 // Typed by a student, these name congruence by two angles and a side not between them. The
 for (const entry of geometryList) {
   const id = listedReasonId(entry.id), number = entry.n + entry.part;
-  (REASON_ALIASES[id] ||= []).push(number,'משפט '+number, 'Theorem '+number, entry.he.replace(/\.$/,''), entry.en.replace(/\.$/,''));
+  const englishNumber = String(entry.n) + (entry.part ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(entry.part)) : '');
+  (REASON_ALIASES[id] ||= []).push(number, 'משפט '+number, 'Theorem '+number, englishNumber, 'Theorem '+englishNumber,
+    entry.he.replace(/\.$/,''), entry.en.replace(/\.$/,''));
 }
 
 // Bagrut has no such theorem.
