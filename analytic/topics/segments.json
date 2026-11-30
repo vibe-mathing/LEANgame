@@ -1,0 +1,473 @@
+[
+  {
+    "id": "3-3",
+    "units": 3,
+    "title": {
+      "he": "תחנה באמצע הדרך",
+      "en": "A stop halfway"
+    },
+    "given": {
+      "he": "רוצים להציב תחנת אוטובוס באמצע הקטע שבין A(−3, 7) ל-B(5, −1). סמנו את התחנה באות M.",
+      "en": "A bus stop is to be placed at the midpoint of the segment between A(−3, 7) and B(5, −1). Denote the stop by M."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(1,3)"
+      }
+    ],
+    "source": "3.3",
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          7.0
+        ],
+        "B": [
+          5.0,
+          -1.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "3-11",
+    "units": 3,
+    "title": {
+      "he": "הקצה השני של גשר",
+      "en": "The other end of a bridge"
+    },
+    "given": {
+      "he": "במפה עם מערכת צירים, גשר ישר AB מתחיל בנקודה A(2, −1). עמוד התמך שבאמצע הגשר נמצא בנקודה M(5, 3).",
+      "en": "On a map with a coordinate system, a straight bridge AB starts at A(2, −1). The support pillar at the middle of the bridge is at M(5, 3)."
+    },
+    "steps": [
+      {
+        "label": "B",
+        "reason": "midpoint",
+        "answer": "(8,7)"
+      }
+    ],
+    "source": "3.11",
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          -1.0
+        ],
+        "M": [
+          5.0,
+          3.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-18",
+    "units": 3,
+    "title": {
+      "he": "הקדקוד הרביעי של מקבילית",
+      "en": "The fourth vertex of a parallelogram"
+    },
+    "given": {
+      "he": "שלושה קדקודים של מגרש בצורת מקבילית ABCD הם A(1, 1), ‏B(6, 2) ו-C(8, 6).",
+      "en": "Three vertices of a lot shaped like a parallelogram ABCD are A(1, 1), B(6, 2) and C(8, 6)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע האלכסון AC",
+          "en": "Midpoint of AC"
+        },
+        "reason": "midpoint",
+        "answer": "(9/2,7/2)"
+      },
+      {
+        "label": "D",
+        "reason": "midpoint",
+        "answer": "(3,5)"
+      }
+    ],
+    "source": "3.18",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          1.0
+        ],
+        "B": [
+          6.0,
+          2.0
+        ],
+        "C": [
+          8.0,
+          6.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "3-23",
+    "units": 3,
+    "title": {
+      "he": "שביל אל אמצע הגדר",
+      "en": "A path to the middle of the fence"
+    },
+    "given": {
+      "he": "קדקודי פארק משולש במפה הם A(−2, −3), ‏B(1, 9) ו-C(7, 1). מהשער שבפינה A סוללים שביל ישר אל אמצע הגדר BC, כלומר לאורך התיכון AM.",
+      "en": "The vertices of a triangular park on a map are A(−2, −3), B(1, 9) and C(7, 1). From the gate at the corner A a straight path is laid to the middle of the fence BC, that is, along the median AM."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(4,5)"
+      },
+      {
+        "label": "AM",
+        "reason": "distance",
+        "answer": "10"
+      }
+    ],
+    "source": "3.23",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          -3.0
+        ],
+        "B": [
+          1.0,
+          9.0
+        ],
+        "C": [
+          7.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-25",
+    "units": 3,
+    "title": {
+      "he": "מגדל מים במרחק שווה משלושה בתים",
+      "en": "A water tower equally far from three houses"
+    },
+    "given": {
+      "he": "שלושה בתים נמצאים במפה בנקודות A(1, 1), ‏B(7, 1) ו-C(1, 9). מגדל מים נבנה בנקודה M, אמצע הקטע BC.",
+      "en": "Three houses are on a map at A(1, 1), B(7, 1) and C(1, 9). A water tower is built at M, the midpoint of BC."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(4,5)"
+      },
+      {
+        "label": "MA",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "MB",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "MC",
+        "reason": "distance",
+        "answer": "5"
+      }
+    ],
+    "source": "3.25",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          1.0
+        ],
+        "B": [
+          7.0,
+          1.0
+        ],
+        "C": [
+          1.0,
+          9.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-29",
+    "units": 3,
+    "title": {
+      "he": "מדשאה בין אמצעי הגדרות",
+      "en": "A lawn between the midpoints of the fences"
+    },
+    "given": {
+      "he": "קדקודי גינה במפה הם A(0, 0), ‏B(8, 2), ‏C(10, 8) ו-D(2, 10). האמצעים של ארבע הגדרות הם P (אמצע AB), ‏Q (אמצע BC), ‏R (אמצע CD) ו-S (אמצע DA). שבילים ישרים מחברים את P, ‏Q, ‏R ו-S, ויוצרים מדשאה PQRS.",
+      "en": "The vertices of a garden on a map are A(0, 0), B(8, 2), C(10, 8) and D(2, 10). The midpoints of the four fences are P (midpoint of AB), Q (midpoint of BC), R (midpoint of CD) and S (midpoint of DA). Straight paths join P, Q, R and S and form a lawn PQRS."
+    },
+    "steps": [
+      {
+        "label": "P",
+        "reason": "midpoint",
+        "answer": "(4,1)"
+      },
+      {
+        "label": "Q",
+        "reason": "midpoint",
+        "answer": "(9,5)"
+      },
+      {
+        "label": "R",
+        "reason": "midpoint",
+        "answer": "(6,9)"
+      },
+      {
+        "label": "S",
+        "reason": "midpoint",
+        "answer": "(1,5)"
+      },
+      {
+        "label": {
+          "he": "אמצע שני אלכסוני המדשאה",
+          "en": "Common midpoint of the lawn diagonals"
+        },
+        "reason": "midpoint",
+        "answer": "(5,5)"
+      }
+    ],
+    "source": "3.29",
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          0.0
+        ],
+        "B": [
+          8.0,
+          2.0
+        ],
+        "C": [
+          10.0,
+          8.0
+        ],
+        "D": [
+          2.0,
+          10.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-1",
+    "units": 4,
+    "title": {
+      "he": "אמצע קטע ואורך קטע",
+      "en": "Midpoint and length of a segment"
+    },
+    "given": {
+      "he": "הנקודות A(−2, 3) ו-B(4, −5). ‏M אמצע הקטע AB.",
+      "en": "the points A(−2, 3) and B(4, −5). M is the midpoint of AB."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(1,-1)"
+      },
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "10"
+      }
+    ],
+    "source": "4.1",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          3.0
+        ],
+        "B": [
+          4.0,
+          -5.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "4-13",
+    "units": 4,
+    "title": {
+      "he": "טרפז וקטע האמצעים שלו",
+      "en": "A trapezoid and its midsegment"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(−2, −1), ‏B(6, 3), ‏C(4, 5) ו-D(0, 3). ‏M אמצע AD, ו-N אמצע BC.",
+      "en": "the quadrilateral ABCD with vertices A(−2, −1), B(6, 3), C(4, 5) and D(0, 3). M is the midpoint of AD and N is the midpoint of BC."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(-1,1)"
+      },
+      {
+        "label": "N",
+        "reason": "midpoint",
+        "answer": "(5,4)"
+      },
+      {
+        "label": "m_MN",
+        "reason": "slope",
+        "answer": "1/2"
+      },
+      {
+        "label": "MN²",
+        "reason": "distance",
+        "answer": "45"
+      }
+    ],
+    "source": "4.13",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          -1.0
+        ],
+        "B": [
+          6.0,
+          3.0
+        ],
+        "C": [
+          4.0,
+          5.0
+        ],
+        "D": [
+          0.0,
+          3.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-30",
+    "units": 4,
+    "title": {
+      "he": "מפגש התיכונים ושטח",
+      "en": "The centroid and an area"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(−1, 5), ‏B(1, −3) ו-C(9, 1). ‏AD ו-BE תיכונים במשולש (D אמצע BC, ו-E אמצע AC), והם נחתכים בנקודה G.",
+      "en": "triangle ABC with vertices A(−1, 5), B(1, −3) and C(9, 1). AD and BE are medians (D is the midpoint of BC and E is the midpoint of AC), and they meet at G."
+    },
+    "steps": [
+      {
+        "label": "D",
+        "reason": "midpoint",
+        "answer": "(5,-1)"
+      },
+      {
+        "label": "E",
+        "reason": "midpoint",
+        "answer": "(4,3)"
+      },
+      {
+        "label": "G",
+        "reason": "section",
+        "answer": "(3,1)"
+      },
+      {
+        "label": {
+          "he": "שטח GBC",
+          "en": "Area of GBC"
+        },
+        "reason": "area",
+        "answer": "12"
+      },
+      {
+        "label": {
+          "he": "שטח ABC",
+          "en": "Area of ABC"
+        },
+        "reason": "area",
+        "answer": "36"
+      }
+    ],
+    "source": "4.30",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          5.0
+        ],
+        "B": [
+          1.0,
+          -3.0
+        ],
+        "C": [
+          9.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-1",
+    "units": 5,
+    "title": {
+      "he": "חלוקת קטע ביחס נתון",
+      "en": "Dividing a segment in a given ratio"
+    },
+    "given": {
+      "he": "A(1, −2) ו-B(7, 7). הנקודה P נמצאת על הקטע AB, ו-AP : PB = 1 : 2.",
+      "en": "A(1, −2) and B(7, 7). Point P lies on segment AB and AP : PB = 1 : 2."
+    },
+    "steps": [
+      {
+        "label": "P",
+        "reason": "section",
+        "answer": "(3,1)"
+      }
+    ],
+    "source": "5.1",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          -2.0
+        ],
+        "B": [
+          7.0,
+          7.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  }
+]

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "4-7",
+    "units": 4,
+    "title": {
+      "he": "משוואת מעגל",
+      "en": "The equation of a circle"
+    },
+    "given": {
+      "he": "המעגל c, שמרכזו K(2, −3), עובר דרך הנקודה P(5, 1). ‏Q(−1, −7) נקודה.",
+      "en": "the circle c with center K(2, −3) passes through P(5, 1). Q(−1, −7) is a point."
+    },
+    "steps": [
+      {
+        "label": "r",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "(x-2)^2+(y+3)^2=25"
+      },
+      {
+        "label": "KQ²",
+        "reason": "distance",
+        "answer": "25"
+      }
+    ],
+    "source": "4.7",
+    "figure": {
+      "points": {
+        "K": [
+          2.0,
+          -3.0
+        ],
+        "P": [
+          5.0,
+          1.0
+        ],
+        "Q": [
+          -1.0,
+          -7.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-10",
+    "units": 4,
+    "title": {
+      "he": "מעגל על קוטר נתון",
+      "en": "A circle on a given diameter"
+    },
+    "given": {
+      "he": "הנקודות A(−3, 1), ‏B(5, 7) ו-C(4, 0). ‏AB קוטר במעגל c.",
+      "en": "the points A(−3, 1), B(5, 7) and C(4, 0). AB is a diameter of the circle c."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circle centre"
+        },
+        "reason": "midpoint",
+        "answer": "(1,4)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "(x-1)^2+(y-4)^2=25"
+      },
+      {
+        "label": "AC²",
+        "reason": "distance",
+        "answer": "50"
+      },
+      {
+        "label": "BC²",
+        "reason": "distance",
+        "answer": "50"
+      }
+    ],
+    "source": "4.10",
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          1.0
+        ],
+        "B": [
+          5.0,
+          7.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-17",
+    "units": 4,
+    "title": {
+      "he": "מרכז ורדיוס מתוך משוואה כללית",
+      "en": "Center and radius from the general equation"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² − 4x + 6y − 12 = 0. סמנו את מרכז המעגל ב־K ואת רדיוסו ב־r.",
+      "en": "the circle c: x² + y² − 4x + 6y − 12 = 0. Denote the centre by K and the radius by r."
+    },
+    "steps": [
+      {
+        "label": "K",
+        "reason": "circle",
+        "answer": "(2,-3)"
+      },
+      {
+        "label": "r",
+        "reason": "circle",
+        "answer": "5"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך עם ציר x",
+          "en": "Both x-intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(-2,0)&(6,0)"
+      }
+    ],
+    "source": "4.17",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2-4x+6y-12=0"
+      ]
+    }
+  },
+  {
+    "id": "4-19",
+    "units": 4,
+    "title": {
+      "he": "המעגל החוסם משולש",
+      "en": "The circle circumscribing a triangle"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(−3, 1), ‏B(5, 5) ו-C(5, −3). סמנו ב־K את מרכז המעגל החוסם את המשולש.",
+      "en": "triangle ABC with vertices A(−3, 1), B(5, 5) and C(5, −3). Let K be the circumcentre of the triangle."
+    },
+    "steps": [
+      {
+        "label": "K",
+        "reason": "locus",
+        "answer": "(2,1)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל החוסם",
+          "en": "Circumcircle equation"
+        },
+        "reason": "circle",
+        "answer": "(x-2)^2+(y-1)^2=25"
+      }
+    ],
+    "source": "4.19",
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          1.0
+        ],
+        "B": [
+          5.0,
+          5.0
+        ],
+        "C": [
+          5.0,
+          -3.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-25",
+    "units": 4,
+    "title": {
+      "he": "מעגל שמרכזו על ישר נתון",
+      "en": "A circle whose center is on a given line"
+    },
+    "given": {
+      "he": "המעגל c עובר דרך הנקודות A(−1, 2) ו-B(6, 9), ומרכזו K נמצא על הישר y = 2x − 1.",
+      "en": "the circle c passes through A(−1, 2) and B(6, 9), and its center K lies on the line y = 2x − 1."
+    },
+    "steps": [
+      {
+        "label": "K",
+        "reason": "locus",
+        "answer": "(3,5)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "(x-3)^2+(y-5)^2=25"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך עם ציר y",
+          "en": "Both y-intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(0,1)&(0,9)"
+      }
+    ],
+    "source": "4.25",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          2.0
+        ],
+        "B": [
+          6.0,
+          9.0
+        ]
+      },
+      "curves": [
+        "y=2x-1"
+      ]
+    }
+  },
+  {
+    "id": "4-28",
+    "units": 4,
+    "title": {
+      "he": "מעגל שמשיק לישר בנקודה נתונה",
+      "en": "A circle tangent to a line at a given point"
+    },
+    "given": {
+      "he": "המעגל c משיק לישר ℓ: y = 2x בנקודה T(2, 4), ומרכזו K נמצא על ציר x.",
+      "en": "the circle c is tangent to the line ℓ: y = 2x at the point T(2, 4), and its center K lies on the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הרדיוס בנקודת ההשקה",
+          "en": "Line through the contact point and centre"
+        },
+        "reason": "perpendicular",
+        "answer": "y=-x/2+5"
+      },
+      {
+        "label": "K",
+        "reason": "intersection",
+        "answer": "(10,0)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "(x-10)^2+y^2=80"
+      }
+    ],
+    "source": "4.28",
+    "figure": {
+      "points": {
+        "T": [
+          2.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "y=2x"
+      ]
+    }
+  },
+  {
+    "id": "4-29",
+    "units": 4,
+    "title": {
+      "he": "מעגלים שמשיקים לשני הצירים",
+      "en": "Circles tangent to both axes"
+    },
+    "given": {
+      "he": "מעגל שמרכזו ברביע הראשון משיק לציר x ולציר y, ועובר דרך הנקודה P(2, 1).",
+      "en": "a circle whose center is in the first quadrant is tangent to the x-axis and to the y-axis, and passes through the point P(2, 1)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני מרכזי המעגלים האפשריים",
+          "en": "Both possible centres"
+        },
+        "reason": "locus",
+        "answer": "(1,1)&(5,5)"
+      },
+      {
+        "label": {
+          "he": "משוואות שני המעגלים",
+          "en": "Equations of both circles"
+        },
+        "reason": "circle",
+        "answer": "(x-1)^2+(y-1)^2=1&(x-5)^2+(y-5)^2=25"
+      }
+    ],
+    "source": "4.29",
+    "figure": {
+      "points": {
+        "P": [
+          2.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-4",
+    "units": 5,
+    "title": {
+      "he": "השלמה לריבוע: מעגל וישר חותך",
+      "en": "Completing the square: a circle and a secant line"
+    },
+    "given": {
+      "he": "המעגל x² + y² − 6x + 4y − 12 = 0 והישר ℓ: 3x + 4y + 14 = 0. סמנו את המרכז ב־M ואת הרדיוס ב־r.",
+      "en": "the circle x² + y² − 6x + 4y − 12 = 0 and the line ℓ: 3x + 4y + 14 = 0. Let M be the centre and r the radius."
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "circle",
+        "answer": "(3,-2)"
+      },
+      {
+        "label": "r",
+        "reason": "circle",
+        "answer": "5"
+      },
+      {
+        "label": {
+          "he": "מרחק המרכז מהישר",
+          "en": "Centre-to-line distance"
+        },
+        "reason": "distance",
+        "answer": "3"
+      },
+      {
+        "label": {
+          "he": "מספר נקודות החיתוך",
+          "en": "Number of intersections"
+        },
+        "reason": "intersection",
+        "answer": "2"
+      }
+    ],
+    "source": "5.4",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2-6x+4y-12=0",
+        "3x+4y+14=0"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 4,
+    "title": {
+      "he": "מעגל משיק לציר x",
+      "en": "A circle tangent to the x-axis"
+    },
+    "given": {
+      "he": "מרכז המעגל הוא K(−3,4), והוא משיק לציר x.",
+      "en": "A circle centred at K(−3,4) is tangent to the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודת ההשקה",
+          "en": "Contact point"
+        },
+        "reason": "perpendicular",
+        "answer": "(-3,0)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "(x+3)^2+(y-4)^2=16"
+      }
+    ],
+    "figure": {
+      "points": {
+        "K": [
+          -3.0,
+          4.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "T=(−3,0)",
+      "KT=4",
+      "(x+3)²+(y−4)²=4²"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 4,
+    "title": {
+      "he": "מרכז על ציר y",
+      "en": "A centre on the y-axis"
+    },
+    "given": {
+      "he": "המעגל עובר דרך A(0,−2) ו־B(4,2) ומרכזו על ציר y.",
+      "en": "A circle through A(0,−2) and B(4,2) has its centre on the y-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circle centre"
+        },
+        "reason": "locus",
+        "answer": "(0,2)"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "reason": "circle",
+        "answer": "x^2+(y-2)^2=16"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          -2.0
+        ],
+        "B": [
+          4.0,
+          2.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "K=(0,k)",
+      "(k+2)²=16+(k−2)² ⇒ k=2",
+      "r²=16"
+    ]
+  }
+]

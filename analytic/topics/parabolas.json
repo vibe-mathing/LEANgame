@@ -1,0 +1,483 @@
+[
+  {
+    "id": "5-7",
+    "units": 5,
+    "title": {
+      "he": "פרבולה כמקום גאומטרי ומשיק לה",
+      "en": "A parabola as a locus, and a tangent to it"
+    },
+    "given": {
+      "he": "הנקודה F(2, 3) והישר d: y = −1. המוקד של הפרבולה הוא F והמדריך שלה הוא d.",
+      "en": "the point F(2, 3) and the line d: y = −1. F is the focus and d is the directrix of the parabola."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קודקוד הפרבולה",
+          "en": "Vertex of the parabola"
+        },
+        "reason": "focus",
+        "answer": "(2,1)"
+      },
+      {
+        "label": {
+          "he": "משוואת המקום",
+          "en": "Locus equation"
+        },
+        "reason": "locus",
+        "answer": "(x-2)^2=8(y-1)"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק בנקודה (6,3)",
+          "en": "Tangent at (6,3)"
+        },
+        "reason": "tangent",
+        "answer": "y=x-3"
+      }
+    ],
+    "source": "5.7",
+    "figure": {
+      "points": {
+        "F": [
+          2.0,
+          3.0
+        ]
+      },
+      "curves": [
+        "y=-1"
+      ]
+    }
+  },
+  {
+    "id": "5-20",
+    "units": 5,
+    "title": {
+      "he": "תכונת המשיק לפרבולה",
+      "en": "A property of the tangent to a parabola"
+    },
+    "given": {
+      "he": "הפרבולה y² = 8x, שהמוקד שלה F(2, 0) והמדריך שלה x = −2. ‏P(x₀, y₀) נקודה על הפרבולה, ו-y₀ ≠ 0.",
+      "en": "the parabola y² = 8x, with focus F(2, 0) and directrix x = −2. P(x₀, y₀) is a point on the parabola with y₀ ≠ 0."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המשיק בנקודה (2,4)",
+          "en": "Tangent at (2,4)"
+        },
+        "reason": "tangent",
+        "answer": "y=x+2"
+      },
+      {
+        "label": {
+          "he": "חיתוך אותו משיק עם ציר x",
+          "en": "Its intersection with the x-axis"
+        },
+        "reason": "intersection",
+        "answer": "(-2,0)"
+      },
+      {
+        "label": {
+          "he": "מרחק נקודת החיתוך מהמוקד",
+          "en": "Distance from the intersection to the focus"
+        },
+        "reason": "distance",
+        "answer": "4"
+      }
+    ],
+    "source": "5.20",
+    "figure": {
+      "points": {
+        "F": [
+          2.0,
+          0.0
+        ]
+      },
+      "curves": [
+        "y^2=8x"
+      ]
+    }
+  },
+  {
+    "id": "5-25",
+    "units": 5,
+    "title": {
+      "he": "מיתר מוקדי בפרבולה והמשיקים בקצותיו",
+      "en": "A focal chord of a parabola and the tangents at its ends"
+    },
+    "given": {
+      "he": "הפרבולה x² = 4y, שהמוקד שלה F(0, 1) והמדריך שלה y = −1. הנקודות P(4, 4) ו-Q(−1, ¼) נמצאות על הפרבולה.",
+      "en": "the parabola x² = 4y, with focus F(0, 1) and directrix y = −1. The points P(4, 4) and Q(−1, 1/4) lie on the parabola."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הישר PQ",
+          "en": "Equation of PQ"
+        },
+        "reason": "line",
+        "answer": "y=3x/4+1"
+      },
+      {
+        "label": {
+          "he": "המשיק ב־P",
+          "en": "Tangent at P"
+        },
+        "reason": "tangent",
+        "answer": "y=2x-4"
+      },
+      {
+        "label": {
+          "he": "המשיק ב־Q",
+          "en": "Tangent at Q"
+        },
+        "reason": "tangent",
+        "answer": "y=-x/2-1/4"
+      },
+      {
+        "label": {
+          "he": "נקודת מפגש המשיקים",
+          "en": "Intersection of the tangents"
+        },
+        "reason": "intersection",
+        "answer": "(3/2,-1)"
+      }
+    ],
+    "source": "5.25",
+    "figure": {
+      "points": {
+        "F": [
+          0.0,
+          1.0
+        ],
+        "P": [
+          4.0,
+          4.0
+        ],
+        "Q": [
+          -1.0,
+          0.25
+        ]
+      },
+      "curves": [
+        "x^2=4y"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 5,
+    "title": {
+      "he": "מוקד מעל הקודקוד",
+      "en": "Focus above the vertex"
+    },
+    "given": {
+      "he": "קודקוד פרבולה הוא V(1,−2) ומוקדה F(1,1).",
+      "en": "A parabola has vertex V(1,−2) and focus F(1,1)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המדריך",
+          "en": "Directrix"
+        },
+        "reason": "focus",
+        "answer": "y=-5"
+      },
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "reason": "conic",
+        "answer": "(x-1)^2=12(y+2)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "V": [
+          1.0,
+          -2.0
+        ],
+        "F": [
+          1.0,
+          1.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "p=1−(−2)=3",
+      "y=−2−3",
+      "(x−1)²=4·3(y+2)"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 5,
+    "title": {
+      "he": "פרבולה הפונה שמאלה",
+      "en": "A left-opening parabola"
+    },
+    "given": {
+      "he": "נתונה הפרבולה (y−1)²=−12(x+2).",
+      "en": "Consider (y−1)²=−12(x+2)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "הקודקוד",
+          "en": "Vertex"
+        },
+        "reason": "conic",
+        "answer": "(-2,1)"
+      },
+      {
+        "label": {
+          "he": "המוקד",
+          "en": "Focus"
+        },
+        "reason": "focus",
+        "answer": "(-5,1)"
+      },
+      {
+        "label": {
+          "he": "המדריך",
+          "en": "Directrix"
+        },
+        "reason": "focus",
+        "answer": "x=1"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "(y-1)^2=-12(x+2)"
+      ]
+    },
+    "calculation": [
+      "4p=−12 ⇒ p=−3",
+      "F=(−2−3,1)",
+      "x=−2+3"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 5,
+    "title": {
+      "he": "מיתר אופקי בפרבולה",
+      "en": "A horizontal chord"
+    },
+    "given": {
+      "he": "נתונה הפרבולה x²=12y. הישר y=3 חותך אותה ב־A וב־B.",
+      "en": "The line y=3 intersects x²=12y at A and B."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "reason": "intersection",
+        "answer": "(-6,3)&(6,3)"
+      },
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "12"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2=12y",
+        "y=3"
+      ]
+    },
+    "calculation": [
+      "y=3 ⇒ x²=36",
+      "AB=6−(−6)=12"
+    ]
+  },
+  {
+    "id": "extra-4",
+    "units": 5,
+    "title": {
+      "he": "פרבולה דרך נקודה",
+      "en": "Parabola through a point"
+    },
+    "given": {
+      "he": "לפרבולה קודקוד בראשית, ציר הסימטריה ציר y והיא עוברת דרך P(6,3).",
+      "en": "A parabola has its vertex at the origin, the y-axis as its symmetry axis and contains P(6,3)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "reason": "conic",
+        "answer": "x^2=12y"
+      },
+      {
+        "label": {
+          "he": "המוקד",
+          "en": "Focus"
+        },
+        "reason": "focus",
+        "answer": "(0,3)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "P": [
+          6.0,
+          3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "36=4p·3 ⇒ p=3",
+      "F=(0,3)"
+    ]
+  },
+  {
+    "id": "extra-5",
+    "units": 5,
+    "title": {
+      "he": "משיק בקצה מיתר",
+      "en": "Tangent at a chord endpoint"
+    },
+    "given": {
+      "he": "נתונה הפרבולה y²=16x והנקודה T(1,4) עליה.",
+      "en": "Point T(1,4) lies on y²=16x."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המשיק ב־T",
+          "en": "Tangent at T"
+        },
+        "reason": "tangent",
+        "answer": "y=2x+2"
+      },
+      {
+        "label": {
+          "he": "נקודת החיתוך שלו עם ציר x",
+          "en": "Its x-intercept"
+        },
+        "reason": "intersection",
+        "answer": "(-1,0)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "T": [
+          1.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "y^2=16x"
+      ]
+    },
+    "calculation": [
+      "4y=8(x+1) ⇒ y=2x+2",
+      "y=0 ⇒ x=−1"
+    ]
+  },
+  {
+    "id": "extra-6",
+    "units": 5,
+    "title": {
+      "he": "המדריך מעל המוקד",
+      "en": "Directrix above the focus"
+    },
+    "given": {
+      "he": "המוקד הוא F(−1,−2) והמדריך y=4.",
+      "en": "The focus is F(−1,−2) and the directrix is y=4."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "הקודקוד",
+          "en": "Vertex"
+        },
+        "reason": "focus",
+        "answer": "(-1,1)"
+      },
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "reason": "locus",
+        "answer": "(x+1)^2=-12(y-1)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "F": [
+          -1.0,
+          -2.0
+        ]
+      },
+      "curves": [
+        "y=4"
+      ]
+    },
+    "calculation": [
+      "V=(−1,(−2+4)/2)",
+      "p=−2−1=−3",
+      "(x+1)²=4p(y−1)"
+    ]
+  },
+  {
+    "id": "extra-7",
+    "units": 5,
+    "title": {
+      "he": "שתי נקודות באותו גובה",
+      "en": "Two points at the same height"
+    },
+    "given": {
+      "he": "לפרבולה משוואה y=(x−2)²−3. נקודה A(5,6) נמצאת עליה.",
+      "en": "The parabola y=(x−2)²−3 contains A(5,6)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "ציר הסימטריה",
+          "en": "Axis of symmetry"
+        },
+        "reason": "conic",
+        "answer": "x=2"
+      },
+      {
+        "label": {
+          "he": "הנקודה השנייה בגובה של A",
+          "en": "Other point at the height of A"
+        },
+        "reason": "reflection",
+        "answer": "(-1,6)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          5.0,
+          6.0
+        ]
+      },
+      "curves": [
+        "y=(x-2)^2-3"
+      ]
+    },
+    "calculation": [
+      "x=2",
+      "x′=2·2−5=−1",
+      "y′=6"
+    ]
+  }
+]

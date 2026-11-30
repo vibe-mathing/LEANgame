@@ -1,0 +1,501 @@
+[
+  {
+    "id": "3-5",
+    "units": 3,
+    "title": {
+      "he": "צומת של שני כבישים",
+      "en": "The junction of two roads"
+    },
+    "given": {
+      "he": "במפה, כביש אחד מונח על הישר y = 2x − 1 וכביש שני על הישר x + y = 8.",
+      "en": "On a map, one road lies on the line y = 2x − 1 and another on the line x + y = 8."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודת המפגש",
+          "en": "Junction"
+        },
+        "reason": "intersection",
+        "answer": "(3,5)"
+      }
+    ],
+    "source": "3.5",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=2x-1",
+        "x+y=8"
+      ]
+    }
+  },
+  {
+    "id": "3-6",
+    "units": 3,
+    "title": {
+      "he": "ישר מקביל",
+      "en": "A parallel line"
+    },
+    "given": {
+      "he": "הישר ℓ מקביל לישר y = 3x − 2 ועובר בנקודה P(1, 4).",
+      "en": "The line ℓ is parallel to the line y = 3x − 2 and passes through P(1, 4)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר המבוקש",
+          "en": "Slope of the required line"
+        },
+        "reason": "parallel",
+        "answer": "3"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר",
+          "en": "Line equation"
+        },
+        "reason": "line",
+        "answer": "y=3x+1"
+      }
+    ],
+    "source": "3.6",
+    "figure": {
+      "points": {
+        "P": [
+          1.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "y=3x-2"
+      ]
+    }
+  },
+  {
+    "id": "3-7",
+    "units": 3,
+    "title": {
+      "he": "הדרך הקצרה ביותר לכביש",
+      "en": "The shortest path to a road"
+    },
+    "given": {
+      "he": "כביש מונח על הישר y = 2x + 5. מהבית שבנקודה P(6, 1) סוללים שביל ישר שמאונך לכביש.",
+      "en": "A road lies on the line y = 2x + 5. From a house at P(6, 1) a straight path is laid perpendicular to the road."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע השביל",
+          "en": "Path slope"
+        },
+        "reason": "perpendicular",
+        "answer": "-1/2"
+      },
+      {
+        "label": {
+          "he": "משוואת השביל",
+          "en": "Path equation"
+        },
+        "reason": "line",
+        "answer": "y=-x/2+4"
+      }
+    ],
+    "source": "3.7",
+    "figure": {
+      "points": {
+        "P": [
+          6.0,
+          1.0
+        ]
+      },
+      "curves": [
+        "y=2x+5"
+      ]
+    }
+  },
+  {
+    "id": "3-15",
+    "units": 3,
+    "title": {
+      "he": "כביש באמצע הדרך בין שני כפרים",
+      "en": "A road halfway between two villages"
+    },
+    "given": {
+      "he": "שני כפרים נמצאים בנקודות A(−1, 2) ו-B(3, 4). סוללים כביש ישר שעובר דרך אמצע הקטע AB ומאונך ל-AB, כך שכל נקודה על הכביש נמצאת באותו מרחק משני הכפרים.",
+      "en": "Two villages are at A(−1, 2) and B(3, 4). A straight road is built through the midpoint of AB, perpendicular to AB, so that every point of the road is equally far from the two villages."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע הקטע AB",
+          "en": "Midpoint of AB"
+        },
+        "reason": "midpoint",
+        "answer": "(1,3)"
+      },
+      {
+        "label": {
+          "he": "שיפוע הכביש",
+          "en": "Road slope"
+        },
+        "reason": "perpendicular",
+        "answer": "-2"
+      },
+      {
+        "label": {
+          "he": "משוואת הכביש",
+          "en": "Road equation"
+        },
+        "reason": "line",
+        "answer": "y=-2x+5"
+      }
+    ],
+    "source": "3.15",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          2.0
+        ],
+        "B": [
+          3.0,
+          4.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "3-20",
+    "units": 3,
+    "title": {
+      "he": "הגובה במשולש",
+      "en": "An altitude of a triangle"
+    },
+    "given": {
+      "he": "קדקודי חלקה משולשת במפה הם A(1, 2), ‏B(5, 6) ו-C(5, 0). מהפינה C סוללים את השביל הקצר ביותר אל הגדר AB, כלומר שביל לאורך הגובה CH לצלע AB.",
+      "en": "The vertices of a triangular plot on a map are A(1, 2), B(5, 6) and C(5, 0). From the corner C the shortest path to the fence AB is laid, that is, a path along the altitude CH to the side AB."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הגובה CH",
+          "en": "Equation of altitude CH"
+        },
+        "reason": "perpendicular",
+        "answer": "y=-x+5"
+      },
+      {
+        "label": "H",
+        "reason": "intersection",
+        "answer": "(2,3)"
+      },
+      {
+        "label": "CH²",
+        "reason": "distance",
+        "answer": "18"
+      }
+    ],
+    "source": "3.20",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          5.0,
+          6.0
+        ],
+        "C": [
+          5.0,
+          0.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-22",
+    "units": 3,
+    "title": {
+      "he": "גשר מעל כביש מהיר",
+      "en": "A bridge over a highway"
+    },
+    "given": {
+      "he": "במפה, כביש מהיר מונח על הישר y = 3x + 1. גשר להולכי רגל AB חוצה את הכביש ומאונך לו. הקצה B של הגשר נמצא בנקודה B(4, 7), והקצה A נמצא בנקודה A(1, k).",
+      "en": "On a map, a highway lies on the line y = 3x + 1. A footbridge AB crosses the highway and is perpendicular to it. The end B of the bridge is at B(4, 7), and the end A is at A(1, k)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "perpendicular",
+        "answer": "-1/3"
+      },
+      {
+        "label": "k",
+        "reason": "substitute",
+        "answer": "8"
+      }
+    ],
+    "source": "3.22",
+    "figure": {
+      "points": {
+        "B": [
+          4.0,
+          7.0
+        ]
+      },
+      "curves": [
+        "y=3x+1"
+      ]
+    }
+  },
+  {
+    "id": "3-24",
+    "units": 3,
+    "title": {
+      "he": "שלושה כבישים בצומת אחד",
+      "en": "Three roads at one junction"
+    },
+    "given": {
+      "he": "במפה, שלושה כבישים ישרים מונחים על הישרים y = 3x − 4, ‏y = −2x + 6 ו-x + 2y = 6.",
+      "en": "On a map, three straight roads lie on the lines y = 3x − 4, y = −2x + 6 and x + 2y = 6."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מפגש שני הכבישים הראשונים",
+          "en": "Junction of the first two roads"
+        },
+        "reason": "intersection",
+        "answer": "(2,2)"
+      },
+      {
+        "label": {
+          "he": "ערך x+2y בנקודת המפגש",
+          "en": "Value of x+2y at the junction"
+        },
+        "reason": "substitute",
+        "answer": "6"
+      }
+    ],
+    "source": "3.24",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=3x-4",
+        "y=-2x+6",
+        "x+2y=6"
+      ]
+    }
+  },
+  {
+    "id": "4-2",
+    "units": 4,
+    "title": {
+      "he": "ישרים מאונכים ונקודת החיתוך שלהם",
+      "en": "Perpendicular lines and their intersection"
+    },
+    "given": {
+      "he": "הישר ℓ₁: y = 2x − 3 והישר ℓ₂: x + 2y = 9.",
+      "en": "the lines ℓ₁: y = 2x − 3 and ℓ₂: x + 2y = 9."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר הראשון",
+          "en": "First line slope"
+        },
+        "reason": "slope",
+        "answer": "2"
+      },
+      {
+        "label": {
+          "he": "שיפוע הישר השני",
+          "en": "Second line slope"
+        },
+        "reason": "slope",
+        "answer": "-1/2"
+      },
+      {
+        "label": {
+          "he": "נקודת החיתוך",
+          "en": "Intersection"
+        },
+        "reason": "intersection",
+        "answer": "(3,3)"
+      }
+    ],
+    "source": "4.2",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=2x-3",
+        "x+2y=9"
+      ]
+    }
+  },
+  {
+    "id": "4-16",
+    "units": 4,
+    "title": {
+      "he": "גובה במשולש ועקב הגובה",
+      "en": "An altitude and its foot"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(0, 3), ‏B(−2, −3) ו-C(6, 1). ‏AD הגובה לצלע BC.",
+      "en": "triangle ABC with vertices A(0, 3), B(−2, −3) and C(6, 1). AD is the altitude to BC."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הגובה AD",
+          "en": "Equation of altitude AD"
+        },
+        "reason": "perpendicular",
+        "answer": "y=-2x+3"
+      },
+      {
+        "label": "D",
+        "reason": "intersection",
+        "answer": "(2,-1)"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "reason": "area",
+        "answer": "20"
+      }
+    ],
+    "source": "4.16",
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          3.0
+        ],
+        "B": [
+          -2.0,
+          -3.0
+        ],
+        "C": [
+          6.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-23",
+    "units": 4,
+    "title": {
+      "he": "מפגש הגבהים במשולש",
+      "en": "The meeting point of the altitudes"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(3, −2), ‏B(2, 5) ו-C(−6, 1). סמנו ב־H את נקודת מפגש הגבהים.",
+      "en": "triangle ABC with vertices A(3, −2), B(2, 5) and C(−6, 1). Let H be the intersection of the altitudes."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הגובה מ־A",
+          "en": "Altitude from A"
+        },
+        "reason": "perpendicular",
+        "answer": "y=-2x+4"
+      },
+      {
+        "label": {
+          "he": "משוואת הגובה מ־B",
+          "en": "Altitude from B"
+        },
+        "reason": "perpendicular",
+        "answer": "y=3x-1"
+      },
+      {
+        "label": "H",
+        "reason": "intersection",
+        "answer": "(1,2)"
+      }
+    ],
+    "source": "4.23",
+    "figure": {
+      "points": {
+        "A": [
+          3.0,
+          -2.0
+        ],
+        "B": [
+          2.0,
+          5.0
+        ],
+        "C": [
+          -6.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-12",
+    "units": 5,
+    "title": {
+      "he": "מפגש הגבהים במשולש",
+      "en": "The orthocenter of a triangle"
+    },
+    "given": {
+      "he": "המשולש שקודקודיו A(0, 0), ‏B(6, 0) ו-C(2, 4). סמנו ב־H את נקודת מפגש הגבהים.",
+      "en": "the triangle with vertices A(0, 0), B(6, 0) and C(2, 4). Denote the intersection of the altitudes by H."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הגובה מ־C",
+          "en": "Altitude from C"
+        },
+        "reason": "perpendicular",
+        "answer": "x=2"
+      },
+      {
+        "label": {
+          "he": "משוואת הגובה מ־B",
+          "en": "Altitude from B"
+        },
+        "reason": "perpendicular",
+        "answer": "y=-x/2+3"
+      },
+      {
+        "label": "H",
+        "reason": "intersection",
+        "answer": "(2,2)"
+      }
+    ],
+    "source": "5.12",
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          0.0
+        ],
+        "B": [
+          6.0,
+          0.0
+        ],
+        "C": [
+          2.0,
+          4.0
+        ]
+      },
+      "curves": []
+    }
+  }
+]

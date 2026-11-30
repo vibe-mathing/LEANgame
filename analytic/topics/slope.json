@@ -1,0 +1,442 @@
+[
+  {
+    "id": "3-1",
+    "units": 3,
+    "title": {
+      "he": "שיפוע של כביש",
+      "en": "The slope of a road"
+    },
+    "given": {
+      "he": "במפה עם מערכת צירים, כביש ישר עובר בנקודות A(1, 2) ו-B(4, 11).",
+      "en": "On a map with a coordinate system, a straight road passes through A(1, 2) and B(4, 11)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שינוי בגובה",
+          "en": "Vertical change"
+        },
+        "reason": "delta",
+        "answer": "9"
+      },
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "3"
+      }
+    ],
+    "source": "3.1",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          4.0,
+          11.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-8",
+    "units": 3,
+    "title": {
+      "he": "משולש ישר זווית",
+      "en": "A right triangle"
+    },
+    "given": {
+      "he": "קדקודי גינה משולשת במפה הם A(−2, 1), ‏B(1, 4) ו-C(4, 1).",
+      "en": "The vertices of a triangular garden on a map are A(−2, 1), B(1, 4) and C(4, 1)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "1"
+      },
+      {
+        "label": "m_BC",
+        "reason": "slope",
+        "answer": "-1"
+      },
+      {
+        "label": {
+          "he": "מכפלת השיפועים בפינה B",
+          "en": "Product of slopes at B"
+        },
+        "reason": "product",
+        "answer": "-1",
+        "also": [
+          "slope"
+        ]
+      }
+    ],
+    "source": "3.8",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          1.0
+        ],
+        "B": [
+          1.0,
+          4.0
+        ],
+        "C": [
+          4.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-14",
+    "units": 3,
+    "title": {
+      "he": "שלושה עמודים בשורה",
+      "en": "Three poles in a row"
+    },
+    "given": {
+      "he": "שלושה עמודי חשמל עומדים בנקודות A(−1, −4), ‏B(2, 2) ו-C(5, 8).",
+      "en": "Three electricity poles stand at A(−1, −4), B(2, 2) and C(5, 8)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "2"
+      },
+      {
+        "label": "m_BC",
+        "reason": "slope",
+        "answer": "2"
+      }
+    ],
+    "source": "3.14",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          -4.0
+        ],
+        "B": [
+          2.0,
+          2.0
+        ],
+        "C": [
+          5.0,
+          8.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-21",
+    "units": 3,
+    "title": {
+      "he": "שתי מסילות מקבילות",
+      "en": "Two parallel tracks"
+    },
+    "given": {
+      "he": "במפה, מסילת רכבת אחת מונחת על הישר y = 2x + 3, ומסילה שנייה מונחת על הישר 4x − 2y = 6.",
+      "en": "On a map, one railway track lies on the line y = 2x + 3 and a second track lies on the line 4x − 2y = 6."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע המסילה הראשונה",
+          "en": "First track slope"
+        },
+        "reason": "slope",
+        "answer": "2"
+      },
+      {
+        "label": {
+          "he": "שיפוע המסילה השנייה",
+          "en": "Second track slope"
+        },
+        "reason": "slope",
+        "answer": "2"
+      },
+      {
+        "label": {
+          "he": "נקודות החיתוך השונות עם ציר y",
+          "en": "Distinct y-intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(0,3)&(0,-3)"
+      }
+    ],
+    "source": "3.21",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=2x+3",
+        "4x-2y=6"
+      ]
+    }
+  },
+  {
+    "id": "4-21",
+    "units": 4,
+    "title": {
+      "he": "פרמטר: ישר מאונך וישר מקביל",
+      "en": "A parameter: a perpendicular line and a parallel line"
+    },
+    "given": {
+      "he": "לכל מספר t, הישר ℓ_t: y = (t − 2)x + 3. הישר ℓ: 2x + 4y = 7.",
+      "en": "for every number t, the line ℓ_t: y = (t − 2)x + 3, and the line ℓ: 2x + 4y = 7."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר הקבוע",
+          "en": "Slope of the fixed line"
+        },
+        "reason": "slope",
+        "answer": "-1/2"
+      },
+      {
+        "label": {
+          "he": "ערך t למאונכות",
+          "en": "Value of t for perpendicular lines"
+        },
+        "reason": "perpendicular",
+        "answer": "4"
+      },
+      {
+        "label": {
+          "he": "ערך t למקבילות",
+          "en": "Value of t for parallel lines"
+        },
+        "reason": "parallel",
+        "answer": "3/2"
+      }
+    ],
+    "source": "4.21",
+    "note": {
+      "he": "תרגיל העשרה בפרמטרים ל־4 יח״ל בתשפ״ז.",
+      "en": "Parameter enrichment exercise for the 4-unit track in 2026–27."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "2x+4y=7"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 3,
+    "title": {
+      "he": "ישר יורד",
+      "en": "A descending line"
+    },
+    "given": {
+      "he": "הישר עובר דרך A(−4,5) ו־B(2,−4).",
+      "en": "The line passes through A(−4,5) and B(2,−4)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שינוי ב־y מ־A ל־B",
+          "en": "Change in y from A to B"
+        },
+        "reason": "delta",
+        "answer": "-9"
+      },
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "-3/2"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -4.0,
+          5.0
+        ],
+        "B": [
+          2.0,
+          -4.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "Δy=−4−5=−9",
+      "m=−9/(2+4)=−3/2"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 3,
+    "title": {
+      "he": "ישר אופקי",
+      "en": "A horizontal line"
+    },
+    "given": {
+      "he": "נתונות P(−7,3) ו־Q(4,3).",
+      "en": "The points are P(−7,3) and Q(4,3)."
+    },
+    "steps": [
+      {
+        "label": "m_PQ",
+        "reason": "slope",
+        "answer": "0"
+      },
+      {
+        "label": {
+          "he": "משוואת PQ",
+          "en": "Equation of PQ"
+        },
+        "reason": "line",
+        "answer": "y=3"
+      }
+    ],
+    "figure": {
+      "points": {
+        "P": [
+          -7.0,
+          3.0
+        ],
+        "Q": [
+          4.0,
+          3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "Δy=3−3=0",
+      "y=3"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 3,
+    "title": {
+      "he": "הגובה החסר",
+      "en": "The missing elevation"
+    },
+    "given": {
+      "he": "שיפוע הרמפה מ־A(2,3) אל B(10,k) הוא 3/4.",
+      "en": "The ramp from A(2,3) to B(10,k) has slope 3/4."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "העלייה האנכית מ־A ל־B",
+          "en": "Vertical rise from A to B"
+        },
+        "reason": "slope",
+        "answer": "6"
+      },
+      {
+        "label": "k",
+        "reason": "substitute",
+        "answer": "9"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "Δy=(10−2)·3/4=6",
+      "k=3+6=9"
+    ]
+  },
+  {
+    "id": "extra-4",
+    "units": 3,
+    "title": {
+      "he": "נקודה שלישית על הקו",
+      "en": "A third point on the line"
+    },
+    "given": {
+      "he": "הנקודות A(−2,5), B(2,3) ו־C(8,k) נמצאות על ישר אחד.",
+      "en": "Points A(−2,5), B(2,3) and C(8,k) are collinear."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "-1/2"
+      },
+      {
+        "label": "k",
+        "reason": "substitute",
+        "answer": "0"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          5.0
+        ],
+        "B": [
+          2.0,
+          3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "m=(3−5)/(2+2)=−1/2",
+      "k=3−(8−2)/2=0"
+    ]
+  },
+  {
+    "id": "extra-5",
+    "units": 3,
+    "title": {
+      "he": "קריאת מקצב השינוי",
+      "en": "Reading the rate of change"
+    },
+    "given": {
+      "he": "נתון הישר 5x+2y=14. מתחילים בנקודה עליו ומגדילים את x ב־6.",
+      "en": "On the line 5x+2y=14, start at a point and increase x by 6."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר",
+          "en": "Slope of the line"
+        },
+        "reason": "slope",
+        "answer": "-5/2"
+      },
+      {
+        "label": {
+          "he": "השינוי ב־y",
+          "en": "Change in y"
+        },
+        "reason": "slope",
+        "answer": "-15"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "5x+2y=14"
+      ]
+    },
+    "calculation": [
+      "y=7−5x/2",
+      "Δy=−5·6/2=−15"
+    ]
+  }
+]

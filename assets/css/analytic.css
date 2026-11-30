@@ -28,4 +28,11 @@
 .ag-form[hidden]{display:none}
 .ag-page details{margin-block:1rem}.ag-page summary{cursor:pointer}
 .ag-title-link{margin-inline:.6rem}
+.ag-stage-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem 2rem;padding-inline-start:2rem}
+.ag-stage-list a{display:inline-block;padding-block:.35rem}
+.ag-stage-list small{margin-inline-start:.5rem}
+.ag-practice-rows .ag-correct{border-color:var(--green-ink,#287659)}
+.ag-row-result{display:block;margin-block-start:.3rem}
+.ag-correct .ag-row-result,#agPracticeStatus{color:var(--green-ink,#287659);font-weight:bold}
+.ag-trace{stroke:#376a9f;stroke-width:2}.ag-trace-1{stroke:#a44d29;stroke-dasharray:6 2}.ag-trace-2{stroke:#27816c;stroke-dasharray:3 3}
 @media(max-width:740px){.ag-layout{grid-template-columns:1fr}.ag-plot{max-height:40vh}.ag-edit-row{grid-template-columns:2ch 1fr 1fr}.ag-edit-row label:last-child{grid-column:2/-1}.ag-page .ag-fields{grid-template-columns:1fr}}

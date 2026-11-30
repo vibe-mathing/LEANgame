@@ -29,9 +29,9 @@ export const TOPICS = [
     blurb: { he: 'במשולש ישר זווית בכל הרמות. משפט הסינוסים ושטח בעזרת סינוס ב-4 וב-5 יח"ל. משפט הקוסינוסים, זהויות ומשוואות ב-5 יח"ל.', en: 'Right triangles at every level. The law of sines and the sine area formula at 4 and 5 units. The law of cosines, identities and equations at 5 units.' },
   },
   {
-    id: 'analytic', track: 'hs', status: 'open', glyph: 'analytic', practiceUnits: [4],
+    id: 'analytic', track: 'hs', status: 'open', glyph: 'analytic', practiceUnits: [3,4,5],
     name: { he: 'גאומטריה אנליטית', en: 'Analytic geometry' },
-    blurb: { he: 'מצאו את האנך האמצעי לקטע במערכת צירים והוכיחו שוויון מרחקים.', en: 'Find a perpendicular bisector on the coordinate plane and prove that two distances are equal.' },
+    blurb: { he: 'מקטעים וישרים במערכת צירים ועד מעגלים, חתכי חרוט ומקומות גאומטריים.', en: 'Explore segments and lines on the coordinate plane, circles, conic sections and loci.' },
   },
   {
     id: 'algebra', track: 'hs', status: 'planned', glyph: 'algebra',

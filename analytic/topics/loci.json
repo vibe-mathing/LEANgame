@@ -1,0 +1,429 @@
+[
+  {
+    "id": "3-19",
+    "units": 3,
+    "title": {
+      "he": "תחנה במרחק שווה משני בתים",
+      "en": "A stop equally far from two houses"
+    },
+    "given": {
+      "he": "כביש ישר מונח על ציר x. שני בתים נמצאים בנקודות A(1, 4) ו-B(7, 2). רוצים להציב על הכביש תחנת אוטובוס P, כך שהיא תהיה באותו מרחק משני הבתים.",
+      "en": "A straight road lies on the x-axis. Two houses are at A(1, 4) and B(7, 2). A bus stop P is to be placed on the road so that it is equally far from both houses."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת האנך האמצעי ל־AB",
+          "en": "Perpendicular bisector of AB"
+        },
+        "reason": "locus",
+        "answer": "y=3x-9"
+      },
+      {
+        "label": "P",
+        "reason": "intersection",
+        "answer": "(3,0)"
+      }
+    ],
+    "source": "3.19",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          4.0
+        ],
+        "B": [
+          7.0,
+          2.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-2",
+    "units": 5,
+    "title": {
+      "he": "האנך האמצעי כמקום גאומטרי",
+      "en": "The perpendicular bisector as a locus"
+    },
+    "given": {
+      "he": "A(1, 2) ו-B(5, 4).",
+      "en": "A(1, 2) and B(5, 4)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום הגאומטרי PA=PB",
+          "en": "Equation of the locus PA=PB"
+        },
+        "reason": "locus",
+        "answer": "2x+y=9"
+      },
+      {
+        "label": {
+          "he": "אמצע AB",
+          "en": "Midpoint of AB"
+        },
+        "reason": "midpoint",
+        "answer": "(3,3)"
+      },
+      {
+        "label": {
+          "he": "שיפוע האנך האמצעי",
+          "en": "Perpendicular bisector slope"
+        },
+        "reason": "perpendicular",
+        "answer": "-2"
+      }
+    ],
+    "source": "5.2",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          5.0,
+          4.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "5-6",
+    "units": 5,
+    "title": {
+      "he": "מקום גאומטרי שהוא מעגל",
+      "en": "A locus that is a circle"
+    },
+    "given": {
+      "he": "A(0, 0) ו-B(3, 0).",
+      "en": "A(0, 0) and B(3, 0)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום PA=2PB",
+          "en": "Equation of the locus PA=2PB"
+        },
+        "reason": "locus",
+        "answer": "(x-4)^2+y^2=4"
+      },
+      {
+        "label": {
+          "he": "מרכז המקום",
+          "en": "Centre of the locus"
+        },
+        "reason": "circle",
+        "answer": "(4,0)"
+      },
+      {
+        "label": {
+          "he": "רדיוס המקום",
+          "en": "Radius of the locus"
+        },
+        "reason": "circle",
+        "answer": "2"
+      }
+    ],
+    "source": "5.6",
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          0.0
+        ],
+        "B": [
+          3.0,
+          0.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-10",
+    "units": 5,
+    "title": {
+      "he": "מקום גאומטרי של נקודה על קטע מחליק",
+      "en": "The locus of a point on a sliding segment"
+    },
+    "given": {
+      "he": "קטע AB שאורכו 10 נע כך שהנקודה A תמיד על ציר x והנקודה B תמיד על ציר y. הנקודה P נמצאת על הקטע AB, ו-AP = 4.",
+      "en": "a segment AB of length 10 moves so that A is always on the x-axis and B is always on the y-axis. Point P lies on AB with AP = 4."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום של P",
+          "en": "Locus equation for P"
+        },
+        "reason": "locus",
+        "answer": "x^2/36+y^2/16=1"
+      },
+      {
+        "label": {
+          "he": "אורך הציר הראשי של המקום",
+          "en": "Major axis length"
+        },
+        "reason": "conic",
+        "answer": "12"
+      }
+    ],
+    "source": "5.10"
+  },
+  {
+    "id": "5-16",
+    "units": 5,
+    "title": {
+      "he": "מקום גאומטרי של נקודות במרחקים שווים משני ישרים",
+      "en": "The locus of points equidistant from two lines"
+    },
+    "given": {
+      "he": "הישרים ℓ₁: y = 0 ו-ℓ₂: 4x − 3y = 0. הנקודה P נעה כך שמרחקיה משני הישרים שווים.",
+      "en": "the lines ℓ₁: y = 0 and ℓ₂: 4x − 3y = 0. Point P moves so that its distances from the two lines are equal."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני הישרים המרכיבים את המקום",
+          "en": "Both lines of the locus"
+        },
+        "reason": "locus",
+        "answer": "x-2y=0&2x+y=0"
+      },
+      {
+        "label": {
+          "he": "מכפלת שיפועיהם",
+          "en": "Product of their slopes"
+        },
+        "reason": "product",
+        "answer": "-1",
+        "also": [
+          "slope"
+        ]
+      }
+    ],
+    "source": "5.16",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=0",
+        "4x-3y=0"
+      ]
+    }
+  },
+  {
+    "id": "5-24",
+    "units": 5,
+    "title": {
+      "he": "מקום גאומטרי של מרכזי מעגלים",
+      "en": "The locus of the centers of circles"
+    },
+    "given": {
+      "he": "הנקודה F(0, 2). מחפשים את מקום המרכזים של כל המעגלים העוברים דרך F ומשיקים לציר x.",
+      "en": "the point F(0, 2). Find the locus of the centres of all circles that pass through F and are tangent to the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת מקום המרכזים",
+          "en": "Locus of the centres"
+        },
+        "reason": "locus",
+        "answer": "x^2=4(y-1)"
+      },
+      {
+        "label": {
+          "he": "קודקוד המקום",
+          "en": "Vertex of the locus"
+        },
+        "reason": "focus",
+        "answer": "(0,1)"
+      }
+    ],
+    "source": "5.24",
+    "figure": {
+      "points": {
+        "F": [
+          0.0,
+          2.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-30",
+    "units": 5,
+    "title": {
+      "he": "המקום הגאומטרי של נקודות שמהן המשיקים מאונכים",
+      "en": "The locus of points from which the tangents are perpendicular"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 8, שמרכזו O. מנקודה P מחוץ למעגל מעבירים אליו שני משיקים המאונכים זה לזה.",
+      "en": "the circle x² + y² = 8 with center O. The two tangents drawn to the circle from an exterior point P are perpendicular."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "ריבוע המרחק OP² כאשר המשיקים מאונכים",
+          "en": "Squared distance OP² for perpendicular tangents"
+        },
+        "reason": "distance",
+        "answer": "16"
+      },
+      {
+        "label": {
+          "he": "משוואת המקום של P",
+          "en": "Locus equation for P"
+        },
+        "reason": "locus",
+        "answer": "x^2+y^2=16"
+      }
+    ],
+    "source": "5.30",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=8"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 5,
+    "title": {
+      "he": "מרחק קבוע מנקודה מוזזת",
+      "en": "Fixed distance from a point"
+    },
+    "given": {
+      "he": "הנקודה P נעה כך שמרחקה מ־A(−2,3) הוא 5.",
+      "en": "Point P moves at distance 5 from A(−2,3)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום",
+          "en": "Locus equation"
+        },
+        "reason": "locus",
+        "answer": "(x+2)^2+(y-3)^2=25"
+      },
+      {
+        "label": {
+          "he": "נקודות החיתוך עם ציר x",
+          "en": "Both x-intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(-6,0)&(2,0)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "(x+2)²+(y−3)²=25",
+      "y=0 ⇒ (x+2)²=16 ⇒ x=−6,2"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 5,
+    "title": {
+      "he": "אמצעי קטעים נעים",
+      "en": "Midpoints of moving segments"
+    },
+    "given": {
+      "he": "הנקודה A(2,4) קבועה. הנקודה B נעה על הישר y=2x. הנקודה M היא אמצע AB.",
+      "en": "A(2,4) is fixed. B moves along y=2x and M is the midpoint of AB."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום של M",
+          "en": "Locus equation for M"
+        },
+        "reason": "locus",
+        "answer": "y=2x"
+      },
+      {
+        "label": {
+          "he": "M כאשר B=(4,8)",
+          "en": "M when B=(4,8)"
+        },
+        "reason": "midpoint",
+        "answer": "(3,6)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "y=2x"
+      ]
+    },
+    "calculation": [
+      "B=(t,2t)",
+      "M=((2+t)/2,2+t)",
+      "y_M=2x_M"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 5,
+    "title": {
+      "he": "מרחק שווה משני ישרים מקבילים",
+      "en": "Equidistant from parallel lines"
+    },
+    "given": {
+      "he": "נתונים הישרים x=−4 ו־x=6.",
+      "en": "The lines are x=−4 and x=6."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום של הנקודות במרחק שווה משני הישרים",
+          "en": "Equidistant locus"
+        },
+        "reason": "locus",
+        "answer": "x=1"
+      },
+      {
+        "label": {
+          "he": "המרחק מכל נקודה במקום לכל אחד מהישרים",
+          "en": "Distance from any locus point to either line"
+        },
+        "reason": "distance",
+        "answer": "5"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x=-4",
+        "x=6"
+      ]
+    },
+    "calculation": [
+      "|x+4|=|x−6| ⇒ x=1",
+      "1−(−4)=5"
+    ]
+  }
+]

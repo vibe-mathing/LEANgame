@@ -1,0 +1,441 @@
+[
+  {
+    "id": "5-9",
+    "units": 5,
+    "title": {
+      "he": "היפרבולה וישר המקביל לאסימפטוטה",
+      "en": "A hyperbola and a line parallel to an asymptote"
+    },
+    "given": {
+      "he": "ההיפרבולה x²/9 − y²/16 = 1 והישר ℓ: y = (4/3)x + 4.",
+      "en": "the hyperbola x²/9 − y²/16 = 1 and the line ℓ: y = (4/3)x + 4."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(-5,0)&(5,0)"
+      },
+      {
+        "label": {
+          "he": "שתי האסימפטוטות",
+          "en": "Both asymptotes"
+        },
+        "reason": "asymptote",
+        "answer": "y=4x/3&y=-4x/3"
+      },
+      {
+        "label": {
+          "he": "נקודת המפגש עם הישר הנתון",
+          "en": "Intersection with the given line"
+        },
+        "reason": "intersection",
+        "answer": "(-3,0)"
+      }
+    ],
+    "source": "5.9",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/9-y^2/16=1",
+        "y=4x/3+4"
+      ]
+    }
+  },
+  {
+    "id": "5-17",
+    "units": 5,
+    "title": {
+      "he": "היפרבולה כמקום גאומטרי",
+      "en": "A hyperbola as a locus"
+    },
+    "given": {
+      "he": "F₁(−5, 0) ו-F₂(5, 0). הערך המוחלט של הפרש מרחקי כל נקודה על ההיפרבולה משני המוקדים הוא 8.",
+      "en": "F₁(−5, 0) and F₂(5, 0). The absolute difference of the distances from any point on the hyperbola to the two foci is 8."
+    },
+    "steps": [
+      {
+        "label": "a²",
+        "reason": "focus",
+        "answer": "16"
+      },
+      {
+        "label": "b²",
+        "reason": "focus",
+        "answer": "9"
+      },
+      {
+        "label": {
+          "he": "משוואת ההיפרבולה",
+          "en": "Hyperbola equation"
+        },
+        "reason": "conic",
+        "answer": "x^2/16-y^2/9=1"
+      },
+      {
+        "label": {
+          "he": "המרחק מהמוקד הימני אל (5,9/4)",
+          "en": "Distance from the right focus to (5,9/4)"
+        },
+        "reason": "distance",
+        "answer": "9/4"
+      }
+    ],
+    "source": "5.17",
+    "figure": {
+      "points": {
+        "F₁": [
+          -5.0,
+          0.0
+        ],
+        "F₂": [
+          5.0,
+          0.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-27",
+    "units": 5,
+    "title": {
+      "he": "מכפלת המרחקים מהאסימפטוטות",
+      "en": "The product of the distances to the asymptotes"
+    },
+    "given": {
+      "he": "ההיפרבולה x²/4 − y² = 1. המרחקים נמדדים מנקודה כלשהי על ההיפרבולה אל שתי האסימפטוטות שלה.",
+      "en": "the hyperbola x²/4 − y² = 1. Measure the distances from any point on the hyperbola to its two asymptotes."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שתי האסימפטוטות",
+          "en": "Both asymptotes"
+        },
+        "reason": "asymptote",
+        "answer": "x-2y=0&x+2y=0"
+      },
+      {
+        "label": {
+          "he": "מכפלת המרחקים מהאסימפטוטות",
+          "en": "Product of the distances to the asymptotes"
+        },
+        "reason": "distance",
+        "answer": "4/5"
+      }
+    ],
+    "source": "5.27",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/4-y^2=1"
+      ]
+    }
+  },
+  {
+    "id": "5-28",
+    "units": 5,
+    "title": {
+      "he": "היפרבולה לפי אסימפטוטות ונקודה, ומשיק שחוצה זווית",
+      "en": "A hyperbola from its asymptotes and a point, and a tangent that bisects an angle"
+    },
+    "given": {
+      "he": "היפרבולה שהמרכז שלה בראשית והמוקדים שלה על ציר x. האסימפטוטות שלה הן y = ±2x, והיא עוברת דרך הנקודה P(3, 4). המשיק בנקודה P חותך את ציר x בנקודה T.",
+      "en": "a hyperbola centered at the origin, with its foci on the x-axis. Its asymptotes are y = ±2x, and it passes through the point P(3, 4). The tangent at P meets the x-axis at T."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת ההיפרבולה",
+          "en": "Hyperbola equation"
+        },
+        "reason": "conic",
+        "answer": "x^2/5-y^2/20=1"
+      },
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(-5,0)&(5,0)"
+      },
+      {
+        "label": {
+          "he": "המשיק ב־P",
+          "en": "Tangent at P"
+        },
+        "reason": "tangent",
+        "answer": "3x-y=5"
+      },
+      {
+        "label": "T",
+        "reason": "intersection",
+        "answer": "(5/3,0)"
+      }
+    ],
+    "source": "5.28",
+    "figure": {
+      "points": {
+        "P": [
+          3.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "y=2x",
+        "y=-2x"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 5,
+    "title": {
+      "he": "היפרבולה הפונה מעלה ומטה",
+      "en": "Vertical hyperbola"
+    },
+    "given": {
+      "he": "נתונה ההיפרבולה y²/16−x²/9=1.",
+      "en": "Consider y²/16−x²/9=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני הקודקודים",
+          "en": "Both vertices"
+        },
+        "reason": "conic",
+        "answer": "(0,-4)&(0,4)"
+      },
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(0,-5)&(0,5)"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "y^2/16-x^2/9=1"
+      ]
+    },
+    "calculation": [
+      "c²=16+9=25",
+      "(0,±a)=(0,±4)",
+      "(0,±c)=(0,±5)"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 5,
+    "title": {
+      "he": "מרכז שאינו בראשית",
+      "en": "Shifted hyperbola"
+    },
+    "given": {
+      "he": "נתונה (x−2)²/9−(y+1)²/16=1.",
+      "en": "Consider (x−2)²/9−(y+1)²/16=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "המרכז",
+          "en": "Centre"
+        },
+        "reason": "conic",
+        "answer": "(2,-1)"
+      },
+      {
+        "label": {
+          "he": "שתי האסימפטוטות",
+          "en": "Both asymptotes"
+        },
+        "reason": "asymptote",
+        "answer": "y+1=4(x-2)/3&y+1=-4(x-2)/3"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "(x-2)^2/9-(y+1)^2/16=1"
+      ]
+    },
+    "calculation": [
+      "(h,k)=(2,−1)",
+      "b/a=4/3",
+      "y+1=±4(x−2)/3"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 5,
+    "title": {
+      "he": "מוקד וקודקוד על ציר x",
+      "en": "A focus and vertex on the x-axis"
+    },
+    "given": {
+      "he": "מרכז ההיפרבולה בראשית, קודקוד שלה V(5,0) ומוקד שלה F(13,0).",
+      "en": "A hyperbola centred at the origin has vertex V(5,0) and focus F(13,0)."
+    },
+    "steps": [
+      {
+        "label": "b²",
+        "reason": "focus",
+        "answer": "144"
+      },
+      {
+        "label": {
+          "he": "משוואת ההיפרבולה",
+          "en": "Hyperbola equation"
+        },
+        "reason": "conic",
+        "answer": "x^2/25-y^2/144=1"
+      }
+    ],
+    "figure": {
+      "points": {
+        "V": [
+          5.0,
+          0.0
+        ],
+        "F": [
+          13.0,
+          0.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "b²=c²−a²=169−25=144"
+    ]
+  },
+  {
+    "id": "extra-4",
+    "units": 5,
+    "title": {
+      "he": "משיק בקודקוד",
+      "en": "Tangent at a vertex"
+    },
+    "given": {
+      "he": "הישר האנכי הנוגע בענף השמאלי של x²/36−y²/64=1 פוגש את ציר x.",
+      "en": "The vertical tangent to the left branch of x²/36−y²/64=1 meets the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודת ההשקה",
+          "en": "Contact point"
+        },
+        "reason": "conic",
+        "answer": "(-6,0)"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק",
+          "en": "Tangent equation"
+        },
+        "reason": "tangent",
+        "answer": "x=-6"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/36-y^2/64=1"
+      ]
+    },
+    "calculation": [
+      "x²/36=1 ⇒ x=±6",
+      "x=−6"
+    ]
+  },
+  {
+    "id": "extra-5",
+    "units": 5,
+    "title": {
+      "he": "חיתוך עם ישר אנכי",
+      "en": "Intersection with a vertical line"
+    },
+    "given": {
+      "he": "הישר x=5 חותך את ההיפרבולה x²/9−y²/9=1.",
+      "en": "The line x=5 cuts x²/9−y²/9=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודות החיתוך",
+          "en": "Both intersections"
+        },
+        "reason": "intersection",
+        "answer": "(5,4)&(5,-4)"
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "reason": "distance",
+        "answer": "8"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/9-y^2/9=1",
+        "x=5"
+      ]
+    },
+    "calculation": [
+      "25/9−y²/9=1 ⇒ y²=16",
+      "4−(−4)=8"
+    ]
+  },
+  {
+    "id": "extra-6",
+    "units": 5,
+    "title": {
+      "he": "הפרש מרחקים בין מוקדים",
+      "en": "Difference of focal distances"
+    },
+    "given": {
+      "he": "נתונה ההיפרבולה x²/144−y²/25=1.",
+      "en": "Consider x²/144−y²/25=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(-13,0)&(13,0)"
+      },
+      {
+        "label": {
+          "he": "הערך המוחלט של הפרש מרחקי כל נקודה מהמוקדים",
+          "en": "Absolute difference of focal distances"
+        },
+        "reason": "focus",
+        "answer": "24"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/144-y^2/25=1"
+      ]
+    },
+    "calculation": [
+      "c²=144+25=169",
+      "|PF₁−PF₂|=2a=24"
+    ]
+  }
+]

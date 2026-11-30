@@ -3,13 +3,44 @@ import { glyph } from './icons.js';
 import { word,mountPlayer } from './analytic-player.js';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js';
+import { analyticTopics } from '../../analytic/topics.js';
+import { mountPractice, practiceKey } from './analytic-practice.js';
 
 const map='#/hs/analytic', editor='#/author/analytic', builtin=map+'/bisector/1';
 const file=new URL('../../analytic/bisector.json',import.meta.url);
+const topicHref=t=>map+'/'+t.id;
+const pilot={id:'bisector',units:4,title:{he:'האנך האמצעי לקטע',en:'The perpendicular bisector of a segment'}};
+const questionHref=(t,q)=>q===pilot?builtin:topicHref(t)+'/'+q.id;
+const progressId=(t,q)=>q===pilot?'analytic-bisector-1':practiceKey(t.id,q.id);
+const catalogue=new Map();
+async function questions(t) {
+  if(catalogue.has(t.id))return catalogue.get(t.id);
+  const response=await fetch(new URL('../../analytic/topics/'+t.id+'.json',import.meta.url));
+  if(!response.ok)throw Error('topic unavailable');
+  const list=await response.json();
+  if(t.id==='relations')list.unshift(pilot);
+  catalogue.set(t.id,list);
+  return list;
+}
+const level=n=>word(n+' יח״ל',n+' units');
+const title=()=>word('גיאומטריה אנליטית','Analytic geometry');
+function mapCard(t,list,i,progress) {
+  const done=list.filter(q=>progress(progressId(t,q)).solved).length;
+  const units=[...new Set(list.map(q=>q.units))].sort().join(', ');
+  return `<li class="stage is-open ${done===list.length?'is-done':''}"><div class="stage-node">${i+1}</div><article class="stage-card">
+    <div class="stage-glyph">${glyph('analytic','topic')}</div><div class="stage-body"><span class="stage-label">${word('שלב ','Stage ')+(i+1)}</span>
+    <h3><a href="${topicHref(t)}">${esc(L(t.name))}</a></h3><p>${level(units)} · ${word(list.length+' שאלות',list.length+' questions')}</p>
+    <div class="stage-foot"><div class="pips">${list.map((q,j)=>`<a class="pip ${progress(progressId(t,q)).solved?'done':''}" aria-label="${esc(L(q.title))}" title="${esc(L(q.title))}" href="${questionHref(t,q)}">${j+1}</a>`).join('')}</div></div>
+    </div></article></li>`;
+}
+function topicList(t,list,progress) {
+  return `<section class="wrap ag-page"><nav class="crumbs"><a href="${map}">${title()}</a></nav><h1>${esc(L(t.name))}</h1>
+    <ol class="ag-stage-list">${list.map(q=>`<li><a href="${questionHref(t,q)}" class="${progress(progressId(t,q)).solved?'ag-done':''}">${esc(L(q.title))}</a><small>${level(q.units)}</small></li>`).join('')}</ol></section>`;
+}
 export async function mountAnalytic(host,parts,{alive,progress,save}) {
   const isEditor=parts[0]==='author';
   const style=document.querySelector('link[data-analytic]') || document.createElement('link');
-  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css',import.meta.url);style.dataset.analytic='';document.head.append(style);}
+  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css?v=analytic-bank-1',import.meta.url);style.dataset.analytic='';document.head.append(style);}
   const loadBuiltin=async()=>{
     const response=await fetch(file);
     if(!response.ok)throw Error('question unavailable');
@@ -25,33 +56,43 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       if(alive())mountEditor(host,{question:q,id:id==='example'?'':id});
       return;
     }
-    const local=parts[2]==='local';
-    const q=local?loadLocal(parts[3]):await loadBuiltin();
-    if(!alive())return;
-    if(!q)throw Error('missing draft');
     if(parts.length===2) {
-      const saved=progress('analytic-bisector-1');
+      const groups=await Promise.all(analyticTopics.map(questions));
+      if(!alive())return;
       host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/">${word('תיכון','High school')}</a></nav>
-        <h1>${word('גיאומטריה אנליטית','Analytic geometry')}</h1>
-        <ol class="journey"><li class="stage is-open ${saved.solved?'is-done':''}"><div class="stage-node">5</div>
-        <article class="stage-card"><div class="stage-glyph">${glyph('analytic','topic')}</div><div class="stage-body">
-        <span class="stage-label">${word('שלב 5','Stage 5')}</span>
-        <h3>${word('חיתוך, מקבילות ומאונכות','Intersections, parallel and perpendicular lines')}</h3>
-        <p>${word('4 יח״ל · שאלה אחת','4 units · One question')}</p><div class="stage-foot"><div class="pips"><a class="pip ${saved.solved?'done':''}" href="${builtin}" title="${esc(L(q.title))}">1</a></div>
-        <a class="ag-title-link" href="${builtin}">${esc(L(q.title))}</a></div>
-        ${saved.solved?`<strong class="ag-done">${word('הושלמה','Completed')}</strong>`:''}</div></article></li></ol>
-        <div class="ag-actions"><a class="btn btn-ghost" href="${editor}">${word('עורך גיאומטריה אנליטית','Analytic geometry editor')}</a>
-        <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של השאלה','Edit a copy of this question')}</a></div>
+        <h1>${title()}</h1><ol class="journey">${analyticTopics.map((t,i)=>mapCard(t,groups[i],i,progress)).join('')}</ol>
+        <div class="ag-actions"><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
+        <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>
         <div id="agLocal"></div></section>`;
       const drafts=localQuestions();if(drafts.length)host.querySelector('#agLocal').innerHTML=
         `<h2>${word('השאלות שלי במכשיר','My questions on this device')}</h2><ul>${drafts.map(({id,q})=>`<li><a href="${map}/local/${encodeURIComponent(id)}">${esc(L(q.title))}</a> · <a href="${editor}/${encodeURIComponent(id)}">${word('עריכה','Edit')}</a></li>`).join('')}</ul>`;
-    } else {
-      if(!local && !(parts[2]==='bisector' && parts[3]==='1'))throw Error('unknown question');
+      return;
+    }
+    const local=parts[2]==='local';
+    if(local || (parts[2]==='bisector' && parts[3]==='1')) {
+      const q=local?loadLocal(parts[3]):await loadBuiltin();
+      if(!q)throw Error('missing draft');
+      const t=analyticTopics.find(t=>t.id==='relations');
+      const group=local?[]:await questions(t);
+      if(!alive())return;
       const key=local?'analytic-local-'+parts[3]:'analytic-bisector-1';
       const stamp=JSON.stringify(q.points),saved=progress(key);
       mountPlayer(host,q,{saved:saved.points===stamp?saved.rows:[],persist:data=>save(key,{...data,points:stamp})});
+      if(!local)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t)}">${esc(L(t.name))}</a><a class="btn btn-ghost" href="${questionHref(t,group[1])}">${word('השאלה הבאה','Next question')}</a></nav>`);
       document.title=L(q.title)+' · LEANgame';
+      return;
     }
+    const t=analyticTopics.find(t=>t.id===parts[2]);
+    if(!t)throw Error('unknown topic');
+    const list=await questions(t);
+    if(!alive())return;
+    if(parts.length===3){host.innerHTML=topicList(t,list,progress);document.title=L(t.name)+' · LEANgame';return;}
+    const index=list.findIndex(q=>q.id===parts[3] && q!==pilot);
+    if(index<0)throw Error('unknown question');
+    const q=list[index],key=progressId(t,q);
+    mountPractice(host,q,t,index+1,{saved:progress(key),persist:data=>save(key,data),back:topicHref(t),
+      next:list[index+1]?questionHref(t,list[index+1]):null});
+    document.title=L(q.title)+' · LEANgame';
   } catch(e) {
     if(alive())host.innerHTML=`<section class="wrap ag-page"><p role="alert">${word('טעינת השאלה נכשלה.','The question could not be loaded.')}</p><a href="${map}">${word('למסלול האנליטי','Analytic geometry')}</a></section>`;
     console.warn('[analytic]',e);

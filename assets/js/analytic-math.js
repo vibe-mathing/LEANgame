@@ -1,14 +1,14 @@
 // Exact affine expressions a*x+b*y+c. No rounding, sampling or execution of input.
 const abs = n => n < 0n ? -n : n;
 function gcd(a, b) { return b ? gcd(b, a % b) : abs(a); }
-function rational(n, d = 1n) {
+export function rational(n, d = 1n) {
   if (!d) throw Error('division by zero');
   const g = gcd(n, d) * (d < 0n ? -1n : 1n);
   return [n / g, d / g];
 }
 const zero = [0n, 1n], one = [1n, 1n];
-const add = ([a,b], [c,d]) => rational(a*d+b*c, b*d);
-const mul = ([a,b], [c,d]) => rational(a*c, b*d);
+export const add = ([a,b], [c,d]) => rational(a*d+b*c, b*d);
+export const mul = ([a,b], [c,d]) => rational(a*c, b*d);
 const scale = (p, r) => p.map(k => mul(k, r));
 const constant = p => !p[0][0] && !p[1][0];
 const minus = [-1n,1n];

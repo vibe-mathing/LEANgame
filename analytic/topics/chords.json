@@ -1,0 +1,454 @@
+[
+  {
+    "id": "4-8",
+    "units": 4,
+    "title": {
+      "he": "ישר החותך מעגל",
+      "en": "A line that cuts a circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והישר ℓ: y = x + 1.",
+      "en": "the circle c: x² + y² = 25 and the line ℓ: y = x + 1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך",
+          "en": "Both intersection points"
+        },
+        "reason": "intersection",
+        "answer": "(3,4)&(-4,-3)"
+      },
+      {
+        "label": {
+          "he": "ריבוע אורך המיתר",
+          "en": "Squared chord length"
+        },
+        "reason": "distance",
+        "answer": "98"
+      }
+    ],
+    "source": "4.8",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=25",
+        "y=x+1"
+      ]
+    }
+  },
+  {
+    "id": "4-9",
+    "units": 4,
+    "title": {
+      "he": "משיק למעגל בנקודה שעליו",
+      "en": "Tangent to a circle at a point on it"
+    },
+    "given": {
+      "he": "המעגל c: (x − 1)² + (y + 2)² = 25 והנקודה A(4, 2).",
+      "en": "the circle c: (x − 1)² + (y + 2)² = 25 and the point A(4, 2)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "ריבוע אורך הרדיוס עד A",
+          "en": "Squared radius to A"
+        },
+        "reason": "distance",
+        "answer": "25"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק",
+          "en": "Tangent equation"
+        },
+        "reason": "tangent",
+        "answer": "3x+4y=20",
+        "also": [
+          "perpendicular"
+        ]
+      }
+    ],
+    "source": "4.9",
+    "figure": {
+      "points": {
+        "A": [
+          4.0,
+          2.0
+        ]
+      },
+      "curves": [
+        "(x-1)^2+(y+2)^2=25"
+      ]
+    }
+  },
+  {
+    "id": "4-18",
+    "units": 4,
+    "title": {
+      "he": "מיתר שאמצעו נתון",
+      "en": "A chord with a given midpoint"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והנקודה M(2, 1). ‏PQ מיתר במעגל, ו-M אמצעו.",
+      "en": "the circle c: x² + y² = 25 and the point M(2, 1). PQ is a chord of c whose midpoint is M."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המיתר",
+          "en": "Chord equation"
+        },
+        "reason": "chord",
+        "answer": "2x+y=5",
+        "also": [
+          "perpendicular"
+        ]
+      },
+      {
+        "label": {
+          "he": "שני קצות המיתר",
+          "en": "Both chord endpoints"
+        },
+        "reason": "intersection",
+        "answer": "(0,5)&(4,-3)"
+      }
+    ],
+    "source": "4.18",
+    "figure": {
+      "points": {
+        "M": [
+          2.0,
+          1.0
+        ]
+      },
+      "curves": [
+        "x^2+y^2=25"
+      ]
+    }
+  },
+  {
+    "id": "4-20",
+    "units": 4,
+    "title": {
+      "he": "משיקים בשיפוע נתון",
+      "en": "Tangents with a given slope"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 5, ולכל מספר k הישר ℓ_k: y = 2x + k.",
+      "en": "the circle c: x² + y² = 5 and, for every number k, the line ℓ_k: y = 2x + k."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המשיקים בשיפוע 2",
+          "en": "Both tangents with slope 2"
+        },
+        "reason": "tangent",
+        "answer": "y=2x+5&y=2x-5"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות ההשקה",
+          "en": "Both contact points"
+        },
+        "reason": "intersection",
+        "answer": "(-2,1)&(2,-1)"
+      }
+    ],
+    "source": "4.20",
+    "note": {
+      "he": "תרגיל העשרה בפרמטרים ל־4 יח״ל בתשפ״ז.",
+      "en": "Parameter enrichment exercise for the 4-unit track in 2026–27."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=5"
+      ]
+    }
+  },
+  {
+    "id": "4-27",
+    "units": 4,
+    "title": {
+      "he": "ישר שאינו פוגש את המעגל",
+      "en": "A line that misses the circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 20, הישר ℓ: y = −2x + 15 והנקודה P(4, 2).",
+      "en": "the circle c: x² + y² = 20, the line ℓ: y = −2x + 15 and the point P(4, 2)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מספר נקודות החיתוך של הישר והמעגל",
+          "en": "Number of intersections of the given line and circle"
+        },
+        "reason": "intersection",
+        "answer": "0"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק ב־P",
+          "en": "Tangent at P"
+        },
+        "reason": "tangent",
+        "answer": "y=-2x+10",
+        "also": [
+          "perpendicular"
+        ]
+      }
+    ],
+    "source": "4.27",
+    "figure": {
+      "points": {
+        "P": [
+          4.0,
+          2.0
+        ]
+      },
+      "curves": [
+        "x^2+y^2=20",
+        "y=-2x+15"
+      ]
+    }
+  },
+  {
+    "id": "5-5",
+    "units": 5,
+    "title": {
+      "he": "שני מעגלים משיקים",
+      "en": "Two tangent circles"
+    },
+    "given": {
+      "he": "המעגלים x² + y² = 4 ו-(x − 3)² + (y − 4)² = 9. סמנו ב־T את נקודת ההשקה של שני המעגלים.",
+      "en": "the circles x² + y² = 4 and (x − 3)² + (y − 4)² = 9. Let T be the point of contact of the two circles."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מרחק המרכזים",
+          "en": "Distance between centres"
+        },
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "T",
+        "reason": "section",
+        "answer": "(6/5,8/5)"
+      },
+      {
+        "label": {
+          "he": "המשיק המשותף ב־T",
+          "en": "Common tangent at T"
+        },
+        "reason": "tangent",
+        "answer": "3x+4y=10"
+      }
+    ],
+    "source": "5.5",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=4",
+        "(x-3)^2+(y-4)^2=9"
+      ]
+    }
+  },
+  {
+    "id": "5-14",
+    "units": 5,
+    "title": {
+      "he": "שני מעגלים נחתכים והמיתר המשותף",
+      "en": "Two intersecting circles and their common chord"
+    },
+    "given": {
+      "he": "המעגלים C₁: x² + y² = 25 ו-C₂: x² + y² − 12x + 23 = 0.",
+      "en": "the circles C₁: x² + y² = 25 and C₂: x² + y² − 12x + 23 = 0."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המיתר המשותף",
+          "en": "Common chord equation"
+        },
+        "reason": "chord",
+        "answer": "x=4"
+      },
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "reason": "intersection",
+        "answer": "(4,3)&(4,-3)"
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "reason": "distance",
+        "answer": "6"
+      }
+    ],
+    "source": "5.14",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=25",
+        "x^2+y^2-12x+23=0"
+      ]
+    }
+  },
+  {
+    "id": "5-15",
+    "units": 5,
+    "title": {
+      "he": "משיקים מנקודה מחוץ למעגל",
+      "en": "Tangents from a point outside a circle"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 5 והנקודה P(0, 5).",
+      "en": "the circle x² + y² = 5 and the point P(0, 5)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המשיקים מ־P",
+          "en": "Both tangents through P"
+        },
+        "reason": "tangent",
+        "answer": "y=2x+5&y=-2x+5"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות ההשקה",
+          "en": "Both contact points"
+        },
+        "reason": "intersection",
+        "answer": "(-2,1)&(2,1)"
+      },
+      {
+        "label": {
+          "he": "ריבוע אורך כל קטע משיק",
+          "en": "Squared tangent segment length"
+        },
+        "reason": "distance",
+        "answer": "20"
+      }
+    ],
+    "source": "5.15",
+    "figure": {
+      "points": {
+        "P": [
+          0.0,
+          5.0
+        ]
+      },
+      "curves": [
+        "x^2+y^2=5"
+      ]
+    }
+  },
+  {
+    "id": "5-23",
+    "units": 5,
+    "title": {
+      "he": "מיתר שהאמצע שלו נתון",
+      "en": "A chord with a given midpoint"
+    },
+    "given": {
+      "he": "המעגל x² + y² − 4x − 6y − 12 = 0 והנקודה M(4, 5). הנקודה M היא אמצע המיתר המבוקש.",
+      "en": "the circle x² + y² − 4x − 6y − 12 = 0 and the point M(4, 5). M is the midpoint of the chord to be found."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circle centre"
+        },
+        "reason": "circle",
+        "answer": "(2,3)"
+      },
+      {
+        "label": {
+          "he": "משוואת המיתר",
+          "en": "Chord equation"
+        },
+        "reason": "chord",
+        "answer": "x+y=9"
+      },
+      {
+        "label": {
+          "he": "ריבוע אורך המיתר",
+          "en": "Squared chord length"
+        },
+        "reason": "chord",
+        "answer": "68"
+      }
+    ],
+    "source": "5.23",
+    "figure": {
+      "points": {
+        "M": [
+          4.0,
+          5.0
+        ]
+      },
+      "curves": [
+        "x^2+y^2-4x-6y-12=0"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 4,
+    "title": {
+      "he": "שני מיתרים אופקיים",
+      "en": "Two horizontal chords"
+    },
+    "given": {
+      "he": "במעגל x²+y²=100 משווים את המיתרים שעל הישרים y=6 ו־y=8.",
+      "en": "In the circle x²+y²=100 compare the chords on y=6 and y=8."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אורך המיתר שעל y=6",
+          "en": "Chord length on y=6"
+        },
+        "reason": "chord",
+        "answer": "16",
+        "also": [
+          "distance"
+        ]
+      },
+      {
+        "label": {
+          "he": "אורך המיתר שעל y=8",
+          "en": "Chord length on y=8"
+        },
+        "reason": "chord",
+        "answer": "12",
+        "also": [
+          "distance"
+        ]
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=100",
+        "y=6",
+        "y=8"
+      ]
+    },
+    "calculation": [
+      "2√(100−6²)=16",
+      "2√(100−8²)=12"
+    ]
+  }
+]

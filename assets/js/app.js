@@ -3,6 +3,7 @@
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
+import { analyticCount } from '../../analytic/topics.js';
 import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
@@ -174,7 +175,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=analytic-bank-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};
@@ -387,7 +388,7 @@ function viewHome() {
     const tag = open ? 'a' : 'div';
     const attrs = open ? `href="#/hs/${tp.id}"` : 'aria-disabled="true"';
     const units = tp.practiceUnits || TOPIC_LEVELS[tp.id];
-    const countLabel = tp.id === 'analytic' ? t('tp.problem1') : tp.id === 'trigonometry' ?
+    const countLabel = tp.id === 'analytic' ? t('tp.problems', {n: analyticCount}) : tp.id === 'trigonometry' ?
       t('tp.problems', {n: practiceCount + trigList().length}) : t('topic.levels', {n: tp.levels});
     return `<${tag} class="topic-card st-${tp.status}${tp === featured ? ' featured' : ''}" ${attrs}>
       <div class="tc-top"><span class="tc-glyph">${glyph(tp.glyph, 'topic')}</span><span class="badge b-${tp.status}">${t('status.' + tp.status)}</span></div>

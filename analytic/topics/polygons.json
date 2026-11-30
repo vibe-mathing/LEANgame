@@ -1,0 +1,921 @@
+[
+  {
+    "id": "3-9",
+    "units": 3,
+    "title": {
+      "he": "שטח של משולש בין שני ישרים לציר x",
+      "en": "The area of a triangle between two lines and the x-axis"
+    },
+    "given": {
+      "he": "הישרים y = x + 2 ו-y = −2x + 8 יוצרים משולש עם ציר x.",
+      "en": "The lines y = x + 2 and y = −2x + 8 form a triangle with the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אורך הבסיס על ציר x",
+          "en": "Base length on the x-axis"
+        },
+        "reason": "intersection",
+        "answer": "6"
+      },
+      {
+        "label": {
+          "he": "גובה המשולש",
+          "en": "Triangle height"
+        },
+        "reason": "intersection",
+        "answer": "4"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "reason": "area",
+        "answer": "12"
+      }
+    ],
+    "source": "3.9",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=x+2",
+        "y=-2x+8"
+      ],
+      "segments": []
+    }
+  },
+  {
+    "id": "3-10",
+    "units": 3,
+    "title": {
+      "he": "ריבוע במערכת צירים",
+      "en": "A square in the coordinate plane"
+    },
+    "given": {
+      "he": "A(1, 1), ‏B(5, 3), ‏C(3, 7), ‏D(−1, 5).",
+      "en": "A(1, 1), B(5, 3), C(3, 7), D(−1, 5)."
+    },
+    "steps": [
+      {
+        "label": "AB²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": "BC²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": "CD²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": "DA²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": {
+          "he": "מכפלת שיפועי AB ו־BC",
+          "en": "Product of slopes of AB and BC"
+        },
+        "reason": "product",
+        "answer": "-1",
+        "also": [
+          "slope"
+        ]
+      }
+    ],
+    "source": "3.10",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          1.0
+        ],
+        "B": [
+          5.0,
+          3.0
+        ],
+        "C": [
+          3.0,
+          7.0
+        ],
+        "D": [
+          -1.0,
+          5.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "3-17",
+    "units": 3,
+    "title": {
+      "he": "שטח של חלקה בצורת טרפז",
+      "en": "The area of a trapezoid-shaped plot"
+    },
+    "given": {
+      "he": "קדקודי חלקה במפה הם A(1, 1), ‏B(9, 1), ‏C(7, 5) ו-D(3, 5).",
+      "en": "The vertices of a plot on a map are A(1, 1), B(9, 1), C(7, 5) and D(3, 5)."
+    },
+    "steps": [
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "8"
+      },
+      {
+        "label": "DC",
+        "reason": "distance",
+        "answer": "4"
+      },
+      {
+        "label": {
+          "he": "גובה הטרפז",
+          "en": "Trapezoid height"
+        },
+        "reason": "distance",
+        "answer": "4"
+      },
+      {
+        "label": {
+          "he": "שטח הטרפז",
+          "en": "Trapezoid area"
+        },
+        "reason": "area",
+        "answer": "24"
+      }
+    ],
+    "source": "3.17",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          1.0
+        ],
+        "B": [
+          9.0,
+          1.0
+        ],
+        "C": [
+          7.0,
+          5.0
+        ],
+        "D": [
+          3.0,
+          5.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "3-26",
+    "units": 3,
+    "title": {
+      "he": "שטח של חלקה לפי אלכסון אופקי",
+      "en": "The area of a plot from a horizontal diagonal"
+    },
+    "given": {
+      "he": "קדקודי חלקה במפה הם A(−2, 1), ‏B(3, 6), ‏C(8, 1) ו-D(2, −3). שביל ישר לאורך האלכסון AC מחלק את החלקה לשני משולשים.",
+      "en": "The vertices of a plot on a map are A(−2, 1), B(3, 6), C(8, 1) and D(2, −3). A straight path along the diagonal AC divides the plot into two triangles."
+    },
+    "steps": [
+      {
+        "label": "AC",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": {
+          "he": "שטח משולש ABC",
+          "en": "Area of ABC"
+        },
+        "reason": "area",
+        "answer": "25"
+      },
+      {
+        "label": {
+          "he": "שטח משולש ACD",
+          "en": "Area of ACD"
+        },
+        "reason": "area",
+        "answer": "20"
+      },
+      {
+        "label": {
+          "he": "שטח החלקה",
+          "en": "Plot area"
+        },
+        "reason": "area",
+        "answer": "45"
+      }
+    ],
+    "source": "3.26",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          1.0
+        ],
+        "B": [
+          3.0,
+          6.0
+        ],
+        "C": [
+          8.0,
+          1.0
+        ],
+        "D": [
+          2.0,
+          -3.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "3-27",
+    "units": 3,
+    "title": {
+      "he": "פינה ישרה ליד הכביש",
+      "en": "A right-angled corner by the road"
+    },
+    "given": {
+      "he": "במפה, כביש מונח על ציר y. חלקה משולשת ABC נמצאת ליד הכביש: ‏A(2, 1), ‏B(6, 3), הזווית בפינה A ישרה (AC ⊥ AB), והקדקוד C נמצא על הכביש.",
+      "en": "On a map, a road lies on the y-axis. A triangular plot ABC is next to the road: A(2, 1), B(6, 3), the angle at the corner A is a right angle (AC ⊥ AB), and the vertex C is on the road."
+    },
+    "steps": [
+      {
+        "label": "C",
+        "reason": "intersection",
+        "answer": "(0,5)"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "reason": "area",
+        "answer": "10"
+      }
+    ],
+    "source": "3.27",
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          1.0
+        ],
+        "B": [
+          6.0,
+          3.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB"
+      ]
+    }
+  },
+  {
+    "id": "3-28",
+    "units": 3,
+    "title": {
+      "he": "אריח בצורת מעוין",
+      "en": "A rhombus-shaped tile"
+    },
+    "given": {
+      "he": "אריח משורטט במערכת צירים כמרובע ABCD שקדקודיו A(1, 2), ‏B(4, 6), ‏C(7, 2) ו-D(4, −2).",
+      "en": "A tile is drawn in a coordinate system as a quadrilateral ABCD with vertices A(1, 2), B(4, 6), C(7, 2) and D(4, −2)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אורך צלע האריח",
+          "en": "Tile side length"
+        },
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "AC",
+        "reason": "distance",
+        "answer": "6"
+      },
+      {
+        "label": "BD",
+        "reason": "distance",
+        "answer": "8"
+      },
+      {
+        "label": {
+          "he": "שטח המעוין",
+          "en": "Rhombus area"
+        },
+        "reason": "area",
+        "answer": "24"
+      }
+    ],
+    "source": "3.28",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          4.0,
+          6.0
+        ],
+        "C": [
+          7.0,
+          2.0
+        ],
+        "D": [
+          4.0,
+          -2.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "4-4",
+    "units": 4,
+    "title": {
+      "he": "משולש שווה שוקיים במערכת צירים",
+      "en": "An isosceles triangle in coordinates"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(1, 1), ‏B(7, 3) ו-C(3, 7). ‏M אמצע BC.",
+      "en": "triangle ABC with vertices A(1, 1), B(7, 3) and C(3, 7). M is the midpoint of BC."
+    },
+    "steps": [
+      {
+        "label": "AB²",
+        "reason": "distance",
+        "answer": "40"
+      },
+      {
+        "label": "AC²",
+        "reason": "distance",
+        "answer": "40"
+      },
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(5,5)"
+      },
+      {
+        "label": {
+          "he": "מכפלת שיפועי AM ו־BC",
+          "en": "Slope product of AM and BC"
+        },
+        "reason": "product",
+        "answer": "-1",
+        "also": [
+          "slope"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "reason": "area",
+        "answer": "16"
+      }
+    ],
+    "source": "4.4",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          1.0
+        ],
+        "B": [
+          7.0,
+          3.0
+        ],
+        "C": [
+          3.0,
+          7.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CA"
+      ]
+    }
+  },
+  {
+    "id": "4-5",
+    "units": 4,
+    "title": {
+      "he": "הוכחה שמרובע הוא מעוין",
+      "en": "Proving that a quadrilateral is a rhombus"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, 2), ‏B(5, 5), ‏C(10, 5) ו-D(6, 2).",
+      "en": "the quadrilateral ABCD with vertices A(1, 2), B(5, 5), C(10, 5) and D(6, 2)."
+    },
+    "steps": [
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "BC",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "CD",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "DA",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": {
+          "he": "שטח המעוין",
+          "en": "Rhombus area"
+        },
+        "reason": "area",
+        "answer": "15"
+      }
+    ],
+    "source": "4.5",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          5.0,
+          5.0
+        ],
+        "C": [
+          10.0,
+          5.0
+        ],
+        "D": [
+          6.0,
+          2.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "4-6",
+    "units": 4,
+    "title": {
+      "he": "הקודקוד הרביעי של ריבוע",
+      "en": "The fourth vertex of a square"
+    },
+    "given": {
+      "he": "ABCD מקבילית, ו-A(−1, 2), ‏B(3, 4), ‏C(5, 0).",
+      "en": "ABCD is a parallelogram with A(−1, 2), B(3, 4) and C(5, 0)."
+    },
+    "steps": [
+      {
+        "label": "D",
+        "reason": "midpoint",
+        "answer": "(1,-2)"
+      },
+      {
+        "label": "AB²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": "BC²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": {
+          "he": "מכפלת שיפועי AB ו־BC",
+          "en": "Product of slopes of AB and BC"
+        },
+        "reason": "product",
+        "answer": "-1",
+        "also": [
+          "slope"
+        ]
+      }
+    ],
+    "source": "4.6",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          2.0
+        ],
+        "B": [
+          3.0,
+          4.0
+        ],
+        "C": [
+          5.0,
+          0.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC"
+      ]
+    }
+  },
+  {
+    "id": "4-14",
+    "units": 4,
+    "title": {
+      "he": "דלתון במערכת צירים",
+      "en": "A kite in coordinates"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, 3), ‏B(0, 0), ‏C(5, −5) ו-D(4, 2).",
+      "en": "the quadrilateral ABCD with vertices A(1, 3), B(0, 0), C(5, −5) and D(4, 2)."
+    },
+    "steps": [
+      {
+        "label": "AB²",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": "AD²",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": "CB²",
+        "reason": "distance",
+        "answer": "50"
+      },
+      {
+        "label": "CD²",
+        "reason": "distance",
+        "answer": "50"
+      },
+      {
+        "label": {
+          "he": "אמצע BD",
+          "en": "Midpoint of BD"
+        },
+        "reason": "midpoint",
+        "answer": "(2,1)"
+      },
+      {
+        "label": {
+          "he": "שטח הדלתון",
+          "en": "Kite area"
+        },
+        "reason": "area",
+        "answer": "20"
+      }
+    ],
+    "source": "4.14",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          3.0
+        ],
+        "B": [
+          0.0,
+          0.0
+        ],
+        "C": [
+          5.0,
+          -5.0
+        ],
+        "D": [
+          4.0,
+          2.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "4-15",
+    "units": 4,
+    "title": {
+      "he": "מלבן לפי האלכסונים",
+      "en": "A rectangle from its diagonals"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, −2), ‏B(5, 0), ‏C(1, 8) ו-D(−3, 6).",
+      "en": "the quadrilateral ABCD with vertices A(1, −2), B(5, 0), C(1, 8) and D(−3, 6)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע AC",
+          "en": "Midpoint of AC"
+        },
+        "reason": "midpoint",
+        "answer": "(1,3)"
+      },
+      {
+        "label": {
+          "he": "אמצע BD",
+          "en": "Midpoint of BD"
+        },
+        "reason": "midpoint",
+        "answer": "(1,3)"
+      },
+      {
+        "label": "AC",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": "BD",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": {
+          "he": "שטח המלבן",
+          "en": "Rectangle area"
+        },
+        "reason": "area",
+        "answer": "40"
+      }
+    ],
+    "source": "4.15",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          -2.0
+        ],
+        "B": [
+          5.0,
+          0.0
+        ],
+        "C": [
+          1.0,
+          8.0
+        ],
+        "D": [
+          -3.0,
+          6.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  },
+  {
+    "id": "4-24",
+    "units": 4,
+    "title": {
+      "he": "מעוין שאחד מאלכסוניו נתון",
+      "en": "A rhombus with one given diagonal"
+    },
+    "given": {
+      "he": "ABCD מעוין. ‏A(−1, 1) ו-C(7, 5) קודקודים נגדיים, והקודקוד B נמצא על ציר y.",
+      "en": "ABCD is a rhombus. A(−1, 1) and C(7, 5) are opposite vertices, and the vertex B lies on the y-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע AC",
+          "en": "Midpoint of AC"
+        },
+        "reason": "midpoint",
+        "answer": "(3,3)"
+      },
+      {
+        "label": "B",
+        "reason": "intersection",
+        "answer": "(0,9)"
+      },
+      {
+        "label": "D",
+        "reason": "midpoint",
+        "answer": "(6,-3)"
+      },
+      {
+        "label": {
+          "he": "שטח המעוין",
+          "en": "Rhombus area"
+        },
+        "reason": "area",
+        "answer": "60"
+      }
+    ],
+    "source": "4.24",
+    "figure": {
+      "points": {
+        "A": [
+          -1.0,
+          1.0
+        ],
+        "C": [
+          7.0,
+          5.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "CA"
+      ]
+    }
+  },
+  {
+    "id": "4-26",
+    "units": 4,
+    "title": {
+      "he": "טרפז החסום במעגל",
+      "en": "A trapezoid inscribed in a circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והנקודות A(−4, −3), ‏B(4, −3) ו-C(3, 4). הנקודה D על המעגל, ו-ABCD טרפז שבסיסיו AB ו-DC.",
+      "en": "the circle c: x² + y² = 25 and the points A(−4, −3), B(4, −3) and C(3, 4). The point D lies on c, and ABCD is a trapezoid with bases AB and DC."
+    },
+    "steps": [
+      {
+        "label": "D",
+        "reason": "intersection",
+        "answer": "(-3,4)"
+      },
+      {
+        "label": "AD²",
+        "reason": "distance",
+        "answer": "50"
+      },
+      {
+        "label": "BC²",
+        "reason": "distance",
+        "answer": "50"
+      },
+      {
+        "label": {
+          "he": "שטח הטרפז",
+          "en": "Trapezoid area"
+        },
+        "reason": "area",
+        "answer": "49"
+      }
+    ],
+    "source": "4.26",
+    "figure": {
+      "points": {
+        "A": [
+          -4.0,
+          -3.0
+        ],
+        "B": [
+          4.0,
+          -3.0
+        ],
+        "C": [
+          3.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "x^2+y^2=25"
+      ],
+      "segments": [
+        "AB",
+        "BC",
+        "CA"
+      ]
+    }
+  },
+  {
+    "id": "5-3",
+    "units": 5,
+    "title": {
+      "he": "מעוין שאינו ריבוע",
+      "en": "A rhombus that is not a square"
+    },
+    "given": {
+      "he": "A(1, 2), ‏B(5, −1), ‏C(5, 4), ‏D(1, 7).",
+      "en": "A(1, 2), B(5, −1), C(5, 4), D(1, 7)."
+    },
+    "steps": [
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "BC",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "CD",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "DA",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "AC²",
+        "reason": "distance",
+        "answer": "20"
+      },
+      {
+        "label": "BD²",
+        "reason": "distance",
+        "answer": "80"
+      }
+    ],
+    "source": "5.3",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          5.0,
+          -1.0
+        ],
+        "C": [
+          5.0,
+          4.0
+        ],
+        "D": [
+          1.0,
+          7.0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        "AB",
+        "BC",
+        "CD",
+        "DA"
+      ]
+    }
+  }
+]

@@ -1,0 +1,446 @@
+[
+  {
+    "id": "3-4",
+    "units": 3,
+    "title": {
+      "he": "משוואת ישר דרך שתי נקודות",
+      "en": "The equation of a line through two points"
+    },
+    "given": {
+      "he": "צינור ישר עובר בנקודות A(2, 3) ו-B(6, −5).",
+      "en": "A straight pipe passes through A(2, 3) and B(6, −5)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "-2"
+      },
+      {
+        "label": {
+          "he": "משוואת הצינור",
+          "en": "Pipe line equation"
+        },
+        "reason": "line",
+        "answer": "y=-2x+7"
+      }
+    ],
+    "source": "3.4",
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          3.0
+        ],
+        "B": [
+          6.0,
+          -5.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-12",
+    "units": 3,
+    "title": {
+      "he": "תחנה על מסילת הרכבת",
+      "en": "A station on the railway"
+    },
+    "given": {
+      "he": "במפה, מסילת רכבת ישרה מונחת על הישר y = 2x − 4. תחנה חדשה תיבנה על המסילה, בנקודה S(k, 8).",
+      "en": "On a map, a straight railway lies on the line y = 2x − 4. A new station will be built on the railway, at S(k, 8)."
+    },
+    "steps": [
+      {
+        "label": "k",
+        "reason": "substitute",
+        "answer": "6"
+      },
+      {
+        "label": "S",
+        "reason": "substitute",
+        "answer": "(6,8)"
+      }
+    ],
+    "source": "3.12",
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=2x-4"
+      ]
+    }
+  },
+  {
+    "id": "4-11",
+    "units": 4,
+    "title": {
+      "he": "שלוש נקודות על ישר אחד",
+      "en": "Three points on one line"
+    },
+    "given": {
+      "he": "הנקודות A(−3, −1), ‏B(3, 3) ו-C(6, 5).",
+      "en": "the points A(−3, −1), B(3, 3) and C(6, 5)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "2/3"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר AB",
+          "en": "Equation of AB"
+        },
+        "reason": "line",
+        "answer": "y=2x/3+1"
+      },
+      {
+        "label": {
+          "he": "שיעור y על הישר כאשר x=6",
+          "en": "Value of y on the line at x=6"
+        },
+        "reason": "substitute",
+        "answer": "5"
+      }
+    ],
+    "source": "4.11",
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          -1.0
+        ],
+        "B": [
+          3.0,
+          3.0
+        ],
+        "C": [
+          6.0,
+          5.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "4-12",
+    "units": 4,
+    "title": {
+      "he": "ישר מקביל ומשולש עם הצירים",
+      "en": "A parallel line and a triangle with the axes"
+    },
+    "given": {
+      "he": "הישר ℓ: 2x + y = 3 והנקודה P(1, 4). הישר k עובר דרך P ומקביל ל-ℓ, וחותך את ציר x בנקודה A ואת ציר y בנקודה B. ‏O ראשית הצירים.",
+      "en": "the line ℓ: 2x + y = 3 and the point P(1, 4). The line k passes through P parallel to ℓ, and meets the x-axis at A and the y-axis at B. O is the origin."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת k",
+          "en": "Equation of k"
+        },
+        "reason": "parallel",
+        "answer": "y=-2x+6"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך עם הצירים",
+          "en": "Both intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(3,0)&(0,6)"
+      },
+      {
+        "label": {
+          "he": "שטח AOB",
+          "en": "Area of AOB"
+        },
+        "reason": "area",
+        "answer": "9"
+      }
+    ],
+    "source": "4.12",
+    "figure": {
+      "points": {
+        "P": [
+          1.0,
+          4.0
+        ]
+      },
+      "curves": [
+        "2x+y=3"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 3,
+    "title": {
+      "he": "ישר אנכי דרך תחנה",
+      "en": "Vertical line through a station"
+    },
+    "given": {
+      "he": "הישר דרך A(−3,2) ו־B(−3,7) פוגש את ציר x.",
+      "en": "The line through A(−3,2) and B(−3,7) meets the x-axis."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הישר",
+          "en": "Line equation"
+        },
+        "reason": "line",
+        "answer": "x=-3"
+      },
+      {
+        "label": {
+          "he": "נקודת החיתוך",
+          "en": "Intercept"
+        },
+        "reason": "intersection",
+        "answer": "(-3,0)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          2.0
+        ],
+        "B": [
+          -3.0,
+          7.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "x_A=x_B=−3",
+      "y=0 ⇒ (−3,0)"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 3,
+    "title": {
+      "he": "ישר לפי החיתוכים",
+      "en": "A line from its intercepts"
+    },
+    "given": {
+      "he": "הישר מחבר את A(6,0) עם B(0,−3).",
+      "en": "A line joins A(6,0) to B(0,−3)."
+    },
+    "steps": [
+      {
+        "label": "m_AB",
+        "reason": "slope",
+        "answer": "1/2"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר",
+          "en": "Line equation"
+        },
+        "reason": "line",
+        "answer": "y=x/2-3"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          6.0,
+          0.0
+        ],
+        "B": [
+          0.0,
+          -3.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "m=(0+3)/(6−0)=1/2",
+      "y=x/2−3"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 3,
+    "title": {
+      "he": "דרך ראשית הצירים",
+      "en": "Through the origin"
+    },
+    "given": {
+      "he": "ישר עובר דרך ראשית הצירים ודרך P(−6,4).",
+      "en": "A line passes through the origin and P(−6,4)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר",
+          "en": "Line slope"
+        },
+        "reason": "slope",
+        "answer": "-2/3"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר",
+          "en": "Line equation"
+        },
+        "reason": "line",
+        "answer": "y=-2x/3"
+      }
+    ],
+    "figure": {
+      "points": {
+        "P": [
+          -6.0,
+          4.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "m=4/(−6)=−2/3",
+      "y=−2x/3"
+    ]
+  },
+  {
+    "id": "extra-4",
+    "units": 3,
+    "title": {
+      "he": "שחזור חיתוך עם ציר y",
+      "en": "Recover the y-intercept"
+    },
+    "given": {
+      "he": "ישר בעל שיפוע 3/2 עובר בנקודה A(−4,1).",
+      "en": "A line of slope 3/2 passes through A(−4,1)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודת החיתוך עם ציר y",
+          "en": "Y-intercept"
+        },
+        "reason": "line",
+        "answer": "(0,7)"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר",
+          "en": "Line equation"
+        },
+        "reason": "line",
+        "answer": "y=3x/2+7"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -4.0,
+          1.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "1=3·(−4)/2+b ⇒ b=7"
+    ]
+  },
+  {
+    "id": "extra-5",
+    "units": 3,
+    "title": {
+      "he": "אותו ישר בשתי צורות",
+      "en": "One line in two forms"
+    },
+    "given": {
+      "he": "נתון 3(x−2)+2(y+1)=0. מצאו את שתי נקודות החיתוך עם הצירים.",
+      "en": "For 3(x−2)+2(y+1)=0 find both axis intercepts."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע הישר",
+          "en": "Line slope"
+        },
+        "reason": "slope",
+        "answer": "-3/2"
+      },
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך עם הצירים",
+          "en": "Both axis intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(4/3,0)&(0,2)"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "3(x-2)+2(y+1)=0"
+      ]
+    },
+    "calculation": [
+      "3x+2y=4",
+      "x=0 ⇒ y=2",
+      "y=0 ⇒ x=4/3"
+    ]
+  },
+  {
+    "id": "extra-6",
+    "units": 3,
+    "title": {
+      "he": "קו מפלס במפה",
+      "en": "A contour line on a map"
+    },
+    "given": {
+      "he": "קו מפלס ישר עובר דרך A(2,−4) ודרך אמצע הקטע בין B(4,2) ו־C(8,6).",
+      "en": "A straight contour passes through A(2,−4) and the midpoint of B(4,2) and C(8,6)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע BC",
+          "en": "Midpoint of BC"
+        },
+        "reason": "midpoint",
+        "answer": "(6,4)"
+      },
+      {
+        "label": {
+          "he": "משוואת קו המפלס",
+          "en": "Contour equation"
+        },
+        "reason": "line",
+        "answer": "y=2x-8"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          2.0,
+          -4.0
+        ],
+        "B": [
+          4.0,
+          2.0
+        ],
+        "C": [
+          8.0,
+          6.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "M=((4+8)/2,(2+6)/2)=(6,4)",
+      "m=(4+4)/(6−2)=2",
+      "y+4=2(x−2)"
+    ]
+  }
+]

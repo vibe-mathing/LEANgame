@@ -1,0 +1,452 @@
+[
+  {
+    "id": "3-2",
+    "units": 3,
+    "title": {
+      "he": "מרחק בין שני בניינים",
+      "en": "The distance between two buildings"
+    },
+    "given": {
+      "he": "במפת עיר עם מערכת צירים, בניין אחד נמצא בנקודה A(−2, 1) ובניין שני בנקודה B(4, 9). כל יחידה במפה מייצגת 100 מטרים.",
+      "en": "On a city map with a coordinate system, one building is at A(−2, 1) and another at B(4, 9). Each unit on the map stands for 100 metres."
+    },
+    "steps": [
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": {
+          "he": "מרחק בקילומטרים",
+          "en": "Distance in kilometres"
+        },
+        "reason": "scale",
+        "answer": "1"
+      }
+    ],
+    "source": "3.2",
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          1.0
+        ],
+        "B": [
+          4.0,
+          9.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-13",
+    "units": 3,
+    "title": {
+      "he": "משולש שווה שוקיים",
+      "en": "An isosceles triangle"
+    },
+    "given": {
+      "he": "חזית של אוהל משורטטת במערכת צירים כמשולש שקדקודיו A(1, 2), ‏B(7, 2) ו-C(4, 6).",
+      "en": "The front of a tent is drawn in a coordinate system as a triangle with vertices A(1, 2), B(7, 2) and C(4, 6)."
+    },
+    "steps": [
+      {
+        "label": "AC",
+        "reason": "distance",
+        "answer": "5"
+      },
+      {
+        "label": "BC",
+        "reason": "distance",
+        "answer": "5"
+      }
+    ],
+    "source": "3.13",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          7.0,
+          2.0
+        ],
+        "C": [
+          4.0,
+          6.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "3-16",
+    "units": 3,
+    "title": {
+      "he": "שביל בין שני רחובות",
+      "en": "A path between two streets"
+    },
+    "given": {
+      "he": "שני רחובות ישרים נפגשים בזווית ישרה, ובמפה הם מונחים על הצירים. שביל ישר חוצה את הפינה ומונח על הישר 3x + 4y = 24. השביל מתחיל ברחוב אחד ונגמר ברחוב השני. כל יחידה במפה מייצגת 10 מטרים.",
+      "en": "Two straight streets meet at a right angle, and on the map they lie on the axes. A straight path cuts across the corner and lies on the line 3x + 4y = 24. The path starts on one street and ends on the other. Each unit on the map stands for 10 metres."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שתי נקודות החיתוך עם הצירים",
+          "en": "Both intercepts"
+        },
+        "reason": "intersection",
+        "answer": "(8,0)&(0,6)"
+      },
+      {
+        "label": {
+          "he": "אורך השביל ביחידות המפה",
+          "en": "Path length in map units"
+        },
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": {
+          "he": "אורך השביל במטרים",
+          "en": "Path length in metres"
+        },
+        "reason": "scale",
+        "answer": "100"
+      }
+    ],
+    "source": "3.16",
+    "figure": {
+      "points": {},
+      "curves": [
+        "3x+4y=24"
+      ]
+    }
+  },
+  {
+    "id": "3-30",
+    "units": 3,
+    "title": {
+      "he": "תמונת מראה",
+      "en": "A mirror image"
+    },
+    "given": {
+      "he": "בתוכנת שרטוט משקפים ציור בציר הסימטריה y = x + 2. הנקודה P(7, 1) עוברת לנקודה P'. כלומר, PP' מאונך לציר, והאמצע H של הקטע PP' נמצא על הציר.",
+      "en": "In a drawing program a picture is reflected in the line of symmetry y = x + 2. The point P(7, 1) is taken to the point P'. That is, PP' is perpendicular to the line of symmetry, and the midpoint H of PP' lies on that line."
+    },
+    "steps": [
+      {
+        "label": "H",
+        "reason": "intersection",
+        "answer": "(3,5)"
+      },
+      {
+        "label": {
+          "he": "תמונת המראה של P",
+          "en": "Reflection of P"
+        },
+        "reason": "reflection",
+        "answer": "(-1,9)"
+      }
+    ],
+    "source": "3.30",
+    "figure": {
+      "points": {
+        "P": [
+          7.0,
+          1.0
+        ]
+      },
+      "curves": [
+        "y=x+2"
+      ]
+    }
+  },
+  {
+    "id": "4-22",
+    "units": 4,
+    "title": {
+      "he": "שיקוף של נקודה בישר",
+      "en": "Reflecting a point in a line"
+    },
+    "given": {
+      "he": "הנקודה P(5, 0) והישר ℓ: y = 2x. ‏P' היא השיקוף של P בישר ℓ, כלומר ℓ הוא האנך האמצעי לקטע PP'. ‏O ראשית הצירים.",
+      "en": "the point P(5, 0) and the line ℓ: y = 2x. P' is the reflection of P in ℓ, that is, ℓ is the perpendicular bisector of PP'. O is the origin."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "תמונת המראה של P",
+          "en": "Reflection of P"
+        },
+        "reason": "reflection",
+        "answer": "(-3,4)"
+      },
+      {
+        "label": {
+          "he": "מרחק התמונה מראשית הצירים",
+          "en": "Distance of the image from the origin"
+        },
+        "reason": "distance",
+        "answer": "5"
+      }
+    ],
+    "source": "4.22",
+    "figure": {
+      "points": {
+        "P": [
+          5.0,
+          0.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-11",
+    "units": 5,
+    "title": {
+      "he": "המרחק בין ישרים מקבילים",
+      "en": "The distance between parallel lines"
+    },
+    "given": {
+      "he": "הישרים ℓ₁: 3x − 4y + 6 = 0 ו-ℓ₂: 6x − 8y − 18 = 0.",
+      "en": "the lines ℓ₁: 3x − 4y + 6 = 0 and ℓ₂: 6x − 8y − 18 = 0."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע שני הישרים",
+          "en": "Slope of both lines"
+        },
+        "reason": "slope",
+        "answer": "3/4"
+      },
+      {
+        "label": {
+          "he": "המרחק בין הישרים",
+          "en": "Distance between the lines"
+        },
+        "reason": "distance",
+        "answer": "3"
+      }
+    ],
+    "source": "5.11",
+    "figure": {
+      "points": {},
+      "curves": [
+        "3x-4y+6=0",
+        "6x-8y-18=0"
+      ]
+    }
+  },
+  {
+    "id": "5-21",
+    "units": 5,
+    "title": {
+      "he": "שטח משולש בעזרת מרחק של נקודה מישר",
+      "en": "The area of a triangle via the distance from a point to a line"
+    },
+    "given": {
+      "he": "A(1, 2), ‏B(7, 10), ‏C(9, 1).",
+      "en": "A(1, 2), B(7, 10), C(9, 1)."
+    },
+    "steps": [
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "10"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר AB",
+          "en": "Equation of AB"
+        },
+        "reason": "line",
+        "answer": "4x-3y+2=0"
+      },
+      {
+        "label": {
+          "he": "מרחק C מהישר AB",
+          "en": "Distance from C to AB"
+        },
+        "reason": "distance",
+        "answer": "7"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "reason": "area",
+        "answer": "35"
+      }
+    ],
+    "source": "5.21",
+    "figure": {
+      "points": {
+        "A": [
+          1.0,
+          2.0
+        ],
+        "B": [
+          7.0,
+          10.0
+        ],
+        "C": [
+          9.0,
+          1.0
+        ]
+      },
+      "curves": []
+    }
+  },
+  {
+    "id": "5-22",
+    "units": 5,
+    "title": {
+      "he": "שיקוף בישר והדרך הקצרה ביותר",
+      "en": "Reflection in a line and the shortest path"
+    },
+    "given": {
+      "he": "הישר ℓ: y = x והנקודות A(0, 2) ו-B(3, 7), שנמצאות באותו צד של ℓ. המסלול מ־A ל־B חייב לגעת בישר ℓ.",
+      "en": "the line ℓ: y = x and the points A(0, 2) and B(3, 7), which lie on the same side of ℓ. The route from A to B must touch the line ℓ."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "תמונת המראה של B",
+          "en": "Reflection of B"
+        },
+        "reason": "reflection",
+        "answer": "(7,3)"
+      },
+      {
+        "label": {
+          "he": "נקודת המפגש של הישר המחבר את A לתמונה עם ציר השיקוף",
+          "en": "Intersection of the line through A and the image with the mirror"
+        },
+        "reason": "intersection",
+        "answer": "(7/3,7/3)"
+      },
+      {
+        "label": {
+          "he": "ריבוע אורך המסלול הקצר ביותר",
+          "en": "Squared length of the shortest route"
+        },
+        "reason": "distance",
+        "answer": "50"
+      }
+    ],
+    "source": "5.22",
+    "figure": {
+      "points": {
+        "A": [
+          0.0,
+          2.0
+        ],
+        "B": [
+          3.0,
+          7.0
+        ]
+      },
+      "curves": [
+        "y=x"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 3,
+    "title": {
+      "he": "שיקוף בציר אנכי",
+      "en": "Reflection in a vertical line"
+    },
+    "given": {
+      "he": "הנקודה A(−3,2) משתקפת בישר x=1 לנקודה B.",
+      "en": "Point A(−3,2) is reflected in x=1 to give B."
+    },
+    "steps": [
+      {
+        "label": "B",
+        "reason": "reflection",
+        "answer": "(5,2)"
+      },
+      {
+        "label": "AB",
+        "reason": "distance",
+        "answer": "8"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -3.0,
+          2.0
+        ]
+      },
+      "curves": [
+        "x=1"
+      ]
+    },
+    "calculation": [
+      "x_B=2·1−(−3)=5",
+      "AB=5−(−3)=8"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 3,
+    "title": {
+      "he": "שני מסלולים בין תחנות",
+      "en": "Two routes between stations"
+    },
+    "given": {
+      "he": "התחנות הן A(−2,1), B(1,5), C(4,1). השוו בין המסלול הישיר מ־A ל־C ובין הנסיעה דרך B.",
+      "en": "The stops are A(−2,1), B(1,5), C(4,1). Compare the direct route from A to C with the trip via B."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אורך המסלול הישיר",
+          "en": "Direct route length"
+        },
+        "reason": "distance",
+        "answer": "6"
+      },
+      {
+        "label": {
+          "he": "אורך המסלול דרך B",
+          "en": "Length via B"
+        },
+        "reason": "distance",
+        "answer": "10"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          -2.0,
+          1.0
+        ],
+        "B": [
+          1.0,
+          5.0
+        ],
+        "C": [
+          4.0,
+          1.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "AC=4−(−2)=6",
+      "AB+BC=2√(3²+4²)=10"
+    ]
+  }
+]

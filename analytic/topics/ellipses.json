@@ -1,0 +1,450 @@
+[
+  {
+    "id": "5-8",
+    "units": 5,
+    "title": {
+      "he": "אליפסה ומשיק לה",
+      "en": "An ellipse and a tangent line"
+    },
+    "given": {
+      "he": "האליפסה היא המקום הגאומטרי של כל הנקודות שסכום מרחקיהן מ-F₁(−4, 0) ומ-F₂(4, 0) הוא 10. הישר ℓ: y = (4/5)x + 5.",
+      "en": "the ellipse is the locus of all points whose distances from F₁(−4, 0) and F₂(4, 0) add up to 10. The line ℓ: y = (4/5)x + 5."
+    },
+    "steps": [
+      {
+        "label": "a²",
+        "reason": "focus",
+        "answer": "25"
+      },
+      {
+        "label": "b²",
+        "reason": "focus",
+        "answer": "9"
+      },
+      {
+        "label": {
+          "he": "משוואת האליפסה",
+          "en": "Ellipse equation"
+        },
+        "reason": "conic",
+        "answer": "x^2/25+y^2/9=1"
+      },
+      {
+        "label": {
+          "he": "נקודת ההשקה",
+          "en": "Point of tangency"
+        },
+        "reason": "intersection",
+        "answer": "(-4,9/5)"
+      }
+    ],
+    "source": "5.8",
+    "figure": {
+      "points": {
+        "F₁": [
+          -4.0,
+          0.0
+        ],
+        "F₂": [
+          4.0,
+          0.0
+        ]
+      },
+      "curves": [
+        "y=4x/5+5"
+      ]
+    }
+  },
+  {
+    "id": "5-18",
+    "units": 5,
+    "title": {
+      "he": "אליפסה ככיווץ של מעגל",
+      "en": "An ellipse as a compressed circle"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 16. כל נקודה (x, y) על המעגל מועברת לנקודה (x, y/2), כלומר המעגל מכווץ אל ציר x פי 2.",
+      "en": "the circle x² + y² = 16. Every point (x, y) of the circle is moved to the point (x, y/2), that is, the circle is compressed toward the x-axis by a factor of 2."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת האליפסה המתקבלת",
+          "en": "Equation after compression"
+        },
+        "reason": "conic",
+        "answer": "x^2/16+y^2/4=1"
+      },
+      {
+        "label": "c²",
+        "reason": "focus",
+        "answer": "12"
+      },
+      {
+        "label": {
+          "he": "סכום המרחקים משני המוקדים",
+          "en": "Sum of focal distances"
+        },
+        "reason": "focus",
+        "answer": "8"
+      }
+    ],
+    "source": "5.18",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=16"
+      ]
+    }
+  },
+  {
+    "id": "5-19",
+    "units": 5,
+    "title": {
+      "he": "אליפסה ומעגל שעובר דרך המוקדים",
+      "en": "An ellipse and a circle through its foci"
+    },
+    "given": {
+      "he": "האליפסה x²/25 + y²/9 = 1, שמוקדיה F₁ ו-F₂, והמעגל x² + y² = 16.",
+      "en": "the ellipse x²/25 + y²/9 = 1 with foci F₁ and F₂, and the circle x² + y² = 16."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני מוקדי האליפסה",
+          "en": "Both ellipse foci"
+        },
+        "reason": "focus",
+        "answer": "(-4,0)&(4,0)"
+      },
+      {
+        "label": {
+          "he": "ריבוע שיעור y בנקודות החיתוך",
+          "en": "Squared y-coordinate at the intersections"
+        },
+        "reason": "intersection",
+        "answer": "81/16"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש שקודקודיו המוקדים ונקודת חיתוך",
+          "en": "Area formed by the foci and an intersection point"
+        },
+        "reason": "area",
+        "answer": "9"
+      }
+    ],
+    "source": "5.19",
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/25+y^2/9=1",
+        "x^2+y^2=16"
+      ]
+    }
+  },
+  {
+    "id": "5-26",
+    "units": 5,
+    "title": {
+      "he": "מיתר באליפסה שהאמצע שלו נתון",
+      "en": "A chord of an ellipse with a given midpoint"
+    },
+    "given": {
+      "he": "האליפסה x²/16 + y²/4 = 1 והנקודה M(2, 1).",
+      "en": "the ellipse x²/16 + y²/4 = 1 and the point M(2, 1)."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "ערך x²/16+y²/4 בנקודה M",
+          "en": "Value of x²/16+y²/4 at M"
+        },
+        "reason": "substitute",
+        "answer": "1/2"
+      },
+      {
+        "label": {
+          "he": "משוואת המיתר שאמצעו M",
+          "en": "Chord whose midpoint is M"
+        },
+        "reason": "chord",
+        "answer": "x+2y=4"
+      },
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "reason": "intersection",
+        "answer": "(4,0)&(0,2)"
+      }
+    ],
+    "source": "5.26",
+    "figure": {
+      "points": {
+        "M": [
+          2.0,
+          1.0
+        ]
+      },
+      "curves": [
+        "x^2/16+y^2/4=1"
+      ]
+    }
+  },
+  {
+    "id": "5-29",
+    "units": 5,
+    "title": {
+      "he": "אליפסה כמקום גאומטרי של יחס מרחקים",
+      "en": "An ellipse as the locus of a ratio of distances"
+    },
+    "given": {
+      "he": "הנקודה F(4, 0) והישר d: x = 16. מרחקה של P מהמוקד F שווה למחצית מרחקה מהישר d.",
+      "en": "the point F(4, 0) and the line d: x = 16. Point P is half as far from the focus F as it is from line d."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום",
+          "en": "Locus equation"
+        },
+        "reason": "locus",
+        "answer": "x^2/64+y^2/48=1"
+      },
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(-4,0)&(4,0)"
+      }
+    ],
+    "source": "5.29",
+    "figure": {
+      "points": {
+        "F": [
+          4.0,
+          0.0
+        ]
+      },
+      "curves": [
+        "x=16"
+      ]
+    }
+  },
+  {
+    "id": "extra-1",
+    "units": 5,
+    "title": {
+      "he": "מוקדים על הציר האנכי",
+      "en": "Foci on the vertical axis"
+    },
+    "given": {
+      "he": "נתונה האליפסה x²/9+y²/25=1.",
+      "en": "Consider x²/9+y²/25=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Both foci"
+        },
+        "reason": "focus",
+        "answer": "(0,-4)&(0,4)"
+      },
+      {
+        "label": {
+          "he": "אורך הציר הראשי",
+          "en": "Major axis length"
+        },
+        "reason": "conic",
+        "answer": "10"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/9+y^2/25=1"
+      ]
+    },
+    "calculation": [
+      "c²=25−9=16",
+      "2a=2·5=10"
+    ]
+  },
+  {
+    "id": "extra-2",
+    "units": 5,
+    "title": {
+      "he": "אליפסה לפי קודקודים",
+      "en": "Ellipse from its vertices"
+    },
+    "given": {
+      "he": "מרכז האליפסה בראשית, ושני קודקודים על צירים שונים הם A(13,0), B(0,5).",
+      "en": "An ellipse centred at the origin has vertices A(13,0) and B(0,5) on different axes."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת האליפסה",
+          "en": "Ellipse equation"
+        },
+        "reason": "conic",
+        "answer": "x^2/169+y^2/25=1"
+      },
+      {
+        "label": {
+          "he": "המרחק בין המוקדים",
+          "en": "Distance between foci"
+        },
+        "reason": "focus",
+        "answer": "24"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          13.0,
+          0.0
+        ],
+        "B": [
+          0.0,
+          5.0
+        ]
+      },
+      "curves": []
+    },
+    "calculation": [
+      "a=13",
+      "b=5",
+      "c²=169−25=144",
+      "2c=24"
+    ]
+  },
+  {
+    "id": "extra-3",
+    "units": 5,
+    "title": {
+      "he": "הזזת אליפסה",
+      "en": "Translating an ellipse"
+    },
+    "given": {
+      "he": "מזיזים את האליפסה x²/25+y²/16=1 שלוש יחידות ימינה ושתי יחידות מטה.",
+      "en": "Translate x²/25+y²/16=1 three units right and two down."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "המשוואה החדשה",
+          "en": "Translated equation"
+        },
+        "reason": "conic",
+        "answer": "(x-3)^2/25+(y+2)^2/16=1"
+      },
+      {
+        "label": {
+          "he": "המוקדים לאחר ההזזה",
+          "en": "Translated foci"
+        },
+        "reason": "focus",
+        "answer": "(0,-2)&(6,-2)"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/25+y^2/16=1"
+      ]
+    },
+    "calculation": [
+      "c²=25−16=9",
+      "(3±3,−2)=(0,−2),(6,−2)"
+    ]
+  },
+  {
+    "id": "extra-4",
+    "units": 5,
+    "title": {
+      "he": "משיק בקודקוד השמאלי",
+      "en": "Tangent at the left vertex"
+    },
+    "given": {
+      "he": "נתונה האליפסה (x−1)²/16+(y+3)²/4=1.",
+      "en": "Consider (x−1)²/16+(y+3)²/4=1."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "הקודקוד השמאלי",
+          "en": "Left vertex"
+        },
+        "reason": "conic",
+        "answer": "(-3,-3)"
+      },
+      {
+        "label": {
+          "he": "המשיק שם",
+          "en": "Tangent there"
+        },
+        "reason": "tangent",
+        "answer": "x=-3"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "(x-1)^2/16+(y+3)^2/4=1"
+      ]
+    },
+    "calculation": [
+      "h=1",
+      "a=4",
+      "x=h−a=−3",
+      "y=−3"
+    ]
+  },
+  {
+    "id": "extra-5",
+    "units": 5,
+    "title": {
+      "he": "מיתר מקביל לציר הקטן",
+      "en": "A chord parallel to the minor axis"
+    },
+    "given": {
+      "he": "נתונה האליפסה x²/25+y²/9=1 והישר x=3.",
+      "en": "Consider the ellipse x²/25+y²/9=1 and line x=3."
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "reason": "intersection",
+        "answer": "(3,12/5)&(3,-12/5)"
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "reason": "distance",
+        "answer": "24/5"
+      }
+    ],
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/25+y^2/9=1",
+        "x=3"
+      ]
+    },
+    "calculation": [
+      "9/25+y²/9=1 ⇒ y²=144/25",
+      "2·12/5=24/5"
+    ]
+  }
+]
