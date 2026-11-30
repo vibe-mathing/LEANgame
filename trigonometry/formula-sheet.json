@@ -1,0 +1,32 @@
+{
+  "source": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/5-MATH-Formula_NEW.pdf#page=2",
+  "formulas": [
+    {
+      "id": "triangle_area_two_angles", "topic": "triangle", "units": [5],
+      "title": { "he": "שטח משולש לפי צלע ושתי זוויות", "en": "Triangle area from one side and two angles" },
+      "formula": "S = a² · sin β · sin γ / (2 · sin α)",
+      "equivalent": "S = a² · sin β · sin γ / (2 · sin(β + γ))",
+      "condition": { "he": "במשולש, β ו־γ הן הזוויות שליד הצלע a, ו־α היא הזווית שמולה. שתי הצורות שוות כי α + β + γ = 180°.", "en": "In a triangle, β and γ are the angles at the ends of side a, and α is opposite a. The two forms agree because α + β + γ = 180°." }
+    },
+    {
+      "id": "circle_area", "topic": "circle", "units": [3, 4, 5],
+      "title": { "he": "שטח עיגול", "en": "Area of a disk" }, "formula": "S = πR²",
+      "condition": { "he": "R הוא רדיוס העיגול.", "en": "R is the radius of the disk." }
+    },
+    {
+      "id": "circle_circumference", "topic": "circle", "units": [3, 4, 5],
+      "title": { "he": "היקף מעגל", "en": "Circumference of a circle" }, "formula": "P = 2πR",
+      "condition": { "he": "R הוא רדיוס המעגל.", "en": "R is the radius of the circle." }
+    },
+    {
+      "id": "arc_length_radians", "topic": "circle", "units": [5],
+      "title": { "he": "אורך קשת לפי זווית ברדיאנים", "en": "Arc length from an angle in radians" }, "formula": "ℓ = Rθ",
+      "condition": { "he": "R הוא הרדיוס ו־θ היא הזווית המרכזית המתאימה לקשת, ברדיאנים.", "en": "R is the radius and θ is the central angle subtending the arc, in radians." }
+    },
+    {
+      "id": "sector_area_radians", "topic": "circle", "units": [5],
+      "title": { "he": "שטח גזרה לפי זווית ברדיאנים", "en": "Sector area from an angle in radians" }, "formula": "S = R²θ / 2",
+      "condition": { "he": "R הוא הרדיוס ו־θ היא הזווית המרכזית של הגזרה, ברדיאנים.", "en": "R is the radius and θ is the central angle of the sector, in radians." }
+    }
+  ]
+}

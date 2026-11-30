@@ -4,6 +4,7 @@ import { fmtClaim, parseClaim } from './geo.js';
 import { topics } from './trig-catalog.js';
 import { practiceHref, stageList } from './trig-practice-model.js';
 import { glyph, icon } from './icons.js';
+import { loadTrigReference } from '../../trigonometry/reference.js';
 
 const word = (he, en) => L({ he, en });
 const levels = [3, 4, 5];
@@ -97,9 +98,10 @@ let catalog;
 export function bindTrig(root, level) {
   const host = root.querySelector('[data-trig-theorems]');
   if(!host) return;
-  (catalog ||= fetch(new URL('../../trigonometry/theorems.json', import.meta.url)).then(r => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json();
+  (catalog ||= loadTrigReference(async file => {
+    const response = await fetch(new URL('../../trigonometry/' + file, import.meta.url));
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
   }).catch(error => { catalog = null; throw error; })).then(rows => {
     const sections = new Map();
     for (const row of rows.filter(r => !level || r.units.includes(level))) {
@@ -110,13 +112,13 @@ export function bindTrig(root, level) {
       triangle: word('משולשים', 'Triangles'), identities: word('זהויות', 'Identities'),
       values: word('ערכים מיוחדים', 'Special angles'), equations: word('משוואות', 'Equations'),
       functions: word('פונקציות', 'Functions'), calculus: word('נגזרות ואינטגרלים', 'Derivatives and integrals'),
-      applications: word('שימושים', 'Applications'),
+      applications: word('שימושים', 'Applications'), circle: word('מעגל ועיגול', 'Circles'),
     };
     host.innerHTML = [...sections].map(([topic, entries]) => `<details class="lean-peek"><summary>${esc(names[topic] || topic)} (${entries.length})</summary>
-      <div class="catalog">${entries.map(r => `<article class="reason-card"><h3>${esc(L(r.title))}</h3><p>${mathSpan(r.formula)}</p><p>${esc(L(r.condition))}</p>
-        <small>${r.status === 'schoolAxiom' ? word('אקסיומת בית ספר ב־Lean', 'School axiom in Lean') : word('הוכח ב־Lean', 'Proved in Lean')}</small><code dir="ltr">${esc(r.lean)}</code>
+      <div class="catalog">${entries.map(r => `<article class="reason-card" data-formula="${esc(r.id)}"><h3>${esc(L(r.title))}</h3><p>${mathSpan(r.formula)}</p>${r.equivalent ? `<p>${mathSpan(r.equivalent)}</p>` : ''}<p>${esc(L(r.condition))}</p>
+        ${r.lean ? `<small>${r.status === 'schoolAxiom' ? word('אקסיומת בית ספר ב־Lean', 'School axiom in Lean') : word('הוכח ב־Lean', 'Proved in Lean')}</small><code dir="ltr">${esc(r.lean)}</code>` : ''}
         ${r.gameAxiom ? `<small>${word('בבודק השורות הנימוק רשום כאקסיומת בית ספר.', 'The proof editor registers this reason as a school axiom.')}</small>` : ''}
-        <a href="${esc(r.source)}">${word('תוכנית הלימודים', 'Curriculum source')}</a></article>`).join('')}</div></details>`).join('')
+        <a href="${esc(r.source)}">${r.status === 'formulaSheet' ? word('נוסחאון 5 יח״ל, עמ׳ 2', '5-unit formula sheet, p. 2') : word('תוכנית הלימודים', 'Curriculum source')}</a></article>`).join('')}</div></details>`).join('')
       + `<p><a href="trigonometry/Theorems.lean">${word('קובץ הבדיקה ב־Lean', 'Lean verification source')}</a></p>`;
   }).catch(() => { host.textContent = word('טעינת המשפטים נכשלה. אפשר לנסות שוב בטעינה מחדש.', 'The theorem list could not load. Reload to try again.'); })
     .finally(() => host.removeAttribute('aria-busy'));
