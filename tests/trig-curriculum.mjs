@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import temml from '../assets/vendor/temml/temml.mjs';
 import {stages} from '../assets/js/trig-stages.js';
-import {correct, mixedPracticeCount, practiceCount, stageList, validExercise} from '../assets/js/trig-practice-model.js';
-import {trigList, trigRoute} from '../assets/js/trig-topic.js';
+import {correct, exampleAnswer, isCurriculum, mixedPracticeCount, practiceCount, stageList, validExercise} from '../assets/js/trig-practice-model.js';
+import {trigRoute, viewTrig} from '../assets/js/trig-topic.js';
 
 const bank=JSON.parse(readFileSync(new URL('../trigonometry/curriculum-practice.json',import.meta.url)));
 const expected={
@@ -17,39 +17,62 @@ const expected={
   space:[['sqrt(9^2+12^2)'],['atand(15/15)']], vectors:[['1'],['acosd(1/2)']], polar:[['sqrt(4+4)'],['pi+pi/4']]
 };
 const ids=stages.map(stage=>stage.id);
-assert.deepEqual(Object.keys(bank),ids);
+// Independent solutions for the final, applied problem in each stage.
+const applied={
+  ratios:[['5/12'],['9/15']], 'plane-measures':[['4*tand(35)'],['16*tand(35)']],
+  sight:[['40'],['30']], slope:[['14'],['33.69']], area:[['sind(130)'],['0']],
+  sines:[['1.25'],['0']], circumradius:[['12'],['sqrt(72)']], cosines:[['acosd(11/21)'],['12*sqrt(5)']],
+  circle:[['330*pi/180'],['-0.5']], identities:[['1'],['0.75']], addition:[['-0.6'],['-0.96']],
+  equations:[['0'],['60','0']], period:[['6'],['2*pi/6']], derivatives:[['6'],['-6']],
+  integration:[['0'],['4']], space:[['5'],['13']], vectors:[['0'],['90']], polar:[['5'],['-4']]
+};
+const entries=stages.flatMap(s=>s.items);
+assert.deepEqual(entries.map(q=>q.id).sort(),Object.keys(bank).sort());
 assert.deepEqual(Object.keys(expected).map(k=>'core-'+k),ids);
-assert.equal(practiceCount,98);
-assert.equal(mixedPracticeCount+trigList().length,92);
+assert.equal(practiceCount,mixedPracticeCount+entries.length);
 assert.deepEqual(stageList(3).map(s=>s.id),ids.slice(0,3));
 assert.deepEqual(stageList(4).map(s=>s.id),['ratios','plane-measures','sight','slope','area','sines','circumradius','identities','vectors'].map(k=>'core-'+k));
 assert.deepEqual(stageList(5).map(s=>s.id),ids);
 assert(trigRoute(['hs','trigonometry','all','mixed']).mixed);
 assert(trigRoute(['hs','trigonometry','4','topic','right-triangles']).mixed);
-for(const {id,sources,question} of stages) {
-  const q=bank[id];
-  assert.equal(q.layout,'claim-reason');
-  assert.equal(q.topic,id);
-  assert.deepEqual(q.title,question);
-  assert(validExercise(q),id);
+for(const {id:stageId,sources,items} of stages) {
+  assert(items.length>=10,stageId);
+  assert.equal(items[0].id,stageId,'Existing exercise keeps its progress key');
+  assert.equal(new Set(items.map(q=>bank[q.id].prompt.he)).size,items.length);
   for(const src of sources) assert.match(src,/^(3xi|4x|4xi|4xii|5x|5xi|5xii):[1-9]\d*$/);
-  assert.equal(q.steps.length,4);
-  for(const [row,answer] of expected[id.slice(5)].entries()) {
-    const [claim,reason]=q.steps.slice(2*row,2*row+2);
-    assert(correct(claim,answer),id+' row '+row);
-    assert(!correct(claim,answer.map(()=>'-98765')));
-    assert.equal(reason.type,'choice');
-    reason.options.forEach((_,i)=>assert.equal(correct(reason,String(i)),i===reason.correct));
-  }
-  for(const field of [q.title,q.prompt,q.worked,...q.steps.flatMap(s=>[s.ask,...(s.options||[])])]) {
-    for(const lang of ['he','en']) {
-      const text=field[lang];
-      assert(text.trim());
-      assert(!/[\u0000-\u001f]/.test(text),id);
-      assert.equal(text.split('$').length%2,1,id);
-      for(const [,math] of text.matchAll(/\$([^$\n]+)\$/g)) temml.renderToString(math,{throwOnError:true,trust:false});
+  for(const {id,title} of items) {
+    const q=bank[id];
+    assert(isCurriculum(id),id);
+    assert.equal(q.layout,'claim-reason');
+    assert.equal(q.topic,stageId);
+    assert.deepEqual(q.title,title);
+    assert(validExercise(q),id);
+    const claims=q.steps.filter((_,i)=>i%2===0);
+    if(id===stageId) assert.equal(claims.length,expected[id.slice(5)].length);
+    for(const [row,step] of claims.entries()) {
+      const independent=id===stageId ? expected[stageId.slice(5)] : id===stageId+'-10' ? applied[stageId.slice(5)] : undefined;
+      const answer=independent ? independent[row] : exampleAnswer(step);
+      const [claim,reason]=q.steps.slice(2*row,2*row+2);
+      assert(correct(claim,answer),id+' row '+row);
+      assert(!correct(claim,answer.map(()=>'-98765')));
+      assert.equal(reason.type,'choice');
+      reason.options.forEach((_,i)=>assert.equal(correct(reason,String(i)),i===reason.correct));
+    }
+    for(const field of [q.title,q.prompt,q.worked,...q.steps.flatMap(s=>[s.ask,...(s.options||[])])]) {
+      for(const lang of ['he','en']) {
+        const text=field[lang];
+        assert(text.trim());
+        assert(!/[\u0000-\u001f]/.test(text),id);
+        assert.equal(text.split('$').length%2,1,id);
+        for(const [,math] of text.matchAll(/\$([^$\n]+)\$/g)) temml.renderToString(math,{throwOnError:true,trust:false});
+      }
     }
   }
 }
+for(const level of [3,4,5]) {
+  const html=viewTrig(level,()=>false);
+  for(const stage of stages) for(const q of stage.items)
+    assert.equal(html.includes('href="#/hs/trigonometry/'+level+'/practice/'+q.id+'"'),stageList(level).includes(stage),q.id);
+}
 assert(!validExercise({...bank['core-ratios'],steps:bank['core-ratios'].steps.slice(1)}));
-console.log('18 curriculum stages, 36 independently checked claims, all reason choices, both languages and study-level filters passed.');
+console.log(entries.length+' curriculum exercises passed: claims, reason choices, both languages and study-level links.');

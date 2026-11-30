@@ -215,7 +215,8 @@ function mountTopicPractice(root,route) {
   Promise.all([loadPractice(route.id),import('./trig-practice-ui.js')]).then(([all,ui])=>{
     if(!alive) return;
     const core=isCurriculum(route.id);
-    const list=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level)).flatMap(t=>t.items);
+    const groups=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level));
+    const list=groups.flatMap(group=>group.items);
     const index=list.findIndex(q=>q.id===route.id);
     if(index<0 || !validExercise(all[route.id])) throw new Error();
     const key='trig-'+route.id, next=list[index+1];

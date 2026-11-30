@@ -5,8 +5,9 @@ import { stages } from './trig-stages.js';
 export const types = ['number', 'rounded', 'tuple', 'set', 'any', 'choice', 'graph'];
 export const isPractice = q => q?.kind === 'trig-practice';
 export const mixedPracticeCount = topics.reduce((sum, topic) => sum + topic.items.length, 0);
-export const practiceCount = mixedPracticeCount + stages.length;
-export const isCurriculum = id => stages.some(s => s.id === id);
+const curriculumIds = new Set(stages.flatMap(stage => stage.items.map(item => item.id)));
+export const practiceCount = mixedPracticeCount + curriculumIds.size;
+export const isCurriculum = id => curriculumIds.has(id);
 export const stageList = level => stages.filter(s => !level || s.sources.some(ref => Number(ref[0]) === level));
 export const practiceHref = (id, level) => '#/hs/trigonometry/' + (level || 'all') + '/practice/' + encodeURIComponent(id);
 export const editorHref = id => '#/author/trigonometry' + (id ? '/' + encodeURIComponent(id) : '');
@@ -58,7 +59,7 @@ export function validFigure(f) {
     Array.isArray(f.circles) && f.circles.every(c=>Array.isArray(c) && c.length===2 && pair(c));
 }
 export function validExercise(q) {
-  if (!isPractice(q) || !(isCurriculum(q.topic) || topics.some(t => t.id === q.topic)) || ![q.title,q.prompt,q.worked].every(bilingual) ||
+  if (!isPractice(q) || ![...stages, ...topics].some(t => t.id === q.topic) || ![q.title,q.prompt,q.worked].every(bilingual) ||
       !Array.isArray(q.steps) || q.steps.length < 1 || q.steps.length > 40) return false;
   if (q.figure && !validFigure(q.figure)) return false;
   if (q.layout === 'claim-reason' && (q.steps.length%2 || !q.steps.every((s,i)=>i%2===0 || s?.type==='choice'))) return false;

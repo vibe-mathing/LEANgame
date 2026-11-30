@@ -6,12 +6,12 @@ import temml from '../assets/vendor/temml/temml.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../trigonometry/practice.json',import.meta.url)));
 assert.equal(topics.length,16);
-assert.equal(mixedPracticeCount,80);
 assert.equal(mixedPracticeCount,Object.keys(data).length);
 assert.deepEqual(topics.flatMap(t=>t.items.map(q=>q.id)).sort(),Object.keys(data).sort());
 let parts=0;
 for(const topic of topics) {
-  assert.equal(topic.items.length,5);
+  assert(topic.items.length>=10,topic.id);
+  assert.equal(new Set(topic.items.map(q=>data[q.id].prompt.he)).size,topic.items.length);
   for(const {id,title} of topic.items) {
     const q=data[id];
     assert.equal(q.topic,topic.id);

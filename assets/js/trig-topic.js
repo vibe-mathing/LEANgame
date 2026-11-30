@@ -53,17 +53,23 @@ function curriculumMap(level,isSolved,saved) {
   const count=mixed.length+proofs.length;
   const done=mixed.filter(q=>saved['trig-'+q.id]?.solved).length+proofs.filter(q=>isSolved('L11',q.n)).length;
   const cards=stages.map((s,i)=>{
-    const solved=!!saved['trig-'+s.id]?.solved, href=practiceHref(s.id,level), question=esc(L(s.question));
-    return stageCard({id:s.id,number:i+1,title:L(s.title),done:Number(solved),total:1,
-      body:`<p class="stage-blurb"><a href="${href}">${question}</a></p><details><summary>${word('מקור בתוכנית הלימודים','Curriculum source')}</summary>${sourceLinks(s,level)}</details>`,
-      foot:`<div class="pips"><a class="pip${solved?' done':''}" href="${href}" title="${question}" aria-label="${question}">${solved?icon('check'):1}</a></div><a class="btn btn-primary btn-small" href="${href}">${t(solved?'tp.review':'tp.start')}</a>`});
+    const solved=q=>!!saved['trig-'+q.id]?.solved;
+    const completed=s.items.filter(solved).length;
+    const next=s.items.find(q=>!solved(q)) || s.items[0];
+    const links=s.items.map((q,index)=>{
+      const title=esc(L(q.title)), done=solved(q);
+      return `<a class="pip${done?' done':''}" href="${practiceHref(q.id,level)}" title="${title}" aria-label="${index+1}. ${title}">${done?icon('check'):index+1}</a>`;
+    }).join('');
+    return stageCard({id:s.id,number:i+1,title:L(s.title),done:completed,total:s.items.length,
+      body:`<p class="stage-blurb">${word(`${completed} מתוך ${s.items.length} שאלות הושלמו`,`${completed} of ${s.items.length} exercises complete`)} · <a href="${practiceHref(next.id,level)}">${esc(L(next.title))}</a></p><details><summary>${word('מקור בתוכנית הלימודים','Curriculum source')}</summary>${sourceLinks(s,level)}</details>`,
+      foot:`<div class="pips">${links}</div><a class="btn btn-primary btn-small" href="${practiceHref(next.id,level)}">${t(completed===s.items.length?'tp.review':completed?'tp.continue':'tp.start')}</a>`});
   });
   const mixedTitle=word('שאלות משולבות','Mixed questions');
   cards.push(stageCard({id:'mixed',number:stages.length+1,title:mixedTitle,done,total:count,
     body:`<p class="stage-blurb">${word(`${done} מתוך ${count} שאלות הושלמו`,`${done} of ${count} exercises complete`)}</p>`,
     foot:`<a class="btn btn-primary btn-small" href="${mixedHref(level)}">${word('לשאלות המשולבות','Open mixed questions')}</a>`}));
   return `<section class="topic-hero"><div class="wrap"><nav class="crumbs"><a href="#/">${t('nav.home')}</a></nav><h1 class="display">${t('nav.trigonometry')}</h1>
-    <p class="lead">${word('בכל שלב פותרים שאלה אחת בטבלת טענה ונימוק. בחרו את מספר יחידות הלימוד כדי לראות את השלבים המתאימים.','Solve one question in a claim-and-reason table at each stage. Choose a study level to see its stages.')}</p>
+    <p class="lead">${word('בחרו את מספר יחידות הלימוד, ואז בחרו שאלה ופתרו אותה בטבלת טענה ונימוק.','Choose your study level, then select an exercise and solve it in a claim-and-reason table.')}</p>
     ${levelTabs(level,trigMap)}</div></section><section class="section journey-section"><div class="wrap"><h2 class="h2">${word('מסלול הלימוד','Learning path')}</h2>
     <ol class="journey in">${cards.join('')}</ol></div></section><section class="section"><div class="wrap"><h2 class="h2">${word('משפטים ונוסחאות','Theorems and formulas')}</h2>
     <div data-trig-theorems aria-busy="true"></div></div></section>`;
