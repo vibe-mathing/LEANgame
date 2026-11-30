@@ -1,0 +1,632 @@
+[
+  {
+    "n": 1,
+    "title": {
+      "he": "שיפוע של כביש",
+      "en": "The slope of a road"
+    },
+    "given": {
+      "he": "במפה עם מערכת צירים, כביש ישר עובר בנקודות A(1, 2) ו-B(4, 11).",
+      "en": "On a map with a coordinate system, a straight road passes through A(1, 2) and B(4, 11)."
+    },
+    "goal": {
+      "he": "שיפוע הכביש הוא 3.",
+      "en": "the slope of the road is 3."
+    },
+    "worked": {
+      "he": "m = 9/3 = 3.",
+      "en": "The vertical change is 9 and the horizontal change is 3. Their ratio is 3."
+    },
+    "topic": "slope",
+    "exercise": "3-1"
+  },
+  {
+    "n": 2,
+    "title": {
+      "he": "מרחק בין שני בניינים",
+      "en": "The distance between two buildings"
+    },
+    "given": {
+      "he": "במפת עיר עם מערכת צירים, בניין אחד נמצא בנקודה A(−2, 1) ובניין שני בנקודה B(4, 9). כל יחידה במפה מייצגת 100 מטרים.",
+      "en": "On a city map with a coordinate system, one building is at A(−2, 1) and another at B(4, 9). Each unit on the map stands for 100 metres."
+    },
+    "goal": {
+      "he": "המרחק בין הבניינים הוא 10 יחידות, כלומר קילומטר אחד.",
+      "en": "the distance between the buildings is 10 units, that is, one kilometre."
+    },
+    "worked": {
+      "he": "ההפרשים הם 6 ו-8. ‏AB = √(36 + 64) = √100 = 10. ‏10 · 100 מ' = 1,000 מ' = 1 ק\"מ.",
+      "en": "The coordinate differences are 6 and 8, giving 10 map units. At 100 metres per unit the distance is 1,000 metres, or one kilometre."
+    },
+    "topic": "distance",
+    "exercise": "3-2"
+  },
+  {
+    "n": 3,
+    "title": {
+      "he": "תחנה באמצע הדרך",
+      "en": "A stop halfway"
+    },
+    "given": {
+      "he": "רוצים להציב תחנת אוטובוס באמצע הקטע שבין A(−3, 7) ל-B(5, −1).",
+      "en": "A bus stop is to be placed at the midpoint of the segment between A(−3, 7) and B(5, −1)."
+    },
+    "goal": {
+      "he": "התחנה תהיה בנקודה M(1, 3).",
+      "en": "the stop will be at M(1, 3)."
+    },
+    "worked": {
+      "he": "x_M = 2/2 = 1 ו-y_M = 6/2 = 3.",
+      "en": "Average the two x-coordinates and the two y-coordinates separately to obtain M(1, 3)."
+    },
+    "topic": "segments",
+    "exercise": "3-3"
+  },
+  {
+    "n": 4,
+    "title": {
+      "he": "משוואת ישר דרך שתי נקודות",
+      "en": "The equation of a line through two points"
+    },
+    "given": {
+      "he": "צינור ישר עובר בנקודות A(2, 3) ו-B(6, −5).",
+      "en": "A straight pipe passes through A(2, 3) and B(6, −5)."
+    },
+    "goal": {
+      "he": "משוואת הישר שעליו מונח הצינור היא y = −2x + 7.",
+      "en": "the equation of the line of the pipe is y = −2x + 7."
+    },
+    "worked": {
+      "he": "m = (−5 − 3)/(6 − 2) = −8/4 = −2. ‏y − 3 = −2(x − 2), כלומר y = −2x + 7. בדיקה: −2 · 6 + 7 = −5.",
+      "en": "The slope is −8/4 = −2. The line through (2, 3) with that slope is y = −2x + 7, which also contains (6, −5)."
+    },
+    "topic": "lines",
+    "exercise": "3-4"
+  },
+  {
+    "n": 5,
+    "title": {
+      "he": "צומת של שני כבישים",
+      "en": "The junction of two roads"
+    },
+    "given": {
+      "he": "במפה, כביש אחד מונח על הישר y = 2x − 1 וכביש שני על הישר x + y = 8.",
+      "en": "On a map, one road lies on the line y = 2x − 1 and another on the line x + y = 8."
+    },
+    "goal": {
+      "he": "הכבישים נפגשים בנקודה (3, 5).",
+      "en": "the roads meet at the point (3, 5)."
+    },
+    "worked": {
+      "he": "הצבה: x + 2x − 1 = 8, ולכן 3x = 9 ו-x = 3. ‏y = 2 · 3 − 1 = 5.",
+      "en": "Substitute the first road's equation into the second to get 3x = 9. Both lines contain (3, 5)."
+    },
+    "topic": "relations",
+    "exercise": "3-5"
+  },
+  {
+    "n": 6,
+    "title": {
+      "he": "ישר מקביל",
+      "en": "A parallel line"
+    },
+    "given": {
+      "he": "הישר ℓ מקביל לישר y = 3x − 2 ועובר בנקודה P(1, 4).",
+      "en": "The line ℓ is parallel to the line y = 3x − 2 and passes through P(1, 4)."
+    },
+    "goal": {
+      "he": "משוואת ℓ היא y = 3x + 1.",
+      "en": "the equation of ℓ is y = 3x + 1."
+    },
+    "worked": {
+      "he": "השיפוע של ℓ הוא 3. ‏y − 4 = 3(x − 1), כלומר y = 3x + 1.",
+      "en": "Parallel lines have the same slope. Through (1, 4), the line of slope 3 has intercept 1."
+    },
+    "topic": "relations",
+    "exercise": "3-6"
+  },
+  {
+    "n": 7,
+    "title": {
+      "he": "הדרך הקצרה ביותר לכביש",
+      "en": "The shortest path to a road"
+    },
+    "given": {
+      "he": "כביש מונח על הישר y = 2x + 5. מהבית שבנקודה P(6, 1) סוללים שביל ישר שמאונך לכביש.",
+      "en": "A road lies on the line y = 2x + 5. From a house at P(6, 1) a straight path is laid perpendicular to the road."
+    },
+    "goal": {
+      "he": "משוואת הישר שעליו מונח השביל היא y = −0.5x + 4.",
+      "en": "the equation of the line of the path is y = −0.5x + 4."
+    },
+    "worked": {
+      "he": "2 · m = −1, ולכן m = −0.5. ‏y − 1 = −0.5(x − 6), כלומר y = −0.5x + 4.",
+      "en": "A line perpendicular to the road has slope −1/2. The intercept must be 4 for it to pass through (6, 1)."
+    },
+    "topic": "relations",
+    "exercise": "3-7"
+  },
+  {
+    "n": 8,
+    "title": {
+      "he": "משולש ישר זווית",
+      "en": "A right triangle"
+    },
+    "given": {
+      "he": "קדקודי גינה משולשת במפה הם A(−2, 1), ‏B(1, 4) ו-C(4, 1).",
+      "en": "The vertices of a triangular garden on a map are A(−2, 1), B(1, 4) and C(4, 1)."
+    },
+    "goal": {
+      "he": "המשולש ABC ישר זווית, והזווית הישרה היא ב-B.",
+      "en": "triangle ABC is right-angled, with the right angle at B."
+    },
+    "worked": {
+      "he": "m_AB = 3/3 = 1 ו-m_BC = (1 − 4)/(4 − 1) = −1. המכפלה ‎−1, ולכן AB ⊥ BC.",
+      "en": "The slopes are 3/3 and −3/3. Their product is −1, so the right angle is at B."
+    },
+    "topic": "slope",
+    "exercise": "3-8"
+  },
+  {
+    "n": 9,
+    "title": {
+      "he": "שטח של משולש בין שני ישרים לציר x",
+      "en": "The area of a triangle between two lines and the x-axis"
+    },
+    "given": {
+      "he": "הישרים y = x + 2 ו-y = −2x + 8 יוצרים משולש עם ציר x.",
+      "en": "The lines y = x + 2 and y = −2x + 8 form a triangle with the x-axis."
+    },
+    "goal": {
+      "he": "שטח המשולש הוא 12.",
+      "en": "the area of the triangle is 12."
+    },
+    "worked": {
+      "he": "החיתוכים עם ציר x הם (−2, 0) ו-(4, 0), ולכן הבסיס 6. הישרים נחתכים ב-(2, 4), ולכן הגובה 4. ‏S = 6 · 4 / 2 = 12.",
+      "en": "The roads meet at (2, 4). They cut the x-axis at −2 and 4, giving base 6 and height 4. Half their product is 12."
+    },
+    "topic": "polygons",
+    "exercise": "3-9"
+  },
+  {
+    "n": 10,
+    "title": {
+      "he": "ריבוע במערכת צירים",
+      "en": "A square in the coordinate plane"
+    },
+    "given": {
+      "he": "A(1, 1), ‏B(5, 3), ‏C(3, 7), ‏D(−1, 5).",
+      "en": "A(1, 1), B(5, 3), C(3, 7), D(−1, 5)."
+    },
+    "goal": {
+      "he": "המרובע ABCD הוא ריבוע.",
+      "en": "the quadrilateral ABCD is a square."
+    },
+    "worked": {
+      "he": "m_AB = m_DC = 1/2 ו-m_BC = m_AD = −2, ולכן ABCD מקבילית. ‏(1/2) · (−2) = −1, ולכן AB ⊥ BC והמקבילית מלבן. ‏AB = √(16 + 4) = √20 = BC, ולכן המלבן ריבוע (ושטחו 20).",
+      "en": "Each side has squared length 20. The slopes of AB and BC multiply to −1, so the rhombus has a right angle and is a square."
+    },
+    "topic": "polygons",
+    "exercise": "3-10"
+  },
+  {
+    "n": 11,
+    "title": {
+      "he": "הקצה השני של גשר",
+      "en": "The other end of a bridge"
+    },
+    "given": {
+      "he": "במפה עם מערכת צירים, גשר ישר AB מתחיל בנקודה A(2, −1). עמוד התמך שבאמצע הגשר נמצא בנקודה M(5, 3).",
+      "en": "On a map with a coordinate system, a straight bridge AB starts at A(2, −1). The support pillar at the middle of the bridge is at M(5, 3)."
+    },
+    "goal": {
+      "he": "הקצה השני של הגשר הוא B(8, 7).",
+      "en": "the other end of the bridge is B(8, 7)."
+    },
+    "worked": {
+      "he": "2 + x_B = 10, ולכן x_B = 8. ‏−1 + y_B = 6, ולכן y_B = 7. בדיקה: אמצע הקטע בין (2, −1) ל-(8, 7) הוא (10/2, 6/2) = (5, 3).",
+      "en": "M bisects AB, so B = 2M − A = (8, 7)."
+    },
+    "topic": "segments",
+    "exercise": "3-11"
+  },
+  {
+    "n": 12,
+    "title": {
+      "he": "תחנה על מסילת הרכבת",
+      "en": "A station on the railway"
+    },
+    "given": {
+      "he": "במפה, מסילת רכבת ישרה מונחת על הישר y = 2x − 4. תחנה חדשה תיבנה על המסילה, בנקודה S(k, 8).",
+      "en": "On a map, a straight railway lies on the line y = 2x − 4. A new station will be built on the railway, at S(k, 8)."
+    },
+    "goal": {
+      "he": "k = 6, כלומר התחנה תהיה בנקודה (6, 8).",
+      "en": "k = 6, that is, the station will be at (6, 8)."
+    },
+    "worked": {
+      "he": "הצבת הנקודה במשוואת הישר נותנת 8 = 2k − 4, ולכן 2k = 12 ו-k = 6.",
+      "en": "The station's coordinates must satisfy the railway equation. Substitution gives 2k = 12."
+    },
+    "topic": "lines",
+    "exercise": "3-12"
+  },
+  {
+    "n": 13,
+    "title": {
+      "he": "משולש שווה שוקיים",
+      "en": "An isosceles triangle"
+    },
+    "given": {
+      "he": "חזית של אוהל משורטטת במערכת צירים כמשולש שקדקודיו A(1, 2), ‏B(7, 2) ו-C(4, 6).",
+      "en": "The front of a tent is drawn in a coordinate system as a triangle with vertices A(1, 2), B(7, 2) and C(4, 6)."
+    },
+    "goal": {
+      "he": "המשולש ABC שווה שוקיים: AC = BC = 5.",
+      "en": "triangle ABC is isosceles: AC = BC = 5."
+    },
+    "worked": {
+      "he": "AC = √(9 + 16) = √25 = 5 ו-BC = √(9 + 16) = 5. שתי הצלעות שוות, ולכן המשולש שווה שוקיים (והבסיס שלו AB = 7 − 1 = 6).",
+      "en": "The distances AC and BC both have squared length 25. Hence the two legs have length 5."
+    },
+    "topic": "distance",
+    "exercise": "3-13"
+  },
+  {
+    "n": 14,
+    "title": {
+      "he": "שלושה עמודים בשורה",
+      "en": "Three poles in a row"
+    },
+    "given": {
+      "he": "שלושה עמודי חשמל עומדים בנקודות A(−1, −4), ‏B(2, 2) ו-C(5, 8).",
+      "en": "Three electricity poles stand at A(−1, −4), B(2, 2) and C(5, 8)."
+    },
+    "goal": {
+      "he": "שלושת העמודים נמצאים על ישר אחד.",
+      "en": "the three poles lie on one straight line."
+    },
+    "worked": {
+      "he": "m_AB = (2 − (−4))/(2 − (−1)) = 6/3 = 2 ו-m_BC = (8 − 2)/(5 − 2) = 6/3 = 2. לישרים AB ו-BC יש אותו שיפוע ונקודה משותפת B, ולכן הם אותו ישר, y = 2x − 2.",
+      "en": "Both segments have slope 2 and share B, so all three poles lie on the same line."
+    },
+    "topic": "slope",
+    "exercise": "3-14"
+  },
+  {
+    "n": 15,
+    "title": {
+      "he": "כביש באמצע הדרך בין שני כפרים",
+      "en": "A road halfway between two villages"
+    },
+    "given": {
+      "he": "שני כפרים נמצאים בנקודות A(−1, 2) ו-B(3, 4). סוללים כביש ישר שעובר דרך אמצע הקטע AB ומאונך ל-AB, כך שכל נקודה על הכביש נמצאת באותו מרחק משני הכפרים.",
+      "en": "Two villages are at A(−1, 2) and B(3, 4). A straight road is built through the midpoint of AB, perpendicular to AB, so that every point of the road is equally far from the two villages."
+    },
+    "goal": {
+      "he": "משוואת הישר שעליו מונח הכביש היא y = −2x + 5.",
+      "en": "the equation of the line of the road is y = −2x + 5."
+    },
+    "worked": {
+      "he": "אמצע AB הוא M(1, 3). ‏m_AB = 2/4 = 1/2, ולכן שיפוע הכביש ‎−2. ‏y − 3 = −2(x − 1), כלומר y = −2x + 5. בדיקה: הנקודה (0, 5) על הכביש, והמרחק שלה גם מ-A וגם מ-B הוא √10.",
+      "en": "The midpoint is (1, 3). AB has slope 1/2, so its perpendicular bisector has slope −2 and intercept 5."
+    },
+    "topic": "relations",
+    "exercise": "3-15"
+  },
+  {
+    "n": 16,
+    "title": {
+      "he": "שביל בין שני רחובות",
+      "en": "A path between two streets"
+    },
+    "given": {
+      "he": "שני רחובות ישרים נפגשים בזווית ישרה, ובמפה הם מונחים על הצירים. שביל ישר חוצה את הפינה ומונח על הישר 3x + 4y = 24. השביל מתחיל ברחוב אחד ונגמר ברחוב השני. כל יחידה במפה מייצגת 10 מטרים.",
+      "en": "Two straight streets meet at a right angle, and on the map they lie on the axes. A straight path cuts across the corner and lies on the line 3x + 4y = 24. The path starts on one street and ends on the other. Each unit on the map stands for 10 metres."
+    },
+    "goal": {
+      "he": "אורך השביל 10 יחידות, כלומר 100 מטרים.",
+      "en": "the path is 10 units long, that is, 100 metres."
+    },
+    "worked": {
+      "he": "הצבת y = 0 נותנת 3x = 24, כלומר x = 8. הצבת x = 0 נותנת 4y = 24, כלומר y = 6. קצות השביל הם P(8, 0) ו-Q(0, 6). ‏PQ = √(64 + 36) = √100 = 10, ו-10 · 10 מ' = 100 מ'.",
+      "en": "The endpoints on the axes are (8, 0) and (0, 6). The path measures 10 units, or 100 metres at the given scale."
+    },
+    "topic": "distance",
+    "exercise": "3-16"
+  },
+  {
+    "n": 17,
+    "title": {
+      "he": "שטח של חלקה בצורת טרפז",
+      "en": "The area of a trapezoid-shaped plot"
+    },
+    "given": {
+      "he": "קדקודי חלקה במפה הם A(1, 1), ‏B(9, 1), ‏C(7, 5) ו-D(3, 5).",
+      "en": "The vertices of a plot on a map are A(1, 1), B(9, 1), C(7, 5) and D(3, 5)."
+    },
+    "goal": {
+      "he": "החלקה ABCD היא טרפז (AB ∥ DC), ושטחה 24 יחידות ריבועיות.",
+      "en": "the plot ABCD is a trapezoid (AB ∥ DC), and its area is 24 square units."
+    },
+    "worked": {
+      "he": "ל-AB ול-DC שיפוע 0, ולכן AB ∥ DC. ‏AD ו-BC אינן מקבילות, כי m_AD = 4/2 = 2 ו-m_BC = 4/(−2) = −2. ‏AB = 9 − 1 = 8, ‏DC = 7 − 3 = 4, והגובה 5 − 1 = 4. השטח (8 + 4)/2 · 4 = 24.",
+      "en": "The horizontal bases measure 8 and 4. The other sides have different slopes, and the height is 4. The trapezoid's area is 24."
+    },
+    "topic": "polygons",
+    "exercise": "3-17"
+  },
+  {
+    "n": 18,
+    "title": {
+      "he": "הקדקוד הרביעי של מקבילית",
+      "en": "The fourth vertex of a parallelogram"
+    },
+    "given": {
+      "he": "שלושה קדקודים של מגרש בצורת מקבילית ABCD הם A(1, 1), ‏B(6, 2) ו-C(8, 6).",
+      "en": "Three vertices of a lot shaped like a parallelogram ABCD are A(1, 1), B(6, 2) and C(8, 6)."
+    },
+    "goal": {
+      "he": "הקדקוד הרביעי הוא D(3, 5).",
+      "en": "the fourth vertex is D(3, 5)."
+    },
+    "worked": {
+      "he": "אמצע AC הוא ((1 + 8)/2, (1 + 6)/2) = (4.5, 3.5), וזה גם אמצע BD. לכן 6 + x_D = 9 ו-2 + y_D = 7, כלומר D(3, 5). בדיקה: m_AB = m_DC = 1/5 ו-m_BC = m_AD = 2, כלומר הצלעות הנגדיות מקבילות.",
+      "en": "The diagonals of the parallelogram bisect each other. Reflect B in the midpoint (9/2, 7/2) of AC to obtain D."
+    },
+    "topic": "segments",
+    "exercise": "3-18"
+  },
+  {
+    "n": 19,
+    "title": {
+      "he": "תחנה במרחק שווה משני בתים",
+      "en": "A stop equally far from two houses"
+    },
+    "given": {
+      "he": "כביש ישר מונח על ציר x. שני בתים נמצאים בנקודות A(1, 4) ו-B(7, 2). רוצים להציב על הכביש תחנת אוטובוס P, כך שהיא תהיה באותו מרחק משני הבתים.",
+      "en": "A straight road lies on the x-axis. Two houses are at A(1, 4) and B(7, 2). A bus stop P is to be placed on the road so that it is equally far from both houses."
+    },
+    "goal": {
+      "he": "התחנה תהיה בנקודה P(3, 0).",
+      "en": "the stop will be at P(3, 0)."
+    },
+    "worked": {
+      "he": "PA² = (x − 1)² + 16 ו-PB² = (x − 7)² + 4. השוואה: x² − 2x + 17 = x² − 14x + 53, ולכן 12x = 36 ו-x = 3. בדיקה: PA² = 4 + 16 = 20 ו-PB² = 16 + 4 = 20.",
+      "en": "Squaring the equal distances gives (x − 1)² + 16 = (x − 7)² + 4. Cancelling the quadratic terms gives x = 3, so P = (3, 0)."
+    },
+    "topic": "loci",
+    "exercise": "3-19"
+  },
+  {
+    "n": 20,
+    "title": {
+      "he": "הגובה במשולש",
+      "en": "An altitude of a triangle"
+    },
+    "given": {
+      "he": "קדקודי חלקה משולשת במפה הם A(1, 2), ‏B(5, 6) ו-C(5, 0). מהפינה C סוללים את השביל הקצר ביותר אל הגדר AB, כלומר שביל לאורך הגובה CH לצלע AB.",
+      "en": "The vertices of a triangular plot on a map are A(1, 2), B(5, 6) and C(5, 0). From the corner C the shortest path to the fence AB is laid, that is, a path along the altitude CH to the side AB."
+    },
+    "goal": {
+      "he": "רגל הגובה היא H(2, 3), ואורך הגובה CH = 3√2.",
+      "en": "the foot of the altitude is H(2, 3), and its length is CH = 3√2."
+    },
+    "worked": {
+      "he": "m_AB = 4/4 = 1, ולכן AB מונח על y = x + 1. הגובה מ-C מאונך ל-AB, ולכן שיפועו ‎−1, והוא מונח על y = −x + 5. החיתוך: x + 1 = −x + 5, ולכן x = 2 ו-y = 3. ‏CH = √(9 + 9) = √18 = 3√2. בדיקה: לפי הבסיס BC (על הישר x = 5, אורכו 6, ו-A במרחק 4 ממנו) שטח המשולש 12, וגם AB · CH / 2 = 4√2 · 3√2 / 2 = 12.",
+      "en": "AB has slope 1. The perpendicular through C meets AB at (2, 3), at distance √18 from C."
+    },
+    "topic": "relations",
+    "exercise": "3-20"
+  },
+  {
+    "n": 21,
+    "title": {
+      "he": "שתי מסילות מקבילות",
+      "en": "Two parallel tracks"
+    },
+    "given": {
+      "he": "במפה, מסילת רכבת אחת מונחת על הישר y = 2x + 3, ומסילה שנייה מונחת על הישר 4x − 2y = 6.",
+      "en": "On a map, one railway track lies on the line y = 2x + 3 and a second track lies on the line 4x − 2y = 6."
+    },
+    "goal": {
+      "he": "המסילות מקבילות (ואינן מונחות על אותו ישר).",
+      "en": "the tracks are parallel (and do not lie on the same line)."
+    },
+    "worked": {
+      "he": "מ-4x − 2y = 6 מקבלים 2y = 4x − 6, כלומר y = 2x − 3. לשני הישרים שיפוע 2. הישר הראשון חותך את ציר y בנקודה (0, 3), והשני בנקודה (0, −3), ולכן אלה שני ישרים שונים עם אותו שיפוע, כלומר ישרים מקבילים.",
+      "en": "Dividing the second equation gives y = 2x − 3. Both tracks have slope 2 and their distinct intercepts are 3 and −3."
+    },
+    "topic": "slope",
+    "exercise": "3-21"
+  },
+  {
+    "n": 22,
+    "title": {
+      "he": "גשר מעל כביש מהיר",
+      "en": "A bridge over a highway"
+    },
+    "given": {
+      "he": "במפה, כביש מהיר מונח על הישר y = 3x + 1. גשר להולכי רגל AB חוצה את הכביש ומאונך לו. הקצה B של הגשר נמצא בנקודה B(4, 7), והקצה A נמצא בנקודה A(1, k).",
+      "en": "On a map, a highway lies on the line y = 3x + 1. A footbridge AB crosses the highway and is perpendicular to it. The end B of the bridge is at B(4, 7), and the end A is at A(1, k)."
+    },
+    "goal": {
+      "he": "k = 8, כלומר הקצה A הוא הנקודה (1, 8).",
+      "en": "k = 8, that is, the end A is the point (1, 8)."
+    },
+    "worked": {
+      "he": "שיפוע הכביש 3, ולכן שיפוע הגשר הוא ‎−1/3. ‏m_AB = (7 − k)/3, ולכן (7 − k)/3 = −1/3, כלומר 7 − k = −1 ו-k = 8. בדיקה: m_AB = (7 − 8)/3 = −1/3, ו-3 · (−1/3) = −1.",
+      "en": "The bridge must have slope −1/3. Substitution of its two endpoints gives k − 7 = 1."
+    },
+    "topic": "relations",
+    "exercise": "3-22"
+  },
+  {
+    "n": 23,
+    "title": {
+      "he": "שביל אל אמצע הגדר",
+      "en": "A path to the middle of the fence"
+    },
+    "given": {
+      "he": "קדקודי פארק משולש במפה הם A(−2, −3), ‏B(1, 9) ו-C(7, 1). מהשער שבפינה A סוללים שביל ישר אל אמצע הגדר BC, כלומר לאורך התיכון AM.",
+      "en": "The vertices of a triangular park on a map are A(−2, −3), B(1, 9) and C(7, 1). From the gate at the corner A a straight path is laid to the middle of the fence BC, that is, along the median AM."
+    },
+    "goal": {
+      "he": "M(4, 5), ואורך השביל AM = 10.",
+      "en": "M(4, 5), and the path is AM = 10 long."
+    },
+    "worked": {
+      "he": "אמצע BC הוא M(8/2, 10/2) = M(4, 5). ההפרשים בין M ל-A הם 6 ו-8, ולכן AM = √(36 + 64) = √100 = 10.",
+      "en": "Average the coordinates of B and C. From A to their midpoint the coordinate changes are 6 and 8."
+    },
+    "topic": "segments",
+    "exercise": "3-23"
+  },
+  {
+    "n": 24,
+    "title": {
+      "he": "שלושה כבישים בצומת אחד",
+      "en": "Three roads at one junction"
+    },
+    "given": {
+      "he": "במפה, שלושה כבישים ישרים מונחים על הישרים y = 3x − 4, ‏y = −2x + 6 ו-x + 2y = 6.",
+      "en": "On a map, three straight roads lie on the lines y = 3x − 4, y = −2x + 6 and x + 2y = 6."
+    },
+    "goal": {
+      "he": "שלושת הכבישים נפגשים בצומת אחד, בנקודה (2, 2).",
+      "en": "the three roads meet at one junction, at the point (2, 2)."
+    },
+    "worked": {
+      "he": "השוואה: 3x − 4 = −2x + 6, ולכן 5x = 10, ‏x = 2 ו-y = 3 · 2 − 4 = 2. הנקודה (2, 2) מקיימת גם את המשוואה השלישית: 2 + 2 · 2 = 6. לכן שלושת הישרים עוברים דרך (2, 2). (השיפועים 3, ‎−2 ו-‎−1/2 שונים זה מזה, ולכן אלה שלושה ישרים שונים.)",
+      "en": "The first two roads meet at (2, 2). This point also satisfies the third equation, so all three meet there."
+    },
+    "topic": "relations",
+    "exercise": "3-24"
+  },
+  {
+    "n": 25,
+    "title": {
+      "he": "מגדל מים במרחק שווה משלושה בתים",
+      "en": "A water tower equally far from three houses"
+    },
+    "given": {
+      "he": "שלושה בתים נמצאים במפה בנקודות A(1, 1), ‏B(7, 1) ו-C(1, 9). מגדל מים נבנה בנקודה M, אמצע הקטע BC.",
+      "en": "Three houses are on a map at A(1, 1), B(7, 1) and C(1, 9). A water tower is built at M, the midpoint of BC."
+    },
+    "goal": {
+      "he": "M(4, 5), והמגדל נמצא במרחק 5 מכל אחד משלושת הבתים: MA = MB = MC = 5.",
+      "en": "M(4, 5), and the tower is at distance 5 from each of the three houses: MA = MB = MC = 5."
+    },
+    "worked": {
+      "he": "M = ((7 + 1)/2, (1 + 9)/2) = (4, 5). ‏MA = √((4 − 1)² + (5 − 1)²) = √25 = 5, ‏MB = √((7 − 4)² + (1 − 5)²) = √25 = 5 ו-MC = √((1 − 4)² + (9 − 5)²) = √25 = 5. (המשולש ABC ישר זווית ב-A, כי AB מקביל לציר x ו-AC מקביל לציר y, ו-M הוא אמצע היתר BC = 10.)",
+      "en": "The midpoint of BC is (4, 5). From M to each house the absolute coordinate changes are 3 and 4, giving distance 5."
+    },
+    "topic": "segments",
+    "exercise": "3-25"
+  },
+  {
+    "n": 26,
+    "title": {
+      "he": "שטח של חלקה לפי אלכסון אופקי",
+      "en": "The area of a plot from a horizontal diagonal"
+    },
+    "given": {
+      "he": "קדקודי חלקה במפה הם A(−2, 1), ‏B(3, 6), ‏C(8, 1) ו-D(2, −3). שביל ישר לאורך האלכסון AC מחלק את החלקה לשני משולשים. B מעל הישר AC ו-D מתחתיו, והמרובע קמור.",
+      "en": "The vertices of a plot on a map are A(−2, 1), B(3, 6), C(8, 1) and D(2, −3). A straight path along the diagonal AC divides the plot into two triangles. B lies above AC and D below it. The quadrilateral is convex."
+    },
+    "goal": {
+      "he": "שטח החלקה ABCD הוא 45 יחידות ריבועיות.",
+      "en": "the area of the plot ABCD is 45 square units."
+    },
+    "worked": {
+      "he": "ל-A ול-C אותו שיעור y = 1, ולכן AC מונח על הישר y = 1 ואורכו 10. הגובה מ-B ל-AC הוא 6 − 1 = 5, והגובה מ-D הוא 1 − (−3) = 4. שטח המשולש ABC הוא 10 · 5 / 2 = 25, ושטח המשולש ACD הוא 10 · 4 / 2 = 20. ביחד 45.",
+      "en": "AC is horizontal. B and D lie on opposite sides at distances 5 and 4, so the areas on base AC add to 45."
+    },
+    "topic": "polygons",
+    "exercise": "3-26"
+  },
+  {
+    "n": 27,
+    "title": {
+      "he": "פינה ישרה ליד הכביש",
+      "en": "A right-angled corner by the road"
+    },
+    "given": {
+      "he": "במפה, כביש מונח על ציר y. חלקה משולשת ABC נמצאת ליד הכביש: ‏A(2, 1), ‏B(6, 3), הזווית בפינה A ישרה (AC ⊥ AB), והקדקוד C נמצא על הכביש.",
+      "en": "On a map, a road lies on the y-axis. A triangular plot ABC is next to the road: A(2, 1), B(6, 3), the angle at the corner A is a right angle (AC ⊥ AB), and the vertex C is on the road."
+    },
+    "goal": {
+      "he": "C(0, 5), ושטח החלקה 10 יחידות ריבועיות.",
+      "en": "C(0, 5), and the area of the plot is 10 square units."
+    },
+    "worked": {
+      "he": "‏m_AB = 2/4 = 1/2, ולכן שיפוע AC הוא ‎−2, ו-AC מונח על y − 1 = −2(x − 2), כלומר y = −2x + 5. הצבת x = 0 נותנת C(0, 5). ‏AB = √(16 + 4) = √20 ו-AC = √(4 + 16) = √20, והשטח √20 · √20 / 2 = 10. (המשולש גם שווה שוקיים: AB = AC.)",
+      "en": "The perpendicular to AB through A meets the y-axis at (0, 5). Each leg has length √20, so their half-product is 10."
+    },
+    "topic": "polygons",
+    "exercise": "3-27"
+  },
+  {
+    "n": 28,
+    "title": {
+      "he": "אריח בצורת מעוין",
+      "en": "A rhombus-shaped tile"
+    },
+    "given": {
+      "he": "אריח משורטט במערכת צירים כמרובע ABCD שקדקודיו A(1, 2), ‏B(4, 6), ‏C(7, 2) ו-D(4, −2).",
+      "en": "A tile is drawn in a coordinate system as a quadrilateral ABCD with vertices A(1, 2), B(4, 6), C(7, 2) and D(4, −2)."
+    },
+    "goal": {
+      "he": "האריח הוא מעוין שאורך צלעו 5, ושטחו 24 יחידות ריבועיות.",
+      "en": "the tile is a rhombus with side 5, and its area is 24 square units."
+    },
+    "worked": {
+      "he": "בכל אחת מארבע הצלעות ההפרשים בין השיעורים הם 3 ו-4 (בערך מוחלט), ולכן כל צלע באורך √(9 + 16) = 5, והמרובע מעוין. האלכסון AC מונח על הישר y = 2 ואורכו 7 − 1 = 6, והאלכסון BD מונח על הישר x = 4 ואורכו 6 − (−2) = 8. השטח 6 · 8 / 2 = 24. בדיקה: שני האלכסונים עוברים דרך הנקודה (4, 2), שהיא אמצע של שניהם.",
+      "en": "The coordinate changes along each side have absolute values 3 and 4. All four sides equal 5. The perpendicular diagonals measure 6 and 8."
+    },
+    "topic": "polygons",
+    "exercise": "3-28"
+  },
+  {
+    "n": 29,
+    "title": {
+      "he": "מדשאה בין אמצעי הגדרות",
+      "en": "A lawn between the midpoints of the fences"
+    },
+    "given": {
+      "he": "קדקודי גינה במפה הם A(0, 0), ‏B(8, 2), ‏C(10, 8) ו-D(2, 10). האמצעים של ארבע הגדרות הם P (אמצע AB), ‏Q (אמצע BC), ‏R (אמצע CD) ו-S (אמצע DA). שבילים ישרים מחברים את P, ‏Q, ‏R ו-S, ויוצרים מדשאה PQRS.",
+      "en": "The vertices of a garden on a map are A(0, 0), B(8, 2), C(10, 8) and D(2, 10). The midpoints of the four fences are P (midpoint of AB), Q (midpoint of BC), R (midpoint of CD) and S (midpoint of DA). Straight paths join P, Q, R and S and form a lawn PQRS."
+    },
+    "goal": {
+      "he": "המדשאה PQRS היא מקבילית, אף שהגינה ABCD עצמה אינה מקבילית.",
+      "en": "the lawn PQRS is a parallelogram, although the garden ABCD itself is not a parallelogram."
+    },
+    "worked": {
+      "he": "P(4, 1), ‏Q(9, 5), ‏R(6, 9), ‏S(1, 5). ‏m_PQ = 4/5 ו-m_SR = 4/5, ולכן PQ ∥ SR. ‏m_QR = 4/(−3) = −4/3 ו-m_PS = 4/(−3) = −4/3, ולכן QR ∥ PS. לכן PQRS מקבילית. לעומת זאת m_AB = 2/8 = 1/4 ו-m_DC = −2/8 = −1/4, ולכן AB ו-DC אינן מקבילות, ו-ABCD אינה מקבילית.",
+      "en": "The midpoints are (4, 1), (9, 5), (6, 9), (1, 5). The opposite pairs of lawn edges have slopes 4/5 and −4/3. AB and DC have different slopes, so the original garden is not a parallelogram."
+    },
+    "topic": "segments",
+    "exercise": "3-29"
+  },
+  {
+    "n": 30,
+    "title": {
+      "he": "תמונת מראה",
+      "en": "A mirror image"
+    },
+    "given": {
+      "he": "בתוכנת שרטוט משקפים ציור בציר הסימטריה y = x + 2. הנקודה P(7, 1) עוברת לנקודה P'. כלומר, PP' מאונך לציר, והאמצע H של הקטע PP' נמצא על הציר.",
+      "en": "In a drawing program a picture is reflected in the line of symmetry y = x + 2. The point P(7, 1) is taken to the point P'. That is, PP' is perpendicular to the line of symmetry, and the midpoint H of PP' lies on that line."
+    },
+    "goal": {
+      "he": "H(3, 5), והנקודה המשוקפת היא P'(−1, 9).",
+      "en": "H(3, 5), and the reflected point is P'(−1, 9)."
+    },
+    "worked": {
+      "he": "שיפוע הציר 1, ולכן שיפוע PP' הוא ‎−1, ו-PP' מונח על y − 1 = −(x − 7), כלומר y = −x + 8. החיתוך עם הציר: x + 2 = −x + 8, ולכן x = 3 ו-y = 5, כלומר H(3, 5). ‏H אמצע PP', ולכן 7 + x' = 6 ו-1 + y' = 10, כלומר P'(−1, 9). בדיקה: PH = √(16 + 16) = HP', ושתי הנקודות במרחק שווה מהציר.",
+      "en": "The perpendicular through P is y = −x + 8. Its intersection (3, 5) with the mirror line bisects PP′. Doubling H and subtracting P gives (−1, 9)."
+    },
+    "topic": "distance",
+    "exercise": "3-30"
+  }
+]

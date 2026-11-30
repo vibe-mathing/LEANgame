@@ -1,5 +1,6 @@
 import { esc, L } from './i18n.js';
 import { word } from './analytic-player.js';
+import { sourceGoal, sourceHref, unitName } from './analytic-sources.js';
 import { matchesAnswer } from './analytic-answer.js';
 import { coordinatePlot } from './analytic-practice-graph.js';
 
@@ -34,15 +35,15 @@ export const practiceKey=(topic,id)=>'analytic-'+topic+'-'+id;
 export function checkedStep(step,entry) {
   return !!entry && (entry.reason===step.reason || !!step.also?.includes(entry.reason)) && matchesAnswer(step,entry.value);
 }
-export function mountPractice(host,q,topic,index,{saved={},persist,next,back}) {
+export function mountPractice(host,q,topic,index,{saved={},persist,next,back,source}) {
   const entries=q.steps.map((_,i)=>saved.entries?.[i] || {value:'',reason:''});
   const passed=q.steps.map((s,i)=>entries[i].accepted===true && checkedStep(s,entries[i]));
   const options=[...new Set([...q.steps.flatMap(s=>[s.reason,...(s.also||[])]),'substitute','distance','slope','midpoint'])].sort();
-  const src=q.source ? word(' · מבוסס על תרגיל '+q.source.split('.')[1]+' במאגר '+q.units+' יח״ל',' · Adapted from exercise '+q.source.split('.')[1]+' in the '+q.units+'-unit collection'):'';
+  const src=!source && q.source ? word('מבוסס על תרגיל '+q.source.split('.')[1]+' במאגר '+q.units+' יח״ל','Adapted from exercise '+q.source.split('.')[1]+' in the '+q.units+'-unit collection'):'';
   const picture=coordinatePlot(q.figure,word('הנתונים במערכת צירים','Givens on the coordinate plane'));
-  host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/hs/analytic">${word('גיאומטריה אנליטית','Analytic geometry')}</a> · <a href="${back}">${esc(L(topic.name))}</a></nav>
-    <p class="kicker">${esc(word(q.units+' יח״ל · שאלה '+index,q.units+' units · Question '+index)+src)}</p><h1>${esc(L(q.title))}</h1>
-    ${q.note?`<p><small>${esc(L(q.note))}</small></p>`:''}<p class="ag-givens">${esc(L(q.given))}</p>
+  host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/hs/analytic">${word('גיאומטריה אנליטית','Analytic geometry')}</a> · <a href="${back}">${source ? unitName(source.unit) : esc(L(topic.name))}</a></nav>
+    <p class="kicker">${esc(word(q.units+' יח״ל · שאלה '+index,q.units+' units · Question '+index))}${src ? ' · <a href="'+sourceHref(...q.source.split('.'))+'">'+esc(src)+'</a>' : ''}</p><h1>${esc(L(q.title))}</h1>
+    ${q.note?`<p><small>${esc(L(q.note))}</small></p>`:''}${source ? sourceGoal(source.record) : ''}<p class="ag-givens">${esc(L(q.given))}</p>
     <div class="${picture?'ag-layout':'ag-single'}">${picture?'<section class="ag-panel">'+picture+'</section>':''}
     <section class="ag-panel"><form id="agPractice"><div class="ag-practice-rows">${q.steps.map((s,i)=>`
       <fieldset data-step="${i}"><legend>${i+1}. ${esc(label(s.label))}</legend>
@@ -53,9 +54,9 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back}) {
       <button class="btn btn-primary" type="submit">${word('בדיקה','Check')}</button> <span id="agPracticeStatus" role="status"></span></form>
       <details id="agWorked"><summary>${word('הצגת פתרון','Show solution')}</summary><table class="ag-table"><thead><tr><th>${word('מבוקש','Find')}</th><th>${word('טענה','Claim')}</th><th>${word('נימוק','Reason')}</th></tr></thead><tbody>
       ${q.steps.map(s=>`<tr><td>${esc(label(s.label))}</td><td>${display(s.answer)}</td><td>${esc(reason(s.reason))}</td></tr>`).join('')}</tbody></table>
-      ${q.calculation?`<ul>${q.calculation.map(line=>`<li>${math(line)}</li>`).join('')}</ul>`:''}</details>
-      </section></div><nav class="ag-actions"><a class="btn btn-ghost" href="${back}">${word('לשאלות הנושא','Topic questions')}</a>
-      ${next?`<a class="btn btn-ghost" href="${next}">${word('השאלה הבאה','Next question')}</a>`:''}</nav></section>`;
+      ${source ? '<p class="ag-source-worked">'+esc(L(source.record.worked))+'</p>' : q.calculation?`<ul>${q.calculation.map(line=>`<li>${math(line)}</li>`).join('')}</ul>`:''}</details>
+      </section></div>${source ? source.nav : `<nav class="ag-actions"><a class="btn btn-ghost" href="${back}">${word('לשאלות הנושא','Topic questions')}</a>
+      ${next?`<a class="btn btn-ghost" href="${next}">${word('השאלה הבאה','Next question')}</a>`:''}</nav>`}</section>`;
   const form=host.querySelector('#agPractice'), fields=[...form.querySelectorAll('fieldset')];
   const status=host.querySelector('#agPracticeStatus');
   function rowState(i,text='',ok=false) {

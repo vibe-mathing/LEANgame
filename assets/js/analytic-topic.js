@@ -1,10 +1,12 @@
 import { esc,L } from './i18n.js';
 import { glyph } from './icons.js';
-import { word,mountPlayer } from './analytic-player.js';
+import { word,mountPlayer } from './analytic-player.js?v=source-index-1';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js';
 import { analyticTopics } from '../../analytic/topics.js';
-import { mountPractice, practiceKey } from './analytic-practice.js';
+import { mountPractice, practiceKey } from './analytic-practice.js?v=source-index-1';
+
+import { loadSources, showSourceList, sourceHref, sourceLinks, sourceNav, sourcePractice } from './analytic-sources.js';
 
 const map='#/hs/analytic', editor='#/author/analytic', builtin=map+'/bisector/1';
 const file=new URL('../../analytic/bisector.json',import.meta.url);
@@ -40,7 +42,7 @@ function topicList(t,list,progress) {
 export async function mountAnalytic(host,parts,{alive,progress,save}) {
   const isEditor=parts[0]==='author';
   const style=document.querySelector('link[data-analytic]') || document.createElement('link');
-  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css?v=analytic-bank-1',import.meta.url);style.dataset.analytic='';document.head.append(style);}
+  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css?v=source-index-1',import.meta.url);style.dataset.analytic='';document.head.append(style);}
   const loadBuiltin=async()=>{
     const response=await fetch(file);
     if(!response.ok)throw Error('question unavailable');
@@ -56,11 +58,26 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       if(alive())mountEditor(host,{question:q,id:id==='example'?'':id});
       return;
     }
+    let source;
+    if (parts[2] === 'originals') {
+      const unit = parts[3] || '3';
+      const originals = await loadSources(unit);
+      if (!alive()) return;
+      if (parts.length <= 4) {
+        showSourceList(host, unit, originals, q => progress(q.exercise ? practiceKey(q.topic, q.exercise) : progressId(null, pilot)).solved);
+        return;
+      }
+      const record = originals.find(q => String(q.n) === parts[4]);
+      if (!record || parts.length !== 5) throw Error('unknown source question');
+      source = {unit, record, back:sourceHref(unit), nav:sourceNav(unit, originals, record)};
+      parts = ['hs', 'analytic', record.topic, record.exercise || '1'];
+    }
     if(parts.length===2) {
       const groups=await Promise.all(analyticTopics.map(questions));
       if(!alive())return;
       host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/">${word('תיכון','High school')}</a></nav>
-        <h1>${title()}</h1><ol class="journey">${analyticTopics.map((t,i)=>mapCard(t,groups[i],i,progress)).join('')}</ol>
+        <h1>${title()}</h1><h2>${word('שאלות המקור לפי יחידות לימוד','Original questions by study units')}</h2>
+        ${sourceLinks()}<h2>${word('תרגול לפי נושא','Practice by topic')}</h2><ol class="journey">${analyticTopics.map((t,i)=>mapCard(t,groups[i],i,progress)).join('')}</ol>
         <div class="ag-actions"><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
         <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>
         <div id="agLocal"></div></section>`;
@@ -77,8 +94,8 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       if(!alive())return;
       const key=local?'analytic-local-'+parts[3]:'analytic-bisector-1';
       const stamp=JSON.stringify(q.points),saved=progress(key);
-      mountPlayer(host,q,{saved:saved.points===stamp?saved.rows:[],persist:data=>save(key,{...data,points:stamp})});
-      if(!local)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t)}">${esc(L(t.name))}</a><a class="btn btn-ghost" href="${questionHref(t,group[1])}">${word('השאלה הבאה','Next question')}</a></nav>`);
+      mountPlayer(host,q,{source,back:source?.back || map,saved:saved.points===stamp?saved.rows:[],persist:data=>save(key,{...data,points:stamp})});
+      if(!local && !source)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t)}">${esc(L(t.name))}</a><a class="btn btn-ghost" href="${questionHref(t,group[1])}">${word('השאלה הבאה','Next question')}</a></nav>`);
       document.title=L(q.title)+' · LEANgame';
       return;
     }
@@ -90,9 +107,10 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
     const index=list.findIndex(q=>q.id===parts[3] && q!==pilot);
     if(index<0)throw Error('unknown question');
     const q=list[index],key=progressId(t,q);
-    mountPractice(host,q,t,index+1,{saved:progress(key),persist:data=>save(key,data),back:topicHref(t),
+    const edition = source ? sourcePractice(q, source.record, source.unit) : q;
+    mountPractice(host,edition,t,source?.record.n || index+1,{source,saved:progress(key),persist:data=>save(key,data),back:source?.back || topicHref(t),
       next:list[index+1]?questionHref(t,list[index+1]):null});
-    document.title=L(q.title)+' · LEANgame';
+    document.title=L(edition.title)+' · LEANgame';
   } catch(e) {
     if(alive())host.innerHTML=`<section class="wrap ag-page"><p role="alert">${word('טעינת השאלה נכשלה.','The question could not be loaded.')}</p><a href="${map}">${word('למסלול האנליטי','Analytic geometry')}</a></section>`;
     console.warn('[analytic]',e);

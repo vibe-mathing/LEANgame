@@ -1,0 +1,635 @@
+[
+  {
+    "n": 1,
+    "title": {
+      "he": "חלוקת קטע ביחס נתון",
+      "en": "Dividing a segment in a given ratio"
+    },
+    "given": {
+      "he": "A(1, −2) ו-B(7, 7). הנקודה P נמצאת על הקטע AB, ו-AP : PB = 1 : 2.",
+      "en": "A(1, −2) and B(7, 7). Point P lies on segment AB and AP : PB = 1 : 2."
+    },
+    "goal": {
+      "he": "P = (3, 1).",
+      "en": "P = (3, 1)."
+    },
+    "worked": {
+      "he": "לפי נוסחת החלוקה, x_P = (2·1 + 1·7)/3 = 3 ו-y_P = (2·(−2) + 1·7)/3 = 1. בדיקה: AP = √(4 + 9) = √13 ו-PB = √(16 + 36) = 2√13.",
+      "en": "AP is one third of AB. Moving one third of the displacement (6, 9) from A gives (3, 1)."
+    },
+    "topic": "segments",
+    "exercise": "5-1"
+  },
+  {
+    "n": 2,
+    "title": {
+      "he": "האנך האמצעי כמקום גאומטרי",
+      "en": "The perpendicular bisector as a locus"
+    },
+    "given": {
+      "he": "A(1, 2) ו-B(5, 4).",
+      "en": "A(1, 2) and B(5, 4)."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות P שעבורן PA = PB הוא הישר 2x + y = 9. הישר עובר דרך אמצע AB ומאונך ל-AB.",
+      "en": "the locus of all points P with PA = PB is the line 2x + y = 9. This line passes through the midpoint of AB and is perpendicular to AB."
+    },
+    "worked": {
+      "he": "לנקודה P(x, y): ‏(x − 1)² + (y − 2)² = (x − 5)² + (y − 4)². אחרי פתיחת הסוגריים מתקבל −2x − 4y + 5 = −10x − 8y + 41, כלומר 8x + 4y = 36, או 2x + y = 9. אמצע AB הוא (3, 3), ו-2·3 + 3 = 9. שיפוע הישר −2 ושיפוע AB הוא ½, והמכפלה −1.",
+      "en": "Distances are nonnegative, so equality is equivalent to equality of their squares. Expanding gives 8x + 4y = 36, with all steps reversible. The midpoint (3, 3) satisfies the line, whose slope −2 is perpendicular to that of AB."
+    },
+    "topic": "loci",
+    "exercise": "5-2"
+  },
+  {
+    "n": 3,
+    "title": {
+      "he": "מעוין שאינו ריבוע",
+      "en": "A rhombus that is not a square"
+    },
+    "given": {
+      "he": "A(1, 2), ‏B(5, −1), ‏C(5, 4), ‏D(1, 7). ABCD מרובע קמור, והקודקודים מסודרים בו לפי הסדר.",
+      "en": "A(1, 2), B(5, −1), C(5, 4), D(1, 7). The quadrilateral is convex and the vertices are in the given order."
+    },
+    "goal": {
+      "he": "המרובע ABCD הוא מעוין, והוא אינו ריבוע.",
+      "en": "ABCD is a rhombus, and it is not a square."
+    },
+    "worked": {
+      "he": "AB = √(16 + 9) = 5, ‏BC = 5, ‏CD = √(16 + 9) = 5, ‏DA = 5, ולכן ABCD מעוין. האלכסונים הם AC = √(16 + 4) = √20 ו-BD = √(16 + 64) = √80. הם לא שווים, ולכן ABCD אינו ריבוע.",
+      "en": "Every side has length 5. The squared diagonals are 20 and 80, so the diagonals have different lengths, ruling out a square."
+    },
+    "topic": "polygons",
+    "exercise": "5-3"
+  },
+  {
+    "n": 4,
+    "title": {
+      "he": "השלמה לריבוע: מעגל וישר חותך",
+      "en": "Completing the square: a circle and a secant line"
+    },
+    "given": {
+      "he": "המעגל x² + y² − 6x + 4y − 12 = 0 והישר ℓ: 3x + 4y + 14 = 0.",
+      "en": "the circle x² + y² − 6x + 4y − 12 = 0 and the line ℓ: 3x + 4y + 14 = 0."
+    },
+    "goal": {
+      "he": "מרכז המעגל הוא M(3, −2) ורדיוסו 5. המרחק של M מ-ℓ הוא 3, ולכן ℓ חותך את המעגל בשתי נקודות.",
+      "en": "the center of the circle is M(3, −2) and its radius is 5. The distance from M to ℓ is 3, so ℓ meets the circle at two points."
+    },
+    "worked": {
+      "he": "x² − 6x + y² + 4y = 12, ולכן (x − 3)² + (y + 2)² = 12 + 9 + 4 = 25. המרחק של M מ-ℓ הוא |9 − 8 + 14|/√(9 + 16) = 15/5 = 3 < 5.",
+      "en": "Complete both squares to find the center and radius. The distance from the center to the line is 15/5 = 3, less than 5, so the line meets the circle twice."
+    },
+    "topic": "circles",
+    "exercise": "5-4"
+  },
+  {
+    "n": 5,
+    "title": {
+      "he": "שני מעגלים משיקים",
+      "en": "Two tangent circles"
+    },
+    "given": {
+      "he": "המעגלים x² + y² = 4 ו-(x − 3)² + (y − 4)² = 9.",
+      "en": "the circles x² + y² = 4 and (x − 3)² + (y − 4)² = 9."
+    },
+    "goal": {
+      "he": "המעגלים משיקים מבחוץ בנקודה T(6/5, 8/5), והמשיק המשותף שלהם ב-T הוא 3x + 4y = 10.",
+      "en": "the circles are externally tangent at T(6/5, 8/5), and their common tangent at T is 3x + 4y = 10."
+    },
+    "worked": {
+      "he": "O₁ = (0, 0), ‏r₁ = 2, ‏O₂ = (3, 4), ‏r₂ = 3, ו-O₁O₂ = 5 = 2 + 3. ‏T מחלקת את O₁O₂ ביחס 2 : 3, ולכן T = ⅖·(3, 4) = (6/5, 8/5). הרדיוס O₁T בכיוון (3, 4), ולכן המשיק הוא 3x + 4y = 3·6/5 + 4·8/5 = 10.",
+      "en": "The distance between the centers equals the sum of the radii, so the circles touch externally. T divides the centers' segment in ratio 2 to 3. The tangent at T has normal vector (3, 4)."
+    },
+    "topic": "chords",
+    "exercise": "5-5"
+  },
+  {
+    "n": 6,
+    "title": {
+      "he": "מקום גאומטרי שהוא מעגל",
+      "en": "A locus that is a circle"
+    },
+    "given": {
+      "he": "A(0, 0) ו-B(3, 0).",
+      "en": "A(0, 0) and B(3, 0)."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות P שעבורן PA = 2·PB הוא המעגל (x − 4)² + y² = 4, שמרכזו (4, 0) ורדיוסו 2.",
+      "en": "the locus of all points P with PA = 2·PB is the circle (x − 4)² + y² = 4, with center (4, 0) and radius 2."
+    },
+    "worked": {
+      "he": "לנקודה P(x, y): ‏PA = 2·PB ⟺ x² + y² = 4[(x − 3)² + y²] ⟺ 3x² − 24x + 3y² + 36 = 0 ⟺ x² − 8x + y² + 12 = 0 ⟺ (x − 4)² + y² = 4. כל המעברים שקולים, ולכן זה בדיוק המקום הגאומטרי.",
+      "en": "Square the nonnegative distances and expand. Completing the square yields (x − 4)² + y² = 4. All equivalences reverse, so this entire circle is the locus."
+    },
+    "topic": "loci",
+    "exercise": "5-6"
+  },
+  {
+    "n": 7,
+    "title": {
+      "he": "פרבולה כמקום גאומטרי ומשיק לה",
+      "en": "A parabola as a locus, and a tangent to it"
+    },
+    "given": {
+      "he": "הנקודה F(2, 3) והישר d: y = −1.",
+      "en": "the point F(2, 3) and the line d: y = −1."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות שמרחקן מ-F שווה למרחקן מ-d הוא הפרבולה (x − 2)² = 8(y − 1). המשיק לפרבולה בנקודה (6, 3) הוא y = x − 3, והוא עובר דרך הנקודה (2, −1), שבה ציר הפרבולה חותך את המדריך.",
+      "en": "the locus of all points equidistant from F and d is the parabola (x − 2)² = 8(y − 1). The tangent to the parabola at (6, 3) is y = x − 3, and it passes through (2, −1), where the axis of the parabola meets the directrix."
+    },
+    "worked": {
+      "he": "(x − 2)² + (y − 3)² = (y + 1)² ⟺ (x − 2)² = (y + 1)² − (y − 3)² = 8y − 8. הנקודה (6, 3) על הפרבולה, כי 16 = 8·2. הצבת y = x − 3 נותנת (x − 2)² = 8x − 32, כלומר x² − 12x + 36 = (x − 6)² = 0, ולכן יש נקודה משותפת אחת בלבד. ב-x = 2 הישר נותן y = −1.",
+      "en": "Equating the squared distances to focus and directrix gives (x − 2)² = 8(y − 1), with reversible steps. Substituting y = x − 3 gives a double root x = 6, hence tangency at (6, 3). At x = 2 the tangent meets the directrix."
+    },
+    "topic": "parabolas",
+    "exercise": "5-7"
+  },
+  {
+    "n": 8,
+    "title": {
+      "he": "אליפסה ומשיק לה",
+      "en": "An ellipse and a tangent line"
+    },
+    "given": {
+      "he": "האליפסה היא המקום הגאומטרי של כל הנקודות שסכום מרחקיהן מ-F₁(−4, 0) ומ-F₂(4, 0) הוא 10. הישר ℓ: y = (4/5)x + 5.",
+      "en": "the ellipse is the locus of all points whose distances from F₁(−4, 0) and F₂(4, 0) add up to 10. The line ℓ: y = (4/5)x + 5."
+    },
+    "goal": {
+      "he": "משוואת האליפסה היא x²/25 + y²/9 = 1, ול-ℓ ולאליפסה יש נקודה משותפת אחת בלבד, (−4, 9/5). כלומר ℓ משיק לאליפסה.",
+      "en": "the equation of the ellipse is x²/25 + y²/9 = 1, and ℓ meets the ellipse at exactly one point, (−4, 9/5), so ℓ is tangent to the ellipse."
+    },
+    "worked": {
+      "he": "2a = 10 ו-c = 4, ולכן a² = 25 ו-b² = 25 − 16 = 9. מציבים את ℓ ומכפילים ב-225: ‏9x² + 25((4/5)x + 5)² = 225, כלומר 25x² + 200x + 400 = 0, או (x + 4)² = 0. לכן x = −4 ו-y = −16/5 + 5 = 9/5.",
+      "en": "The semimajor axis is 5 and the focal distance from the origin is 4. Thus b² = 9. Substituting the line in x²/25 + y²/9 = 1 yields (x + 4)² = 0, giving a single contact point at (−4, 9/5)."
+    },
+    "topic": "ellipses",
+    "exercise": "5-8"
+  },
+  {
+    "n": 9,
+    "title": {
+      "he": "היפרבולה וישר המקביל לאסימפטוטה",
+      "en": "A hyperbola and a line parallel to an asymptote"
+    },
+    "given": {
+      "he": "ההיפרבולה x²/9 − y²/16 = 1 והישר ℓ: y = (4/3)x + 4.",
+      "en": "the hyperbola x²/9 − y²/16 = 1 and the line ℓ: y = (4/3)x + 4."
+    },
+    "goal": {
+      "he": "מוקדי ההיפרבולה הם (−5, 0) ו-(5, 0), והאסימפטוטות שלה הן y = ±(4/3)x. הישר ℓ מקביל לאחת האסימפטוטות, והוא חותך את ההיפרבולה בנקודה אחת בלבד, (−3, 0).",
+      "en": "the foci of the hyperbola are (−5, 0) and (5, 0), and its asymptotes are y = ±(4/3)x. The line ℓ is parallel to one of the asymptotes and meets the hyperbola at exactly one point, (−3, 0)."
+    },
+    "worked": {
+      "he": "a = 3, ‏b = 4, ‏c² = 9 + 16 = 25. לשיפוע של ℓ ושל האסימפטוטה y = (4/3)x אותו ערך. מכפילים את משוואת ההיפרבולה ב-144: ‏16x² − 9y² = 144. מציבים 3y = 4x + 12: ‏16x² − (4x + 12)² = 144, כלומר −96x − 144 = 144, ולכן x = −3 ו-y = 0. האיבר x² מתבטל, ולכן יש פתרון אחד בלבד.",
+      "en": "The foci are (±5, 0) and asymptote slopes are ±4/3. The given line has slope 4/3 with a different intercept. Substitution cancels the quadratic term and gives the single intersection (−3, 0)."
+    },
+    "topic": "hyperbolas",
+    "exercise": "5-9"
+  },
+  {
+    "n": 10,
+    "title": {
+      "he": "מקום גאומטרי של נקודה על קטע מחליק",
+      "en": "The locus of a point on a sliding segment"
+    },
+    "given": {
+      "he": "קטע AB שאורכו 10 נע כך שהנקודה A תמיד על ציר x והנקודה B תמיד על ציר y. הנקודה P נמצאת על הקטע AB, ו-AP = 4.",
+      "en": "a segment AB of length 10 moves so that A is always on the x-axis and B is always on the y-axis. Point P lies on AB with AP = 4."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של P הוא האליפסה x²/36 + y²/16 = 1.",
+      "en": "the locus of P is the ellipse x²/36 + y²/16 = 1."
+    },
+    "worked": {
+      "he": "נסמן A(a, 0) ו-B(0, b), כאשר a² + b² = 100. ‏P מחלקת את AB ביחס 4 : 6, ולכן P = (3a/5, 2b/5). מכאן a = 5x/3 ו-b = 5y/2, וההצבה נותנת 25x²/9 + 25y²/4 = 100, כלומר x²/36 + y²/16 = 1. להפך, לכל נקודה (x, y) על האליפסה, a = 5x/3 ו-b = 5y/2 מקיימים a² + b² = 100 ונותנים קטע מתאים.",
+      "en": "P lies four tenths of the way from A to B, so x = 3a/5 and y = 2b/5. Substitution in a² + b² = 100 yields the ellipse. Conversely each ellipse point gives the endpoints a = 5x/3 and b = 5y/2 of a valid segment."
+    },
+    "topic": "loci",
+    "exercise": "5-10"
+  },
+  {
+    "n": 11,
+    "title": {
+      "he": "המרחק בין ישרים מקבילים",
+      "en": "The distance between parallel lines"
+    },
+    "given": {
+      "he": "הישרים ℓ₁: 3x − 4y + 6 = 0 ו-ℓ₂: 6x − 8y − 18 = 0.",
+      "en": "the lines ℓ₁: 3x − 4y + 6 = 0 and ℓ₂: 6x − 8y − 18 = 0."
+    },
+    "goal": {
+      "he": "ℓ₁ ∥ ℓ₂, והמרחק ביניהם הוא 3.",
+      "en": "ℓ₁ ∥ ℓ₂, and the distance between them is 3."
+    },
+    "worked": {
+      "he": "משוואת ℓ₂ שקולה ל-3x − 4y − 9 = 0. לשני הישרים שיפוע ¾, והם שונים, ולכן הם מקבילים. המרחק ביניהם הוא |6 − (−9)|/√(9 + 16) = 15/5 = 3.",
+      "en": "Normalize the second equation to the same x and y coefficients as the first. The different constants give distinct parallel lines. Their distance is the constant difference 15 divided by the common normal length 5."
+    },
+    "topic": "distance",
+    "exercise": "5-11"
+  },
+  {
+    "n": 12,
+    "title": {
+      "he": "מפגש הגבהים במשולש",
+      "en": "The orthocenter of a triangle"
+    },
+    "given": {
+      "he": "המשולש שקודקודיו A(0, 0), ‏B(6, 0) ו-C(2, 4).",
+      "en": "the triangle with vertices A(0, 0), B(6, 0) and C(2, 4)."
+    },
+    "goal": {
+      "he": "שלושת הגבהים של המשולש עוברים דרך הנקודה H(2, 2).",
+      "en": "the three altitudes of the triangle pass through the point H(2, 2)."
+    },
+    "worked": {
+      "he": "AB על ציר x, ולכן הגובה מ-C הוא x = 2. השיפוע של BC הוא (4 − 0)/(2 − 6) = −1, ולכן הגובה מ-A הוא y = x. השיפוע של AC הוא 2, ולכן הגובה מ-B הוא y = −½(x − 6). הנקודה (2, 2) מקיימת את שלוש המשוואות, כי −½·(2 − 6) = 2.",
+      "en": "CH is vertical. Through A the line perpendicular to BC is y = x. Through B the line perpendicular to AC is y = −(x − 6)/2. Both give y = 2 on x = 2."
+    },
+    "topic": "relations",
+    "exercise": "5-12"
+  },
+  {
+    "n": 13,
+    "title": {
+      "he": "משיק למעגל בנקודה שעליו",
+      "en": "A tangent to a circle at a point on it"
+    },
+    "given": {
+      "he": "המעגל (x − 1)² + (y + 2)² = 25 והנקודה P(4, 2).",
+      "en": "the circle (x − 1)² + (y + 2)² = 25 and the point P(4, 2)."
+    },
+    "goal": {
+      "he": "P על המעגל, והמשיק למעגל ב-P הוא 3x + 4y = 20.",
+      "en": "P lies on the circle, and the tangent to the circle at P is 3x + 4y = 20."
+    },
+    "worked": {
+      "he": "(4 − 1)² + (2 + 2)² = 9 + 16 = 25, ולכן P על המעגל. המרכז הוא M(1, −2), והשיפוע של MP הוא 4/3. לכן שיפוע המשיק הוא −¾, והמשיק הוא y − 2 = −¾(x − 4), כלומר 3x + 4y = 20.",
+      "en": "P satisfies the circle equation. The radius from (1, −2) to P has slope 4/3, so the tangent through P has slope −3/4. Rearrangement yields 3x + 4y = 20."
+    },
+    "topic": "chords",
+    "exercise": "4-9",
+    "pointNames": {
+      "A": "P"
+    }
+  },
+  {
+    "n": 14,
+    "title": {
+      "he": "שני מעגלים נחתכים והמיתר המשותף",
+      "en": "Two intersecting circles and their common chord"
+    },
+    "given": {
+      "he": "המעגלים C₁: x² + y² = 25 ו-C₂: x² + y² − 12x + 23 = 0.",
+      "en": "the circles C₁: x² + y² = 25 and C₂: x² + y² − 12x + 23 = 0."
+    },
+    "goal": {
+      "he": "המעגלים נחתכים בנקודות (4, 3) ו-(4, −3). המיתר המשותף מונח על הישר x = 4, אורכו 6, והוא מאונך לקטע המרכזים.",
+      "en": "the circles meet at (4, 3) and (4, −3). The common chord lies on the line x = 4, its length is 6, and it is perpendicular to the segment joining the centers."
+    },
+    "worked": {
+      "he": "C₂ הוא (x − 6)² + y² = 13, עם מרכז (6, 0) ורדיוס √13. המרחק בין המרכזים הוא 6, ו-5 − √13 < 6 < 5 + √13. חיסור המשוואות נותן 12x − 48 = 0, כלומר x = 4, ואז y² = 25 − 16 = 9. המיתר מונח על ישר אנכי, וקטע המרכזים מונח על ציר x.",
+      "en": "Subtract the two circle equations to get x = 4. The first gives y = ±3 and chord length 6. The centers (0, 0) and (6, 0) lie on a horizontal line perpendicular to the vertical chord."
+    },
+    "topic": "chords",
+    "exercise": "5-14"
+  },
+  {
+    "n": 15,
+    "title": {
+      "he": "משיקים מנקודה מחוץ למעגל",
+      "en": "Tangents from a point outside a circle"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 5 והנקודה P(0, 5).",
+      "en": "the circle x² + y² = 5 and the point P(0, 5)."
+    },
+    "goal": {
+      "he": "מ-P יוצאים שני משיקים למעגל, y = 2x + 5 ו-y = −2x + 5. נקודות ההשקה הן (−2, 1) ו-(2, 1), ואורך כל קטע משיק הוא 2√5.",
+      "en": "two tangents to the circle pass through P: y = 2x + 5 and y = −2x + 5. The points of tangency are (−2, 1) and (2, 1), and each tangent segment has length 2√5."
+    },
+    "worked": {
+      "he": "הישר x = 0 חותך את המעגל בשתי נקודות, ולכן כל משיק דרך P הוא מהצורה mx − y + 5 = 0. התנאי 5/√(m² + 1) = √5 נותן m² = 4, כלומר m = ±2. הצבת y = 2x + 5 נותנת 5x² + 20x + 20 = 0, כלומר (x + 2)² = 0, ולכן נקודת ההשקה היא (−2, 1). באותו אופן, נקודת ההשקה של y = −2x + 5 היא (2, 1). ‏PT = √(4 + 16) = 2√5.",
+      "en": "The vertical line through P cuts the circle twice. Every other line through P is y = mx + 5. Requiring its distance to the center to equal √5 gives slopes ±2. Substitution gives the double roots and contact points shown. Each tangent length is √20."
+    },
+    "topic": "chords",
+    "exercise": "5-15"
+  },
+  {
+    "n": 16,
+    "title": {
+      "he": "מקום גאומטרי של נקודות במרחקים שווים משני ישרים",
+      "en": "The locus of points equidistant from two lines"
+    },
+    "given": {
+      "he": "הישרים ℓ₁: y = 0 ו-ℓ₂: 4x − 3y = 0.",
+      "en": "the lines ℓ₁: y = 0 and ℓ₂: 4x − 3y = 0."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות שמרחקיהן מ-ℓ₁ ומ-ℓ₂ שווים הוא זוג הישרים x − 2y = 0 ו-2x + y = 0, והישרים האלה מאונכים זה לזה.",
+      "en": "the locus of all points equidistant from ℓ₁ and ℓ₂ is the pair of lines x − 2y = 0 and 2x + y = 0, and these lines are perpendicular to each other."
+    },
+    "worked": {
+      "he": "לנקודה P(x, y): ‏|y| = |4x − 3y|/5 ⟺ 5y = 4x − 3y או 5y = −(4x − 3y) ⟺ x = 2y או y = −2x. כל המעברים שקולים. השיפועים של שני הישרים הם ½ ו-(−2), ומכפלתם −1.",
+      "en": "The distance equation is equivalent to 5y = ±(4x − 3y), so the entire locus is the union of the two lines. Their slopes are 1/2 and −2."
+    },
+    "topic": "loci",
+    "exercise": "5-16"
+  },
+  {
+    "n": 17,
+    "title": {
+      "he": "היפרבולה כמקום גאומטרי",
+      "en": "A hyperbola as a locus"
+    },
+    "given": {
+      "he": "F₁(−5, 0) ו-F₂(5, 0).",
+      "en": "F₁(−5, 0) and F₂(5, 0)."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות P שעבורן |PF₁ − PF₂| = 8 הוא ההיפרבולה x²/16 − y²/9 = 1. הנקודה P(5, 9/4) נמצאת עליה, ו-PF₁ = 41/4, ‏PF₂ = 9/4.",
+      "en": "the locus of all points P with |PF₁ − PF₂| = 8 is the hyperbola x²/16 − y²/9 = 1. The point P(5, 9/4) lies on it, with PF₁ = 41/4 and PF₂ = 9/4."
+    },
+    "worked": {
+      "he": "√((x + 5)² + y²) = √((x − 5)² + y²) ± 8. מעלים בריבוע ומקבלים 20x − 64 = ±16√((x − 5)² + y²), כלומר 5x − 16 = ±4√((x − 5)² + y²). מעלים שוב בריבוע: 25x² − 160x + 256 = 16x² − 160x + 400 + 16y², כלומר 9x² − 16y² = 144. בכיוון ההפוך, לכל נקודה על העקומה PF₁ = |5x/4 + 4| ו-PF₂ = |5x/4 − 4|, ומאחר ש-|x| ≥ 4, ההפרש ביניהם בערך מוחלט הוא 8.",
+      "en": "Write PF₁ = PF₂ ± 8. Squaring and collecting terms gives 5x − 16 = ±4·PF₂. Squaring again yields 9x² − 16y² = 144. Conversely on this curve |x| ≥ 4, and the distance formula gives PF₁ = |5x/4 + 4| and PF₂ = |5x/4 − 4|. Their absolute difference is 8 on both branches. At (5, 9/4) the equation holds and these distances are 41/4 and 9/4."
+    },
+    "topic": "hyperbolas",
+    "exercise": "5-17"
+  },
+  {
+    "n": 18,
+    "title": {
+      "he": "אליפסה ככיווץ של מעגל",
+      "en": "An ellipse as a compressed circle"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 16. כל נקודה (x, y) על המעגל מועברת לנקודה (x, y/2), כלומר המעגל מכווץ אל ציר x פי 2.",
+      "en": "the circle x² + y² = 16. Every point (x, y) of the circle is moved to the point (x, y/2), that is, the circle is compressed toward the x-axis by a factor of 2."
+    },
+    "goal": {
+      "he": "התמונה של המעגל היא האליפסה x²/16 + y²/4 = 1, ומוקדיה הם (±2√3, 0). הנקודה (2, 2√3) שעל המעגל עוברת לנקודה Q(2, √3), וסכום המרחקים של Q מהמוקדים הוא 8.",
+      "en": "the image of the circle is the ellipse x²/16 + y²/4 = 1, whose foci are (±2√3, 0). The point (2, 2√3) of the circle moves to Q(2, √3), and the sum of the distances from Q to the foci is 8."
+    },
+    "worked": {
+      "he": "נסמן X = x ו-Y = y/2. אז y = 2Y, והמשוואה x² + y² = 16 שקולה ל-X² + 4Y² = 16, כלומר X²/16 + Y²/4 = 1. ‏a² = 16, ‏b² = 4, ולכן c² = 12 ו-c = 2√3. ‏QF₁² = (2 + 2√3)² + 3 = 19 + 8√3 = (4 + √3)², ו-QF₂² = (2 − 2√3)² + 3 = 19 − 8√3 = (4 − √3)². לכן QF₁ + QF₂ = (4 + √3) + (4 − √3) = 8 = 2a.",
+      "en": "The coordinate map is invertible. Substituting x = X, y = 2Y gives precisely the stated ellipse. Its focal distance from the center is √12. Q is the image of the given circle point, so its focal distances sum to twice the semimajor axis."
+    },
+    "topic": "ellipses",
+    "exercise": "5-18"
+  },
+  {
+    "n": 19,
+    "title": {
+      "he": "אליפסה ומעגל שעובר דרך המוקדים",
+      "en": "An ellipse and a circle through its foci"
+    },
+    "given": {
+      "he": "האליפסה x²/25 + y²/9 = 1, שמוקדיה F₁ ו-F₂, והמעגל x² + y² = 16.",
+      "en": "the ellipse x²/25 + y²/9 = 1 with foci F₁ and F₂, and the circle x² + y² = 16."
+    },
+    "goal": {
+      "he": "F₁F₂ קוטר של המעגל. המעגל והאליפסה נחתכים בארבע נקודות, (±5√7/4, ±9/4). לכל נקודת חיתוך P, ‏∢F₁PF₂ = 90° ו-S△F₁PF₂ = 9.",
+      "en": "F₁F₂ is a diameter of the circle. The circle and the ellipse meet at four points, (±5√7/4, ±9/4). For each intersection point P, ∠F₁PF₂ = 90° and area(△F₁PF₂) = 9."
+    },
+    "worked": {
+      "he": "c² = 25 − 9 = 16, ולכן F₁(−4, 0) ו-F₂(4, 0), והמעגל שמרכזו O ורדיוסו 4 עובר דרכם. מהאליפסה y² = 9 − 9x²/25. מציבים במשוואת המעגל ומקבלים 16x²/25 = 7, ולכן x² = 175/16 ו-y² = 81/16. ‏P על מעגל שקוטרו F₁F₂, ולכן ∢F₁PF₂ = 90°. השטח הוא ½·F₁F₂·|y| = ½·8·9/4 = 9.",
+      "en": "The foci are opposite endpoints of a diameter of the radius-4 circle. Solving the two equations gives x² = 175/16 and y² = 81/16. Both signs in each coordinate give four points. The angle subtended by the diameter is right, and the height above or below the focal axis is 9/4."
+    },
+    "topic": "ellipses",
+    "exercise": "5-19"
+  },
+  {
+    "n": 20,
+    "title": {
+      "he": "תכונת המשיק לפרבולה",
+      "en": "A property of the tangent to a parabola"
+    },
+    "given": {
+      "he": "הפרבולה y² = 8x, שהמוקד שלה F(2, 0) והמדריך שלה x = −2. ‏P(x₀, y₀) נקודה על הפרבולה, ו-y₀ ≠ 0.",
+      "en": "the parabola y² = 8x, with focus F(2, 0) and directrix x = −2. P(x₀, y₀) is a point on the parabola with y₀ ≠ 0."
+    },
+    "goal": {
+      "he": "המשיק לפרבולה ב-P הוא y₀y = 4(x + x₀). הוא חותך את ציר x בנקודה Q(−x₀, 0), ו-FQ = FP.",
+      "en": "the tangent to the parabola at P is y₀y = 4(x + x₀). It meets the x-axis at Q(−x₀, 0), and FQ = FP."
+    },
+    "worked": {
+      "he": "מציבים x = y²/8 במשוואת הישר, ומשתמשים ב-x₀ = y₀²/8: ‏y₀y = y²/2 + y₀²/2, כלומר (y − y₀)² = 0. יש נקודה משותפת אחת בלבד, והישר אינו מקביל לציר x, ולכן הוא משיק. ב-y = 0 מתקבל x = −x₀. ‏x₀ > 0, ולכן FQ = x₀ + 2, וגם FP = x₀ + 2, כי FP שווה למרחק של P מהמדריך.",
+      "en": "Substitution of the parabola equation into the proposed tangent gives a double root y = y₀, with contact at P. At y = 0 the tangent gives x = −x₀. Since x₀ > 0, FQ = x₀ + 2, which is also P's distance to the directrix and hence equals FP."
+    },
+    "topic": "parabolas",
+    "exercise": "5-20"
+  },
+  {
+    "n": 21,
+    "title": {
+      "he": "שטח משולש בעזרת מרחק של נקודה מישר",
+      "en": "The area of a triangle via the distance from a point to a line"
+    },
+    "given": {
+      "he": "A(1, 2), ‏B(7, 10), ‏C(9, 1).",
+      "en": "A(1, 2), B(7, 10), C(9, 1)."
+    },
+    "goal": {
+      "he": "AB = 10, ומשוואת הישר AB היא 4x − 3y + 2 = 0. המרחק של C מהישר AB הוא 7, ושטח המשולש ABC הוא 35.",
+      "en": "AB = 10, and the equation of the line AB is 4x − 3y + 2 = 0. The distance from C to the line AB is 7, and the area of triangle ABC is 35."
+    },
+    "worked": {
+      "he": "AB = √(36 + 64) = 10. השיפוע של AB הוא 8/6 = 4/3, והישר y − 2 = (4/3)(x − 1) שקול ל-4x − 3y + 2 = 0. המרחק של C מהישר הוא |36 − 3 + 2|/√(16 + 9) = 35/5 = 7, וזה הגובה מ-C לצלע AB. לכן S = ½·10·7 = 35.",
+      "en": "The side AB has length 10 and slope 4/3. Its line has equation 4x − 3y + 2 = 0. The perpendicular distance from C is 7, giving area 35."
+    },
+    "topic": "distance",
+    "exercise": "5-21"
+  },
+  {
+    "n": 22,
+    "title": {
+      "he": "שיקוף בישר והדרך הקצרה ביותר",
+      "en": "Reflection in a line and the shortest path"
+    },
+    "given": {
+      "he": "הישר ℓ: y = x והנקודות A(0, 2) ו-B(3, 7), שנמצאות באותו צד של ℓ.",
+      "en": "the line ℓ: y = x and the points A(0, 2) and B(3, 7), which lie on the same side of ℓ."
+    },
+    "goal": {
+      "he": "השיקוף של B בישר ℓ הוא B'(7, 3). הישר AB' חותך את ℓ בנקודה P(7/3, 7/3), ולכל נקודה Q על ℓ מתקיים QA + QB ≥ 5√2, עם שוויון כש-Q = P.",
+      "en": "the reflection of B in ℓ is B'(7, 3). The line AB' meets ℓ at P(7/3, 7/3), and every point Q on ℓ satisfies QA + QB ≥ 5√2, with equality when Q = P."
+    },
+    "worked": {
+      "he": "אמצע BB' הוא (5, 5), והוא על ℓ. השיפוע של BB' הוא −1, ולכן BB' ⊥ ℓ. לכן ℓ הוא האנך האמצעי של BB', ולכל Q על ℓ, ‏QB = QB'. הישר AB' הוא y = 2 + x/7, והוא פוגש את y = x כש-x = 7/3. ‏A ו-B' משני צדי ℓ, ולכן P על הקטע AB'. לפי אי-שוויון המשולש, QA + QB = QA + QB' ≥ AB' = √(49 + 1) = 5√2, ושוויון מתקבל רק כש-Q על הקטע AB', כלומר Q = P.",
+      "en": "Reflect B across y = x to interchange its coordinates. AB′ meets the mirror at P(7/3, 7/3). For any Q on the mirror, QB = QB′. The triangle inequality gives QA + QB′ ≥ AB′, with equality exactly on segment AB′. Its only point on the mirror is P."
+    },
+    "topic": "distance",
+    "exercise": "5-22"
+  },
+  {
+    "n": 23,
+    "title": {
+      "he": "מיתר שהאמצע שלו נתון",
+      "en": "A chord with a given midpoint"
+    },
+    "given": {
+      "he": "המעגל x² + y² − 4x − 6y − 12 = 0 והנקודה M(4, 5).",
+      "en": "the circle x² + y² − 4x − 6y − 12 = 0 and the point M(4, 5)."
+    },
+    "goal": {
+      "he": "M נמצאת בתוך המעגל. המיתר שהאמצע שלו M מונח על הישר x + y = 9, ואורכו 2√17.",
+      "en": "M lies inside the circle. The chord whose midpoint is M lies on the line x + y = 9, and its length is 2√17."
+    },
+    "worked": {
+      "he": "(x − 2)² + (y − 3)² = 4 + 9 + 12 = 25, ולכן המרכז הוא K(2, 3) והרדיוס 5. ‏KM = √(4 + 4) = 2√2 < 5. המיתר מאונך ל-KM, שהשיפוע שלו 1, ולכן שיפוע המיתר −1, והוא y − 5 = −(x − 4), כלומר x + y = 9. חצי המיתר הוא √(25 − 8) = √17, ולכן אורכו 2√17.",
+      "en": "Completing the squares gives K(2, 3) and radius 5. M is inside because KM² = 8. The chord through its midpoint M is perpendicular to KM and has equation x + y = 9. Half its length is √(25 − 8)."
+    },
+    "topic": "chords",
+    "exercise": "5-23"
+  },
+  {
+    "n": 24,
+    "title": {
+      "he": "מקום גאומטרי של מרכזי מעגלים",
+      "en": "The locus of the centers of circles"
+    },
+    "given": {
+      "he": "הנקודה F(0, 2).",
+      "en": "the point F(0, 2)."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של המרכזים של כל המעגלים שעוברים דרך F ומשיקים לציר x הוא הפרבולה x² = 4(y − 1). זו הפרבולה שהמוקד שלה F והמדריך שלה ציר x.",
+      "en": "the locus of the centers of all circles that pass through F and are tangent to the x-axis is the parabola x² = 4(y − 1). This is the parabola with focus F and directrix the x-axis."
+    },
+    "worked": {
+      "he": "מעגל שמרכזו (a, b) משיק לציר x אם ורק אם הרדיוס שלו |b|, והוא עובר דרך F אם ורק אם a² + (b − 2)² = b². המשוואה שקולה ל-a² − 4b + 4 = 0, כלומר a² = 4(b − 1). להפך, אם a² = 4(b − 1), אז b ≥ 1 > 0, והמעגל שמרכזו (a, b) ורדיוסו b עובר דרך F ומשיק לציר x. כל מרכז כזה נמצא במרחקים שווים מ-F ומציר x, ולכן זו הפרבולה שהמוקד שלה F והמדריך שלה y = 0.",
+      "en": "Tangency to the x-axis makes the radius |y|. Passing through F requires x² + (y − 2)² = y². Conversely every point on the resulting parabola has y ≥ 1 and defines a positive-radius circle through F tangent to the axis. This is exactly the focus-directrix definition."
+    },
+    "topic": "loci",
+    "exercise": "5-24"
+  },
+  {
+    "n": 25,
+    "title": {
+      "he": "מיתר מוקדי בפרבולה והמשיקים בקצותיו",
+      "en": "A focal chord of a parabola and the tangents at its ends"
+    },
+    "given": {
+      "he": "הפרבולה x² = 4y, שהמוקד שלה F(0, 1) והמדריך שלה y = −1. הנקודות P(4, 4) ו-Q(−1, ¼) נמצאות על הפרבולה.",
+      "en": "the parabola x² = 4y, with focus F(0, 1) and directrix y = −1. The points P(4, 4) and Q(−1, 1/4) lie on the parabola."
+    },
+    "goal": {
+      "he": "P, ‏F ו-Q על ישר אחד. המשיקים לפרבולה ב-P וב-Q מאונכים זה לזה, והם נחתכים בנקודה T(3/2, −1) שעל המדריך. בנוסף, המעגל שהקוטר שלו PQ משיק למדריך בנקודה T.",
+      "en": "P, F and Q are collinear. The tangents to the parabola at P and at Q are perpendicular, and they meet at the point T(3/2, −1) on the directrix. Moreover, the circle with diameter PQ is tangent to the directrix at T."
+    },
+    "worked": {
+      "he": "4² = 4·4 ו-(−1)² = 4·¼. השיפועים של FP ושל FQ שווים שניהם ל-¾, ולכן P, ‏F ו-Q על ישר אחד. הצבת y = 2x − 4 בפרבולה נותנת (x − 4)² = 0, והצבת y = −x/2 − ¼ נותנת (x + 1)² = 0, ולכן אלה המשיקים ב-P וב-Q. מכפלת השיפועים היא 2·(−½) = −1. מ-2x − 4 = −x/2 − ¼ מקבלים x = 3/2 ו-y = −1. לפי הגדרת הפרבולה, PQ = PF + FQ = (4 + 1) + (¼ + 1) = 25/4. אמצע PQ הוא K(3/2, 17/8), והמרחק שלו מהמדריך הוא 17/8 + 1 = 25/8 = PQ/2. רגל האנך מ-K למדריך היא (3/2, −1), כלומר T.",
+      "en": "Both focal slopes equal 3/4. Substituting each tangent equation into x² = 4y gives a double root at its contact point. The slopes multiply to −1. Their intersection is T on the directrix. The circle with diameter PQ has midpoint K(3/2, 17/8) and radius 25/8. The perpendicular from K to the directrix has that length and ends at T."
+    },
+    "topic": "parabolas",
+    "exercise": "5-25"
+  },
+  {
+    "n": 26,
+    "title": {
+      "he": "מיתר באליפסה שהאמצע שלו נתון",
+      "en": "A chord of an ellipse with a given midpoint"
+    },
+    "given": {
+      "he": "האליפסה x²/16 + y²/4 = 1 והנקודה M(2, 1).",
+      "en": "the ellipse x²/16 + y²/4 = 1 and the point M(2, 1)."
+    },
+    "goal": {
+      "he": "M נמצאת בתוך האליפסה. הישר x + 2y = 4 הוא הישר היחיד דרך M שחותך את האליפסה בשתי נקודות שהאמצע שלהן הוא M, ונקודות החיתוך הן (4, 0) ו-(0, 2).",
+      "en": "M lies inside the ellipse. The line x + 2y = 4 is the only line through M that meets the ellipse at two points whose midpoint is M, and the points of intersection are (4, 0) and (0, 2)."
+    },
+    "worked": {
+      "he": "4/16 + 1/4 = ½ < 1. הישר האנכי x = 2 חותך את האליפסה ב-(2, ±√3), והאמצע שלהן הוא (2, 0) ≠ M. כל ישר אחר דרך M הוא y = 1 + m(x − 2). מציבים ב-x² + 4y² = 16 ומקבלים (1 + 4m²)x² + 8m(1 − 2m)x + 4(1 − 2m)² − 16 = 0. ‏M היא האמצע אם ורק אם x₁ + x₂ = 4, כלומר −8m(1 − 2m) = 4(1 + 4m²), ומכאן −8m = 4 ו-m = −½. עבור m = −½ המשוואה היא 2x² − 8x = 0, ולכן x = 0 או x = 4, ונקודות החיתוך הן (0, 2) ו-(4, 0).",
+      "en": "At M the ellipse expression is 1/2, so M is inside. The vertical chord through M has midpoint (2, 0) and is excluded. For every other line substitute y = 1 + m(x − 2) in the ellipse equation. The sum of the roots must be 4, which gives the unique slope −1/2. Its actual intersections are (0, 2) and (4, 0), with midpoint M."
+    },
+    "topic": "ellipses",
+    "exercise": "5-26"
+  },
+  {
+    "n": 27,
+    "title": {
+      "he": "מכפלת המרחקים מהאסימפטוטות",
+      "en": "The product of the distances to the asymptotes"
+    },
+    "given": {
+      "he": "ההיפרבולה x²/4 − y² = 1.",
+      "en": "the hyperbola x²/4 − y² = 1."
+    },
+    "goal": {
+      "he": "האסימפטוטות של ההיפרבולה הן x − 2y = 0 ו-x + 2y = 0, ולכל נקודה P על ההיפרבולה, מכפלת המרחקים של P משתי האסימפטוטות היא 4/5.",
+      "en": "its asymptotes are x − 2y = 0 and x + 2y = 0, and for every point P on the hyperbola, the product of the distances from P to the two asymptotes is 4/5."
+    },
+    "worked": {
+      "he": "a = 2 ו-b = 1, ולכן האסימפטוטות הן y = ±x/2, כלומר x − 2y = 0 ו-x + 2y = 0. לנקודה P(x, y): ‏d₁·d₂ = |x − 2y|·|x + 2y|/(√5·√5) = |x² − 4y²|/5. על ההיפרבולה x² − 4y² = 4, ולכן d₁·d₂ = 4/5.",
+      "en": "The asymptotes have equations x ± 2y = 0. Their normal vectors both have length √5. The product of distances is |x² − 4y²|/5, and the numerator is 4 everywhere on the hyperbola."
+    },
+    "topic": "hyperbolas",
+    "exercise": "5-27"
+  },
+  {
+    "n": 28,
+    "title": {
+      "he": "היפרבולה לפי אסימפטוטות ונקודה, ומשיק שחוצה זווית",
+      "en": "A hyperbola from its asymptotes and a point, and a tangent that bisects an angle"
+    },
+    "given": {
+      "he": "היפרבולה שהמרכז שלה בראשית והמוקדים שלה על ציר x. האסימפטוטות שלה הן y = ±2x, והיא עוברת דרך הנקודה P(3, 4).",
+      "en": "a hyperbola centered at the origin, with its foci on the x-axis. Its asymptotes are y = ±2x, and it passes through the point P(3, 4)."
+    },
+    "goal": {
+      "he": "משוואת ההיפרבולה היא x²/5 − y²/20 = 1, ומוקדיה F₁(−5, 0) ו-F₂(5, 0). המשיק להיפרבולה ב-P הוא 3x − y = 5, והוא חותך את ציר x בנקודה T(5/3, 0). בנוסף PF₁ = 2·PF₂ ו-F₁T = 2·TF₂, ולכן PT חוצה את ∢F₁PF₂.",
+      "en": "the equation of the hyperbola is x²/5 − y²/20 = 1, and its foci are F₁(−5, 0) and F₂(5, 0). The tangent to the hyperbola at P is 3x − y = 5, and it meets the x-axis at T(5/3, 0). Moreover PF₁ = 2·PF₂ and F₁T = 2·TF₂, so PT bisects ∠F₁PF₂."
+    },
+    "worked": {
+      "he": "b/a = 2, ולכן b² = 4a². הצבת P נותנת 9/a² − 16/(4a²) = 5/a² = 1, ולכן a² = 5, ‏b² = 20 ו-c² = 25. הצבת y = 3x − 5 ב-4x² − y² = 20 נותנת x² − 6x + 9 = 0, כלומר (x − 3)² = 0. השיפוע 3 שונה מ-±2, ולכן הישר משיק ב-P. ב-y = 0 מתקבל x = 5/3. ‏PF₁ = √(64 + 16) = 4√5 ו-PF₂ = √(4 + 16) = 2√5. ‏F₁T = 5/3 + 5 = 20/3 ו-TF₂ = 5 − 5/3 = 10/3. ‏T על הקטע F₁F₂ ומחלקת אותו ביחס PF₁ : PF₂ = 2 : 1, ולכן PT חוצה את ∢F₁PF₂.",
+      "en": "The asymptotes fix b/a = 2, and P fixes a² = 5. Thus b² = 20 and the foci are (±5, 0). The proposed tangent gives a double root at x = 3 and crosses the axis at 5/3. T lies between the foci and divides them in the same ratio 2 to 1 as the focal distances from P. The converse angle bisector theorem gives the conclusion."
+    },
+    "topic": "hyperbolas",
+    "exercise": "5-28"
+  },
+  {
+    "n": 29,
+    "title": {
+      "he": "אליפסה כמקום גאומטרי של יחס מרחקים",
+      "en": "An ellipse as the locus of a ratio of distances"
+    },
+    "given": {
+      "he": "הנקודה F(4, 0) והישר d: x = 16.",
+      "en": "the point F(4, 0) and the line d: x = 16."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות P שהמרחק שלהן מ-F שווה למחצית המרחק שלהן מ-d הוא האליפסה x²/64 + y²/48 = 1, ו-F הוא אחד המוקדים שלה.",
+      "en": "the locus of all points P whose distance from F is half their distance from d is the ellipse x²/64 + y²/48 = 1, and F is one of its foci."
+    },
+    "worked": {
+      "he": "לנקודה P(x, y): ‏√((x − 4)² + y²) = ½|x − 16| ⟺ 4(x − 4)² + 4y² = (x − 16)² ⟺ 4x² − 32x + 64 + 4y² = x² − 32x + 256 ⟺ 3x² + 4y² = 192 ⟺ x²/64 + y²/48 = 1. כל המעברים שקולים. ‏a² = 64 ו-b² = 48, ולכן c² = 16, והמוקדים הם (±4, 0).",
+      "en": "Both distances are nonnegative, so squaring is reversible. Expanding gives 3x² + 4y² = 192. The focal distance from the center is √(64 − 48) = 4, making F the right focus."
+    },
+    "topic": "ellipses",
+    "exercise": "5-29"
+  },
+  {
+    "n": 30,
+    "title": {
+      "he": "המקום הגאומטרי של נקודות שמהן המשיקים מאונכים",
+      "en": "The locus of points from which the tangents are perpendicular"
+    },
+    "given": {
+      "he": "המעגל x² + y² = 8, שמרכזו O.",
+      "en": "the circle x² + y² = 8 with center O."
+    },
+    "goal": {
+      "he": "המקום הגאומטרי של כל הנקודות P שמהן יוצאים שני משיקים למעגל המאונכים זה לזה הוא המעגל x² + y² = 16.",
+      "en": "the locus of all points P from which two tangents to the circle can be drawn that are perpendicular to each other is the circle x² + y² = 16."
+    },
+    "worked": {
+      "he": "נסמן ב-A וב-B את נקודות ההשקה. ‏OA = OB = 2√2, ו-∢OAP = ∢OBP = 90°. אם ∢APB = 90°, במרובע OAPB יש שלוש זוויות ישרות, ולכן הוא מלבן. בנוסף OA = OB, ולכן הוא ריבוע שהצלע שלו 2√2, והאלכסון שלו OP = 2√2·√2 = 4. להפך, אם OP = 4 > 2√2, אז P מחוץ למעגל, ו-PA² = OP² − OA² = 16 − 8 = 8. לכן PA = PB = OA = OB, והמרובע OAPB הוא מעוין עם זווית ישרה ב-A, כלומר ריבוע, ו-∢APB = 90°. לכן המקום הגאומטרי הוא OP = 4, כלומר x² + y² = 16.",
+      "en": "Let A and B be the contact points. The two radius-tangent angles are right. If the angle at P is also right, the quadrilateral is a rectangle with equal adjacent sides, so its diagonal OP squares to 16. Conversely OP = 4 puts P outside the circle. Both tangent lengths then square to 8, so the quadrilateral is a rhombus with a right angle, hence a square. Its tangents are perpendicular."
+    },
+    "topic": "loci",
+    "exercise": "5-30"
+  }
+]

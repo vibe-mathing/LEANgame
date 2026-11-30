@@ -1,0 +1,635 @@
+[
+  {
+    "n": 1,
+    "title": {
+      "he": "אמצע קטע ואורך קטע",
+      "en": "Midpoint and length of a segment"
+    },
+    "given": {
+      "he": "הנקודות A(−2, 3) ו-B(4, −5). ‏M אמצע הקטע AB.",
+      "en": "the points A(−2, 3) and B(4, −5). M is the midpoint of AB."
+    },
+    "goal": {
+      "he": "M = (1, −1) ו-AB = 10.",
+      "en": "M = (1, −1) and AB = 10."
+    },
+    "worked": {
+      "he": "M = ((−2 + 4)/2, (3 − 5)/2) = (1, −1). ‏AB = √(6² + 8²) = √100 = 10.",
+      "en": "The coordinate averages give (1, −1). The coordinate differences have absolute values 6 and 8, so AB = 10."
+    },
+    "topic": "segments",
+    "exercise": "4-1"
+  },
+  {
+    "n": 2,
+    "title": {
+      "he": "ישרים מאונכים ונקודת החיתוך שלהם",
+      "en": "Perpendicular lines and their intersection"
+    },
+    "given": {
+      "he": "הישר ℓ₁: y = 2x − 3 והישר ℓ₂: x + 2y = 9.",
+      "en": "the lines ℓ₁: y = 2x − 3 and ℓ₂: x + 2y = 9."
+    },
+    "goal": {
+      "he": "ℓ₁ ⊥ ℓ₂, ושני הישרים נחתכים בנקודה (3, 3).",
+      "en": "ℓ₁ ⊥ ℓ₂, and the two lines meet at (3, 3)."
+    },
+    "worked": {
+      "he": "m₁ = 2. ‏ℓ₂: y = −½x + 4.5, ולכן m₂ = −½ ו-m₁ · m₂ = −1. מציבים y = 2x − 3 במשוואת ℓ₂: x + 4x − 6 = 9, ולכן x = 3 ו-y = 3.",
+      "en": "Writing the lines in slope-intercept form gives slopes 2 and −1/2. Their product is −1. Substitution gives 5x = 15 and then y = 3."
+    },
+    "topic": "relations",
+    "exercise": "4-2"
+  },
+  {
+    "n": 3,
+    "title": {
+      "he": "האנך האמצעי לקטע",
+      "en": "The perpendicular bisector of a segment"
+    },
+    "given": {
+      "he": "הנקודות A(2, 1), ‏B(6, 9) ו-P(10, 2).",
+      "en": "the points A(2, 1), B(6, 9) and P(10, 2)."
+    },
+    "goal": {
+      "he": "משוואת האנך האמצעי לקטע AB היא y = −½x + 7, הנקודה P נמצאת עליו, ו-PA = PB.",
+      "en": "the perpendicular bisector of AB is y = −½x + 7, P lies on it, and PA = PB."
+    },
+    "worked": {
+      "he": "אמצע AB הוא (4, 5), ו-m_AB = 8/4 = 2. לכן שיפוע האנך −½, והמשוואה y − 5 = −½(x − 4), כלומר y = −½x + 7. הצבת P: ‏−½ · 10 + 7 = 2. בדיקה ישירה: PA² = 8² + 1² = 65 ו-PB² = 4² + 7² = 65.",
+      "en": "The midpoint of AB is (4, 5) and its slope is 2. The perpendicular bisector has slope −1/2 and intercept 7. At x = 10 it gives y = 2, placing P on the bisector and hence at equal distances from A and B."
+    },
+    "topic": "bisector"
+  },
+  {
+    "n": 4,
+    "title": {
+      "he": "משולש שווה שוקיים במערכת צירים",
+      "en": "An isosceles triangle in coordinates"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(1, 1), ‏B(7, 3) ו-C(3, 7). ‏M אמצע BC.",
+      "en": "triangle ABC with vertices A(1, 1), B(7, 3) and C(3, 7). M is the midpoint of BC."
+    },
+    "goal": {
+      "he": "AB = AC, ‏AM ⊥ BC, ושטח המשולש 16.",
+      "en": "AB = AC, AM ⊥ BC, and the area of the triangle is 16."
+    },
+    "worked": {
+      "he": "AB² = 6² + 2² = 40 ו-AC² = 2² + 6² = 40. ‏M = (5, 5), ‏m_AM = 4/4 = 1 ו-m_BC = 4/(−4) = −1, ולכן AM הגובה לבסיס. ‏AM = √32 ו-BC = √32, ולכן S = ½ · √32 · √32 = 16.",
+      "en": "AB and AC both have squared length 40. The midpoint of BC is (5, 5). AM and BC have slopes 1 and −1, so AM is an altitude. Both base and altitude are √32."
+    },
+    "topic": "polygons",
+    "exercise": "4-4"
+  },
+  {
+    "n": 5,
+    "title": {
+      "he": "הוכחה שמרובע הוא מעוין",
+      "en": "Proving that a quadrilateral is a rhombus"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, 2), ‏B(5, 5), ‏C(10, 5) ו-D(6, 2).",
+      "en": "the quadrilateral ABCD with vertices A(1, 2), B(5, 5), C(10, 5) and D(6, 2)."
+    },
+    "goal": {
+      "he": "ABCD מעוין, ושטחו 15.",
+      "en": "ABCD is a rhombus and its area is 15."
+    },
+    "worked": {
+      "he": "AB = √(4² + 3²) = 5, ‏BC = 5, ‏CD = √(4² + 3²) = 5, ‏DA = 5. האלכסונים: AC = √(9² + 3²) = √90 ו-BD = √(1² + 3²) = √10, ולכן S = ½ · √900 = 15. (בדיקה: m_AC · m_BD = ⅓ · (−3) = −1.)",
+      "en": "Each side has length 5, so ABCD is a rhombus. Its diagonals have lengths √90 and √10. Half their product is 15."
+    },
+    "topic": "polygons",
+    "exercise": "4-5"
+  },
+  {
+    "n": 6,
+    "title": {
+      "he": "הקודקוד הרביעי של ריבוע",
+      "en": "The fourth vertex of a square"
+    },
+    "given": {
+      "he": "ABCD מקבילית, ו-A(−1, 2), ‏B(3, 4), ‏C(5, 0).",
+      "en": "ABCD is a parallelogram with A(−1, 2), B(3, 4) and C(5, 0)."
+    },
+    "goal": {
+      "he": "D = (1, −2), ו-ABCD ריבוע.",
+      "en": "D = (1, −2), and ABCD is a square."
+    },
+    "worked": {
+      "he": "אמצע AC הוא (2, 1), והוא גם אמצע BD, ולכן D = (2 · 2 − 3, 2 · 1 − 4) = (1, −2). ‏m_AB = 2/4 = ½ ו-m_BC = −4/2 = −2, ולכן ∢ABC = 90°. ‏AB² = 4² + 2² = 20 ו-BC² = 2² + 4² = 20.",
+      "en": "Both diagonals have midpoint (2, 1), so D = (1, −2). The adjacent sides have equal squared length 20 and perpendicular slopes, making the parallelogram a square."
+    },
+    "topic": "polygons",
+    "exercise": "4-6"
+  },
+  {
+    "n": 7,
+    "title": {
+      "he": "משוואת מעגל",
+      "en": "The equation of a circle"
+    },
+    "given": {
+      "he": "המעגל c, שמרכזו K(2, −3), עובר דרך הנקודה P(5, 1). ‏Q(−1, −7) נקודה.",
+      "en": "the circle c with center K(2, −3) passes through P(5, 1). Q(−1, −7) is a point."
+    },
+    "goal": {
+      "he": "משוואת המעגל היא (x − 2)² + (y + 3)² = 25, ו-Q נמצאת על המעגל.",
+      "en": "the equation of c is (x − 2)² + (y + 3)² = 25, and Q lies on c."
+    },
+    "worked": {
+      "he": "r² = KP² = 3² + 4² = 25. הצבת Q: ‏(−1 − 2)² + (−7 + 3)² = 9 + 16 = 25. (K גם אמצע PQ, ולכן PQ קוטר.)",
+      "en": "The center is (2, −3) and KP² = 25. Substitution of Q gives the same squared distance, putting Q on the circle."
+    },
+    "topic": "circles",
+    "exercise": "4-7"
+  },
+  {
+    "n": 8,
+    "title": {
+      "he": "ישר החותך מעגל",
+      "en": "A line that cuts a circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והישר ℓ: y = x + 1.",
+      "en": "the circle c: x² + y² = 25 and the line ℓ: y = x + 1."
+    },
+    "goal": {
+      "he": "הישר חותך את המעגל בנקודות (3, 4) ו-(−4, −3), ואורך המיתר שנוצר 7√2.",
+      "en": "the line cuts the circle at (3, 4) and (−4, −3), and the chord it forms has length 7√2."
+    },
+    "worked": {
+      "he": "x² + (x + 1)² = 25, כלומר x² + x − 12 = 0, ולכן x = 3 או x = −4. מכאן הנקודות P(3, 4) ו-Q(−4, −3). אורך המיתר: √(7² + 7²) = 7√2.",
+      "en": "The quadratic factors as (x − 3)(x + 4) = 0. The endpoints are (3, 4) and (−4, −3), a distance 7√2 apart."
+    },
+    "topic": "chords",
+    "exercise": "4-8"
+  },
+  {
+    "n": 9,
+    "title": {
+      "he": "משיק למעגל בנקודה שעליו",
+      "en": "Tangent to a circle at a point on it"
+    },
+    "given": {
+      "he": "המעגל c: (x − 1)² + (y + 2)² = 25 והנקודה A(4, 2).",
+      "en": "the circle c: (x − 1)² + (y + 2)² = 25 and the point A(4, 2)."
+    },
+    "goal": {
+      "he": "A נמצאת על המעגל, ומשוואת המשיק למעגל בנקודה A היא y = −¾x + 5.",
+      "en": "A lies on c, and the tangent to c at A is y = −¾x + 5."
+    },
+    "worked": {
+      "he": "(4 − 1)² + (2 + 2)² = 9 + 16 = 25. המרכז K(1, −2), ו-m_KA = 4/3. לכן שיפוע המשיק −¾, והמשוואה y − 2 = −¾(x − 4), כלומר y = −¾x + 5.",
+      "en": "Substituting A gives 25. Its radius has slope 4/3, so the tangent through A has slope −3/4 and intercept 5."
+    },
+    "topic": "chords",
+    "exercise": "4-9"
+  },
+  {
+    "n": 10,
+    "title": {
+      "he": "מעגל על קוטר נתון",
+      "en": "A circle on a given diameter"
+    },
+    "given": {
+      "he": "הנקודות A(−3, 1), ‏B(5, 7) ו-C(4, 0). ‏AB קוטר במעגל c.",
+      "en": "the points A(−3, 1), B(5, 7) and C(4, 0). AB is a diameter of the circle c."
+    },
+    "goal": {
+      "he": "משוואת המעגל היא (x − 1)² + (y − 4)² = 25, ‏C נמצאת על המעגל, והמשולש ABC ישר זווית ושווה שוקיים.",
+      "en": "the equation of c is (x − 1)² + (y − 4)² = 25, C lies on c, and triangle ABC is an isosceles right triangle."
+    },
+    "worked": {
+      "he": "המרכז (1, 4), ו-AB = √(8² + 6²) = 10, ולכן r = 5. הצבת C: ‏3² + (−4)² = 25. ‏m_AC = −1/7 ו-m_BC = (−7)/(−1) = 7, ולכן AC ⊥ BC. ‏AC² = 7² + 1² = 50 ו-BC² = 1² + 7² = 50.",
+      "en": "The diameter has midpoint (1, 4) and length 10. C has squared distance 25 from that midpoint. The angle at C subtends a diameter, and AC and BC both have squared length 50."
+    },
+    "topic": "circles",
+    "exercise": "4-10"
+  },
+  {
+    "n": 11,
+    "title": {
+      "he": "שלוש נקודות על ישר אחד",
+      "en": "Three points on one line"
+    },
+    "given": {
+      "he": "הנקודות A(−3, −1), ‏B(3, 3) ו-C(6, 5).",
+      "en": "the points A(−3, −1), B(3, 3) and C(6, 5)."
+    },
+    "goal": {
+      "he": "שלוש הנקודות נמצאות על ישר אחד, ומשוואתו y = ⅔x + 1.",
+      "en": "the three points lie on one line, and its equation is y = ⅔x + 1."
+    },
+    "worked": {
+      "he": "m_AB = 4/6 = ⅔ ו-m_BC = 2/3. לישרים AB ו-BC אותו שיפוע ונקודה משותפת B, ולכן הם אותו ישר. המשוואה: y − 3 = ⅔(x − 3), כלומר y = ⅔x + 1. בדיקה: ⅔ · (−3) + 1 = −1 ו-⅔ · 6 + 1 = 5. (בדרך אחרת: AB = 2√13, ‏BC = √13 ו-AC = 3√13 = AB + BC.)",
+      "en": "Both slopes are 2/3 and the lines share B. The line of that slope through B has intercept 1."
+    },
+    "topic": "lines",
+    "exercise": "4-11"
+  },
+  {
+    "n": 12,
+    "title": {
+      "he": "ישר מקביל ומשולש עם הצירים",
+      "en": "A parallel line and a triangle with the axes"
+    },
+    "given": {
+      "he": "הישר ℓ: 2x + y = 3 והנקודה P(1, 4). הישר k עובר דרך P ומקביל ל-ℓ, וחותך את ציר x בנקודה A ואת ציר y בנקודה B. ‏O ראשית הצירים.",
+      "en": "the line ℓ: 2x + y = 3 and the point P(1, 4). The line k passes through P parallel to ℓ, and meets the x-axis at A and the y-axis at B. O is the origin."
+    },
+    "goal": {
+      "he": "משוואת k היא y = −2x + 6, ושטח המשולש AOB הוא 9.",
+      "en": "the equation of k is y = −2x + 6, and the area of triangle AOB is 9."
+    },
+    "worked": {
+      "he": "ℓ: y = −2x + 3, ולכן m_k = −2, והמשוואה y − 4 = −2(x − 1), כלומר y = −2x + 6. מציבים y = 0 ומקבלים A(3, 0). מציבים x = 0 ומקבלים B(0, 6). לכן S_AOB = ½ · 3 · 6 = 9.",
+      "en": "The parallel through P has slope −2 and intercept 6. Its intercepts with the axes give perpendicular legs of lengths 3 and 6."
+    },
+    "topic": "lines",
+    "exercise": "4-12"
+  },
+  {
+    "n": 13,
+    "title": {
+      "he": "טרפז וקטע האמצעים שלו",
+      "en": "A trapezoid and its midsegment"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(−2, −1), ‏B(6, 3), ‏C(4, 5) ו-D(0, 3). ‏M אמצע AD, ו-N אמצע BC.",
+      "en": "the quadrilateral ABCD with vertices A(−2, −1), B(6, 3), C(4, 5) and D(0, 3). M is the midpoint of AD and N is the midpoint of BC."
+    },
+    "goal": {
+      "he": "ABCD טרפז שבסיסיו AB ו-DC, ‏MN ∥ AB, ו-MN = (AB + DC)/2 = 3√5.",
+      "en": "ABCD is a trapezoid with bases AB and DC, MN ∥ AB, and MN = (AB + DC)/2 = 3√5."
+    },
+    "worked": {
+      "he": "m_AB = 4/8 = ½ ו-m_DC = 2/4 = ½, ולכן AB ∥ DC. ‏m_AD = 4/2 = 2 ו-m_BC = 2/(−2) = −1, ולכן השוקיים אינן מקבילות. ‏M = (−1, 1) ו-N = (5, 4), ולכן m_MN = 3/6 = ½. ‏AB = √80 = 4√5, ‏DC = √20 = 2√5 ו-MN = √45 = 3√5 = (4√5 + 2√5)/2.",
+      "en": "The base slopes are 1/2, while the leg slopes differ. M(−1, 1) and N(5, 4) give slope 1/2 and length √45. The bases measure 4√5 and 2√5, with average 3√5."
+    },
+    "topic": "segments",
+    "exercise": "4-13"
+  },
+  {
+    "n": 14,
+    "title": {
+      "he": "דלתון במערכת צירים",
+      "en": "A kite in coordinates"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, 3), ‏B(0, 0), ‏C(5, −5) ו-D(4, 2).",
+      "en": "the quadrilateral ABCD with vertices A(1, 3), B(0, 0), C(5, −5) and D(4, 2)."
+    },
+    "goal": {
+      "he": "ABCD דלתון (AB = AD ו-CB = CD), האלכסון AC מאונך לאלכסון BD ועובר דרך אמצעו, ושטח הדלתון 20.",
+      "en": "ABCD is a kite (AB = AD and CB = CD), the diagonal AC is perpendicular to BD and passes through its midpoint, and the area of the kite is 20."
+    },
+    "worked": {
+      "he": "AB² = 1² + 3² = 10 ו-AD² = 3² + 1² = 10. ‏CB² = 5² + 5² = 50 ו-CD² = 1² + 7² = 50. ‏m_AC = −8/4 = −2 ו-m_BD = 2/4 = ½, ולכן AC ⊥ BD. משוואת AC היא y = −2x + 5, ואמצע BD, הנקודה (2, 1), נמצא עליו. ‏AC = √80 = 4√5 ו-BD = √20 = 2√5, ולכן S = ½ · 4√5 · 2√5 = 20.",
+      "en": "The two adjacent pairs have squared side lengths 10 and 50. AC has slope −2 and BD slope 1/2. The midpoint (2, 1) of BD satisfies the equation y = −2x + 5 of AC. Half the product of the diagonal lengths is 20."
+    },
+    "topic": "polygons",
+    "exercise": "4-14"
+  },
+  {
+    "n": 15,
+    "title": {
+      "he": "מלבן לפי האלכסונים",
+      "en": "A rectangle from its diagonals"
+    },
+    "given": {
+      "he": "המרובע ABCD, שקודקודיו A(1, −2), ‏B(5, 0), ‏C(1, 8) ו-D(−3, 6).",
+      "en": "the quadrilateral ABCD with vertices A(1, −2), B(5, 0), C(1, 8) and D(−3, 6)."
+    },
+    "goal": {
+      "he": "ABCD מלבן, ושטחו 40.",
+      "en": "ABCD is a rectangle and its area is 40."
+    },
+    "worked": {
+      "he": "לשני האלכסונים אותו אמצע, (1, 3), ולכן ABCD מקבילית. ‏AC = √(0² + 10²) = 10 ו-BD = √(8² + 6²) = 10, ולכן ABCD מלבן. ‏AB = √(4² + 2²) = 2√5 ו-BC = √(4² + 8²) = 4√5, ולכן S = 2√5 · 4√5 = 40. (בדיקה: m_AB · m_BC = ½ · (−2) = −1.)",
+      "en": "The diagonals bisect each other, so ABCD is a parallelogram. Their equal lengths make it a rectangle. Its adjacent sides have lengths 2√5 and 4√5."
+    },
+    "topic": "polygons",
+    "exercise": "4-15"
+  },
+  {
+    "n": 16,
+    "title": {
+      "he": "גובה במשולש ועקב הגובה",
+      "en": "An altitude and its foot"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(0, 3), ‏B(−2, −3) ו-C(6, 1). ‏AD הגובה לצלע BC.",
+      "en": "triangle ABC with vertices A(0, 3), B(−2, −3) and C(6, 1). AD is the altitude to BC."
+    },
+    "goal": {
+      "he": "הגובה AD מונח על הישר y = −2x + 3, עקב הגובה הוא D(2, −1), ושטח המשולש 20.",
+      "en": "the altitude AD lies on the line y = −2x + 3, its foot is D(2, −1), and the area of the triangle is 20."
+    },
+    "worked": {
+      "he": "m_BC = 4/8 = ½, ומשוואת BC היא y = ½x − 2. שיפוע הגובה −2, ולכן AD מונח על y = −2x + 3. חיתוך: −2x + 3 = ½x − 2, כלומר x = 2 ו-y = −1. ‏BC = √(8² + 4²) = 4√5 ו-AD = √(2² + 4²) = 2√5, ולכן S = ½ · 4√5 · 2√5 = 20.",
+      "en": "The altitude through A has slope −2. It meets BC, whose equation is y = x/2 − 2, at (2, −1). The base and altitude are 4√5 and 2√5."
+    },
+    "topic": "relations",
+    "exercise": "4-16"
+  },
+  {
+    "n": 17,
+    "title": {
+      "he": "מרכז ורדיוס מתוך משוואה כללית",
+      "en": "Center and radius from the general equation"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² − 4x + 6y − 12 = 0.",
+      "en": "the circle c: x² + y² − 4x + 6y − 12 = 0."
+    },
+    "goal": {
+      "he": "מרכז המעגל K(2, −3) ורדיוסו 5, והמעגל חותך את ציר x בנקודות (−2, 0) ו-(6, 0).",
+      "en": "the center of c is K(2, −3) and its radius is 5, and c cuts the x-axis at (−2, 0) and (6, 0)."
+    },
+    "worked": {
+      "he": "x² − 4x = (x − 2)² − 4 ו-y² + 6y = (y + 3)² − 9, ולכן c: (x − 2)² + (y + 3)² = 12 + 4 + 9 = 25. מציבים y = 0: ‏x² − 4x − 12 = 0, כלומר (x − 6)(x + 2) = 0, ולכן x = 6 או x = −2. (בדיקה: המרחק מהמרכז לציר x הוא 3, חצי המיתר 4, ו-3² + 4² = 5².)",
+      "en": "Complete the squares to get (x − 2)² + (y + 3)² = 25. On the x-axis the quadratic factors as (x − 6)(x + 2) = 0."
+    },
+    "topic": "circles",
+    "exercise": "4-17"
+  },
+  {
+    "n": 18,
+    "title": {
+      "he": "מיתר שאמצעו נתון",
+      "en": "A chord with a given midpoint"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והנקודה M(2, 1). ‏PQ מיתר במעגל, ו-M אמצעו.",
+      "en": "the circle c: x² + y² = 25 and the point M(2, 1). PQ is a chord of c whose midpoint is M."
+    },
+    "goal": {
+      "he": "המיתר PQ מונח על הישר y = −2x + 5, וקצותיו הם (0, 5) ו-(4, −3).",
+      "en": "the chord PQ lies on the line y = −2x + 5, and its endpoints are (0, 5) and (4, −3)."
+    },
+    "worked": {
+      "he": "מרכז המעגל O(0, 0), ו-m_OM = ½. ‏OM ⊥ PQ, ולכן שיפוע המיתר −2, ומשוואתו y − 1 = −2(x − 2), כלומר y = −2x + 5. הצבה: x² + (−2x + 5)² = 25, כלומר 5x² − 20x = 0, ולכן x = 0 או x = 4. הנקודות הן (0, 5) ו-(4, −3), ואמצע הקטע ביניהן הוא אכן (2, 1).",
+      "en": "OM is perpendicular to the chord through its midpoint. The chord therefore has slope −2 and intercept 5. Substitution in the circle gives 5x(x − 4) = 0."
+    },
+    "topic": "chords",
+    "exercise": "4-18"
+  },
+  {
+    "n": 19,
+    "title": {
+      "he": "המעגל החוסם משולש",
+      "en": "The circle circumscribing a triangle"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(−3, 1), ‏B(5, 5) ו-C(5, −3).",
+      "en": "triangle ABC with vertices A(−3, 1), B(5, 5) and C(5, −3)."
+    },
+    "goal": {
+      "he": "מרכז המעגל החוסם את המשולש הוא K(2, 1), ומשוואת המעגל החוסם (x − 2)² + (y − 1)² = 25.",
+      "en": "the center of the circle circumscribing the triangle is K(2, 1), and the equation of that circle is (x − 2)² + (y − 1)² = 25."
+    },
+    "worked": {
+      "he": "BC מאונך לציר x ואמצעו (5, 1), ולכן האנך האמצעי ל-BC הוא הישר y = 1. אמצע AB הוא (1, 3) ו-m_AB = 4/8 = ½, ולכן האנך האמצעי ל-AB הוא y − 3 = −2(x − 1), כלומר y = −2x + 5. החיתוך: y = 1 ו-x = 2, כלומר K(2, 1). ‏KA² = 5² + 0² = 25, ‏KB² = 3² + 4² = 25 ו-KC² = 3² + (−4)² = 25.",
+      "en": "The perpendicular bisector of BC is horizontal at y = 1. The one for AB passes through (1, 3) with slope −2. Their intersection is (2, 1), five units from each vertex."
+    },
+    "topic": "circles",
+    "exercise": "4-19"
+  },
+  {
+    "n": 20,
+    "title": {
+      "he": "משיקים בשיפוע נתון",
+      "en": "Tangents with a given slope"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 5, ולכל מספר k הישר ℓ_k: y = 2x + k.",
+      "en": "the circle c: x² + y² = 5 and, for every number k, the line ℓ_k: y = 2x + k."
+    },
+    "goal": {
+      "he": "הישר ℓ_k משיק למעגל אם ורק אם k = 5 או k = −5. הישר y = 2x + 5 משיק למעגל בנקודה (−2, 1), והישר y = 2x − 5 משיק לו בנקודה (2, −1).",
+      "en": "ℓ_k is tangent to c if and only if k = 5 or k = −5. The line y = 2x + 5 touches c at (−2, 1), and the line y = 2x − 5 touches it at (2, −1)."
+    },
+    "worked": {
+      "he": "x² + (2x + k)² = 5, כלומר 5x² + 4kx + k² − 5 = 0. הדיסקרימיננטה 16k² − 20(k² − 5) = 100 − 4k², והיא 0 רק כש-k² = 25. עבור k = 5: ‏x² + 4x + 4 = 0, ולכן x = −2 ו-y = 1. עבור k = −5: ‏x² − 4x + 4 = 0, ולכן x = 2 ו-y = −1. (בדיקה: שיפוע הרדיוס לנקודה (−2, 1) הוא −½, ו-2 · (−½) = −1. כש-|k| < 5 הישר חותך את המעגל בשתי נקודות, וכש-|k| > 5 אין להם נקודות משותפות.)",
+      "en": "Substitution gives a quadratic with discriminant 100 − 4k². Tangency requires one double root, so k = ±5. The respective double roots are −2 and 2, giving the two stated contact points."
+    },
+    "topic": "chords",
+    "exercise": "4-20"
+  },
+  {
+    "n": 21,
+    "title": {
+      "he": "פרמטר: ישר מאונך וישר מקביל",
+      "en": "A parameter: a perpendicular line and a parallel line"
+    },
+    "given": {
+      "he": "לכל מספר t, הישר ℓ_t: y = (t − 2)x + 3. הישר ℓ: 2x + 4y = 7.",
+      "en": "for every number t, the line ℓ_t: y = (t − 2)x + 3, and the line ℓ: 2x + 4y = 7."
+    },
+    "goal": {
+      "he": "ℓ_t ⊥ ℓ אם ורק אם t = 4, ו-ℓ_t ∥ ℓ אם ורק אם t = 1.5.",
+      "en": "ℓ_t ⊥ ℓ if and only if t = 4, and ℓ_t ∥ ℓ if and only if t = 1.5."
+    },
+    "note": {
+      "he": "העשרה · שאלת פרמטרים מחוץ לחומר של שאלון 035471 בתשפ״ז.",
+      "en": "Enrichment · Parameters are outside the 2026–27 syllabus for paper 035471."
+    },
+    "worked": {
+      "he": "ℓ: y = −½x + 1.75, ולכן שיפועו −½, ושיפוע ℓ_t הוא t − 2. ניצבות: (t − 2) · (−½) = −1, כלומר t − 2 = 2 ו-t = 4. הקבלה: t − 2 = −½, כלומר t = 1.5. אז ℓ_t: y = −½x + 3, והוא אינו מתלכד עם ℓ, כי 3 ≠ 1.75.",
+      "en": "The slopes are −1/2 and t − 2. Product −1 gives t = 4, while equal slopes give t = 3/2. The two intercepts differ in the parallel case."
+    },
+    "topic": "slope",
+    "exercise": "4-21"
+  },
+  {
+    "n": 22,
+    "title": {
+      "he": "שיקוף של נקודה בישר",
+      "en": "Reflecting a point in a line"
+    },
+    "given": {
+      "he": "הנקודה P(5, 0) והישר ℓ: y = 2x. ‏P' היא השיקוף של P בישר ℓ, כלומר ℓ הוא האנך האמצעי לקטע PP'. ‏O ראשית הצירים.",
+      "en": "the point P(5, 0) and the line ℓ: y = 2x. P' is the reflection of P in ℓ, that is, ℓ is the perpendicular bisector of PP'. O is the origin."
+    },
+    "goal": {
+      "he": "P' = (−3, 4), ו-OP' = OP = 5.",
+      "en": "P' = (−3, 4), and OP' = OP = 5."
+    },
+    "worked": {
+      "he": "PP' מאונך ל-ℓ, ולכן שיפועו −½, והוא מונח על הישר y = −½(x − 5), כלומר y = −½x + 2.5. החיתוך עם ℓ: ‏2x = −½x + 2.5, ולכן x = 1, והנקודה M(1, 2) היא אמצע PP'. מכאן P' = (2 · 1 − 5, 2 · 2 − 0) = (−3, 4). ‏OP' = √(3² + 4²) = 5 = OP. (בדיקה: m_PP' = 4/(−8) = −½, ו-2 · (−½) = −1. הראשית O נמצאת על ℓ, ולכן היא במרחקים שווים מ-P ומ-P'.)",
+      "en": "The perpendicular from P meets the mirror line at (1, 2), the midpoint of PP′. Reflecting P gives (−3, 4), at distance 5 from the origin just like P."
+    },
+    "topic": "distance",
+    "exercise": "4-22"
+  },
+  {
+    "n": 23,
+    "title": {
+      "he": "מפגש הגבהים במשולש",
+      "en": "The meeting point of the altitudes"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(3, −2), ‏B(2, 5) ו-C(−6, 1).",
+      "en": "triangle ABC with vertices A(3, −2), B(2, 5) and C(−6, 1)."
+    },
+    "goal": {
+      "he": "הגובה מ-A מונח על הישר y = −2x + 4, הגובה מ-B מונח על הישר y = 3x − 1, שני הגבהים נחתכים בנקודה H(1, 2), וגם הגובה מ-C עובר דרך H.",
+      "en": "the altitude from A lies on the line y = −2x + 4, the altitude from B lies on the line y = 3x − 1, the two altitudes meet at H(1, 2), and the altitude from C also passes through H."
+    },
+    "worked": {
+      "he": "m_BC = (1 − 5)/(−6 − 2) = ½, ולכן הגובה מ-A הוא y + 2 = −2(x − 3), כלומר y = −2x + 4. ‏m_AC = (1 + 2)/(−6 − 3) = −⅓, ולכן הגובה מ-B הוא y − 5 = 3(x − 2), כלומר y = 3x − 1. החיתוך: −2x + 4 = 3x − 1, ולכן x = 1 ו-y = 2. לבסוף m_AB = (5 + 2)/(2 − 3) = −7 ו-m_CH = (2 − 1)/(1 + 6) = 1/7, ומכפלתם −1, ולכן CH ⊥ AB.",
+      "en": "The first two altitudes have slopes −2 and 3. Their equations meet at (1, 2). Since AB has slope −7 and CH has slope 1/7, the third altitude passes through the same point."
+    },
+    "topic": "relations",
+    "exercise": "4-23"
+  },
+  {
+    "n": 24,
+    "title": {
+      "he": "מעוין שאחד מאלכסוניו נתון",
+      "en": "A rhombus with one given diagonal"
+    },
+    "given": {
+      "he": "ABCD מעוין. ‏A(−1, 1) ו-C(7, 5) קודקודים נגדיים, והקודקוד B נמצא על ציר y.",
+      "en": "ABCD is a rhombus. A(−1, 1) and C(7, 5) are opposite vertices, and the vertex B lies on the y-axis."
+    },
+    "goal": {
+      "he": "B = (0, 9), ‏D = (6, −3), ושטח המעוין 60.",
+      "en": "B = (0, 9), D = (6, −3), and the area of the rhombus is 60."
+    },
+    "worked": {
+      "he": "אמצע AC הוא M(3, 3), ו-m_AC = 4/8 = ½. לכן BD מונח על הישר y − 3 = −2(x − 3), כלומר y = −2x + 9, והנקודה B, שעל ציר y, היא (0, 9). ‏M גם אמצע BD, ולכן D = (2 · 3 − 0, 2 · 3 − 9) = (6, −3). ‏AC = √(8² + 4²) = 4√5 ו-BD = √(6² + 12²) = 6√5, ולכן S = ½ · 4√5 · 6√5 = 60. (בדיקה: AB² = 1² + 8² = 65, ‏BC² = 7² + 4² = 65, ‏CD² = 1² + 8² = 65 ו-DA² = 7² + 4² = 65.)",
+      "en": "The rhombus diagonals are perpendicular bisectors. The perpendicular through (3, 3) meets the y-axis at (0, 9). Reflection gives D(6, −3). Half the product of the diagonal lengths is 60."
+    },
+    "topic": "polygons",
+    "exercise": "4-24"
+  },
+  {
+    "n": 25,
+    "title": {
+      "he": "מעגל שמרכזו על ישר נתון",
+      "en": "A circle whose center is on a given line"
+    },
+    "given": {
+      "he": "המעגל c עובר דרך הנקודות A(−1, 2) ו-B(6, 9), ומרכזו K נמצא על הישר y = 2x − 1.",
+      "en": "the circle c passes through A(−1, 2) and B(6, 9), and its center K lies on the line y = 2x − 1."
+    },
+    "goal": {
+      "he": "K = (3, 5), משוואת המעגל (x − 3)² + (y − 5)² = 25, והמעגל חותך את ציר y בנקודות (0, 1) ו-(0, 9).",
+      "en": "K = (3, 5), the equation of c is (x − 3)² + (y − 5)² = 25, and c cuts the y-axis at (0, 1) and (0, 9)."
+    },
+    "worked": {
+      "he": "אמצע AB הוא (2.5, 5.5), ו-m_AB = 7/7 = 1, ולכן האנך האמצעי ל-AB הוא y − 5.5 = −(x − 2.5), כלומר y = −x + 8. החיתוך עם y = 2x − 1: ‏3x = 9, ולכן K(3, 5). ‏r² = KA² = 4² + 3² = 25, וגם KB² = 3² + 4² = 25. מציבים x = 0: ‏9 + (y − 5)² = 25, ולכן y − 5 = ±4, כלומר y = 1 או y = 9.",
+      "en": "AB has midpoint (5/2, 11/2) and slope 1. Its perpendicular bisector meets the given line at (3, 5). The radius is 5, and setting x = 0 gives y = 5 ± 4."
+    },
+    "topic": "circles",
+    "exercise": "4-25"
+  },
+  {
+    "n": 26,
+    "title": {
+      "he": "טרפז החסום במעגל",
+      "en": "A trapezoid inscribed in a circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 25 והנקודות A(−4, −3), ‏B(4, −3) ו-C(3, 4). הנקודה D על המעגל, ו-ABCD טרפז שבסיסיו AB ו-DC.",
+      "en": "the circle c: x² + y² = 25 and the points A(−4, −3), B(4, −3) and C(3, 4). The point D lies on c, and ABCD is a trapezoid with bases AB and DC."
+    },
+    "goal": {
+      "he": "A, ‏B ו-C נמצאות על המעגל, D = (−3, 4), ‏AD = BC (הטרפז שווה שוקיים), האלכסונים AC ו-BD מאונכים זה לזה, ושטח הטרפז 49.",
+      "en": "A, B and C lie on c, D = (−3, 4), AD = BC (the trapezoid is isosceles), the diagonals AC and BD are perpendicular, and the area of the trapezoid is 49."
+    },
+    "worked": {
+      "he": "הצבה: (±4)² + (−3)² = 25 ו-3² + 4² = 25. ‏m_AB = 0, ולכן DC מונח על הישר y = 4. מציבים y = 4 במשוואת המעגל: x² = 9, כלומר x = 3 (הנקודה C) או x = −3, ולכן D = (−3, 4). ‏AD² = 1² + 7² = 50 ו-BC² = (−1)² + 7² = 50. ‏m_AC = 7/7 = 1 ו-m_BD = 7/(−7) = −1. הבסיסים AB = 8 ו-DC = 6, והגובה 4 − (−3) = 7, ולכן S = ½ · (8 + 6) · 7 = 49. (בדיקה: במרובע שאלכסוניו מאונכים S = ½ · AC · BD = ½ · 7√2 · 7√2 = 49.)",
+      "en": "Each given vertex satisfies the circle equation. The other base is horizontal through C, giving D(−3, 4). The leg lengths both square to 50. The diagonals have slopes 1 and −1. The bases are 8 and 6, and the height is 7."
+    },
+    "topic": "polygons",
+    "exercise": "4-26"
+  },
+  {
+    "n": 27,
+    "title": {
+      "he": "ישר שאינו פוגש את המעגל",
+      "en": "A line that misses the circle"
+    },
+    "given": {
+      "he": "המעגל c: x² + y² = 20, הישר ℓ: y = −2x + 15 והנקודה P(4, 2).",
+      "en": "the circle c: x² + y² = 20, the line ℓ: y = −2x + 15 and the point P(4, 2)."
+    },
+    "goal": {
+      "he": "ל-ℓ ול-c אין נקודה משותפת. ‏P נמצאת על c, והמשיק ל-c בנקודה P הוא y = −2x + 10, ולכן הוא מקביל ל-ℓ.",
+      "en": "ℓ and c have no common point. P lies on c, and the tangent to c at P is y = −2x + 10, so it is parallel to ℓ."
+    },
+    "worked": {
+      "he": "x² + (15 − 2x)² = 20, כלומר 5x² − 60x + 205 = 0, או x² − 12x + 41 = 0. הדיסקרימיננטה 144 − 164 = −20 < 0, ולכן אין פתרון. ‏4² + 2² = 20, ולכן P על c. שיפוע הרדיוס OP הוא ½, ולכן שיפוע המשיק −2, והמשיק הוא y − 2 = −2(x − 4), כלומר y = −2x + 10. לשני הישרים שיפוע −2, והם חותכים את ציר y בנקודות שונות, ולכן הם מקבילים.",
+      "en": "Substituting the given line into the circle gives a quadratic with negative discriminant. P is on the circle and its radius has slope 1/2. The tangent at P has slope −2 and intercept 10, making it parallel to the given line."
+    },
+    "topic": "chords",
+    "exercise": "4-27"
+  },
+  {
+    "n": 28,
+    "title": {
+      "he": "מעגל שמשיק לישר בנקודה נתונה",
+      "en": "A circle tangent to a line at a given point"
+    },
+    "given": {
+      "he": "המעגל c משיק לישר ℓ: y = 2x בנקודה T(2, 4), ומרכזו K נמצא על ציר x.",
+      "en": "the circle c is tangent to the line ℓ: y = 2x at the point T(2, 4), and its center K lies on the x-axis."
+    },
+    "goal": {
+      "he": "K = (10, 0), ומשוואת המעגל (x − 10)² + y² = 80.",
+      "en": "K = (10, 0), and the equation of c is (x − 10)² + y² = 80."
+    },
+    "worked": {
+      "he": "KT ⊥ ℓ, ולכן KT מונח על הישר y − 4 = −½(x − 2), כלומר y = −½x + 5. מציבים y = 0 ומקבלים x = 10, ולכן K(10, 0). ‏r² = KT² = 8² + 4² = 80. (בדיקה: הצבת y = 2x נותנת (x − 10)² + 4x² = 80, כלומר 5x² − 20x + 20 = 0, או (x − 2)² = 0. לכן T היא הנקודה המשותפת היחידה, ו-ℓ אכן משיק למעגל.)",
+      "en": "The radius through T is perpendicular to the given tangent. It meets the x-axis at (10, 0). Its squared length is 8² + 4² = 80."
+    },
+    "topic": "circles",
+    "exercise": "4-28"
+  },
+  {
+    "n": 29,
+    "title": {
+      "he": "מעגלים שמשיקים לשני הצירים",
+      "en": "Circles tangent to both axes"
+    },
+    "given": {
+      "he": "מעגל שמרכזו ברביע הראשון משיק לציר x ולציר y, ועובר דרך הנקודה P(2, 1).",
+      "en": "a circle whose center is in the first quadrant is tangent to the x-axis and to the y-axis, and passes through the point P(2, 1)."
+    },
+    "goal": {
+      "he": "יש בדיוק שני מעגלים כאלה: (x − 1)² + (y − 1)² = 1 ו-(x − 5)² + (y − 5)² = 25.",
+      "en": "there are exactly two such circles: (x − 1)² + (y − 1)² = 1 and (x − 5)² + (y − 5)² = 25."
+    },
+    "worked": {
+      "he": "המעגל משיק לשני הצירים והמרכז ברביע הראשון, ולכן המרכז (r, r) והמשוואה (x − r)² + (y − r)² = r². הצבת P: ‏(2 − r)² + (1 − r)² = r², כלומר r² − 6r + 5 = 0, ולכן r = 1 או r = 5. (בדיקה: P על שני המעגלים, כי 1² + 0² = 1 ו-3² + 4² = 25.)",
+      "en": "A first-quadrant center tangent to both axes must be (r, r). Substitution of P gives (r − 1)(r − 5) = 0. Both positive roots produce a circle through P tangent to both axes, exhausting the possibilities."
+    },
+    "topic": "circles",
+    "exercise": "4-29"
+  },
+  {
+    "n": 30,
+    "title": {
+      "he": "מפגש התיכונים ושטח",
+      "en": "The centroid and an area"
+    },
+    "given": {
+      "he": "המשולש ABC, שקודקודיו A(−1, 5), ‏B(1, −3) ו-C(9, 1). ‏AD ו-BE תיכונים במשולש (D אמצע BC, ו-E אמצע AC), והם נחתכים בנקודה G.",
+      "en": "triangle ABC with vertices A(−1, 5), B(1, −3) and C(9, 1). AD and BE are medians (D is the midpoint of BC and E is the midpoint of AC), and they meet at G."
+    },
+    "goal": {
+      "he": "G = (3, 1), ‏AG = 2 · GD, ושטח המשולש GBC שווה לשליש משטח המשולש ABC: ‏S_GBC = 12 ו-S_ABC = 36.",
+      "en": "G = (3, 1), AG = 2 · GD, and the area of triangle GBC is one third of the area of triangle ABC: area(GBC) = 12 and area(ABC) = 36."
+    },
+    "worked": {
+      "he": "D = (5, −1) ו-E = (4, 3). ‏m_AD = −6/6 = −1, ולכן AD: y = −x + 4. ‏m_BE = 6/3 = 2, ולכן BE: y = 2x − 5. החיתוך: x = 3 ו-y = 1. ‏AG = √(4² + 4²) = 4√2 ו-GD = √(2² + 2²) = 2√2. הקטע GC מונח על הישר y = 1 ואורכו 6, והמרחק של B מהישר הזה 4, ולכן S_GBC = ½ · 6 · 4 = 12. הישר y = 1 עובר גם דרך F(0, 1), אמצע AB, ומחלק את ABC למשולשים AFC ו-BFC. לשניהם הבסיס FC = 9 והגובה 4, ולכן S_ABC = 2 · ½ · 9 · 4 = 36 = 3 · 12.",
+      "en": "The medians through D(5, −1) and E(4, 3) meet at (3, 1). AG and GD have lengths 4√2 and 2√2. GC is horizontal, so triangle GBC has area 12. The midpoint (0, 1) of AB and C give a horizontal segment of length 9 splitting ABC into two triangles of height 4, hence total area 36."
+    },
+    "topic": "segments",
+    "exercise": "4-30"
+  }
+]
