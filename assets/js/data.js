@@ -6,6 +6,7 @@ import { PROBLEMS_L04_L11 } from './problems-l04-l11.js';
 import { PROBLEMS_L01_L03_MORE } from './problems-l01-l03-more.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { TOPIC_PRACTICE } from './geometry-practice.js';
+import { geometryList } from './geometry-list.js';
 
 export const TRACKS = [
   { id: 'hs', status: 'open', name: { he: 'תיכון', en: 'High school' } },
@@ -81,6 +82,7 @@ const R = (stage, kind, refs, lean, he, en, playable = false) => ({
   statement: { he: he[2], en: en[2] },
 });
 
+const angleBisector = geometryList.find((entry) => entry.id === 'bisector_thm');
 export const REASONS = {
   // always open
   given: R(null, 'given', 0, 'g', ['נתון', 'נתון', 'הטענה מופיעה בנתוני השאלה.'], ['Given', 'Given', 'The claim is one of the givens.'], true),
@@ -167,7 +169,7 @@ export const REASONS = {
   sim_sas: R('L09', 'theorem', 2, 'sim_SAS', ['דמיון צ.ז.צ', 'משפט דמיון צ.ז.צ', 'שתי צלעות פרופורציוניות והזווית שביניהן שווה, ולכן המשולשים דומים.'], ['SAS similarity', 'SAS similarity', 'Two proportional sides with an equal angle between them, so the triangles are similar.'], true),
   sim_sss: R('L09', 'theorem', 2, 'sim_SSS', ['דמיון צ.צ.צ', 'משפט דמיון צ.צ.צ', 'שלוש צלעות פרופורציוניות, ולכן המשולשים דומים.'], ['SSS similarity', 'SSS similarity', 'Three proportional sides, so the triangles are similar.'], true),
   sim_parts: R('L09', 'theorem', 1, 'sim_parts', ['צלעות וזוויות מתאימות בדמיון', 'צלעות וזוויות מתאימות במשולשים דומים', 'במשולשים דומים, יחס הצלעות המתאימות שווה, והזוויות המתאימות שוות.'], ['Similar parts', 'Corresponding parts of similar triangles', 'In similar triangles, corresponding sides are in the same ratio, and corresponding angles are equal.'], true),
-  bis_ratio: R('L09', 'theorem', 1, 'bisector_thm', ['חוצה זווית ויחס', 'משפט חוצה הזווית', 'חוצה זווית במשולש מחלק את הצלע שמולה ביחס הצלעות הכולאות את הזווית.'], ['Angle bisector theorem', 'Angle bisector theorem', 'An angle bisector divides the opposite side in the ratio of the adjacent sides.'], true),
+  bis_ratio: R('L09', 'theorem', 1, 'bisector_thm', [angleBisector.title.he, angleBisector.title.he, angleBisector.he], ['Angle bisector theorem', 'Angle bisector theorem', 'An angle bisector divides the opposite side in the ratio of the adjacent sides.'], true),
 
   // L10 circles
   radii: R('L10', 'definition', 0, 'radii_eq', ['רדיוסים', 'רדיוסים במעגל', 'כל הרדיוסים באותו מעגל שווים: אם $A$ ו-$B$ על המעגל שמרכזו $O$, אז $OA = OB$.'], ['Radii', 'Radii of a circle', 'All radii of one circle are equal: if $A$ and $B$ are on the circle with center $O$, then $OA = OB$.'], true),

@@ -408,7 +408,7 @@ export const PROBLEMS_L04_L11 = {
     },
     {
       n: 3,
-      title: H('משפט חוצה הזווית', 'The angle bisector theorem'),
+      title: H('משפט חוצה זווית', 'The angle bisector theorem'),
       intro: H('במשולש $ABC$ הקטע $AD$ חוצה את $∢BAC$, ו-$D$ על $BC$.', 'In triangle $ABC$, $AD$ bisects $∢BAC$ and $D$ is on $BC$.'),
       points: { A: [2.75, 5.333], B: [0, 0], C: [10, 0], D: [4, 0] },
       segments: ['AB', 'BC', 'CA', 'AD'],

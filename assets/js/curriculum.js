@@ -96,7 +96,7 @@ export const inLevel = (id, level) => { const c = curriculumOf(id); return !c ||
 // Official names a student may type for a reason (matched like the reason's own names).
 export const REASON_ALIASES = {
   SSA: ['משפט חפיפה רביעי', 'יתר ניצב', 'יתר-ניצב', 'fourth congruence theorem', 'HL', 'hypotenuse leg'],
-  bis_ratio: ['משפט חוצה הזווית הפנימית', 'חוצה זווית פנימית במשולש'],
+  bis_ratio: ['משפט חוצה הזווית', 'חוצה זווית ויחס', 'משפט חוצה הזווית הפנימית', 'חוצה זווית פנימית במשולש'],
   pyth_conv: ['המשפט ההפוך למשפט פיתגורס'],
   semicircle: ['זווית היקפית הנשענת על קוטר'],
   tangent_chord: ['זווית בין משיק ומיתר'],

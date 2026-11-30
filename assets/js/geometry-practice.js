@@ -323,7 +323,7 @@ export const TOPIC_PRACTICE = {
         'Angle bisector $AD$ divides a base of length $10$. The sides enclosing the apex angle have lengths $9$ and $6$. Find $BD$.'),
       points: { A: [7.25, Math.sqrt(455) / 4], B: [0, 0], C: [10, 0], D: [6, 0] }, segments: ['AB', 'BC', 'CA', 'AD'],
       config: [between('B', 'D', 'C')], givens: ['∢BAD = ∢DAC', 'AB = 9', 'AC = 6', 'BC = 10'],
-      hints: [H('כתבו את היחס בין חלקי הבסיס בעזרת משפט חוצה הזווית. מה סכום שני החלקים?',
+      hints: [H('כתבו את היחס בין חלקי הבסיס בעזרת משפט חוצה זווית. מה סכום שני החלקים?',
         'Use the angle bisector theorem for the ratio of the two base segments. What is their sum?')],
       steps: [row('BD/DC = AB/AC', 'bis_ratio', [1]), row('BD + DC = BC', 'segment_add'),
         row('BD = 6', 'algebra', [2, 3, 4, 5, 6])],

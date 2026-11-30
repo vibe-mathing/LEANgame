@@ -77,12 +77,17 @@ function render() {
       if (!entries) continue;
       const found = num
         ? n === Number(num[1]) && entries.some((e) => !num[2] || e.part === num[2])
-        : normalize([he, english, ...entries.flatMap((e) => [e.he, e.en])].join(' ')).includes(term);
+        : normalize([he, english, ...entries.flatMap((e) => [e.title?.he, e.title?.en, e.he, e.en])].join(' ')).includes(term);
       if (!found) continue;
       const li = document.createElement('li');
       li.value = n;
       li.id = 'theorem-' + n;
       for (const e of entries) {
+        if (e.title?.[lang]) {
+          const title = document.createElement('strong');
+          title.textContent = e.title[lang];
+          li.append(title);
+        }
         const text = document.createElement('p');
         text.textContent =
           (e.part ? (en ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(e.part)) : e.part) + '. ' : '') +
