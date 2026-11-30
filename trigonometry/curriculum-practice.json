@@ -78,6 +78,7 @@
       }
     ],
     "figure": {
+      "givens": ["AC=24", "BC=7", "AB=25", "∢ACB=90°"],
       "points": {
         "A": [
           0,
@@ -179,6 +180,7 @@
       }
     ],
     "figure": {
+      "givens": ["AB=AC", "BC=18"],
       "points": {
         "B": [
           -9,
@@ -1436,6 +1438,7 @@
       }
     ],
     "figure": {
+      "givens": ["AB=9", "BC=12", "CE=15"],
       "points": {
         "A": [
           0,

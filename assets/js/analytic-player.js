@@ -1,6 +1,7 @@
 import { esc, getLang, L } from './i18n.js';
 import { reasons, goals, goalLabels, givenRows, replay, solved, checkRow } from './analytic-model.js';
-import { plot } from './analytic-graph.js';
+import { plot, plottedPoints } from './analytic-graph.js?v=diagram-symbols';
+import { mountCoordinateVariables } from './analytic-variables.js';
 import { sourceGoal, unitName } from './analytic-sources.js';
 
 export const word=(he,en)=>getLang()==='en'?en:he;
@@ -17,7 +18,7 @@ const messages={
 function table(rows,caption) {
   return `<table class="ag-table"><caption>${caption}</caption><thead><tr><th>#</th><th>${word('טענה','Claim')}</th><th>${word('נימוק','Reason')}</th><th>${word('לפי שורות','From rows')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${math(r.claim)}</td><td>${esc(reasonName(r.reason))}</td><td dir="ltr">${refText(r.refs)}</td></tr>`).join('')}</tbody></table>`;
 }
-export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic',preview=false,source}={}) {
+export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic',preview=false,source,scope='analytic-bisector-1'}={}) {
   let proof=replay(q,Array.isArray(saved)?saved:[]);
   const context = source ? unitName(source.unit) + ' · ' + word('שאלה ','Question ') + source.record.n
     : preview ? word('תצוגה מקדימה בעורך','Editor preview') : word('ישרים · 4 יח״ל · שאלה 1','Lines · 4 units · Question 1');
@@ -26,7 +27,7 @@ export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic'
     <p class="kicker">${context}</p>
     <h1>${esc(L(q.title))}</h1>${source ? sourceGoal(source.record) : ''}<p>${word('נתונות הנקודות','The given points are')} ${givenRows(q).map(r=>math(r.claim)).join(', ')}. ${word('סמנו את אמצע הקטע AB באות M.','Denote the midpoint of AB by M.')}</p>
     <ol class="ag-goals">${goalLabels.map(p=>`<li>${word(...p)}</li>`).join('')}</ol>
-    <div class="ag-layout"><section class="ag-panel" id="agDrawing"></section><section class="ag-panel">
+    <div class="ag-layout"><section class="ag-panel"><div id="agDrawing"></div></section><section class="ag-panel">
     <div id="agProof"></div>
     <form id="agForm" class="ag-form"><label>${word('טענה','Claim')}<input id="agClaim" dir="ltr" maxlength="120" autocomplete="off" required></label>
     <label>${word('נימוק','Reason')}<select id="agReason" required><option value="">${word('בחרו נימוק','Choose a reason')}</option>${reasonOptions()}</select></label>
@@ -40,9 +41,13 @@ export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic'
     ${source ? '<p class="ag-source-worked">'+esc(L(source.record.worked))+'</p>' : ''}
     <a href="analytic/Bisector.lean">${word('משפט האנך האמצעי ב־Lean','Perpendicular bisector theorem in Lean')}</a></details></section></div>${source?.nav || ''}</section>`;
   const $=id=>host.querySelector('#'+id);
+  let updateLabels;
   function refresh(save=false) {
     const complete=solved(proof);
     $('agDrawing').innerHTML=plot(q,proof,getLang()==='en');
+    const points=plottedPoints(q,proof);
+    if (updateLabels) updateLabels(points);
+    else updateLabels=mountCoordinateVariables($('agDrawing'),points,{scope,signature:JSON.stringify(q.points),draft:preview});
     $('agProof').innerHTML=table(proof,word('טבלת טענה ונימוק','Claim and reason table'));
     $('agUndo').disabled=proof.length<=3;
     $('agForm').hidden=complete;

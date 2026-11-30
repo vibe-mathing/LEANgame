@@ -5,6 +5,7 @@ import { correct, width, editorHref } from './trig-practice-model.js';
 import { isStaff } from './auth.js';
 import { renderDiagram } from './diagram.js';
 import { drawingFor } from './collection-proof.js';
+import { diagramProblem, mountDiagramVariables } from './diagram-variables.js?v=diagram-symbols';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
 export const label = value => value?.[getLang()] || value?.he || '';
@@ -88,7 +89,14 @@ export function mountPractice(root, q, { back, next, nextMixed=false, builtin, s
     '<details class="lean-peek"><summary>'+w('דרך פתרון','Worked solution')+'</summary><p>'+mathText(label(q.worked))+'</p></details>'+
     '<div class="cta-row">'+(next?'<a class="btn btn-ghost" href="'+esc(next)+'">'+(nextMixed?w('לשאלות המשולבות','Open mixed questions'):w('לשאלה הבאה','Next exercise'))+'</a>':'')+
     (builtin && isStaff()?'<a class="btn btn-ghost" href="'+editorHref(builtin)+'">'+w('פתחו עותק בעורך השאלות','Open a copy in the question editor')+'</a>':'')+'</div></div></section>';
-  if(q.figure) root.querySelector('[data-figure]').append(renderDiagram(drawingFor(q.figure),{label:esc(label(q.title)),animate:false,width:420,height:240}).el);
+  if(q.figure) {
+    const host=root.querySelector('[data-figure]'), drawing=drawingFor(q.figure);
+    const diagram=renderDiagram(drawing,{label:esc(label(q.title)),animate:false,width:420,height:240});
+    host.append(diagram.el);
+    const givens=Array.isArray(q.figure.givens)?q.figure.givens.filter(s=>typeof s==='string'):[];
+    const problem=diagramProblem(drawing,givens,q.prompt.he);
+    mountDiagramVariables(host,diagram,problem,{scope:'trig-practice-'+(builtin||q.topic),draft:preview,proof:false});
+  }
   function feedback() {
     const verdict=q.steps.map((s,i)=>correct(s,answers[i]));
     root.querySelectorAll('[data-step]').forEach((el,i)=>{
@@ -99,7 +107,7 @@ export function mountPractice(root, q, { back, next, nextMixed=false, builtin, s
     root.querySelector('[data-score]').textContent=!checked?'':done?w('✓ התרגיל הושלם','✓ Exercise complete'):w('סעיפים נכונים','Correct parts')+' '+verdict.filter(Boolean).length+'/'+verdict.length;
     return done;
   }
-  const form=root.querySelector('form');
+  const form=root.querySelector('form.trig-form');
   form.oninput=e=>{
     const input=e.target;
     if (!input.hasAttribute('data-part')) return;

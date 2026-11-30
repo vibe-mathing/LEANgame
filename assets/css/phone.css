@@ -129,7 +129,7 @@ body:has(.acct-me) .phone-accounts { display: none; }
   .phone-dock [aria-pressed="true"] { background: var(--pen-soft); color: var(--pen); }
   [data-phone-pane="question"] [data-phone-view="solution"] { background: var(--pen); color: var(--pen-ink); }
   [data-phone-pane="question"] .pp-proof,
-  .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-problem > :not(#diagram, .facts),
+  .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-problem > :not(#diagram, .facts, .diagram-variables),
   .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-bar,
   [data-phone-pane="solution"] #diagram > button:not(.phone-diagram-toggle),
   [data-phone-pane="diagram"] .notebook > :not(#composer) { display: none; }
@@ -140,6 +140,9 @@ body:has(.acct-me) .phone-accounts { display: none; }
   [data-phone-pane="diagram"] .phone-diagram-toggle {
     display: flex; align-items: center; justify-content: center; gap: 5px;
     color: var(--pen); font: 650 .86rem var(--font-ui); cursor: pointer;
+  }
+  [data-phone-pane="solution"] .pp-problem:has(.diagram-variables[open]) .phone-diagram-toggle {
+    top:auto; height:26px;
   }
   [data-phone-pane="solution"] .phone-diagram-toggle {
     position: absolute; inset: 0; width: 100%; border: 0; background: transparent;

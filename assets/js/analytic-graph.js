@@ -1,5 +1,11 @@
 import { geometry } from './analytic-model.js';
 
+export function plottedPoints(q,proof) {
+  if (!proof.some(row => row.fact === 'mid')) return q.points;
+  const {sx,sy} = geometry(q);
+  return {...q.points,M:[sx/2,sy/2]};
+}
+
 export function plot(q,proof,english) {
   const {A,B,P}=q.points, g=geometry(q);
   const seen=k=>proof.some(r=>r.fact===k);
@@ -26,11 +32,10 @@ export function plot(q,proof,english) {
     const t=2*size/Math.max(Math.abs(g.dx),Math.abs(g.dy));
     objects+=line(x(mx-t*g.dy),y(my+t*g.dx),x(mx+t*g.dy),y(my-t*g.dx),'ag-bisector');
   }
-  const points={A,B,P};
-  if(seen('mid')) points.M=[mx,my];
+  const points=plottedPoints(q,proof);
   const marks=Object.entries(points).map(([name,[u,v]])=>{
     const overlap=name==='M'&&P[0]===u&&P[1]===v;
-    return '<g data-point="'+name+'"><circle cx="'+x(u)+'" cy="'+y(v)+'" r="4"/>'+
+    return '<g data-point="'+name+'"><circle data-vertex="'+name+'" cx="'+x(u)+'" cy="'+y(v)+'" r="4"/>'+
       label(x(u)+(overlap?-12:9),y(v)+(overlap?14:-9),name,'ag-letter')+'</g>';
   }).join('');
   return '<svg class="ag-plot" viewBox="0 0 380 380" role="img" dir="ltr"><title>'+

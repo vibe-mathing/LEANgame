@@ -1,10 +1,10 @@
 import { esc,L } from './i18n.js';
 import { glyph } from './icons.js';
-import { word,mountPlayer } from './analytic-player.js?v=source-index-1';
+import { word,mountPlayer } from './analytic-player.js?v=diagram-symbols';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js';
 import { analyticTopics } from '../../analytic/topics.js';
-import { mountPractice, practiceKey } from './analytic-practice.js?v=analytic-kernel-1';
+import { mountPractice, practiceKey } from './analytic-practice.js?v=diagram-symbols';
 import { certified } from './analytic-lean.js?v=analytic-kernel-1';
 
 import { loadSources, showSourceList, sourceHref, sourceLinks, sourceNav, sourcePractice } from './analytic-sources.js';
@@ -99,7 +99,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       if(!alive())return;
       const key=local?'analytic-local-'+parts[3]:'analytic-bisector-1';
       const stamp=JSON.stringify(q.points),saved=progress(key);
-      mountPlayer(host,q,{source,back:source?.back || map,saved:saved.points===stamp?saved.rows:[],persist:data=>save(key,{...data,points:stamp})});
+      mountPlayer(host,q,{scope:key,source,back:source?.back || map,saved:saved.points===stamp?saved.rows:[],persist:data=>save(key,{...data,points:stamp})});
       if(!local && !source)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t)}">${esc(L(t.name))}</a><a class="btn btn-ghost" href="${questionHref(t,group[1])}">${word('השאלה הבאה','Next question')}</a></nav>`);
       document.title=L(q.title)+' · LEANgame';
       return;

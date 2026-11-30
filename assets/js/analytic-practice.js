@@ -1,9 +1,10 @@
 import { esc, L } from './i18n.js';
 import { word } from './analytic-player.js';
 import { sourceGoal, sourceHref, unitName } from './analytic-sources.js';
-import { matchesAnswer, leanInputs } from './analytic-answer.js?v=analytic-kernel-1';
+import { matchesAnswer, leanInputs, pointCoordinates } from './analytic-answer.js?v=diagram-symbols';
 import { certified, proofStamp, verifyExercise } from './analytic-lean.js?v=analytic-kernel-1';
-import { coordinatePlot } from './analytic-practice-graph.js';
+import { coordinatePlot } from './analytic-practice-graph.js?v=diagram-symbols';
+import { mountCoordinateVariables } from './analytic-variables.js';
 
 const reasons={
   delta:['הפרש שיעורים','Difference of coordinates'],
@@ -47,7 +48,7 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
   host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/hs/analytic">${word('גיאומטריה אנליטית','Analytic geometry')}</a> · <a href="${back}">${source ? unitName(source.unit) : esc(L(topic.name))}</a></nav>
     <p class="kicker">${esc(word(q.units+' יח״ל · שאלה '+index,q.units+' units · Question '+index))}${src ? ' · <a href="'+sourceHref(...q.source.split('.'))+'">'+esc(src)+'</a>' : ''}</p><h1>${esc(L(q.title))}</h1>
     ${q.note?`<p><small>${esc(L(q.note))}</small></p>`:''}${source ? sourceGoal(source.record) : ''}<p class="ag-givens">${esc(L(q.given))}</p>
-    <div class="${picture?'ag-layout':'ag-single'}">${picture?'<section class="ag-panel">'+picture+'</section>':''}
+    <div class="${picture?'ag-layout':'ag-single'}">${picture?'<section class="ag-panel"><div class="ag-drawing">'+picture+'</div></section>':''}
     <section class="ag-panel"><form id="agPractice"><div class="ag-practice-rows">${q.steps.map((s,i)=>`
       <fieldset data-step="${i}"><legend>${i+1}. ${esc(label(s.label))}</legend>
       <div class="ag-fields"><label>${word('טענה','Claim')}<input dir="ltr" maxlength="360" autocomplete="off" value="${esc(entries[i].value)}" name="claim-${i}"></label>
@@ -62,6 +63,34 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
       ${next?`<a class="btn btn-ghost" href="${next}">${word('השאלה הבאה','Next question')}</a>`:''}</nav>`}</section>`;
   const form=host.querySelector('#agPractice'), fields=[...form.querySelectorAll('fieldset')];
   const status=host.querySelector('#agPracticeStatus');
+  const drawing = host.querySelector('.ag-drawing');
+  let updateLabels, drawn;
+  function refreshDrawing(verifiedRows) {
+    if (!drawing) return;
+    const points = {...q.figure.points};
+    const plotPoints = {...points};
+    // Add only named points whose coordinate row the student has checked.
+    // Retain the exact fractions for ratios while plotting at screen precision.
+    verifiedRows?.forEach((row,i) => {
+      const s=q.steps[i];
+      if (typeof s.label !== 'string' || !/^[A-Z][₁₂′']?$/.test(s.label) || points[s.label]) return;
+      const pair = pointCoordinates(s,row.value);
+      if (!pair) return;
+      points[s.label] = pair;
+      plotPoints[s.label] = points[s.label].map(value => { const [n,d=1] = value.split('/'); return Number(n)/Number(d); });
+    });
+    const signature = JSON.stringify(points);
+    if (drawn === signature) return;
+    if (drawn || Object.keys(points).length !== Object.keys(q.figure.points).length) {
+      drawing.innerHTML = coordinatePlot({...q.figure,points:plotPoints},word('הנתונים במערכת צירים','Givens on the coordinate plane'));
+    }
+    drawn = signature;
+    if (updateLabels) updateLabels(points);
+    else if (Object.keys(points).length >= 2) updateLabels = mountCoordinateVariables(drawing,points,{
+      scope:practiceKey(topic.id,q.id), signature:JSON.stringify(q.figure.points),
+    });
+  }
+  refreshDrawing(restored ? entries : null);
   function rowState(i,text='',ok=false) {
     fields[i].classList.toggle('ag-correct',ok);
     fields[i].querySelector('.ag-row-result').textContent=text;
@@ -83,6 +112,7 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
   function record(rows,verified){
     saved={entries:rows.map(r=>({...r,accepted:verified})),solved:verified,kernelProof:verified?proofStamp(key,rows):null};
     persist(saved);
+    refreshDrawing(verified ? rows : null);
   }
   form.oninput=e=>{
     if(!e.target.closest('fieldset'))return;
@@ -96,6 +126,7 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
     if(button.disabled)return;
     const rows=readAll(),stamp=proofStamp(key,rows),request=++revision;
     if(certified(key,current()) && current().kernelProof===stamp){
+      refreshDrawing(rows);
       showStatus('verified',doneText);
       return;
     }

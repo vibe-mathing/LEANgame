@@ -8,7 +8,7 @@ import { drawVariableLabels } from './variable-labels-svg.js';
 const f = (x) => Math.round(x * 10) / 10;
 const pt = (p) => `${f(p[0])} ${f(p[1])}`;
 
-function arcGeom(V, X, Y, r) {
+export function arcGeom(V, X, Y, r) {
   const a1 = Math.atan2(X[1] - V[1], X[0] - V[0]);
   const a2 = Math.atan2(Y[1] - V[1], Y[0] - V[0]);
   let d = a2 - a1;
@@ -202,7 +202,7 @@ function pickModel(problem, P) {
     else if (dist(P[V], P[X]) > same.len) Object.assign(same, { to: X, len: dist(P[V], P[X]) });
   };
   for (const sg of problem.segments || []) {
-    const [a, b] = sg.split('');
+    const [a, b] = sg;
     if (!P[a] || !P[b]) continue;
     const inner = names.filter((x) => x !== a && x !== b)
       .map((x) => [x, along(a, b, x)]).filter(([, t]) => t != null)
@@ -217,7 +217,7 @@ function pickModel(problem, P) {
   const joined = new Set();
   const pair = (x, y) => (x < y ? x + '|' + y : y + '|' + x);
   for (const sg of problem.segments || []) {
-    const [a, b] = sg.split('');
+    const [a, b] = sg;
     if (!P[a] || !P[b]) continue;
     const chain = [a, b, ...names.filter((x) => x !== a && x !== b && along(a, b, x) != null)];
     for (let i = 0; i < chain.length; i++) for (let j = i + 1; j < chain.length; j++) joined.add(pair(chain[i], chain[j]));
@@ -343,13 +343,26 @@ function pointNear(model, P, T, r) {
   return best ? { kind: 'pt', p: [best.X], text: best.X } : null;
 }
 
+export function diagramPicker(svg, problem, P) {
+  let model;
+  return function pick(clientX, clientY, touch = false, { snap = false } = {}) {
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const T = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    const k = 1 / (Math.hypot(ctm.a, ctm.b) || 1);
+    model = model || pickModel(problem, P);
+    if (snap) return pointNear(model, P, [T.x, T.y], (touch ? 46 : 30) * k);
+    return pickAt(model, P, [T.x, T.y], { pt: (touch ? 17 : 11) * k, seg: (touch ? 15 : 9) * k, ang: (touch ? 80 : 66) * k });
+  };
+}
+
 export function renderDiagram(problem, { width = 420, height = 320, pad = 50, animate = true, label = '' } = {}) {
   const wrap = document.createElement('div');
   wrap.innerHTML = `<svg class="dg${animate ? ' anim' : ''}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}"></svg>`;
   const svg = wrap.firstElementChild;
   let cur;
   let sig;
-  let model = null; // pickModel, built on the first pick after each paint
+  let currentPick;
   let shown = null;
   let variableLabels = [];
   function setVariableLabels(labels) {
@@ -374,7 +387,7 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
     svg.innerHTML = cur.html;
     sig = p.consSig || '';
     cur.problem = p;
-    model = null;
+    currentPick = diagramPicker(svg, p, cur.P);
     shown = null;
     drawProven();
   };
@@ -385,19 +398,6 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
     drawProven();
   }
 
-  // What is under the pointer: { kind: 'pt' | 'seg' | 'ang' | 'tri', p, text } or null; a triangle also
-  // has `list`, every drawn triangle containing the tap, smallest first. Tolerances are in
-  // screen pixels (wider for a finger), so the diagram picks the same way at any size.
-  // { snap: true }: only points, the nearest within a wide reach (naming an angle by its points).
-  function pick(clientX, clientY, touch = false, { snap = false } = {}) {
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return null;
-    const T = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
-    const k = 1 / (Math.hypot(ctm.a, ctm.b) || 1);
-    model = model || pickModel(cur.problem, cur.P);
-    if (snap) return pointNear(model, cur.P, [T.x, T.y], (touch ? 46 : 30) * k);
-    return pickAt(model, cur.P, [T.x, T.y], { pt: (touch ? 17 : 11) * k, seg: (touch ? 15 : 9) * k, ang: (touch ? 80 : 66) * k });
-  }
   // The points chosen so far while naming an angle or triangle ({ kind: 'build', sym, p }), with the
   // side or arm between the first two; p empty clears it. Its own layer, so hover outlines don't erase it.
   function drawBuild(hit) {
@@ -458,7 +458,7 @@ export function renderDiagram(problem, { width = 420, height = 320, pad = 50, an
     return true;
   }
 
-  return { el: svg, highlight, clear: () => highlight([]), sync, pick, markPick, setVariableLabels, setProven };
+  return { el: svg, highlight, clear: () => highlight([]), sync, pick:(...args) => currentPick(...args), markPick, setVariableLabels, setProven };
 }
 
 // ---- what the proof has proven, drawn on the diagram ----

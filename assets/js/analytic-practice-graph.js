@@ -55,7 +55,7 @@ export function coordinatePlot(figure,title) {
     const [x,y]=figure.points[a], [u,v]=figure.points[b];
     return stroke(px(x),py(y),px(u),py(v),'ag-segment');
   }).join('');
-  const marks=points.map(([name,[x,y]])=>`<circle cx="${px(x)}" cy="${py(y)}" r="3.5"/><text class="ag-letter" x="${px(x)+8}" y="${py(y)-8}">${esc(name)}</text>`).join('');
+  const marks=points.map(([name,[x,y]])=>`<circle data-vertex="${esc(name)}" cx="${px(x)}" cy="${py(y)}" r="3.5"/><text class="ag-letter" x="${px(x)+8}" y="${py(y)-8}">${esc(name)}</text>`).join('');
   return `<svg class="ag-plot" dir="ltr" viewBox="0 0 380 380" role="img"><title>${esc(title)}</title>
     <defs><clipPath id="ag-practice-clip"><rect x="${inset}" y="${inset}" width="${side}" height="${side}"/></clipPath></defs>
     ${grid}<text x="366" y="${py(0)-5}">x</text><text x="${px(0)+9}" y="15">y</text>

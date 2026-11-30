@@ -8,7 +8,7 @@ import { checkProof, prepareProblem, fmtClaim, leanTheorem, parseClaim, parsePro
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
-import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.js';
+import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.js?v=diagram-symbols';
 import { leanEnabled, leanState, leanCheck, applyLean } from './lean-service.js';
 import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
@@ -175,7 +175,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js?v=analytic-kernel-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=diagram-symbols').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};

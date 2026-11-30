@@ -1,6 +1,8 @@
 import { esc, getLang, mathSpan } from './i18n.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { renderDiagram } from './diagram.js';
+import { diagramProblem, mountDiagramVariables } from './diagram-variables.js?v=diagram-symbols';
+import { parseClaim } from './geo.js';
 import { assess, caseCaption, drawingFor, modelRows, readCollection, renumberAfterRemoval, schoolReasons } from './collection-proof.js';
 
 const tr = (he,en) => getLang()==='en'?en:he;
@@ -61,7 +63,11 @@ export function mountCollectionQuestion(root,q,{saved=[],onSave=()=>{},back=coll
   const $=s=>root.querySelector(s), form=$('#mxForm'), claim=$('#mxClaim'),reason=$('#mxReason'),refs=$('#mxRefs'),message=$('#mxStatus');
   $('#mxPickClaim').onchange=e=>{if(e.target.value)claim.value=e.target.value;};
   $('#mxPickReason').onchange=e=>{if(e.target.value)reason.value=e.target.value;};
-  $('.mx-diagram').append(renderDiagram(drawingFor(q),{label:esc(view.title),animate:false,width:480,height:330,pad:42}).el);
+  const drawing=drawingFor(q), diagram=renderDiagram(drawing,{label:esc(view.title),animate:false,width:480,height:330,pad:42});
+  $('.mx-diagram').append(diagram.el);
+  const givens=q.steps.filter(([,why])=>why==='נתון').map(([text])=>text);
+  const problem=diagramProblem(drawing,givens,q.statement);
+  const variables=mountDiagramVariables($('.mx-diagram'),diagram,problem,{scope:'mixed-'+q.n,draft:preview,proof:false});
   const model=$('.mx-model');
   model.ontoggle=()=>{
     if (model.open && !model.querySelector('table')) model.querySelector('div').innerHTML=`<table class="mx-table"><thead><tr><th>#</th><th>${tr('טענה','Claim')}</th><th>${tr('נימוק','Reason')}</th></tr></thead><tbody>${worked.map((r,i)=>`<tr><th>${i+1}</th><td>${cellText(r.text)}</td><td>${cellText(r.reason)} ${r.refs.length?`<bdi>(${r.refs.join(', ')})</bdi>`:''}</td></tr>`).join('')}</tbody></table>`;
@@ -69,6 +75,8 @@ export function mountCollectionQuestion(root,q,{saved=[],onSave=()=>{},back=coll
   function reset(){editing=-1;form.reset();$('#mxCancel').hidden=true;$('#mxSubmit').textContent=tr('בדיקת שורה','Check row');}
   function render(save=false) {
     const result=assess(q,rows);
+    variables.update(problem,result.results.map((checked,i) =>
+      checked.ok ? {ok:true,parsed:parseClaim(rows[i].text,problem)} : checked));
     $('#mxRows').innerHTML=rows.map((r,i)=>`<tr data-row="${i+1}" class="${result.results[i].ok?'is-ok':'is-error'}"><th>${i+1}</th><td>${cellText(known(r.text,0))}</td><td>${cellText(known(r.reason,1))} ${r.refs.length?`<bdi>(${r.refs.join(', ')})</bdi>`:''}${result.results[i].ok?'':`<small>${tr(...copy[result.results[i].error])}</small>`}</td><td><button type="button" data-edit="${i}" aria-label="${tr('עריכת שורה','Edit row')} ${i+1}">✎</button><button type="button" data-remove="${i}" aria-label="${tr('מחיקת שורה','Remove row')} ${i+1}">×</button></td></tr>`).join('');
     $('#mxComplete').innerHTML=result.solved?`<div class="mx-win" role="status" data-solved="true">${tr('ההוכחה הושלמה. כל מסקנות השאלה הוכחו.','Proof complete. All required conclusions were established.')}</div>${next?`<a class="btn btn-primary btn-small" href="${esc(next)}">${tr('לשאלה הבאה','Next question')}</a>`:''}`:'';
     if (save) onSave(rows.map(r=>({...r,refs:[...r.refs]})),result.solved);

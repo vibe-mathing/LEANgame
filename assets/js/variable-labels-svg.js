@@ -8,7 +8,7 @@ export function drawVariableLabels(svg, geometry, labels, arcGeom) {
   const group = document.createElementNS(NS, 'g');
   group.setAttribute('class', 'dg-variables');
   group.setAttribute('pointer-events', 'none');
-  const occupied = [...svg.querySelectorAll('.dg-label, .dg-mlabel, .um-label')].map(el => el.getBBox());
+  const occupied = [...svg.querySelectorAll('.dg-label, .dg-mlabel, .um-label, .ag-letter')].map(el => el.getBBox());
   svg.append(group);
   const { P, center, angleRadius } = geometry;
   const { width, height } = svg.viewBox.baseVal;

@@ -25,20 +25,21 @@ function product(a,b) {
   });
   return result;
 }
-function root(n) {
-  if (n < 0n) throw Error('negative square root');
+export function exactSquareRoot(n) {
+  if (n < 0n) return null;
   if (n < 2n) return n;
   let a=n, b=(n+1n)/2n;
   while (b<a) { a=b; b=(a+n/a)/2n; }
-  if (a*a!==n) throw Error('irrational root');
-  return a;
+  return a*a===n ? a : null;
 }
 const coefficients = {
   number: (n,d) => term(0,rational(n,d)),
   variable: t => term(t==='x'?1:2,rational(1n)),
   sqrt(p) {
     if (!isScalar(p)) throw Error('variable radicand');
-    return term(0,rational(root(p[0][0]),root(p[0][1])));
+    const [n,d]=p[0].map(exactSquareRoot);
+    if (n===null || d===null) throw Error('non-rational square root');
+    return term(0,rational(n,d));
   },
   divide(p,b) {
     if (!isScalar(b)) throw Error('variable divisor');
@@ -144,6 +145,13 @@ function answerParts(step,input) {
       else if (step.answer.startsWith('(') && expr.startsWith(name+'(')) s=expr.slice(name.length);
     }
     return parts(s);
+}
+export function pointCoordinates(step,input) {
+  try {
+    const values=answerParts(step,input);
+    const pair=values.length === 1 && /^\((.+),(.+)\)$/.exec(values[0]);
+    return pair ? [scalarKey(pair[1]),scalarKey(pair[2])] : null;
+  } catch { return null; }
 }
 export function leanInputs(step,input) {
   const expr=s=>polynomial(s,leanSyntax);

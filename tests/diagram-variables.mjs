@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { checkProof, claimKey, liveFormat, parseClaim, prepareProblem } from '../assets/js/geo.js';
 import { leanRequest } from '../assets/js/lean-service.js';
 import { citeVariableGivens, expandProofVariables, variableLabels } from '../assets/js/diagram-variables.js';
+import { diagramSymbol } from '../assets/js/diagram-variable-panel.js';
+import { coordinateQuantities } from '../assets/js/analytic-variables.js';
+import { pointCoordinates } from '../assets/js/analytic-answer.js';
 
 const problem = prepareProblem({
   points: { A: [0, 0], B: [1, 0], C: [2, 0], D: [0, 2], E: [2, 2] },
@@ -31,6 +34,9 @@ const calc = (notation, refs = []) => ({ text: expanded(notation), notation, rea
 assert.equal(expanded('AD=2X'), 'AD=2AB');
 assert.equal(expanded('X=AD/2'), 'AB=AD/2');
 assert.equal(expanded('∢ABD+α=90°'), '∢ABD+∢CAD=90°');
+assert.equal(expanded('∢ABD+Alpha=90°'), '∢ABD+∢CAD=90°');
+assert.equal(expanded('AB/AD=sinalpha'), 'AB/AD=sin∢CAD');
+assert.deepEqual(['x','X','Y','Z','alpha','Beta','gamma','gamma₂','AB','alphabet'].map(diagramSymbol),['x','X','Y','Z','α','β','γ','γ₂','','']);
 assert.equal(expanded('x₁=X/2'), 'BE=AB/2');
 assert.equal(expanded('x₁₂=X1'), 'x₁₂=X1');
 assert.equal(expanded('AB/AD=sinα'), 'AB/AD=sin∢CAD');
@@ -59,3 +65,30 @@ assert.equal(checkProof(problem, [calc('X=AB')]).results[0].ok, true);
 assert.equal(checkProof(problem, [calc('AD=3X')]).results[0].ok, false);
 assert.deepEqual(citeVariableGivens(problem, [calc('AD=2X'), calc('DE=6X',[3])]).at(-1).refs,[4]);
 console.log('Proof variables: geometry operands, written notation, citations, invalid rows and structured Lean requests passed.');
+
+const triangle = givens => prepareProblem({points:{A:[0,0],B:[4,0],C:[4,2]},segments:['AB','BC','AC'],config:[],
+  givens:givens.map(claim=>({claim})),goal:'AB=2BC'},'L01');
+function labels(p,bindings,results=[]) {
+  return Object.fromEntries(variableLabels(p,bindings,results).map(({term,label})=>[term.p.join(''),label]));
+}
+assert.deepEqual(labels(triangle([]),[['BC','x']]),{BC:'x'});
+for (const givens of [['AB=2BC'],['AB=4','BC=2']]) {
+  const p=triangle(givens);
+  assert.deepEqual(labels(p,[['BC','x']]),{BC:'x',AB:'2x'});
+  assert.deepEqual(labels(p,[['AB','X']]),{AB:'X',BC:'X/2'});
+}
+const measured=triangle(['AB=4','∢ABC=90°']);
+const checked={ok:true,parsed:parseClaim('BC=2',measured)};
+assert.deepEqual(labels(measured,[['BC','x']],[checked]),{BC:'x',AB:'2x'});
+assert.deepEqual(labels(measured,[['BC','x']],[{...checked,rounded:true}]),{BC:'x'});
+const grid=coordinateQuantities({A:['-2/3',0],B:[0,0],C:['1/3',0],D:[0,'1/3']});
+const parts=bindings=>Object.fromEntries(grid.labels(bindings).map(({term,label})=>[term.p.join(''),label]));
+assert.deepEqual(parts([['CB','x']]),{BC:'x',AB:'2x',AC:'3x',BD:'x'});
+assert.deepEqual(parts([['DCB','β']]),{BCD:'β',BDC:'β',ACD:'β'});
+assert.ok(!grid.resolve('ABC') && !grid.resolve('AA'));
+assert.equal(coordinateQuantities({'F₁':[0,0],'F₂':[0,4]}).resolve('F₂F₁').kind,'seg');
+const pointStep={label:'P',answer:'(3,1)'};
+assert.deepEqual(pointCoordinates(pointStep,'P(6/2, 1)'),['3/1','1/1']);
+assert.deepEqual(pointCoordinates(pointStep,'(1/3,-4/6)'),['1/3','-2/3']);
+assert.equal(pointCoordinates(pointStep,'(1,2);(2,3)'),null);
+console.log('Exact measurements, fractions, angles and spelled-out Greek symbols passed.');
