@@ -24,6 +24,7 @@ import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { findTrigSubstitution } from './trig-substitution.js';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
+import { appendixLabel } from './geometry-list.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -316,8 +317,8 @@ const reasonShort = reasonLabel;
 // inside a sentence (an error message) the name is never cut short
 const reasonFull = (id) => esc(L(REASONS[id]?.name));
 const reasonsOfStage = (stageId) => Object.entries(REASONS)
-  .filter(([, r]) => r.stage === stageId && r.listNumber)
-  .sort((a, b) => a[1].listNumber - b[1].listNumber);
+  .filter(([, r]) => r.stage === stageId && (r.listNumber || r.ministry))
+  .sort((a, b) => (a[1].listNumber ?? Infinity) - (b[1].listNumber ?? Infinity));
 
 // ---------------------------------------------------------------- the curriculum (curriculum.js)
 // Level chips "3 · 4 · 5": a level that studies it is lit.
@@ -736,7 +737,7 @@ function viewTopic() {
         <div class="catalog">
           ${reasonsOfStage(g.id).map(([rid, r]) => `
             <article class="reason-card k-${r.kind}${toolboxLevel() !== 'all' && !inLevel(rid, toolboxLevel()) ? ' lv-dim' : ''}" data-rid="${rid}">
-              <div class="rc-top"><span class="rc-kind">${t('kind.theorem')} ${r.listNumbers[0]}</span>${r.playable ? `<span class="rc-demo">${icon('check')} ${t('tp.demoTag')}</span>` : ''}</div>
+              <div class="rc-top"><span class="rc-kind">${r.listNumber ? t('kind.theorem') + ' ' + r.listNumbers[0] : appendixLabel(r.ministry.section, getLang())}</span>${r.playable ? `<span class="rc-demo">${icon('check')} ${t('tp.demoTag')}</span>` : ''}</div>
               ${reasonCurriculum(rid)}
               ${PROVED_IN[rid] ? `<p class="rc-proved${reasonEarned(rid, isSolved) ? ' is-done' : ''}">${icon(reasonEarned(rid, isSolved) ? 'check' : 'lock')} ${t(reasonEarned(rid, isSolved) ? 'tool.provedDone' : 'tool.provedIn', { q: provedInLabel(rid) })}</p>` : ''}
               <h4>${esc(L(r.name))}</h4>

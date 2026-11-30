@@ -13,7 +13,7 @@
 // - "תמצית הנלמד בגאומטריה בחט"ב" (2015): the middle-school theorems, among them SSA
 //   (the fourth congruence theorem) and hypotenuse-leg.
 
-import {geometryList} from './geometry-list.js';
+import {citableGeometry, geometryList, appendixLabel} from './geometry-list.js';
 import {listedReasonId} from './listed-checker.js';
 export const LEVELS = [3, 4, 5];
 export const MINISTRY = {
@@ -84,7 +84,7 @@ export const REASON_CURRICULUM = {
 };
 
 export const curriculumOf = (id) => REASON_CURRICULUM[id] || null;
-for (const entry of geometryList) {
+for (const entry of citableGeometry) {
   const id = listedReasonId(entry.id);
   REASON_CURRICULUM[id] ||= C(entry.units, entry.out.length ? {out:entry.out} : {});
 }
@@ -104,7 +104,6 @@ export const REASON_ALIASES = {
   tri_30: ['ניצב מול זווית של 30'],
 };
 
-// Typed by a student, these name congruence by two angles and a side not between them. The
 for (const entry of geometryList) {
   const id = listedReasonId(entry.id), number = entry.n + entry.part;
   const englishNumber = String(entry.n) + (entry.part ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(entry.part)) : '');
@@ -112,7 +111,12 @@ for (const entry of geometryList) {
     entry.he.replace(/\.$/,''), entry.en.replace(/\.$/,''));
 }
 
-// Bagrut has no such theorem.
+for (const entry of citableGeometry.filter(e => e.appendix)) {
+  (REASON_ALIASES[listedReasonId(entry.id)] ||= []).push(
+    appendixLabel(entry.appendix, 'he'), appendixLabel(entry.appendix, 'en'), ...(entry.aliases || []));
+}
+
+// Two angles and a non-included side is not a named Bagrut theorem.
 export const AAS_NAMES = ['צזז', 'זזצ', 'aas', 'saa'];
 
 // ---------------------------------------------------------------- stages

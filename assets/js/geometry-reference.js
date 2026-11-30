@@ -1,4 +1,4 @@
-import { geometryList } from './geometry-list.js';
+import { geometryList, appendixAdditions, appendixLabel, appendixUrl } from './geometry-list.js';
 const en = new URLSearchParams(location.search).get('lang') === 'en',
   lang = en ? 'en' : 'he';
 document.documentElement.lang = lang;
@@ -61,8 +61,18 @@ for (const entry of geometryList) {
 const normalize = (s) =>
   s
     .toLowerCase()
-    .replace(/[-־״"']/g, '')
+    .replace(/[-־״"',]/g, '')
     .trim();
+function searchText(e) {
+  return [e.title?.he, e.title?.en, e.he, e.en, ...(e.aliases || []),
+    ...(e.appendix ? [appendixLabel(e.appendix, 'he'), appendixLabel(e.appendix, 'en')] : [])].join(' ');
+}
+function sourceLink(entry) {
+  const link = document.createElement('a');
+  link.href = appendixUrl(entry.page);
+  link.textContent = appendixLabel(entry.appendix, lang);
+  return link;
+}
 function render() {
   const term = normalize(byId('query').value),
     num = /^(?:משפט\s*|theorem\s*)?(\d+)([א-זa-g]?)$/.exec(term);
@@ -78,7 +88,7 @@ function render() {
       if (!entries) continue;
       const found = num
         ? n === Number(num[1]) && entries.some((e) => !part || e.part === part)
-        : normalize([he, english, ...entries.flatMap((e) => [e.title?.he, e.title?.en, e.he, e.en])].join(' ')).includes(term);
+        : normalize([he, english, ...entries.map(searchText)].join(' ')).includes(term);
       if (!found) continue;
       const li = document.createElement('li');
       li.value = n;
@@ -95,6 +105,7 @@ function render() {
           (e.part ? (en ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(e.part)) : e.part) + '. ' : '') +
           e[lang];
         li.append(text);
+        if (e.appendix) li.append(sourceLink(e));
       }
       if (n === 91 || n === 104) {
         const details = document.createElement('details'),
@@ -117,7 +128,21 @@ function render() {
     }
     if (list.children.length) byId('list').append(head, list);
   }
-  byId('count').textContent = en ? hits + ' of 109 theorems' : hits + ' מתוך 109 משפטים';
+  const additions = num ? [] : appendixAdditions.filter(e => normalize(searchText(e)).includes(term));
+  if (additions.length) {
+    const heading = document.createElement('h2'), list = document.createElement('ul');
+    heading.textContent = en ? 'Additional theorems in the Ministry curriculum' : 'משפטים נוספים בתוכנית משרד החינוך';
+    for (const entry of additions) {
+      const li = document.createElement('li');
+      li.id = 'appendix-' + entry.appendix;
+      li.append(entry[lang] + ' ', sourceLink(entry));
+      list.append(li);
+    }
+    byId('list').append(heading, list);
+  }
+  hits += additions.length;
+  const total = options.size + appendixAdditions.length;
+  byId('count').textContent = en ? hits + ' of ' + total + ' theorems' : hits + ' מתוך ' + total + ' משפטים';
 }
 byId('query').addEventListener('input', render);
 render();

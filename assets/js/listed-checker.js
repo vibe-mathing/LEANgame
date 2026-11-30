@@ -1,7 +1,7 @@
 // Bind the letters in a listed theorem to the student's goal and cited rows.
 // Each metric premise must match a checked row; only incidence and order can
 // be supplied by the question's diagram.
-import { geometryList } from './geometry-list.js';
+import { citableGeometry, appendixUrl } from './geometry-list.js';
 import { applications } from './listed-rules.js';
 
 const legacy = {
@@ -168,7 +168,7 @@ export function installListed(api) {
     }
     return resolve(0, {}, refs);
   }
-  for (const entry of geometryList) {
+  for (const entry of citableGeometry) {
     const id = listedReasonId(entry.id);
     // Number 87 shares its existing forward checker with the listed converse.
     const previous = CHECKS[id];
@@ -235,11 +235,15 @@ export function installListed(api) {
       return ok ? { ok, proof } : { ok: false, proof, msg: { key: 'reasonNoFit', vars: { rid: id } } };
     };
   }
-  for (const entry of geometryList) {
+  for (const entry of citableGeometry) {
     const reason = REASONS[listedReasonId(entry.id)];
-    reason.listNumbers = [entry.n + entry.part];
-    reason.listNumber = entry.n;
-    reason.listPart = entry.part;
+    if (entry.n) {
+      reason.listNumbers = [entry.n + entry.part];
+      reason.listNumber = entry.n;
+      reason.listPart = entry.part;
+    }
+    if (entry.appendix) reason.ministry = { section: entry.appendix, url: appendixUrl(entry.page) };
+    if (entry.aliases) reason.searchAliases = entry.aliases;
     reason.statement = { he: entry.he, en: entry.en };
     if (entry.n === 87 || entry.n === 94) reason.name = reason.statement;
   }

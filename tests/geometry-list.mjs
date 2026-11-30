@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { geometryList } from '../assets/js/geometry-list.js';
+import { geometryList, appendixAdditions, citableGeometry } from '../assets/js/geometry-list.js';
 import { listedReasonId } from '../assets/js/listed-checker.js';
 import { applications } from '../assets/js/listed-rules.js';
 import { REASONS } from '../assets/js/data.js';
@@ -19,7 +19,9 @@ const expected = Array.from({length: 109}, (_, i) => String(i + 1))
 assert.deepEqual(geometryList.map(e => e.n + e.part), expected);
 assert.equal(new Set(geometryList.map(e => listedReasonId(e.id))).size, expected.length);
 assert.deepEqual(Object.keys(REASONS).filter(id => REASONS[id].kind === 'theorem').sort(),
-  geometryList.map(e => listedReasonId(e.id)).sort());
+  citableGeometry.map(e => listedReasonId(e.id)).sort());
+assert.deepEqual(appendixAdditions.map(e => REASONS[e.id].ministry.section), [57, 83]);
+assert(appendixAdditions.every(e => curriculumOf(e.id) && !REASONS[e.id].listNumber));
 for (const id of ['chords_product', 'secant_tangent']) assert(!REASONS[id]);
 for (const name of ['HL', 'יתר-ניצב']) {
   assert(REASON_ALIASES.HL.includes(name));
@@ -106,6 +108,10 @@ function figure(rule) {
     Object.assign(p, { O: [3, 3], H: [3, 0] });
   if (rule.position.includes('circle OABK'))
     Object.assign(p, { A: [-4, 3], B: [4, 3], O: [0, 0], H: [0, 3], K: [0, 5] });
+  if (rule.refs.includes('ABCD טרפז') && (rule.refs.includes('ABCD חסום במעגל') || rule.position.includes('circle OABCD')))
+    Object.assign(p, { O: [0, 0], A: [-3, 4], B: [3, 4], C: [5, 0], D: [-5, 0] });
+  if (rule.position.includes('circle OAB') && rule.goal === 'AB קוטר במעגל שמרכזו O')
+    Object.assign(p, { O: [0, 0], A: [-4, 0], B: [4, 0], P: [-4, 3], Q: [4, 3] });
   return [p, cs];
 }
 const errors = [];
@@ -129,6 +135,28 @@ for (const [id, goal, refs] of [
   }
 }
 assert.deepEqual(errors, []);
+function checkCited(id, goal, premises, points, config = []) {
+  const p = prepareProblem({ points, config, segments: [], goal, givens: premises.map(claim => ({claim})) }, 'L10');
+  const rows = premises.map(text => ({text, reason: 'given', refs: []}));
+  const result = checkProof(p, [...rows, {text: goal, reason: id, refs: rows.map((_, i) => i+1)}]);
+  assert(result.results.slice(0, -1).every(row => row.ok));
+  return result.results.at(-1).ok;
+}
+for (const [premises, ok] of [
+  [['DC=AB', 'AB∥DC'], true], [['DA∥BC','AD=BC'], true],
+  [['AB∥DC', 'AD=BC'], false], [['AB∥DC'], false], [['DC=AB'], false],
+]) assert.equal(checkCited('par_eq_pg','ABCD מקבילית',premises,base), ok);
+assert(!checkCited('cyclic_trap_iso', 'ABCD טרפז שווה שוקיים', ['ABCD חסום במעגל'], base));
+assert(!checkCited('cyclic_trap_iso', 'ABCD טרפז שווה שוקיים', ['ABCD טרפז'], base));
+const tangentPoints = { O: [0,0], M: [8,0], A: [-4,0], B: [4,0], C: [0,4], P: [-4,2], Q: [4,2] };
+const tangentCircles = [{type:'circle', o:'O', on:['A','B','C']}, {type:'circle', o:'M', on:['B']}];
+const tangencies = ['PA משיק למעגל שמרכזו O', 'QB משיק למעגל שמרכזו O'];
+for (const [goal, premises, ok] of [
+  ['AB', [...tangencies, 'PA∥QB'], true], ['AB', tangencies, false],
+  ['AB', ['PA∥QB'], false], ['AC', [...tangencies, 'PA∥QB'], false],
+  ['AB', [tangencies[0], 'QB משיק למעגל שמרכזו M', 'PA∥QB'], false],
+]) assert.equal(checkCited('parallel_tangents_diameter', goal + ' קוטר במעגל שמרכזו O',
+  premises, tangentPoints, tangentCircles), ok);
 const cyclic = prepareProblem(
   {
     points: base,

@@ -45,7 +45,7 @@ export const geometryList = [
   {"id": "trap_diag_iso", "n": 42, "part": "", "stage": "L06", "units": [4, 5], "out": [], "he": "טרפז שבו האלכסונים שווים הוא טרפז שווה שוקיים.", "en": "A trapezoid whose diagonals are equal is isosceles."},
   {"id": "pg_opp_sides", "n": 43, "part": "", "stage": "L06", "units": [3, 4, 5], "out": [], "he": "במקבילית, כל שתי צלעות נגדיות שוות.", "en": "In a parallelogram, opposite sides are equal."},
   {"id": "opp_sides_pg", "n": 44, "part": "", "stage": "L06", "units": [4, 5], "out": [], "he": "מרובע שבו כל שתי צלעות נגדיות שוות הוא מקבילית.", "en": "A quadrilateral whose opposite sides are equal is a parallelogram."},
-  {"id": "par_eq_pg", "n": 45, "part": "", "stage": "L06", "units": [4, 5], "out": [], "he": "מרובע שבו יש זוג צלעות נגדיות מקבילות ושוות הוא מקבילית.", "en": "A quadrilateral with one pair of opposite sides both parallel and equal is a parallelogram."},
+  {"id": "par_eq_pg", "n": 45, "part": "", "stage": "L06", "units": [4, 5], "out": [], "appendix": 31, "page": 41, "aliases": ["מרובע שבו זוג צלעות מקבילות ושוות הוא מקבילית", "מרובע שבו שתי צלעות נגדיות שוות ומקבילות הוא מקבילית", "במרובע ובו זוג צלעות נגדיות מקבילות ושוות הוא מקבילית"], "he": "מרובע שבו יש זוג צלעות נגדיות מקבילות ושוות הוא מקבילית.", "en": "A quadrilateral with one pair of opposite sides both parallel and equal is a parallelogram."},
   {"id": "pg_diag", "n": 46, "part": "", "stage": "L06", "units": [3, 4, 5], "out": [], "he": "במקבילית האלכסונים חוצים זה את זה.", "en": "In a parallelogram, the diagonals bisect each other."},
   {"id": "diag_pg", "n": 47, "part": "", "stage": "L06", "units": [4, 5], "out": [], "he": "מרובע שבו האלכסונים חוצים זה את זה הוא מקבילית.", "en": "A quadrilateral whose diagonals bisect each other is a parallelogram."},
   {"id": "pg_opp_angles", "n": 48, "part": "", "stage": "L06", "units": [3, 4, 5], "out": [], "he": "במקבילית, כל שתי זוויות נגדיות שוות.", "en": "In a parallelogram, opposite angles are equal."},
@@ -117,3 +117,15 @@ export const geometryList = [
   {"id": "tangents_eq", "n": 108, "part": "", "stage": "L10", "units": [4, 5], "out": [4], "he": "שני משיקים למעגל שיוצאים מאותה נקודה שווים זה לזה (הקטעים עד נקודות ההשקה).", "en": "Two tangents to a circle from the same point are equal (the segments up to the points of tangency)."},
   {"id": "tangents_bisect", "n": 109, "part": "", "stage": "L10", "units": [4, 5], "out": [4], "he": "הקטע שמחבר את מרכז המעגל לנקודה שממנה יוצאים שני משיקים חוצה את הזווית שבין המשיקים.", "en": "The segment joining the center to the point from which two tangents are drawn bisects the angle between the tangents."},
 ];
+
+// These two entries are numbered only in Appendix 3 of the Ministry curriculum.
+export const appendixAdditions = [
+  { id: 'cyclic_trap_iso', appendix: 57, page: 42, stage: 'L10', units: [4, 5], out: [],
+    he: 'טרפז החסום במעגל הוא טרפז שווה שוקיים.', en: 'A trapezoid inscribed in a circle is isosceles.' },
+  { id: 'parallel_tangents_diameter', appendix: 83, page: 43, stage: 'L10', units: [4, 5], out: [],
+    he: 'אם שני משיקים לאותו מעגל מקבילים זה לזה, הקטע המחבר את נקודות ההשקה הוא קוטר במעגל.',
+    en: 'If two tangents to the same circle are parallel, the segment joining their points of tangency is a diameter.' },
+];
+export const citableGeometry = [...geometryList, ...appendixAdditions];
+export const appendixUrl = page => 'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yod5.pdf#page=' + page;
+export const appendixLabel = (section, lang) => lang === 'he' ? 'נספח 3, סעיף ' + section : 'Appendix 3, item ' + section;
