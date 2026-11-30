@@ -118,7 +118,7 @@ export const MORE_REASONS = {
 // order around the quadrilateral, so any rotation or reversal names the same one.
 const D4 = [[0, 1, 2, 3], [1, 2, 3, 0], [2, 3, 0, 1], [3, 0, 1, 2], [3, 2, 1, 0], [2, 1, 0, 3], [1, 0, 3, 2], [0, 3, 2, 1]];
 export const MORE_QUADS = {
-  cyclic: { he: 'בר חסימה', en: 'cyclic', alt: ['בר חסימה במעגל', 'מרובע בר חסימה', 'בר-חסימה', 'חסום במעגל', 'cyclic quadrilateral'], lean: 'Cyclic4', sym: D4 },
+  cyclic: { he: 'בר חסימה', en: 'cyclic', alt: ['בר חסימה במעגל', 'מרובע בר חסימה', 'בר-חסימה', 'חסום במעגל', 'מרובע הניתן לחסימה במעגל', 'ניתן לחסימה במעגל', 'cyclic quadrilateral'], lean: 'Cyclic4', sym: D4 },
   tangential: { he: 'חוסם מעגל', en: 'tangential', alt: ['מרובע חוסם מעגל', 'tangential quadrilateral'], lean: 'Tangential4', sym: D4 },
 };
 

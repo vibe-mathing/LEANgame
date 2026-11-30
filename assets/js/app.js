@@ -721,6 +721,7 @@ function viewTopic() {
   <section class="section" id="toolbox">
     <div class="wrap">
       <h2 class="h2">${t('tp.toolbox')}</h2>
+      <p><a href="geometry/theorems.html?lang=${getLang()}">${getLang()==='he'?'רשימת המשפטים בגיאומטריה ל־5 יח״ל':'Five-unit geometry theorem list'}</a></p>
       <p class="section-lead">${t('tp.toolboxText')}</p>
       <label class="cur-filter">${t('cur.filter')}
         <select class="adm-select small" data-cur-level>

@@ -9,6 +9,8 @@ import { REASONS, STAGES } from './data.js';
 import { getLang } from './i18n.js';
 import * as alg from './algebra.js';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
+import { installListed } from './listed-checker.js';
+import { listedClaim } from './listed-claims.js';
 export { expandNames };
 
 const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
@@ -337,6 +339,8 @@ export function parseClaim(input, ctx) {
   const rays = Array.isArray(ctx) ? null : ctx.rays;
   parseCtx = Array.isArray(ctx) || !ctx.points || !ctx.rays ? null : ctx;
   const s = normalizeInput(expandNames(input, ctx));
+  const listed = listedClaim(s, ctx, {parseClaim, degenerate, english: () => getLang() === 'en'});
+  if (listed) return listed;
   arcClaim = /⌒|P\([A-Z]|P⊙/.test(s);
   if (!s) return fail('empty');
   const lineName = ctx?.allowImplicitLine !== false && /^[XY]=/.test(s) && !ctx?.names?.[s[0].toLowerCase()] && !Array.isArray(ctx) && requestedLine(ctx);
@@ -1908,6 +1912,13 @@ const STAGE_CHECKS = {
   cyclic_quad(claim, refRows, problem) {
     const proof = 'cyclic_quad';
     const strs = [];
+    if (refRows.length === 1 && refRows[0].claim.kind === 'cyclic') {
+      const p = refRows[0].claim.P;
+      if (convexQuad(problem, p)) for (let i = 0; i < 2; i++) {
+        const [a,b,c,d] = p.slice(i).concat(p.slice(0,i));
+        strs.push(`∢${a}${b}${c}+∢${c}${d}${a}=180`);
+      }
+    }
     for (const c of circles(problem)) {
       for (const [B, A, D] of triples(c.on)) {
         for (const C of c.on) {
@@ -2603,3 +2614,4 @@ export function leanTheorem(problem, results, upto, picture = []) {
 // More reasons (tangent–chord, area ratios, chords, law of sines with 2R, quadrilateral tests, analytic
 // geometry …), named parameters, more claim types and the numeric fallback for "חשבון": geo-more.js.
 installMore({ CHECKS, REASONS, matches, fail2, gives, refNames, circles, tangents, triples, sideOf, between, degenerate, eqVec, parseClaim, QUADS, claimKey, lineKey });
+installListed({ CHECKS, REASONS, matches, normKey, claimPoints, sideOf, between, convexQuad, parseClaim });

@@ -838,6 +838,7 @@ export function drawingScale(parsedGivens, pos) {
 // drawing can't say (a length given as a number and no scale).
 export function claimErrors(c, pos, scale) {
   if (!c) return null;
+  if (c.type === 'listed') return null; // These statements are checked by their proof rows.
   if (c.type === 'equi') return claimEqs(c).flatMap(side => claimErrors(side, pos, scale));
   if (typeof c.extErrs === 'function') return c.extErrs(pos, scale); // claim types from geo-more.js
   const quadErr = (kind, P) => {

@@ -1,0 +1,223 @@
+// Bind the letters in a listed theorem to the student's goal and cited rows.
+// Each metric premise must match a checked row; only incidence and order can
+// be supplied by the question's diagram.
+import { geometryList } from './geometry-list.js';
+import { applications } from './listed-rules.js';
+
+const legacy = {
+  par_alt: 'alt_angles',
+  par_corr: 'corr_angles',
+  par_coint: 'cointerior',
+  tri_angle_sum: 'tri_sum',
+  side_angle_ineq: 'side_angle',
+  angle_side_ineq: 'angle_side',
+  iso_base_angles: 'iso_base',
+  base_angles_iso: 'iso_converse',
+  iso_coincide: 'iso_median',
+  pythagoras_conv: 'pyth_conv',
+  leg_30: 'tri_30',
+  kite_main_diag: 'kite_diag',
+  pg_opp_sides: 'para_sides',
+  opp_sides_pg: 'para_test',
+  pg_diag: 'para_diag',
+  pg_opp_angles: 'para_angles',
+  sim_SAS: 'sim_sas',
+  sim_AA: 'sim_aa',
+  sim_SSS: 'sim_sss',
+  sim_areas: 'sim_area',
+  bisector_thm: 'bis_ratio',
+  inscribed_same_arc: 'inscribed_same',
+  inscribed_diameter: 'semicircle',
+  tangent_perp: 'tangent_radius',
+};
+export const listedReasonId = (id) => legacy[id] || id;
+const special = new Set(['regular_circumcircle', 'regular_incircle', 'polygon_angle_sum']);
+const transversalTests = new Set(['alt_par', 'corr_par', 'coint_par']);
+const letters = (pattern) => [...new Set(pattern.replace(/S△|P_/g, '').match(/[A-Z]/g) || [])];
+const fill = (pattern, env) => pattern.replace(/S△|P_|[A-Z]/g, (k) => env[k] || k);
+function bind(vars, pool, env, groups, next) {
+  const missing = vars.filter((k) => !env[k]);
+  if (!missing.length) return next(env);
+  const [k, ...rest] = missing;
+  const group = groups.find((g) => g.includes(k));
+  const used = new Set(
+    Object.entries(env)
+      .filter(([v]) => !group || group.includes(v) || !groups.some((g) => g.includes(v)))
+      .map(([, p]) => p),
+  );
+  return pool.some((p) => !used.has(p) && bind(rest, pool, { ...env, [k]: p }, groups, next));
+}
+function position(condition, env, p, api) {
+  const [kind, vars] = condition.split(' ');
+  const pts = [...vars].map((x) => env[x]);
+  const [a, b, c, d, v, w, o] = pts;
+  const side = (x, y, z) => api.sideOf(p, x, y, z);
+  const oneSide = (x, y, z, t) => side(x, y, z) * side(x, y, t) > 0;
+  switch (kind) {
+    case 'tri':
+      return Math.abs(side(a, b, c)) === 1;
+    case 'convex':
+      return api.convexQuad(p, pts);
+    case 'circle':
+      return p.config.some(
+        (q) => q.type === 'circle' && q.o === a && pts.slice(1).every((x) => q.on.includes(x)),
+      );
+    case 'tangent':
+      return p.config.some((q) => q.type === 'tangent' && q.p === a && q.t === b && q.o === c);
+    case 'between':
+      return api.between(p, a, b, c);
+    case 'line':
+      return side(a, b, c) === 0;
+    case 'ray':
+      return side(a, b, c) === 0 && (api.between(p, a, b, c) || api.between(p, a, c, b));
+    case 'insideAngle':
+      return oneSide(a, b, c, d) && oneSide(b, d, c, a);
+    case 'insideTriangle':
+      return oneSide(b, c, a, d) && oneSide(c, d, a, b) && oneSide(d, b, a, c);
+    case 'sameArcKind':
+      return side(a, b, c) * side(a, b, o) === side(d, v, w) * side(d, v, o);
+    default:
+      return false;
+  }
+}
+function convex(p, pts, api) {
+  return pts.every((a, i) => {
+    const b = pts[(i + 1) % pts.length],
+      other = pts.filter((x) => x !== a && x !== b);
+    const side = api.sideOf(p, a, b, other[0]);
+    return Math.abs(side) === 1 && other.every((x) => api.sideOf(p, a, b, x) === side);
+  });
+}
+function polygonSum(p, claim, api) {
+  if (claim.type !== 'eq') return false;
+  const angles = [...claim.L.terms, ...claim.R.terms].map((x) => x.t);
+  if (angles.length < 3 || angles.some((t) => t.kind !== 'ang')) return false;
+  const first = angles[0].p,
+    path = [first[0], first[1]],
+    vs = angles.map((t) => t.p[1]);
+  if (new Set(vs).size !== angles.length) return false;
+  while (path.length < vs.length) {
+    const prev = path[path.length - 2],
+      curr = path[path.length - 1],
+      at = angles.find((t) => t.p[1] === curr);
+    if (!at || ![at.p[0], at.p[2]].includes(prev)) return false;
+    const next = at.p[0] === prev ? at.p[2] : at.p[0];
+    if (path.includes(next)) return false;
+    path.push(next);
+  }
+  if (!convex(p, path, api)) return false;
+  const terms = path.map(
+    (v, i) => '∢' + path[(i + path.length - 1) % path.length] + v + path[(i + 1) % path.length],
+  );
+  return api.matches(p, claim, [terms.join('+') + '=' + 180 * (path.length - 2)]);
+}
+export function installListed(api) {
+  const { CHECKS, REASONS, parseClaim, normKey, claimPoints } = api;
+  const cache = new WeakMap();
+  function matchesText(problem, candidate, text) {
+    let m = cache.get(problem);
+    if (!m) cache.set(problem, (m = new Map()));
+    if (!m.has(text)) {
+      if (m.size >= 4000) m.clear();
+      const parsed = parseClaim(text, problem);
+      m.set(text, parsed.ok ? normKey(parsed.claim) : null);
+    }
+    return m.get(text) === normKey(candidate);
+  }
+  function apply(pattern, claim, refs, p) {
+    if (pattern.refs.length !== refs.length) return false;
+    const goals = [pattern.goal, ...pattern.refs];
+    // Two triangles can share vertices, as can two chords of the same circle.
+    // Each triangle and each chord still has distinct points of its own.
+    const groups = pattern.refs.includes('△ABC∼△DEF')
+      ? ['ABCHO', 'DEFKP']
+      : pattern.position.some((pos) => pos.startsWith('circle OABCD')) && !pattern.goal.includes('המעגל')
+        ? ['ABVH', 'CDWK']
+        : [];
+    function resolve(i, env, unused) {
+      if (i === goals.length) {
+        const vars = letters(pattern.position.map((pos) => pos.split(' ')[1]).join(''));
+        return bind(vars, p.pointNames, env, groups, (v) =>
+          pattern.position.every((pos) => position(pos, v, p, api)),
+        );
+      }
+      const template = goals[i];
+      const candidates = i === 0 ? [{ claim }] : unused;
+      return candidates.some((row) => {
+        // Shapes of predicates and expressions rule out most candidates before binding.
+        const c = row.claim;
+        if (
+          (template.includes('=') && c.type !== 'eq') ||
+          (template.includes('⊥') && c.type !== 'perp') ||
+          (template.includes('∥') && c.type !== 'par') ||
+          (template.includes('≅') && c.type !== 'cong') ||
+          (template.includes('∼') && c.type !== 'sim')
+        )
+          return false;
+        const vars = letters(template);
+        return bind(
+          vars,
+          [...new Set([...claimPoints(c), ...(c.type === 'tangentc' ? [c.o] : [])])],
+          env,
+          groups,
+          (v) =>
+            matchesText(p, c, fill(template, v)) &&
+            resolve(i + 1, v, i === 0 ? unused : unused.filter((x) => x !== row)),
+        );
+      });
+    }
+    return resolve(0, {}, refs);
+  }
+  for (const entry of geometryList) {
+    const id = listedReasonId(entry.id);
+    if (REASONS[id]) continue;
+    const rules = applications[id] || [];
+    if (!rules.length && !special.has(id) && !transversalTests.has(id))
+      throw Error('Missing geometry list application: ' + id);
+    const counts = new Set(rules.map((r) => r.refs.length));
+    const refs = transversalTests.has(id)
+      ? 1
+      : special.has(id)
+        ? id === 'polygon_angle_sum'
+          ? 0
+          : 1
+        : counts.size === 1
+          ? [...counts][0]
+          : 'many';
+    const label = { he: entry.he.replace(/\.$/, ''), en: entry.en.replace(/\.$/, '') };
+    REASONS[id] = {
+      stage: entry.stage,
+      kind: 'theorem',
+      refs,
+      lean: id,
+      playable: true,
+      short: label,
+      name: label,
+      statement: { he: entry.he, en: entry.en },
+    };
+    CHECKS[id] = (claim, rows, p) => {
+      let ok = false;
+      if (!rows.some((row) => row.rounded) && normKey(claim) !== 'eq:0') {
+        if (transversalTests.has(id)) {
+          const check = CHECKS.par_converse(claim, rows, p);
+          ok = check.ok && check.proof.startsWith(id + ' ');
+        } else if (id === 'polygon_angle_sum') ok = !rows.length && polygonSum(p, claim, api);
+        else if (special.has(id)) {
+          const target = id === 'regular_circumcircle' ? 'polyCircum' : 'polyIn';
+          ok =
+            claim.type === 'listed' &&
+            claim.kind === target &&
+            rows.length === 1 &&
+            matchesText(p, rows[0].claim, 'המצולע ' + claim.vertices + ' משוכלל') &&
+            convex(p, [...claim.vertices], api);
+        } else ok = rules.some((rule) => apply(rule, claim, rows, p));
+      }
+      const proof = [id, ...rows.map((r) => 's' + r.n)].join(' ');
+      return ok ? { ok, proof } : { ok: false, proof, msg: { key: 'reasonNoFit', vars: { rid: id } } };
+    };
+  }
+  for (const entry of geometryList) {
+    const reason = REASONS[listedReasonId(entry.id)];
+    (reason.listNumbers ||= []).push(entry.n + entry.part);
+  }
+}

@@ -1,0 +1,117 @@
+import { geometryList } from './geometry-list.js';
+const en = new URLSearchParams(location.search).get('lang') === 'en',
+  lang = en ? 'en' : 'he';
+document.documentElement.lang = lang;
+document.documentElement.dir = en ? 'ltr' : 'rtl';
+const byId = (id) => document.getElementById(id);
+const title = en ? 'Geometry theorems · 5 units' : 'משפטים בגיאומטריה · 5 יח״ל';
+byId('title').textContent = title;
+document.title = title + ' · LEANgame';
+byId('language').textContent = en ? 'עברית' : 'English';
+byId('language').href = '?lang=' + (en ? 'he' : 'en') + location.hash;
+if (en) {
+  byId('back').textContent = 'Back to geometry';
+  byId('search-label').textContent = 'Search by number, topic or statement';
+}
+const sources = [
+  [
+    en ? 'Numbered teacher list (GOOL)' : 'הרשימה הממוספרת למורים (GOOL)',
+    'https://bagrut.gool.co.il/misc/5pts_GeometryList_Teachers.pdf',
+  ],
+  [
+    en ? 'Ministry curriculum, Appendix 3' : 'תוכנית משרד החינוך, נספח 3',
+    'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yod5.pdf#page=41',
+  ],
+  [
+    en ? 'Ministry middle-school summary' : 'תמצית הגיאומטריה לחטיבת הביניים',
+    'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/geo_hatab_2015.pdf',
+  ],
+];
+for (const [text, url] of sources) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = text;
+  if (byId('sources').childElementCount) byId('sources').append(' · ');
+  byId('sources').append(link);
+}
+const groups = [
+  [1, 'זוויות', 'Angles'],
+  [3, 'מרחקים וישרים מקבילים', 'Distances and parallel lines'],
+  [10, 'משולשים', 'Triangles'],
+  [18, 'חפיפת משולשים', 'Triangle congruence'],
+  [22, 'משולש שווה שוקיים', 'Isosceles triangles'],
+  [28, 'משולש ישר זווית', 'Right triangles'],
+  [35, 'מרובעים ומצולעים', 'Quadrilaterals and polygons'],
+  [37, 'דלתון', 'Kites'],
+  [39, 'טרפז', 'Trapezoids'],
+  [43, 'מקבילית', 'Parallelograms'],
+  [52, 'מלבן', 'Rectangles'],
+  [55, 'מעוין', 'Rhombi'],
+  [60, 'ריבוע', 'Squares'],
+  [62, 'קטע אמצעים', 'Midsegments'],
+  [68, 'דמיון ופרופורציה', 'Similarity and proportions'],
+  [78, 'קטעים מיוחדים ומעגלים חסומים וחוסמים', 'Triangle centers and circles'],
+  [92, 'מעגלים', 'Circles'],
+];
+const options = new Map();
+for (const entry of geometryList) {
+  if (!options.has(entry.n)) options.set(entry.n, []);
+  options.get(entry.n).push(entry);
+}
+const normalize = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[-־״"']/g, '')
+    .trim();
+function render() {
+  const term = normalize(byId('query').value),
+    num = /^(?:משפט\s*|theorem\s*)?(\d+)([א-ז]?)$/.exec(term);
+  let hits = 0;
+  byId('list').replaceChildren();
+  for (const [i, [first, he, english]] of groups.entries()) {
+    const list = document.createElement('ol'),
+      head = document.createElement('h2');
+    head.textContent = en ? english : he;
+    for (let n = first; n < (groups[i + 1]?.[0] || 110); n++) {
+      const entries = options.get(n);
+      if (!entries) continue;
+      const found = num
+        ? n === Number(num[1]) && entries.some((e) => !num[2] || e.part === num[2])
+        : normalize([he, english, ...entries.flatMap((e) => [e.he, e.en])].join(' ')).includes(term);
+      if (!found) continue;
+      const li = document.createElement('li');
+      li.value = n;
+      li.id = 'theorem-' + n;
+      for (const e of entries) {
+        const text = document.createElement('p');
+        text.textContent =
+          (e.part ? (en ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(e.part)) : e.part) + '. ' : '') +
+          e[lang];
+        li.append(text);
+      }
+      if (n === 91 || n === 104) {
+        const details = document.createElement('details'),
+          heading = document.createElement('summary'),
+          example = document.createElement('p');
+        heading.textContent = en ? 'Example in the proof table' : 'דוגמה בטבלת ההוכחה';
+        example.textContent =
+          n === 91
+            ? en
+              ? 'Given that ABCD is cyclic, enter “D lies on the circumcircle of ABC” and cite the given row. A, B and C must be noncollinear.'
+              : 'אם נתון שהמרובע ABCD חסום במעגל, כתבו ״D על המעגל החוסם את המשולש ABC״ וציינו את שורת הנתון. הנקודות A, B ו־C צריכות להיות מחוץ לישר משותף.'
+            : en
+              ? 'If O, D and E lie on the circle with center M, enter “OE is a diameter of circle M” or “OE = 2MO” and cite the row ∠ODE = 90°.'
+              : 'אם O, D ו־E נמצאות על המעגל שמרכזו M, כתבו ״OE קוטר במעגל שמרכזו M״ או ״OE = 2MO״ וציינו את השורה שבה הוכחתם ש־∠ODE = 90°.';
+        details.append(heading, example);
+        li.append(details);
+      }
+      list.append(li);
+      hits++;
+    }
+    if (list.children.length) byId('list').append(head, list);
+  }
+  byId('count').textContent = en ? hits + ' of 109 theorems' : hits + ' מתוך 109 משפטים';
+}
+byId('query').addEventListener('input', render);
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

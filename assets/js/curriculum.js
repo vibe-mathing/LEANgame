@@ -13,6 +13,8 @@
 // - "תמצית הנלמד בגאומטריה בחט"ב" (2015): the middle-school theorems, among them SSA
 //   (the fourth congruence theorem) and hypotenuse-leg.
 
+import {geometryList} from './geometry-list.js';
+import {listedReasonId} from './listed-checker.js';
 export const LEVELS = [3, 4, 5];
 export const MINISTRY = {
   page: 'https://pop.education.gov.il/tchumey_daat/matmatika/chativa-elyona/teaching-mathematics/new-curriculum/',
@@ -85,6 +87,10 @@ export const REASON_CURRICULUM = {
 };
 
 export const curriculumOf = (id) => REASON_CURRICULUM[id] || null;
+for (const entry of geometryList) {
+  const id = listedReasonId(entry.id);
+  REASON_CURRICULUM[id] ||= C(entry.units, entry.out.length ? {out:entry.out} : {});
+}
 export const inLevel = (id, level) => { const c = curriculumOf(id); return !c || c.lv.includes(+level); };
 
 // Official names a student may type for a reason (matched like the reason's own names).
@@ -101,6 +107,11 @@ export const REASON_ALIASES = {
 };
 
 // Typed by a student, these name congruence by two angles and a side not between them. The
+for (const entry of geometryList) {
+  const id = listedReasonId(entry.id), number = entry.n + entry.part;
+  (REASON_ALIASES[id] ||= []).push(number,'משפט '+number, 'Theorem '+number, entry.he.replace(/\.$/,''), entry.en.replace(/\.$/,''));
+}
+
 // Bagrut has no such theorem.
 export const AAS_NAMES = ['צזז', 'זזצ', 'aas', 'saa'];
 
