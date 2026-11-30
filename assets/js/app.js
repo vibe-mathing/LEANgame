@@ -17,8 +17,11 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js';
-import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=trig-kernel-1';
+import { earned } from './trig-credit.js';
+import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js';
+import { verify as verifyTrig } from './trig-lean.js';
+import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=trig-kernel-1';
 import { topics as trigTopics } from './trig-catalog.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
@@ -42,7 +45,10 @@ for (const s of STAGES) for (const p of PROBLEMS[s.id] || []) prepareProblem(p, 
 
 const progress = () => store.get('progress', {});
 const pkey = progressKey; // "<stage>-<n>", or a moved problem's own key (data.js)
-const isSolved = (stage, n) => !!progress()[pkey(stage, n)]?.solved;
+const isSolved = (stage, n) => {
+  const key=pkey(stage,n), saved=progress()[key];
+  return earned(key,saved);
+};
 // `key`: a teacher bank question keeps its progress under "tq-<id>", apart from the stages.
 function saveProgress(stage, n, data, key = pkey(stage, n)) {
   const all = progress();
@@ -213,7 +219,7 @@ window.addEventListener('hashchange', render);
 
 function mountTopicPractice(root,route) {
   let alive=true;
-  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js')]).then(([all,ui])=>{
+  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=trig-kernel-1')]).then(([all,ui])=>{
     if(!alive) return;
     const core=isCurriculum(route.id);
     const groups=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level));
@@ -262,7 +268,7 @@ function mountBankProblem(root, route) {
       return;
     }
     if (isPractice(r.problem)) {
-      const ui=await import('./trig-practice-ui.js');
+      const ui=await import('./trig-practice-ui.js?v=trig-kernel-1');
       if (!alive) return;
       if (!validExercise(r.problem)) throw new Error('Invalid exercise');
       const key='tq-'+route.id, preview=!!r.meta.draft;
@@ -636,7 +642,7 @@ function runHeroDemo(root) {
 // ---------------------------------------------------------------- topic
 
 function stageCard(s, idx, probs, saved) {
-  const done = p => !!saved[pkey(s.id, p.n)]?.solved;
+  const done = p => earned(pkey(s.id,p.n),saved[pkey(s.id,p.n)]);
   const open = s.status === 'open' && probs.length;
   const nSolved = probs.filter(done).length;
   const firstOpen = probs.find(p => !done(p)) || probs[0];
@@ -667,7 +673,7 @@ function stageCard(s, idx, probs, saved) {
 function viewTopic() {
   lastToolSig = toolSig();
   const all = problemList(), saved = progress();
-  const solved = all.filter(x => saved[pkey(x.stage, x.n)]?.solved).length;
+  const solved = all.filter(x => earned(pkey(x.stage,x.n),saved[pkey(x.stage,x.n)])).length;
   const pct = all.length ? solved / all.length : 0;
   const R = 34;
   const C = 2 * Math.PI * R;
@@ -761,7 +767,7 @@ function bindTopic(root) {
     slot.outerHTML = stageCard(MIXED_STAGE, STAGES.length, probs, saved);
     const additional = probs.filter(q => saved[pkey(MIXED_STAGE.id, q.n)]?.solved).length;
     const list = problemList(), total = list.length + probs.length;
-    const done = additional + list.filter(x => saved[pkey(x.stage, x.n)]?.solved).length;
+    const done = additional + list.filter(x => earned(pkey(x.stage,x.n),saved[pkey(x.stage,x.n)])).length;
     $('.progress-num b',root).textContent=String(done);
     $('.progress-num span',root).textContent=t('tp.of',{n:total});
     $('.ring-fg',root).setAttribute('stroke-dashoffset',2*Math.PI*34*(1-done/total));
@@ -957,7 +963,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   // teacher question bank: progress under "tq-<id>"; the editor's preview saves nothing
   const pk = bank ? `tq-${bank.id}` : pkey(stage, n);
   const hintKey = bank?.bagrut && `bagrut.hints.${bank.bagrut.id}/${bank.bagrut.part}`;
-  const solvedHere = () => !!progress()[pk]?.solved;
+  const trigTable=!bank && freeTrig(pk);
+  const solvedHere = () => trigTable?freeCertified(pk,progress()[pk]):!!progress()[pk]?.solved;
   const save = (data) => {
     // the editor's preview saves no progress, but a solved proof unlocks publishing (qbank.js)
     if (bank && bank.draft) {
@@ -1157,6 +1164,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   const leanStatusEl = $('#leanStatus', root);
   const rowsKey = () => JSON.stringify(state.rows.map((r) => [r.text, r.reason || null, r.refs || [], r.cons || null]));
   let examJudge, examKey, examDone = false;
+  let trigKey=null,trigMarks=null,trigTimer=0,trigGeneration=0,trigState='draft';
   const browserContext = examContext || schoolContext;
   const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
   const examStatus = browserContext && document.createElement('div');
@@ -1167,7 +1175,36 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     checkOnDevice.className = 'btn btn-small';
     checkOnDevice.textContent = L({he:'בדיקה ב־Lean במכשיר',en:'Check with Lean on this device'});
     examStatus.before(checkOnDevice);
-    checkOnDevice.onclick = () => scheduleExam(rowsKey(), checkProof(p, state.rows), true);
+    checkOnDevice.onclick = () => trigTable ? scheduleTrig(rowsKey(),checkProof(p,state.rows),true) : scheduleExam(rowsKey(), checkProof(p, state.rows), true);
+  }
+
+  function scheduleTrig(key, local, retry=false) {
+    if(key===trigKey && !retry)return;
+    trigKey=key; trigMarks=null; clearTimeout(trigTimer);
+    const generation=++trigGeneration;
+    trigState=state.rows.length?'checking':'draft';
+    examStatus.dataset.leanState=trigState;
+    examStatus.textContent=state.rows.length?L({he:'Lean בודק את השורות במכשיר…',en:'Lean is checking the rows on this device…'}):'';
+    if(!state.rows.length)return;
+    const snapshot=structuredClone(state.rows);
+    const guess=[...local.results.map(r=>r.ok),local.solvedAt>=0];
+    const current=()=>generation===trigGeneration && examStatus.isConnected && rowsKey()===key;
+    trigTimer=setTimeout(async()=>{
+      if(!current())return;
+      try {
+        const marks=await verifyTrig(tableJob(p,snapshot),guess);
+        if(!current())return;
+        trigMarks=marks;
+        trigState=marks.slice(0,-1).every(Boolean)?'verified':'rejected';
+        examStatus.textContent=trigState==='verified'?L({he:'Lean אישר את השורות במכשיר.',en:'Lean verified the rows on this device.'}):
+          L({he:'Lean לא אישר את כל השורות. בדקו את הטענה, הנימוק והאסמכתאות.',en:'Lean did not verify every row. Check the claim, reason and citations.'});
+      } catch {
+        if(!current())return;
+        trigState='unavailable';
+        examStatus.textContent=L({he:'Lean לא השלים את הבדיקה. אפשר ללחוץ על בדיקה במכשיר כדי לנסות שוב.',en:'Lean could not finish. Select the on-device check to retry.'});
+      }
+      examStatus.dataset.leanState=trigState;renderRows();
+    },retry?0:300);
   }
 
   function scheduleExam(key, local, force = false) {
@@ -1200,7 +1237,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   }
 
   function showLeanStatus() {
-    if (examContext || (schoolContext && useBrowserLean())) { leanStatusEl.hidden = true; $('#protoBadge', root).hidden = true; return; }
+    if (trigTable || examContext || (schoolContext && useBrowserLean())) { leanStatusEl.hidden = true; $('#protoBadge', root).hidden = true; return; }
     leanStatusEl.hidden = !leanEnabled();
     // "checking is simulated in the browser" is only true while Lean isn't answering
     $('#protoBadge', root).hidden = leanEnabled() && leanState() === 'online';
@@ -1243,6 +1280,11 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   }
 
   function persist() {
+    if(trigTable){
+      const solved=result.solvedAt>=0 && trigMarks?.at(-1)===true;
+      save({rows:state.rows,solved,kernelProof:solved?freeStamp(pk,state.rows):null});
+      return;
+    }
     save({ rows: state.rows, solved: result.solvedAt >= 0 || (!examContext && solvedHere()) });
   }
 
@@ -1251,7 +1293,10 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     dg.sync(p);
     result = checkProof(p, state.rows);
     if (checkOnDevice) checkOnDevice.disabled = !state.rows.length;
-    if (examContext) {
+    if (trigTable) {
+      scheduleTrig(rowsKey(),result);
+      if(!trigMarks?.at(-1))result.solvedAt=-1;
+    } else if (examContext) {
       scheduleExam(rowsKey(), result);
       result.solvedAt = examDone ? (result.solvedAt >= 0 ? result.solvedAt : state.rows.length - 1) : -1;
     } else if (lean && lean.key === rowsKey()) applyLean(result, lean.res, state.rows, p);
@@ -1265,18 +1310,21 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     }
     if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
     const { results } = result;
-    dg.setProven(provenMarks(p, results)); // every fact proven so far, marked on the diagram
-    variables.update(p, results);
+    const supported=trigTable ? results.map((r,i)=>({...r,ok:r.ok && trigMarks?.[i]===true})) : results;
+    dg.setProven(provenMarks(p, supported));
+    variables.update(p, supported);
     const openGroups = new Set([...rowsEl.querySelectorAll('details[data-straight-group][open]')].map(el => el.dataset.straightGroup));
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
-      const cls = r.ok ? 'ok' : 'bad';
+      const pending=trigTable && !trigMarks;
+      const rowOK=r.ok && (!trigTable || trigMarks?.[i]===true);
+      const cls = pending?'is-pending':rowOK?'ok':'bad';
       const claimHTML = r.parsed.ok ? mathSpan(variables.display(row, r.parsed.notation || fmtClaim(r.parsed.claim))) : `<span class="raw" dir="ltr">${esc(row.text)}</span>`;
-      return `<li class="prow ${cls}${r.goal && r.ok ? ' is-goal' : ''}${r.byLean ? ' by-lean' : ''}${state.editing === i ? ' is-editing' : ''}" data-i="${i}" tabindex="0">
+      return `<li class="prow ${cls}${r.goal && rowOK ? ' is-goal' : ''}${r.byLean || (trigTable && rowOK) ? ' by-lean' : ''}${state.editing === i ? ' is-editing' : ''}" data-i="${i}" tabindex="0">
         <span class="pnum">${i + 1}</span>
-        <span class="pclaim">${claimHTML}${r.goal && r.ok ? `<span class="goal-tag">${t('pp.goalRow')}</span>` : ''}</span>
+        <span class="pclaim">${claimHTML}${r.goal && rowOK ? `<span class="goal-tag">${t('pp.goalRow')}</span>` : ''}</span>
         <span class="preason">${row.reason ? reasonShort(row.reason) : '—'}${refsText(row.refs)}${row.auto ? `<span class="auto-tag" title="${t('pp.autoTitle')}">${icon('spark')}${t('pp.autoTag')}</span>` : ''}${row.skip ? `<span class="auto-tag skip-tag" title="${esc(PX('skipTagTitle'))}">${icon('spark')}${esc(PX('skipTag'))}</span>` : ''}</span>
-        <span class="pstat" title="${r.byLean ? t('lean.checked') + ' · ' : ''}${r.ok ? t('pp.ok') : t('pp.bad')}">${icon(r.ok ? 'check' : 'x')}<span class="sr">${r.ok ? t('pp.ok') : t('pp.bad')}</span></span>
+        <span class="pstat" title="${pending?'Lean':rowOK ? t('pp.ok') : t('pp.bad')}">${pending?'…':icon(rowOK ? 'check' : 'x')}<span class="sr">${pending?'Lean':rowOK ? t('pp.ok') : t('pp.bad')}</span></span>
         <span class="pactions">
           <button type="button" class="mini mv-up" data-act="up" aria-label="${t('pp.moveUp', { n: i + 1 })}" title="${t('pp.moveUp', { n: i + 1 })}"${i === 0 ? ' disabled' : ''}>${icon('chevron')}</button>
           <button type="button" class="mini mv-down" data-act="down" aria-label="${t('pp.moveDown', { n: i + 1 })}" title="${t('pp.moveDown', { n: i + 1 })}"${i === results.length - 1 ? ' disabled' : ''}>${icon('chevron')}</button>
@@ -2121,6 +2169,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   renderRows();
   return () => {
     fitAbort.abort();
+    ++trigGeneration; clearTimeout(trigTimer);
     fitWatch.disconnect();
     if (resetArmed) clearTimeout(resetArmed);
     document.removeEventListener('pointerdown', outside);

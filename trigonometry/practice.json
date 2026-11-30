@@ -38,8 +38,31 @@
           "en": "$\\tan A$"
         },
         "value": "4/3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היתר נמצא תמיד ליד הזווית הישרה.",
+            "en": "The hypotenuse is always adjacent to the right angle."
+          },
+          {
+            "he": "היחסים מוגדרים לפי הניצב שמול הזווית, הניצב שלידה והיתר.",
+            "en": "Use opposite, adjacent and hypotenuse relative to the angle."
+          },
+          {
+            "he": "הטנגנס של זווית חדה הוא היחס בין הניצב שמולה ליתר.",
+            "en": "The tangent of an acute angle is its opposite leg divided by the hypotenuse."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "right-triangles-2": {
     "kind": "trig-practice",
@@ -72,8 +95,31 @@
           "en": "Perimeter (cm)"
         },
         "value": "30"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היתר נמצא תמיד ליד הזווית הישרה.",
+            "en": "The hypotenuse is always adjacent to the right angle."
+          },
+          {
+            "he": "הטנגנס של זווית חדה הוא היחס בין הניצב שמולה ליתר.",
+            "en": "The tangent of an acute angle is its opposite leg divided by the hypotenuse."
+          },
+          {
+            "he": "הטנגנס נותן יחס בין הניצבים, וההפרש הנתון קובע את קנה המידה.",
+            "en": "Tangent gives the ratio of the legs and their difference fixes the scale."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "right-triangles-3": {
     "kind": "trig-practice",
@@ -128,8 +174,31 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מחשבים את שני הניצבים ומשווים את הערכים המוחלטים של ההפרשים מ־15.",
+            "en": "Compute both legs and compare their absolute differences from 15."
+          },
+          {
+            "he": "היתר נמצא תמיד ליד הזווית הישרה.",
+            "en": "The hypotenuse is always adjacent to the right angle."
+          },
+          {
+            "he": "הטנגנס של זווית חדה הוא היחס בין הניצב שמולה ליתר.",
+            "en": "The tangent of an acute angle is its opposite leg divided by the hypotenuse."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "right-triangles-4": {
     "kind": "trig-practice",
@@ -162,8 +231,31 @@
           "en": "$\\tan\\beta$"
         },
         "value": "7/24"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היתר נמצא תמיד ליד הזווית הישרה.",
+            "en": "The hypotenuse is always adjacent to the right angle."
+          },
+          {
+            "he": "במעבר לזווית המשלימה מתחלפים הניצב שמול הזווית והניצב שלידה.",
+            "en": "Switching to the complementary angle interchanges the opposite and adjacent legs."
+          },
+          {
+            "he": "הטנגנס של זווית חדה הוא היחס בין הניצב שמולה ליתר.",
+            "en": "The tangent of an acute angle is its opposite leg divided by the hypotenuse."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "right-triangles-5": {
     "kind": "trig-practice",
@@ -196,8 +288,31 @@
           "en": "Second hypotenuse (cm)"
         },
         "value": "17.5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היתר נמצא תמיד ליד הזווית הישרה.",
+            "en": "The hypotenuse is always adjacent to the right angle."
+          },
+          {
+            "he": "הטנגנס של זווית חדה הוא היחס בין הניצב שמולה ליתר.",
+            "en": "The tangent of an acute angle is its opposite leg divided by the hypotenuse."
+          },
+          {
+            "he": "במשולשים ישרי זווית בעלי זווית חדה משותפת יחסי הצלעות שווים.",
+            "en": "Right triangles sharing an acute angle have equal ratios of corresponding sides."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "surveying-1": {
     "kind": "trig-practice",
@@ -244,8 +359,31 @@
           "en": "Tower height (m)"
         },
         "value": "1.6+24*tand(32)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "זווית עומק נמדדת תמיד מהאנך.",
+            "en": "An angle of depression is always measured from the vertical."
+          },
+          {
+            "he": "המרחק האופקי שווה תמיד לאורך קו הראייה.",
+            "en": "Horizontal distance always equals line-of-sight distance."
+          },
+          {
+            "he": "הטנגנס נותן את הפרש הגבהים ביחס למרחק האופקי, והמדידה מתחילה בגובה המכשיר.",
+            "en": "Tangent relates the vertical rise to the horizontal distance from instrument level."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "surveying-2": {
     "kind": "trig-practice",
@@ -278,8 +416,31 @@
           "en": "Separation (m)"
         },
         "value": "12sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "זווית העומק שווה לזווית הגובה המתאימה, והמרחק בין הנקודות הוא הפרש המרחקים מהבסיס.",
+            "en": "Depression equals the corresponding elevation, and the gap is the difference of the distances from the base."
+          },
+          {
+            "he": "זווית עומק נמדדת תמיד מהאנך.",
+            "en": "An angle of depression is always measured from the vertical."
+          },
+          {
+            "he": "המרחק האופקי שווה תמיד לאורך קו הראייה.",
+            "en": "Horizontal distance always equals line-of-sight distance."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "surveying-3": {
     "kind": "trig-practice",
@@ -326,8 +487,31 @@
           "en": "Tower height (m)"
         },
         "value": "10sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "זווית עומק נמדדת תמיד מהאנך.",
+            "en": "An angle of depression is always measured from the vertical."
+          },
+          {
+            "he": "שתי המדידות נותנות אותו גובה מגדל בעזרת הטנגנס בשני מרחקים שונים.",
+            "en": "Both tangent equations give the same tower height at different distances."
+          },
+          {
+            "he": "המרחק האופקי שווה תמיד לאורך קו הראייה.",
+            "en": "Horizontal distance always equals line-of-sight distance."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "surveying-4": {
     "kind": "trig-practice",
@@ -378,8 +562,31 @@
           "en": "Maximum rise (m)"
         },
         "value": "14*tand(5)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "זווית עומק נמדדת תמיד מהאנך.",
+            "en": "An angle of depression is always measured from the vertical."
+          },
+          {
+            "he": "המרחק האופקי שווה תמיד לאורך קו הראייה.",
+            "en": "Horizontal distance always equals line-of-sight distance."
+          },
+          {
+            "he": "טנגנס זווית הכבש שווה לעלייה חלקי המרחק האופקי, והוא גדל עם הזווית החדה.",
+            "en": "The tangent is rise divided by horizontal run and increases with the acute angle."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "surveying-5": {
     "kind": "trig-practice",
@@ -412,8 +619,31 @@
           "en": "Tree height (m)"
         },
         "value": "12"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "קרני שמש מקבילות יוצרות אותה זווית גובה, ולכן יחס הגובה לאורך הצל קבוע.",
+            "en": "Parallel sun rays give the same elevation and hence the same height-to-shadow ratio."
+          },
+          {
+            "he": "זווית עומק נמדדת תמיד מהאנך.",
+            "en": "An angle of depression is always measured from the vertical."
+          },
+          {
+            "he": "המרחק האופקי שווה תמיד לאורך קו הראייה.",
+            "en": "Horizontal distance always equals line-of-sight distance."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "slopes-1": {
     "kind": "trig-practice",
@@ -446,8 +676,31 @@
           "en": "Inclination in degrees"
         },
         "value": "atand(1/2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "השיפוע הוא השינוי האנכי חלקי השינוי האופקי ושווה לטנגנס זווית הנטייה.",
+            "en": "Rise over run gives the slope, equal to the tangent of the inclination."
+          },
+          {
+            "he": "שיפוע ישר תמיד שווה לסינוס זווית הנטייה.",
+            "en": "The slope always equals the sine of the inclination."
+          },
+          {
+            "he": "שינוי במקביל לציר האופקי משנה רק את שיעור הגובה.",
+            "en": "A horizontal displacement changes only the vertical coordinate."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "slopes-2": {
     "kind": "trig-practice",
@@ -480,8 +733,31 @@
           "en": "The $x$-intercept in $(x,y)$ order"
         },
         "value": "3-2sqrt(3);0"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "שיפוע ישר תמיד שווה לסינוס זווית הנטייה.",
+            "en": "The slope always equals the sine of the inclination."
+          },
+          {
+            "he": "טנגנס זווית הנטייה קובע את השיפוע, ובחיתוך עם ציר האופק הגובה אפס.",
+            "en": "The inclination determines the slope, and height is zero at the horizontal intercept."
+          },
+          {
+            "he": "שינוי במקביל לציר האופקי משנה רק את שיעור הגובה.",
+            "en": "A horizontal displacement changes only the vertical coordinate."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "slopes-3": {
     "kind": "trig-practice",
@@ -528,8 +804,31 @@
           "en": "Acute angle in degrees"
         },
         "value": "45"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "שיפוע ישר תמיד שווה לסינוס זווית הנטייה.",
+            "en": "The slope always equals the sine of the inclination."
+          },
+          {
+            "he": "שינוי במקביל לציר האופקי משנה רק את שיעור הגובה.",
+            "en": "A horizontal displacement changes only the vertical coordinate."
+          },
+          {
+            "he": "מציבים את השיפועים בנוסחת הטנגנס של הפרש זוויות.",
+            "en": "Substitute the slopes into the tangent difference formula."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "slopes-4": {
     "kind": "trig-practice",
@@ -562,8 +861,31 @@
           "en": "Endpoint $(x,y)$"
         },
         "value": "-1;1+3sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "רכיבי ההעתק הם האורך כפול קוסינוס וסינוס, ואותם מחברים לנקודת המוצא.",
+            "en": "Resolve the displacement with cosine and sine and add it to the initial point."
+          },
+          {
+            "he": "שיפוע ישר תמיד שווה לסינוס זווית הנטייה.",
+            "en": "The slope always equals the sine of the inclination."
+          },
+          {
+            "he": "שינוי במקביל לציר האופקי משנה רק את שיעור הגובה.",
+            "en": "A horizontal displacement changes only the vertical coordinate."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "slopes-5": {
     "kind": "trig-practice",
@@ -596,8 +918,31 @@
           "en": "Distance between intersections"
         },
         "value": "4sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "שיפוע ישר תמיד שווה לסינוס זווית הנטייה.",
+            "en": "The slope always equals the sine of the inclination."
+          },
+          {
+            "he": "לישרים סימטריים ביחס לציר האנכי שיפועים נגדיים.",
+            "en": "Lines reflected in the vertical axis have opposite slopes."
+          },
+          {
+            "he": "שינוי במקביל לציר האופקי משנה רק את שיעור הגובה.",
+            "en": "A horizontal displacement changes only the vertical coordinate."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "sine-rule-1": {
     "kind": "trig-practice",
@@ -630,8 +975,31 @@
           "en": "$AB$"
         },
         "value": "4sqrt(6)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "במשפט הסינוסים מחלקים כל צלע בסינוס הזווית שלידה.",
+            "en": "The sine rule divides a side by the sine of an adjacent angle."
+          },
+          {
+            "he": "משלימים את הזווית השלישית ל־180° ומתאימים כל צלע לסינוס הזווית שמולה.",
+            "en": "Find the third angle and pair each side with the sine of its opposite angle."
+          },
+          {
+            "he": "סכום זוויותיו של משולש הוא 360°.",
+            "en": "The angles of a triangle sum to 360°."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "sine-rule-2": {
     "kind": "trig-practice",
@@ -664,8 +1032,31 @@
           "en": "$BP$ in metres"
         },
         "value": "80sqrt(2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "במשפט הסינוסים מחלקים כל צלע בסינוס הזווית שלידה.",
+            "en": "The sine rule divides a side by the sine of an adjacent angle."
+          },
+          {
+            "he": "סכום זוויותיו של משולש הוא 360°.",
+            "en": "The angles of a triangle sum to 360°."
+          },
+          {
+            "he": "סכום הזוויות קובע את הזווית בעמדה המרוחקת, ומשפט הסינוסים קובע את המרחק.",
+            "en": "The angle sum gives the remote angle and the sine rule gives the distance."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "sine-rule-3": {
     "kind": "trig-practice",
@@ -706,8 +1097,31 @@
           "en": "$(B,C)$ in degrees when $B$ is obtuse"
         },
         "value": "135;15"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "אותו סינוס עשוי להתאים לשתי זוויות משלימות ל־180°, אם נותרת זווית שלישית חיובית.",
+            "en": "Equal sines may give supplementary angles if the remaining triangle angle is positive."
+          },
+          {
+            "he": "במשפט הסינוסים מחלקים כל צלע בסינוס הזווית שלידה.",
+            "en": "The sine rule divides a side by the sine of an adjacent angle."
+          },
+          {
+            "he": "סכום זוויותיו של משולש הוא 360°.",
+            "en": "The angles of a triangle sum to 360°."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "sine-rule-4": {
     "kind": "trig-practice",
@@ -754,8 +1168,31 @@
           "en": "All three side lengths in cm"
         },
         "value": "3;3sqrt(3);6"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "במשפט הסינוסים מחלקים כל צלע בסינוס הזווית שלידה.",
+            "en": "The sine rule divides a side by the sine of an adjacent angle."
+          },
+          {
+            "he": "הצלעות ביחס הסינוסים שמולן, וההיקף קובע את גורם הכפל.",
+            "en": "Sides have the ratio of their opposite sines, and the perimeter fixes the scale."
+          },
+          {
+            "he": "סכום זוויותיו של משולש הוא 360°.",
+            "en": "The angles of a triangle sum to 360°."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "sine-rule-5": {
     "kind": "trig-practice",
@@ -838,8 +1275,31 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "במשפט הסינוסים מחלקים כל צלע בסינוס הזווית שלידה.",
+            "en": "The sine rule divides a side by the sine of an adjacent angle."
+          },
+          {
+            "he": "סכום זוויותיו של משולש הוא 360°.",
+            "en": "The angles of a triangle sum to 360°."
+          },
+          {
+            "he": "משווים את אורך הצלע לגובה ולצלע הנתונה כדי למנות את המשולשים הלא־מנוונים.",
+            "en": "Compare the given side with the altitude and other side to count nondegenerate triangles."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "cosine-rule-1": {
     "kind": "trig-practice",
@@ -872,8 +1332,31 @@
           "en": "Side length in cm"
         },
         "value": "7"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "קוסינוס של זווית קהה תמיד חיובי.",
+            "en": "The cosine of an obtuse angle is always positive."
+          },
+          {
+            "he": "ריבוע צלע תמיד שווה לסכום ריבועי שתי הצלעות האחרות.",
+            "en": "Every side squared equals the sum of the squares of the other two sides."
+          },
+          {
+            "he": "מציבים את שתי הצלעות ואת קוסינוס הזווית הכלואה ומוציאים שורש חיובי.",
+            "en": "Use the two sides and the included cosine, then take the positive square root."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "cosine-rule-2": {
     "kind": "trig-practice",
@@ -920,8 +1403,31 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "הזווית הגדולה מול הצלע הארוכה, וסימן הקוסינוס מבחין בין זווית חדה לקהה.",
+            "en": "The longest side faces the largest angle, and its cosine sign distinguishes acute and obtuse."
+          },
+          {
+            "he": "קוסינוס של זווית קהה תמיד חיובי.",
+            "en": "The cosine of an obtuse angle is always positive."
+          },
+          {
+            "he": "ריבוע צלע תמיד שווה לסכום ריבועי שתי הצלעות האחרות.",
+            "en": "Every side squared equals the sum of the squares of the other two sides."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "cosine-rule-3": {
     "kind": "trig-practice",
@@ -954,8 +1460,31 @@
           "en": "Distance (km)"
         },
         "value": "2sqrt(19)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "קוסינוס של זווית קהה תמיד חיובי.",
+            "en": "The cosine of an obtuse angle is always positive."
+          },
+          {
+            "he": "המרחק בין הקצוות הוא הצלע שמול הזווית הכלואה בין המסלולים.",
+            "en": "The distance between the endpoints is opposite the angle between the paths."
+          },
+          {
+            "he": "ריבוע צלע תמיד שווה לסכום ריבועי שתי הצלעות האחרות.",
+            "en": "Every side squared equals the sum of the squares of the other two sides."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "cosine-rule-4": {
     "kind": "trig-practice",
@@ -988,8 +1517,31 @@
           "en": "Other diagonal (cm)"
         },
         "value": "sqrt(151)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "קוסינוס של זווית קהה תמיד חיובי.",
+            "en": "The cosine of an obtuse angle is always positive."
+          },
+          {
+            "he": "ריבוע צלע תמיד שווה לסכום ריבועי שתי הצלעות האחרות.",
+            "en": "Every side squared equals the sum of the squares of the other two sides."
+          },
+          {
+            "he": "מפעילים את משפט הקוסינוסים עם הזווית הכלואה ועם הזווית המשלימה לה ל־180°.",
+            "en": "Apply the cosine rule to the included angle and its supplement."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "cosine-rule-5": {
     "kind": "trig-practice",
@@ -1022,8 +1574,31 @@
           "en": "$AM$"
         },
         "value": "7"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "התיכון חוצה את הצלע, ולכן אפשר להפעיל את משפט הקוסינוסים גם במשולש הקטן.",
+            "en": "The median bisects the side, allowing the cosine rule in the smaller triangle."
+          },
+          {
+            "he": "קוסינוס של זווית קהה תמיד חיובי.",
+            "en": "The cosine of an obtuse angle is always positive."
+          },
+          {
+            "he": "ריבוע צלע תמיד שווה לסכום ריבועי שתי הצלעות האחרות.",
+            "en": "Every side squared equals the sum of the squares of the other two sides."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "areas-1": {
     "kind": "trig-practice",
@@ -1056,8 +1631,31 @@
           "en": "Altitude to side 12 (cm)"
         },
         "value": "3.5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מחשבים שטח באמצעות שתי צלעות וסינוס הזווית הכלואה ומשווים למחצית בסיס כפול גובה.",
+            "en": "Equate the two-sides-and-sine area with half base times height."
+          },
+          {
+            "he": "בשטח משולש משתמשים תמיד בקוסינוס הזווית הכלואה במקום בסינוס.",
+            "en": "Triangle area always uses the included cosine in place of the sine."
+          },
+          {
+            "he": "בכל משולש הגובה שווה לבסיס שאליו הוא יורד.",
+            "en": "In every triangle an altitude equals the base it meets."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "areas-2": {
     "kind": "trig-practice",
@@ -1090,8 +1688,31 @@
           "en": "Altitude to side 8 (cm)"
         },
         "value": "5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "בשטח משולש משתמשים תמיד בקוסינוס הזווית הכלואה במקום בסינוס.",
+            "en": "Triangle area always uses the included cosine in place of the sine."
+          },
+          {
+            "he": "שטח המקבילית שווה למכפלת שתי צלעות סמוכות בסינוס הזווית הכלואה.",
+            "en": "Parallelogram area is the product of adjacent sides and the sine of their included angle."
+          },
+          {
+            "he": "בכל משולש הגובה שווה לבסיס שאליו הוא יורד.",
+            "en": "In every triangle an altitude equals the base it meets."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "areas-3": {
     "kind": "trig-practice",
@@ -1138,8 +1759,31 @@
           "en": "Quadrilateral area (cm²)"
         },
         "value": "35sqrt(2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "בשטח משולש משתמשים תמיד בקוסינוס הזווית הכלואה במקום בסינוס.",
+            "en": "Triangle area always uses the included cosine in place of the sine."
+          },
+          {
+            "he": "בכל משולש הגובה שווה לבסיס שאליו הוא יורד.",
+            "en": "In every triangle an altitude equals the base it meets."
+          },
+          {
+            "he": "האלכסונים מחלקים את המרובע לארבעה משולשים עם סינוסים שווים לזוויות שבמפגש.",
+            "en": "The diagonals split the quadrilateral into triangles with equal angle sines at the intersection."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "areas-4": {
     "kind": "trig-practice",
@@ -1172,8 +1816,31 @@
           "en": "Area of $BDC$"
         },
         "value": "18sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "משולשים בעלי אותו גובה מקיימים יחס שטחים השווה ליחס הבסיסים.",
+            "en": "Triangles with a common altitude have areas proportional to their bases."
+          },
+          {
+            "he": "בשטח משולש משתמשים תמיד בקוסינוס הזווית הכלואה במקום בסינוס.",
+            "en": "Triangle area always uses the included cosine in place of the sine."
+          },
+          {
+            "he": "בכל משולש הגובה שווה לבסיס שאליו הוא יורד.",
+            "en": "In every triangle an altitude equals the base it meets."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "areas-5": {
     "kind": "trig-practice",
@@ -1206,8 +1873,31 @@
           "en": "Both angles in degrees"
         },
         "value": "30;150"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "בשטח משולש משתמשים תמיד בקוסינוס הזווית הכלואה במקום בסינוס.",
+            "en": "Triangle area always uses the included cosine in place of the sine."
+          },
+          {
+            "he": "כששתי צלעות קבועות, השטח יחסי לסינוס הזווית שביניהן והמקסימום מתקבל בזווית ישרה.",
+            "en": "For fixed sides the area is proportional to the included sine, maximal at a right angle."
+          },
+          {
+            "he": "בכל משולש הגובה שווה לבסיס שאליו הוא יורד.",
+            "en": "In every triangle an altitude equals the base it meets."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "circles-1": {
     "kind": "trig-practice",
@@ -1240,8 +1930,31 @@
           "en": "Distance from the centre (cm)"
         },
         "value": "4.5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל מיתר במעגל עובר דרך מרכזו.",
+            "en": "Every chord passes through the centre."
+          },
+          {
+            "he": "האנך מהמרכז למיתר חוצה את המיתר ויוצר שני משולשים ישרי זווית.",
+            "en": "The perpendicular from the centre bisects the chord and forms two right triangles."
+          },
+          {
+            "he": "כל זווית היקפית שווה לזווית המרכזית הנשענת על אותה קשת.",
+            "en": "Every inscribed angle equals the central angle on the same arc."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "circles-2": {
     "kind": "trig-practice",
@@ -1274,8 +1987,31 @@
           "en": "Circumference (cm)"
         },
         "value": "10sqrt(2)*pi"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל מיתר במעגל עובר דרך מרכזו.",
+            "en": "Every chord passes through the centre."
+          },
+          {
+            "he": "כל זווית היקפית שווה לזווית המרכזית הנשענת על אותה קשת.",
+            "en": "Every inscribed angle equals the central angle on the same arc."
+          },
+          {
+            "he": "משפט הסינוסים המורחב נותן את הקוטר, וההיקף הוא π כפול הקוטר.",
+            "en": "The extended sine rule gives the diameter, and circumference is π times diameter."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "circles-3": {
     "kind": "trig-practice",
@@ -1308,8 +2044,31 @@
           "en": "Octagon area (cm²)"
         },
         "value": "32sqrt(2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מחלקים את המצולע המשוכלל למשולשים שווי שוקיים חופפים סביב המרכז.",
+            "en": "Divide the regular polygon into congruent isosceles triangles at the centre."
+          },
+          {
+            "he": "כל מיתר במעגל עובר דרך מרכזו.",
+            "en": "Every chord passes through the centre."
+          },
+          {
+            "he": "כל זווית היקפית שווה לזווית המרכזית הנשענת על אותה קשת.",
+            "en": "Every inscribed angle equals the central angle on the same arc."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "circles-4": {
     "kind": "trig-practice",
@@ -1342,8 +2101,31 @@
           "en": "Radius (cm)"
         },
         "value": "6"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל מיתר במעגל עובר דרך מרכזו.",
+            "en": "Every chord passes through the centre."
+          },
+          {
+            "he": "זוויות היקפיות על אותו מיתר נקבעות לפי הקשת, ואז משתמשים במשפט הסינוסים המורחב.",
+            "en": "Identify the intercepted arc for the inscribed angle and apply the extended sine rule."
+          },
+          {
+            "he": "כל זווית היקפית שווה לזווית המרכזית הנשענת על אותה קשת.",
+            "en": "Every inscribed angle equals the central angle on the same arc."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "circles-5": {
     "kind": "trig-practice",
@@ -1390,8 +2172,31 @@
           "en": "Number of sides"
         },
         "value": "6"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל מיתר במעגל עובר דרך מרכזו.",
+            "en": "Every chord passes through the centre."
+          },
+          {
+            "he": "כל זווית היקפית שווה לזווית המרכזית הנשענת על אותה קשת.",
+            "en": "Every inscribed angle equals the central angle on the same arc."
+          },
+          {
+            "he": "צלע במצולע משוכלל היא מיתר מול זווית מרכזית של סיבוב שלם חלקי מספר הצלעות.",
+            "en": "A regular polygon side subtends one full turn divided by the number of sides at the centre."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "unit-circle-1": {
     "kind": "trig-practice",
@@ -1432,8 +2237,31 @@
           "en": "Terminal point $(x,y)$"
         },
         "value": "-sqrt(2)/2;sqrt(2)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סיבוב של רדיאן אחד הוא סיבוב שלם.",
+            "en": "A one-radian turn is a full turn."
+          },
+          {
+            "he": "שיעורי כל נקודה במעגל היחידה חיוביים.",
+            "en": "Both coordinates of every point on the unit circle are positive."
+          },
+          {
+            "he": "סיבוב שלם אינו משנה את נקודת הקצה ששיעוריה קוסינוס וסינוס.",
+            "en": "A whole turn preserves the endpoint with coordinates cosine and sine."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "unit-circle-2": {
     "kind": "trig-practice",
@@ -1466,8 +2294,31 @@
           "en": "$\\tan\\theta$"
         },
         "value": "-12/5"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סכום ריבועי השיעורים הוא אחת, והרביע קובע את סימן השורש.",
+            "en": "The coordinates have squared sum one and the quadrant determines the root sign."
+          },
+          {
+            "he": "סיבוב של רדיאן אחד הוא סיבוב שלם.",
+            "en": "A one-radian turn is a full turn."
+          },
+          {
+            "he": "שיעורי כל נקודה במעגל היחידה חיוביים.",
+            "en": "Both coordinates of every point on the unit circle are positive."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "unit-circle-3": {
     "kind": "trig-practice",
@@ -1500,8 +2351,31 @@
           "en": "Angle magnitude in degrees"
         },
         "value": "150/pi"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סיבוב של רדיאן אחד הוא סיבוב שלם.",
+            "en": "A one-radian turn is a full turn."
+          },
+          {
+            "he": "אורך קשת שווה לרדיוס כפול הזווית ברדיאנים.",
+            "en": "Arc length equals radius times angle in radians."
+          },
+          {
+            "he": "שיעורי כל נקודה במעגל היחידה חיוביים.",
+            "en": "Both coordinates of every point on the unit circle are positive."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "unit-circle-4": {
     "kind": "trig-practice",
@@ -1556,8 +2430,31 @@
           "en": "Value of the expression"
         },
         "value": "1-sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סיבוב של רדיאן אחד הוא סיבוב שלם.",
+            "en": "A one-radian turn is a full turn."
+          },
+          {
+            "he": "שיעורי כל נקודה במעגל היחידה חיוביים.",
+            "en": "Both coordinates of every point on the unit circle are positive."
+          },
+          {
+            "he": "משתמשים בזוויות ייחוס ובסימני השיעורים בכל רביע.",
+            "en": "Use reference angles and the signs of coordinates in each quadrant."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "unit-circle-5": {
     "kind": "trig-practice",
@@ -1618,8 +2515,31 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סיבוב ברבע סיבוב מחליף את הרכיבים ומשנה סימן אחד, ושיקוף משנה את סימן הרכיב הניצב לציר.",
+            "en": "A quarter turn swaps components and changes one sign. Reflection reverses the component perpendicular to its axis."
+          },
+          {
+            "he": "סיבוב של רדיאן אחד הוא סיבוב שלם.",
+            "en": "A one-radian turn is a full turn."
+          },
+          {
+            "he": "שיעורי כל נקודה במעגל היחידה חיוביים.",
+            "en": "Both coordinates of every point on the unit circle are positive."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "identities-1": {
     "kind": "trig-practice",
@@ -1680,8 +2600,31 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מציבים את זהות סכום הריבועים ושומרים על האיסורים של המכנה המקורי.",
+            "en": "Use the squared identity and keep the exclusions of the original denominator."
+          },
+          {
+            "he": "סינוס של סכום תמיד שווה לסכום הסינוסים.",
+            "en": "The sine of a sum always equals the sum of the sines."
+          },
+          {
+            "he": "צמצום גורם מתיר להציב את כל האפסים של המכנה המקורי.",
+            "en": "Cancelling a factor restores all zeros of the original denominator to the domain."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "identities-2": {
     "kind": "trig-practice",
@@ -1736,8 +2679,31 @@
           "en": "$\\cos75^\\circ$"
         },
         "value": "(sqrt(6)-sqrt(2))/4"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סינוס של סכום תמיד שווה לסכום הסינוסים.",
+            "en": "The sine of a sum always equals the sum of the sines."
+          },
+          {
+            "he": "מפרקים 75° לסכום של שתי זוויות מיוחדות ומשתמשים בנוסחאות החיבור.",
+            "en": "Split 75° into two special angles and apply the angle addition formulas."
+          },
+          {
+            "he": "צמצום גורם מתיר להציב את כל האפסים של המכנה המקורי.",
+            "en": "Cancelling a factor restores all zeros of the original denominator to the domain."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "identities-3": {
     "kind": "trig-practice",
@@ -1778,8 +2744,31 @@
           "en": "Quadrant number (1 to 4)"
         },
         "value": "3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סינוס של סכום תמיד שווה לסכום הסינוסים.",
+            "en": "The sine of a sum always equals the sum of the sines."
+          },
+          {
+            "he": "צמצום גורם מתיר להציב את כל האפסים של המכנה המקורי.",
+            "en": "Cancelling a factor restores all zeros of the original denominator to the domain."
+          },
+          {
+            "he": "מחשבים סינוס וקוסינוס של זווית כפולה ומזהים את הרביע לפי סימניהם.",
+            "en": "Use the double-angle formulas and determine the quadrant from their signs."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "identities-4": {
     "kind": "trig-practice",
@@ -1862,8 +2851,31 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כופלים במכנים רק בתחום המשותף ומשתמשים בהפרש ריבועים ובזהות היסודית.",
+            "en": "Clear denominators on their common domain and use a difference of squares and the fundamental identity."
+          },
+          {
+            "he": "סינוס של סכום תמיד שווה לסכום הסינוסים.",
+            "en": "The sine of a sum always equals the sum of the sines."
+          },
+          {
+            "he": "צמצום גורם מתיר להציב את כל האפסים של המכנה המקורי.",
+            "en": "Cancelling a factor restores all zeros of the original denominator to the domain."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "identities-5": {
     "kind": "trig-practice",
@@ -1918,8 +2930,31 @@
           "en": "$\\varphi$"
         },
         "value": "pi/3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סינוס של סכום תמיד שווה לסכום הסינוסים.",
+            "en": "The sine of a sum always equals the sum of the sines."
+          },
+          {
+            "he": "פותחים את נוסחת הסכום ומשווים מקדמים של הסינוס והקוסינוס.",
+            "en": "Expand the addition formula and compare sine and cosine coefficients."
+          },
+          {
+            "he": "צמצום גורם מתיר להציב את כל האפסים של המכנה המקורי.",
+            "en": "Cancelling a factor restores all zeros of the original denominator to the domain."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "equations-1": {
     "kind": "trig-practice",
@@ -1944,8 +2979,31 @@
           "en": "All values of $x$ in radians"
         },
         "value": "pi/3;2pi/3;4pi/3;5pi/3"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל ערך של סינוס קובע תמיד זווית יחידה בסיבוב שלם.",
+            "en": "Every sine value determines exactly one angle in a whole turn."
+          },
+          {
+            "he": "פותרים תחילה עבור הזווית הכפולה בתחום המורחב ואז מחלקים את כל הפתרונות בשתיים.",
+            "en": "Solve first for the doubled angle on its extended interval, then halve every solution."
+          },
+          {
+            "he": "הוספת π לזווית משאירה תמיד את הסינוס שלה ללא שינוי.",
+            "en": "Adding π always preserves the sine."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 1
   },
   "equations-2": {
     "kind": "trig-practice",
@@ -1978,8 +3036,31 @@
           "en": "All values of $x$"
         },
         "value": "-pi/2;pi/6;5pi/6"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל ערך של סינוס קובע תמיד זווית יחידה בסיבוב שלם.",
+            "en": "Every sine value determines exactly one angle in a whole turn."
+          },
+          {
+            "he": "הוספת π לזווית משאירה תמיד את הסינוס שלה ללא שינוי.",
+            "en": "Adding π always preserves the sine."
+          },
+          {
+            "he": "מתייחסים לסינוס כנעלם במשוואה ריבועית ומוצאים את כל הזוויות לכל שורש אפשרי.",
+            "en": "Solve the quadratic in sine, then find all angles for each admissible root."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "equations-3": {
     "kind": "trig-practice",
@@ -2034,8 +3115,31 @@
           "en": "Smallest positive spacing $T$ in $x=x_0+kT$ for all integers $k$"
         },
         "value": "pi"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "בודקים את אפסי הקוסינוס לפני חלוקה ומשתמשים במחזור הטנגנס.",
+            "en": "Check cosine zeros before dividing and use tangent periodicity."
+          },
+          {
+            "he": "כל ערך של סינוס קובע תמיד זווית יחידה בסיבוב שלם.",
+            "en": "Every sine value determines exactly one angle in a whole turn."
+          },
+          {
+            "he": "הוספת π לזווית משאירה תמיד את הסינוס שלה ללא שינוי.",
+            "en": "Adding π always preserves the sine."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "equations-4": {
     "kind": "trig-practice",
@@ -2082,8 +3186,31 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל ערך של סינוס קובע תמיד זווית יחידה בסיבוב שלם.",
+            "en": "Every sine value determines exactly one angle in a whole turn."
+          },
+          {
+            "he": "קוראים את הקשת המתאימה במעגל היחידה ובודקים אם האי־שוויון כולל שוויון.",
+            "en": "Read the arc on the unit circle and check whether equality is included."
+          },
+          {
+            "he": "הוספת π לזווית משאירה תמיד את הסינוס שלה ללא שינוי.",
+            "en": "Adding π always preserves the sine."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "equations-5": {
     "kind": "trig-practice",
@@ -2134,8 +3261,31 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "כל ערך של סינוס קובע תמיד זווית יחידה בסיבוב שלם.",
+            "en": "Every sine value determines exactly one angle in a whole turn."
+          },
+          {
+            "he": "הוספת π לזווית משאירה תמיד את הסינוס שלה ללא שינוי.",
+            "en": "Adding π always preserves the sine."
+          },
+          {
+            "he": "סופרים חיתוכים עם ישר אופקי בתחום הנתון, כולל קצות התחום השייכים לו.",
+            "en": "Count intersections with the horizontal line on the specified interval, including its admitted endpoints."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "graphs-1": {
     "kind": "trig-practice",
@@ -2176,8 +3326,31 @@
           "en": "First positive maximiser $x$"
         },
         "value": "pi/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "הזזה אנכית משנה את המחזור של גל סינוס.",
+            "en": "Vertical translation changes a sine wave's period."
+          },
+          {
+            "he": "המשרעת תמיד שווה לערך המרבי גם כאשר קו האמצע מוזז.",
+            "en": "Amplitude always equals the maximum even after a vertical shift."
+          },
+          {
+            "he": "קו האמצע והמשרעת קובעים את תחום הערכים, והמקדם הפנימי קובע את המחזור.",
+            "en": "The midline and amplitude determine the range, and the inner coefficient determines the period."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "graphs-2": {
     "kind": "trig-practice",
@@ -2202,8 +3375,31 @@
           "en": "$(a,b,d)$"
         },
         "value": "4;2;2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "הקיצונים קובעים קו אמצע ומשרעת, והמרחק בין שיאים עוקבים קובע מחזור.",
+            "en": "The extrema determine the midline and amplitude, and consecutive peaks determine the period."
+          },
+          {
+            "he": "הזזה אנכית משנה את המחזור של גל סינוס.",
+            "en": "Vertical translation changes a sine wave's period."
+          },
+          {
+            "he": "המשרעת תמיד שווה לערך המרבי גם כאשר קו האמצע מוזז.",
+            "en": "Amplitude always equals the maximum even after a vertical shift."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 1
   },
   "graphs-3": {
     "kind": "trig-practice",
@@ -2228,8 +3424,31 @@
           "en": "Plot the cycle by entering its five points in increasing $x$ order. The graph is drawn from your points."
         },
         "value": "pi/4;1;3pi/4;2;5pi/4;1;7pi/4;0;9pi/4;1"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "הזזה אנכית משנה את המחזור של גל סינוס.",
+            "en": "Vertical translation changes a sine wave's period."
+          },
+          {
+            "he": "מחלקים את המחזור לארבעה רבעים ומשתמשים בהזזות ובמשרעת.",
+            "en": "Split the period into quarters and apply the shifts and amplitude."
+          },
+          {
+            "he": "המשרעת תמיד שווה לערך המרבי גם כאשר קו האמצע מוזז.",
+            "en": "Amplitude always equals the maximum even after a vertical shift."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 1
   },
   "graphs-4": {
     "kind": "trig-practice",
@@ -2270,8 +3489,31 @@
           "en": "Asymptote spacing"
         },
         "value": "pi/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "הזזה אנכית משנה את המחזור של גל סינוס.",
+            "en": "Vertical translation changes a sine wave's period."
+          },
+          {
+            "he": "המשרעת תמיד שווה לערך המרבי גם כאשר קו האמצע מוזז.",
+            "en": "Amplitude always equals the maximum even after a vertical shift."
+          },
+          {
+            "he": "אפסי הטנגנס הם אפסי הסינוס שלו, ואסימפטוטות מופיעות באפסי הקוסינוס.",
+            "en": "Tangent vanishes at sine zeros and has asymptotes at cosine zeros."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "graphs-5": {
     "kind": "trig-practice",
@@ -2304,8 +3546,31 @@
           "en": "Period"
         },
         "value": "pi"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "המרחק משיא לשפל סמוך שווה למחצית המחזור.",
+            "en": "The distance from a peak to the neighbouring trough is half the period."
+          },
+          {
+            "he": "הזזה אנכית משנה את המחזור של גל סינוס.",
+            "en": "Vertical translation changes a sine wave's period."
+          },
+          {
+            "he": "המשרעת תמיד שווה לערך המרבי גם כאשר קו האמצע מוזז.",
+            "en": "Amplitude always equals the maximum even after a vertical shift."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "models-1": {
     "kind": "trig-practice",
@@ -2338,8 +3603,31 @@
           "en": "First time at 20 m in seconds"
         },
         "value": "16"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "קצוות הגובה קובעים את מרכז הגל ואת המשרעת, ומצב ההתחלה קובע את סימן מקדם הקוסינוס.",
+            "en": "The extreme heights determine the midline and amplitude. The starting height fixes the cosine coefficient's sign."
+          },
+          {
+            "he": "משך מחזור הגל שווה תמיד למשרעת.",
+            "en": "The period of a wave always equals its amplitude."
+          },
+          {
+            "he": "הכפלת התדירות הזוויתית מכפילה את המחזור.",
+            "en": "Doubling the angular frequency doubles the period."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "models-2": {
     "kind": "trig-practice",
@@ -2372,8 +3660,31 @@
           "en": "Total hours"
         },
         "value": "4"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "משך מחזור הגל שווה תמיד למשרעת.",
+            "en": "The period of a wave always equals its amplitude."
+          },
+          {
+            "he": "מוצאים את זמני חציית הסף ומונים את חלקי המחזור שבהם העומק מספיק.",
+            "en": "Find threshold crossings and count the portions of the cycle with sufficient depth."
+          },
+          {
+            "he": "הכפלת התדירות הזוויתית מכפילה את המחזור.",
+            "en": "Doubling the angular frequency doubles the period."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "models-3": {
     "kind": "trig-practice",
@@ -2406,8 +3717,31 @@
           "en": "Displacement after 0.45 seconds (cm)"
         },
         "value": "-8"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "משך מחזור הגל שווה תמיד למשרעת.",
+            "en": "The period of a wave always equals its amplitude."
+          },
+          {
+            "he": "הכפלת התדירות הזוויתית מכפילה את המחזור.",
+            "en": "Doubling the angular frequency doubles the period."
+          },
+          {
+            "he": "המשרעת נקבעת מההעתק המרבי, והתדירות הזוויתית היא שני π חלקי המחזור.",
+            "en": "Maximum displacement fixes amplitude, and angular frequency is two π divided by the period."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "models-4": {
     "kind": "trig-practice",
@@ -2440,8 +3774,31 @@
           "en": "Hours after midnight when the temperature is 24°"
         },
         "value": "12;20"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "בוחרים את הזזת הקוסינוס לפי שעת השיא ופותרים בשני צדי השיא.",
+            "en": "Align the cosine peak to the maximum time and solve on both sides of it."
+          },
+          {
+            "he": "משך מחזור הגל שווה תמיד למשרעת.",
+            "en": "The period of a wave always equals its amplitude."
+          },
+          {
+            "he": "הכפלת התדירות הזוויתית מכפילה את המחזור.",
+            "en": "Doubling the angular frequency doubles the period."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "models-5": {
     "kind": "trig-practice",
@@ -2482,8 +3839,31 @@
           "en": "Height at the second meeting"
         },
         "value": "3-sqrt(2)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "משך מחזור הגל שווה תמיד למשרעת.",
+            "en": "The period of a wave always equals its amplitude."
+          },
+          {
+            "he": "משווים את פונקציות הגובה ומציבים את זמני המפגש באחת מהן.",
+            "en": "Equate the two height functions and substitute the meeting times into either one."
+          },
+          {
+            "he": "הכפלת התדירות הזוויתית מכפילה את המחזור.",
+            "en": "Doubling the angular frequency doubles the period."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "derivatives-1": {
     "kind": "trig-practice",
@@ -2516,8 +3896,31 @@
           "en": "Complete $c$ in the tangent line $y=x+c$"
         },
         "value": "sqrt(3)/2-pi/6"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "נגזרת הסינוס היא מינוס קוסינוס.",
+            "en": "The derivative of sine is negative cosine."
+          },
+          {
+            "he": "ערך הנגזרת נותן את שיפוע המשיק, והמשיק עובר בנקודת ההשקה.",
+            "en": "The derivative gives the tangent slope and the tangent passes through the point of contact."
+          },
+          {
+            "he": "די בנגזרת ראשונה אפס כדי לקבוע שזוהי נקודת מקסימום.",
+            "en": "A zero first derivative always guarantees a maximum."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "derivatives-2": {
     "kind": "trig-practice",
@@ -2558,8 +3961,31 @@
           "en": "Minimum point $(x,y)$"
         },
         "value": "pi;-1"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "נגזרת הסינוס היא מינוס קוסינוס.",
+            "en": "The derivative of sine is negative cosine."
+          },
+          {
+            "he": "די בנגזרת ראשונה אפס כדי לקבוע שזוהי נקודת מקסימום.",
+            "en": "A zero first derivative always guarantees a maximum."
+          },
+          {
+            "he": "לקיצון מוחלט בקטע סגור משווים ערכים בקצוות ובנקודות הקריטיות.",
+            "en": "Compare endpoints and critical points for absolute extrema on a closed interval."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "derivatives-3": {
     "kind": "trig-practice",
@@ -2608,8 +4034,31 @@
           "en": "Right inflection point $(x,y)$"
         },
         "value": "3pi/4;1/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "סימן הנגזרת קובע עלייה וירידה ושינוי סימן הנגזרת השנייה קובע פיתול.",
+            "en": "The derivative sign determines monotonicity and a sign change of the second derivative identifies inflection."
+          },
+          {
+            "he": "נגזרת הסינוס היא מינוס קוסינוס.",
+            "en": "The derivative of sine is negative cosine."
+          },
+          {
+            "he": "די בנגזרת ראשונה אפס כדי לקבוע שזוהי נקודת מקסימום.",
+            "en": "A zero first derivative always guarantees a maximum."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 4
   },
   "derivatives-4": {
     "kind": "trig-practice",
@@ -2664,8 +4113,31 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "נגזרת הסינוס היא מינוס קוסינוס.",
+            "en": "The derivative of sine is negative cosine."
+          },
+          {
+            "he": "במשיק אופקי הנגזרת מתאפסת, והנגזרת השנייה יכולה לסווג את הקיצון.",
+            "en": "A horizontal tangent has derivative zero. The second derivative can classify the extremum."
+          },
+          {
+            "he": "די בנגזרת ראשונה אפס כדי לקבוע שזוהי נקודת מקסימום.",
+            "en": "A zero first derivative always guarantees a maximum."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "derivatives-5": {
     "kind": "trig-practice",
@@ -2720,8 +4192,31 @@
           "en": "Width then height in cm"
         },
         "value": "5sqrt(2);5sqrt(2)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "נגזרת הסינוס היא מינוס קוסינוס.",
+            "en": "The derivative of sine is negative cosine."
+          },
+          {
+            "he": "די בנגזרת ראשונה אפס כדי לקבוע שזוהי נקודת מקסימום.",
+            "en": "A zero first derivative always guarantees a maximum."
+          },
+          {
+            "he": "כותבים את ממדי המלבן בעזרת ההיטל על הצירים וממקסמים את מכפלתם.",
+            "en": "Express the dimensions by their projections on the axes and maximise their product."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "integrals-1": {
     "kind": "trig-practice",
@@ -2768,8 +4263,31 @@
           "en": "$C$"
         },
         "value": "2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "האינטגרל המסוים תמיד חיובי.",
+            "en": "A definite integral is always positive."
+          },
+          {
+            "he": "קבוע האינטגרציה משנה את ערך הפרש הקדומה בין שתי נקודות.",
+            "en": "The integration constant changes the difference of antiderivative values at two points."
+          },
+          {
+            "he": "משתמשים בכלל השרשרת ההפוך וקובעים את קבוע האינטגרציה מהתנאי הנתון.",
+            "en": "Apply the reverse chain rule and determine the integration constant from the given condition."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "integrals-2": {
     "kind": "trig-practice",
@@ -2838,8 +4356,31 @@
           "en": "Value of the integral"
         },
         "value": "1/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "אפשר להציב סינוס כנעלם או להשתמש בנוסחת הזווית הכפולה לפני האינטגרציה.",
+            "en": "Substitute sine as the variable or use the double-angle formula before integrating."
+          },
+          {
+            "he": "האינטגרל המסוים תמיד חיובי.",
+            "en": "A definite integral is always positive."
+          },
+          {
+            "he": "קבוע האינטגרציה משנה את ערך הפרש הקדומה בין שתי נקודות.",
+            "en": "The integration constant changes the difference of antiderivative values at two points."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "integrals-3": {
     "kind": "trig-practice",
@@ -2894,8 +4435,31 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "האינטגרל המסוים תמיד חיובי.",
+            "en": "A definite integral is always positive."
+          },
+          {
+            "he": "אינטגרל מסומן מביא בחשבון סימן, ואילו לשטח מחברים את גדלי התרומות.",
+            "en": "A signed integral includes signs, while geometric area adds the magnitudes."
+          },
+          {
+            "he": "קבוע האינטגרציה משנה את ערך הפרש הקדומה בין שתי נקודות.",
+            "en": "The integration constant changes the difference of antiderivative values at two points."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "integrals-4": {
     "kind": "trig-practice",
@@ -2950,8 +4514,31 @@
           "en": "Total area"
         },
         "value": "2sqrt(2)-2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "האינטגרל המסוים תמיד חיובי.",
+            "en": "A definite integral is always positive."
+          },
+          {
+            "he": "קבוע האינטגרציה משנה את ערך הפרש הקדומה בין שתי נקודות.",
+            "en": "The integration constant changes the difference of antiderivative values at two points."
+          },
+          {
+            "he": "מחלקים בנקודות החיתוך ומחסרים בכל קטע את הגרף התחתון מהעליון.",
+            "en": "Split at intersections and integrate upper minus lower on each piece."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "integrals-5": {
     "kind": "trig-practice",
@@ -2984,8 +4571,31 @@
           "en": "Give one suitable $x$ in the specified interval"
         },
         "value": "asin(2/pi);pi-asin(2/pi)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מחלקים את האינטגרל באורך הקטע ואז פותרים היכן הפונקציה מקבלת את הממוצע.",
+            "en": "Divide the integral by interval length and solve where the function attains its average."
+          },
+          {
+            "he": "האינטגרל המסוים תמיד חיובי.",
+            "en": "A definite integral is always positive."
+          },
+          {
+            "he": "קבוע האינטגרציה משנה את ערך הפרש הקדומה בין שתי נקודות.",
+            "en": "The integration constant changes the difference of antiderivative values at two points."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "space-1": {
     "kind": "trig-practice",
@@ -3040,8 +4650,31 @@
           "en": "Angle in degrees"
         },
         "value": "atand(1/2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "זווית בין ישר למישור היא הזווית בין הישר להיטל שלו.",
+            "en": "A line–plane angle is the angle of the line with its projection."
+          },
+          {
+            "he": "היטל של קטע על מישור תמיד ארוך מהקטע עצמו.",
+            "en": "Projecting a segment onto a plane always makes it longer."
+          },
+          {
+            "he": "זווית בין ישר למישור תמיד שווה לזווית בין הישר לאנך למישור.",
+            "en": "The angle to a plane always equals the angle to its normal."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "space-2": {
     "kind": "trig-practice",
@@ -3088,8 +4721,31 @@
           "en": "Angle between the planes in degrees"
         },
         "value": "atand(12/5)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היטל של קטע על מישור תמיד ארוך מהקטע עצמו.",
+            "en": "Projecting a segment onto a plane always makes it longer."
+          },
+          {
+            "he": "זווית בין מישורים נמדדת בחתך הניצב לישר החיתוך.",
+            "en": "A dihedral angle is measured in a section perpendicular to the intersection line."
+          },
+          {
+            "he": "זווית בין ישר למישור תמיד שווה לזווית בין הישר לאנך למישור.",
+            "en": "The angle to a plane always equals the angle to its normal."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "space-3": {
     "kind": "trig-practice",
@@ -3136,8 +4792,31 @@
           "en": "Cosine after cancellation"
         },
         "value": "sqrt(2/3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היטל של קטע על מישור תמיד ארוך מהקטע עצמו.",
+            "en": "Projecting a segment onto a plane always makes it longer."
+          },
+          {
+            "he": "זווית בין ישר למישור תמיד שווה לזווית בין הישר לאנך למישור.",
+            "en": "The angle to a plane always equals the angle to its normal."
+          },
+          {
+            "he": "מחשבים את אלכסון הפאה ואת אלכסון הקובייה ומתאימים את היחס לזווית.",
+            "en": "Compute face and space diagonals and use the ratio corresponding to the angle."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "space-4": {
     "kind": "trig-practice",
@@ -3192,8 +4871,31 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "מחלקים את המכפלה הסקלרית במכפלת האורכים כדי לקבל את הקוסינוס.",
+            "en": "Divide the dot product by the product of lengths to obtain the cosine."
+          },
+          {
+            "he": "היטל של קטע על מישור תמיד ארוך מהקטע עצמו.",
+            "en": "Projecting a segment onto a plane always makes it longer."
+          },
+          {
+            "he": "זווית בין ישר למישור תמיד שווה לזווית בין הישר לאנך למישור.",
+            "en": "The angle to a plane always equals the angle to its normal."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "space-5": {
     "kind": "trig-practice",
@@ -3234,8 +4936,31 @@
           "en": "Volume (cm³)"
         },
         "value": "750sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "היטל של קטע על מישור תמיד ארוך מהקטע עצמו.",
+            "en": "Projecting a segment onto a plane always makes it longer."
+          },
+          {
+            "he": "מפרקים את האלכסון לגובה ולהיטל בבסיס ומשתמשים בשטח בסיס כפול גובה.",
+            "en": "Resolve the diagonal into height and base projection and use base area times height."
+          },
+          {
+            "he": "זווית בין ישר למישור תמיד שווה לזווית בין הישר לאנך למישור.",
+            "en": "The angle to a plane always equals the angle to its normal."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "complex-1": {
     "kind": "trig-practice",
@@ -3290,8 +5015,31 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "ערך מוחלט של מספר מרוכב יכול להיות שלילי ברביע השלישי.",
+            "en": "A complex modulus can be negative in quadrant III."
+          },
+          {
+            "he": "המרחק מהראשית קובע את הערך המוחלט וסימני החלקים קובעים את הרביע.",
+            "en": "Distance from the origin gives the modulus and the component signs identify the quadrant."
+          },
+          {
+            "he": "בכפל מספרים מרוכבים כופלים גם את הארגומנטים שלהם.",
+            "en": "Multiplying complex numbers multiplies their arguments."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "complex-2": {
     "kind": "trig-practice",
@@ -3324,8 +5072,31 @@
           "en": "$(a,b)$ for the quotient $a+bi$"
         },
         "value": "0;-2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "ערך מוחלט של מספר מרוכב יכול להיות שלילי ברביע השלישי.",
+            "en": "A complex modulus can be negative in quadrant III."
+          },
+          {
+            "he": "בכפל מספרים מרוכבים כופלים גם את הארגומנטים שלהם.",
+            "en": "Multiplying complex numbers multiplies their arguments."
+          },
+          {
+            "he": "בחילוק מחלקים ערכים מוחלטים ומחסרים ארגומנטים.",
+            "en": "Divide moduli and subtract arguments in complex division."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "complex-3": {
     "kind": "trig-practice",
@@ -3372,8 +5143,31 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "לפי דה־מואבר מעלים את הערך המוחלט בחזקה וכופלים את הארגומנט במעריך.",
+            "en": "De Moivre's formula raises the modulus to the power and multiplies the argument by the exponent."
+          },
+          {
+            "he": "ערך מוחלט של מספר מרוכב יכול להיות שלילי ברביע השלישי.",
+            "en": "A complex modulus can be negative in quadrant III."
+          },
+          {
+            "he": "בכפל מספרים מרוכבים כופלים גם את הארגומנטים שלהם.",
+            "en": "Multiplying complex numbers multiplies their arguments."
+          }
+        ],
+        "correct": 0
       }
-    ]
+    ],
+    "methodStep": 2
   },
   "complex-4": {
     "kind": "trig-practice",
@@ -3414,8 +5208,31 @@
           "en": "Area of the triangle of roots"
         },
         "value": "3sqrt(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "ערך מוחלט של מספר מרוכב יכול להיות שלילי ברביע השלישי.",
+            "en": "A complex modulus can be negative in quadrant III."
+          },
+          {
+            "he": "השורשים ממוקמים במרווחי זווית שווים במעגל משותף.",
+            "en": "The roots lie at equally spaced angles on the same circle."
+          },
+          {
+            "he": "בכפל מספרים מרוכבים כופלים גם את הארגומנטים שלהם.",
+            "en": "Multiplying complex numbers multiplies their arguments."
+          }
+        ],
+        "correct": 1
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "complex-5": {
     "kind": "trig-practice",
@@ -3456,8 +5273,31 @@
           "en": "Counterclockwise rotation angle in $[0,2\\pi)$"
         },
         "value": "pi/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "איזה עיקרון מצדיק את דרך הפתרון?",
+          "en": "Which principle justifies the solution method?"
+        },
+        "options": [
+          {
+            "he": "ערך מוחלט של מספר מרוכב יכול להיות שלילי ברביע השלישי.",
+            "en": "A complex modulus can be negative in quadrant III."
+          },
+          {
+            "he": "בכפל מספרים מרוכבים כופלים גם את הארגומנטים שלהם.",
+            "en": "Multiplying complex numbers multiplies their arguments."
+          },
+          {
+            "he": "כפל במספר מרוכב מותח לפי ערכו המוחלט ומסובב לפי הארגומנט שלו.",
+            "en": "Complex multiplication scales by the modulus and rotates by the argument."
+          }
+        ],
+        "correct": 2
       }
-    ]
+    ],
+    "methodStep": 3
   },
   "right-triangles-6": {
     "kind": "trig-practice",

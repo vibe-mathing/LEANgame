@@ -2,7 +2,8 @@ import { L, esc, mathSpan, rich, t } from './i18n.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { fmtClaim, parseClaim } from './geo.js';
 import { topics } from './trig-catalog.js';
-import { practiceHref, stageList } from './trig-practice-model.js';
+import { certified } from './trig-lean.js';
+import { practiceHref, stageList } from './trig-practice-model.js?v=trig-kernel-1';
 import { glyph, icon } from './icons.js';
 import { loadTrigReference } from '../../trigonometry/reference.js';
 
@@ -52,9 +53,9 @@ function curriculumMap(level,isSolved,saved) {
   const mixed=topics.filter(t=>!level || t.units.includes(level)).flatMap(t=>t.items);
   const proofs=trigList(level);
   const count=mixed.length+proofs.length;
-  const done=mixed.filter(q=>saved['trig-'+q.id]?.solved).length+proofs.filter(q=>isSolved('L11',q.n)).length;
+  const done=mixed.filter(q=>certified(q.id,saved['trig-'+q.id])).length+proofs.filter(q=>isSolved('L11',q.n)).length;
   const cards=stages.map((s,i)=>{
-    const solved=q=>!!saved['trig-'+q.id]?.solved;
+    const solved=q=>certified(q.id,saved['trig-'+q.id]);
     const completed=s.items.filter(solved).length;
     const next=s.items.find(q=>!solved(q)) || s.items[0];
     const links=s.items.map((q,index)=>{
@@ -87,8 +88,8 @@ export function viewTrig(level, isSolved, saved = {}, selectedTopic, mixed=false
     <h2 class="h2">${word('תרגול לפי נושא', 'Practice by topic')}</h2>
     ${levelTabs(level,mixedHref)}
   </div><div class="catalog">${topics.filter(topic=>!level || topic.units.includes(level)).map(topic=>`<details class="reason-card" data-topic-id="${topic.id}" ${topic.id===selectedTopic?'open':''}>
-    <summary>${esc(L(topic.title))} <small>${topic.items.filter(q=>saved['trig-'+q.id]?.solved).length}/${topic.items.length}</small></summary>
-    <ol>${topic.items.map(q=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${saved['trig-'+q.id]?.solved?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
+    <summary>${esc(L(topic.title))} <small>${topic.items.filter(q=>certified(q.id,saved['trig-'+q.id])).length}/${topic.items.length}</small></summary>
+    <ol>${topic.items.map(q=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${certified(q.id,saved['trig-'+q.id])?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
   </div></section><section class="section"><div class="wrap"><h2 class="h2">${word('תרגילים בטבלת הוכחה','Proof-table exercises')}</h2><div class="catalog">${questions.map(q => `<a class="reason-card" href="${trigHref(level, q)}">
     <h3>${esc(L(q.title))}</h3><p>${rich(L(q.intro))}</p><span>${units(q.units.join(' · '))}${isSolved('L11', q.n) ? ' · ✓ ' + t('tp.solved') : ''}</span>
   </a>`).join('')}</div></div></section>`;

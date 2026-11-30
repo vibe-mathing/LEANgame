@@ -1,3 +1,4 @@
+import { earned } from './trig-credit.js';
 // LEANgame accounts UI: the topbar slot and the pages
 //   #/login            log in
 //   #/join             choose a track
@@ -780,7 +781,7 @@ async function pageJoin(host, route) {
 function readProgress() {
   try { return JSON.parse(localStorage.getItem('lg.progress')) || {}; } catch { return {}; }
 }
-const solvedCount = (progress) => problemList().filter((x) => progress[progressKey(x.stage, x.n)]?.solved).length;
+const solvedCount = (progress) => problemList().filter((x) => earned(progressKey(x.stage,x.n),progress[progressKey(x.stage,x.n)])).length;
 
 function progressBlocks(progress) {
   return STAGES.map((s) => {
@@ -789,7 +790,7 @@ function progressBlocks(progress) {
     return `<div class="prog-stage">
       <span class="prog-stage-name">${esc(tt('adm.stage', { n: stageNumber(s.id) }))} · ${esc(L(s.name))}</span>
       <span class="prog-pips">${items.map((x) => {
-        const done = progress[progressKey(x.stage, x.n)]?.solved;
+        const done = earned(progressKey(x.stage,x.n),progress[progressKey(x.stage,x.n)]);
         return `<span class="prog-pip${done ? ' done' : ''}" title="${esc(L(x.problem.title))}">${done ? ic('check') : x.n}</span>`;
       }).join('')}</span>
     </div>`;

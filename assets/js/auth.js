@@ -1,3 +1,4 @@
+import { earned } from './trig-credit.js';
 // LEANgame accounts: username + password, one study track per student, roles, and admin tools.
 //
 // Backend: Firebase Auth + Firestore (settings in firebase-config.js, rules in firebase/firestore.rules).
@@ -163,6 +164,9 @@ export function mergeProgress(cloud = {}, local = {}) {
     const m = { ...c, ...v, solved: !!(c.solved || v?.solved) };
     if (c.hints != null || v?.hints != null) m.hints = Math.max(Number(c.hints) || 0, Number(v?.hints) || 0);
     out[k] = m;
+  }
+  for (const [key,record] of Object.entries(out)) {
+    if (record?.solved && !earned(key,record)) out[key]={...record,solved:false};
   }
   return out;
 }

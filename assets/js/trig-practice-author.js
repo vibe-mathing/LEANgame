@@ -3,9 +3,9 @@ import { currentUser } from './auth.js';
 import * as bank from './qbank.js';
 import { topics } from './trig-catalog.js';
 import { stages } from './trig-stages.js';
-import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js';
+import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-kernel-1';
 import { editCollectionDrawing } from './author.js';
-import { label,w,practiceStyles } from './trig-practice-ui.js';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-kernel-1';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});
@@ -91,6 +91,7 @@ export async function practiceAuthor(host,{template,record,alive}) {
       if(el.hasAttribute('data-lang')) { lang=el.value;draw(); }
       if(el.hasAttribute('data-layout')) {
         if(el.value==='claim-reason') {
+          delete q.methodStep;
           const alreadyPaired=q.steps.length%2===0 && q.steps.every((s,i)=>i%2===0 || s.type==='choice');
           if(!alreadyPaired && q.steps.length>20) {
             el.value='parts';msg(w('בטבלה אפשר להוסיף עד 20 שורות.','A table supports up to 20 rows.'));return;
@@ -102,6 +103,7 @@ export async function practiceAuthor(host,{template,record,alive}) {
       }
       if(el.hasAttribute('data-type')) {
         const i=Number(el.closest('[data-index]').dataset.index), step=q.steps[i];
+        if(i===q.methodStep && el.value!=='choice')delete q.methodStep;
         q.steps[i]=el.value==='choice'?{type:'choice',ask:step.ask,options:[blankText(),blankText()],correct:0}:
           {type:el.value,ask:step.ask,value:step.value || ''};
         keep();draw();
@@ -122,7 +124,12 @@ export async function practiceAuthor(host,{template,record,alive}) {
       }
       if(e.target.closest('[data-remove-figure]')) { delete q.figure;keep();draw(); }
       if(e.target.closest('[data-add]')) { q.steps.push(newStep());if(paired) q.steps.push(newReason());keep();draw(); }
-      if(e.target.closest('[data-remove]')) { q.steps.splice(Number(e.target.closest('[data-index]').dataset.index),paired?2:1);keep();draw(); }
+      if(e.target.closest('[data-remove]')) {
+        const i=Number(e.target.closest('[data-index]').dataset.index);
+        if(i===q.methodStep)delete q.methodStep;
+        else if(i<q.methodStep)q.methodStep--;
+        q.steps.splice(i,paired?2:1);keep();draw();
+      }
       if(e.target.closest('[data-try]') && ready()) { keep();bank.setTryDraft('L11',q,route);location.hash='#/tq/draft'; }
     };
     form.onsubmit=async e=>{

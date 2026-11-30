@@ -18,7 +18,7 @@ export const exampleAnswer = step => step.type === 'choice' ? String(step.correc
 const catalogues = new Map();
 export function loadPractice(id) {
   const file = isCurriculum(id) ? 'curriculum-practice.json' : 'practice.json';
-  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file, import.meta.url)).then(r => {
+  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file + '?v=trig-kernel-1', import.meta.url)).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).catch(e => { catalogues.delete(file); throw e; }));
@@ -27,7 +27,7 @@ export function loadPractice(id) {
 
 const close = (actual, expected) => Number.isFinite(actual) && Number.isFinite(expected) &&
   Math.abs(actual - expected) <= 32 * Number.EPSILON * Math.max(1, Math.abs(expected));
-function normalise(value, step) {
+export function normalise(value, step) {
   let source = String(value ?? '').trim().replace(/arcsin|arccos|arctan/gi, fn => 'a' + fn.slice(3).toLowerCase());
   if (/מעלות|degrees/i.test(step.ask?.he + ' ' + step.ask?.en)) source = source.replace(/[°º]$/, '');
   return source;
@@ -62,6 +62,7 @@ export function validExercise(q) {
   if (!isPractice(q) || ![...stages, ...topics].some(t => t.id === q.topic) || ![q.title,q.prompt,q.worked].every(bilingual) ||
       !Array.isArray(q.steps) || q.steps.length < 1 || q.steps.length > 40) return false;
   if (q.figure && !validFigure(q.figure)) return false;
+  if (q.methodStep!=null && (!Number.isInteger(q.methodStep) || q.steps[q.methodStep]?.type!=='choice')) return false;
   if (q.layout === 'claim-reason' && (q.steps.length%2 || !q.steps.every((s,i)=>i%2===0 || s?.type==='choice'))) return false;
   return q.steps.every(s => {
     if (!types.includes(s?.type) || !bilingual(s.ask)) return false;

@@ -11,8 +11,12 @@ const functions = {
   asind: x => deg(Math.asin(x)), acosd: x => deg(Math.acos(x)), atand: x => deg(Math.atan(x)), rad, deg,
 };
 
-export function numberValue(source, angleUnit = 'rad') {
-  if (typeof source === 'number') return Number.isFinite(source) ? source : NaN;
+// A single grammar for numeric previews and the syntax sent to the Lean kernel.
+function parse(source, angleUnit, syntax) {
+  const call=(op,x)=>syntax ? [op,x] : functions[op](x);
+  const binary=(op,x,y)=>syntax ? [op,x,y] :
+    op==='+' ? x+y : op==='-' ? x-y : op==='*' ? x*y : op==='/' ? x/y : x**y;
+  const valid=x=>syntax || Number.isFinite(x);
   const s = String(source).trim().toLowerCase().replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*')
     .replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/²/g, '^2')
     .replace(/³/g, '^3').replace(/,/g, '.')
@@ -27,32 +31,32 @@ export function numberValue(source, angleUnit = 'rad') {
       if (tokens[i++] !== ')') throw new Error();
       return result;
     }
-    if (token === 'pi') return Math.PI;
-    if (token === 'e') return Math.E;
+    if (token === 'pi') return syntax ? token : Math.PI;
+    if (token === 'e') return syntax ? token : Math.E;
     if (['sin','cos','tan'].includes(token) && tokens[i] === '(') {
       i++;
       const argument = sum();
       const degrees = tokens[i] === '°' || tokens[i] === 'º';
       if (degrees) i++;
       if (tokens[i++] !== ')') throw new Error();
-      return functions[token](degrees ? rad(argument) : argument);
+      return call(token+(degrees?'d':''),argument);
     }
     if (Object.hasOwn(functions, token)) {
-      const result = functions[token](atom());
-      if (!Number.isFinite(result)) throw new Error();
+      const result = call(token,atom());
+      if (!valid(result)) throw new Error();
       return result;
     }
-    if (token && /^(?:\d|\.\d)/.test(token)) return Number(token);
+    if (token && /^(?:\d|\.\d)/.test(token)) return syntax ? token : Number(token);
     throw new Error();
   }
   function power() {
     let x = atom();
-    if (tokens[i] === '^') { i++; x **= unary(); }
-    if (!Number.isFinite(x)) throw new Error();
+    if (tokens[i] === '^') { i++; x=binary('^',x,unary()); }
+    if (!valid(x)) throw new Error();
     return x;
   }
   function unary() {
-    if (tokens[i] === '-') { i++; return -unary(); }
+    if (tokens[i] === '-') { i++; const x=unary(); return syntax ? ['neg',x] : -x; }
     if (tokens[i] === '+') { i++; return unary(); }
     return power();
   }
@@ -60,10 +64,10 @@ export function numberValue(source, angleUnit = 'rad') {
     let x = unary();
     while (i < tokens.length) {
       const op = tokens[i];
-      if (op === '*' || op === '/') { i++; const y = unary(); x = op === '*' ? x * y : x / y; }
-      else if (op === '(' || op === 'pi' || op === 'e' || Object.hasOwn(functions, op)) x *= unary();
+      if (op === '*' || op === '/') { i++; x=binary(op,x,unary()); }
+      else if (op === '(' || op === 'pi' || op === 'e' || Object.hasOwn(functions, op)) x=binary('*',x,unary());
       else break;
-      if (!Number.isFinite(x)) throw new Error();
+      if (!valid(x)) throw new Error();
     }
     return x;
   }
@@ -71,12 +75,15 @@ export function numberValue(source, angleUnit = 'rad') {
     let x = product();
     while (tokens[i] === '+' || tokens[i] === '-') {
       const op = tokens[i++], y = product();
-      x = op === '+' ? x + y : x - y;
+      x=binary(op,x,y);
     }
     return x;
   }
   try {
     const result = sum();
-    return i === tokens.length && Number.isFinite(result) ? result : NaN;
+    return i === tokens.length && valid(result) ? result : NaN;
   } catch { return NaN; }
 }
+
+export const numberValue=(source,angleUnit='rad')=>parse(source,angleUnit,false);
+export const numberSyntax=source=>parse(source,'rad',true);

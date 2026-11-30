@@ -1,7 +1,8 @@
 import temml from '../vendor/temml/temml.mjs';
 import { getLang, esc } from './i18n.js';
 import { numberValue } from './numeric-expression.js';
-import { correct, width, editorHref } from './trig-practice-model.js';
+import { correct, width, editorHref } from './trig-practice-model.js?v=trig-kernel-1';
+import { certified, guidedJob, stamp, verify } from './trig-lean.js';
 import { isStaff } from './auth.js';
 import { renderDiagram } from './diagram.js';
 import { drawingFor } from './collection-proof.js';
@@ -76,7 +77,9 @@ export function mountPractice(root, q, { back, next, nextMixed=false, builtin, s
     if(s.type==='choice') return typeof previous==='string' && s.options[Number(previous)] ? previous : '';
     return Array.from({length:width(s)},(_,j)=>Array.isArray(previous) && typeof previous[j]==='string' ? previous[j] : '');
   });
-  let checked=!!saved.checked;
+  const proofKey=builtin || JSON.stringify([q.topic,q.prompt,q.steps]);
+  let verdict=certified(proofKey,saved) && saved.answers.length===q.steps.length ? q.steps.map(()=>true) : null;
+  let state=verdict?'verified':'draft', revision=0;
   root.innerHTML='<section class="section"><div class="wrap trig-work"><nav class="crumbs"><a href="'+esc(back)+'">‹ '+(preview?w('חזרה לעריכה','Back to editing'):w('חזרה למאגר','Back to catalogue'))+'</a></nav>'+
     '<h1>'+esc(label(q.title))+'</h1><p class="lead">'+mathText(label(q.prompt))+'</p>'+
     (q.figure?'<div class="trig-figure" data-figure></div>':'')+
@@ -98,14 +101,20 @@ export function mountPractice(root, q, { back, next, nextMixed=false, builtin, s
     mountDiagramVariables(host,diagram,problem,{scope:'trig-practice-'+(builtin||q.topic),draft:preview,proof:false});
   }
   function feedback() {
-    const verdict=q.steps.map((s,i)=>correct(s,answers[i]));
     root.querySelectorAll('[data-step]').forEach((el,i)=>{
-      el.dataset.result=checked?(verdict[i]?'yes':'no'):'';
-      el.querySelector('[data-verdict]').textContent=!checked?'':verdict[i]?w('✓ נכון','✓ Correct'):w('נדרשת תשובה נוספת או תיקון','Incomplete or incorrect');
+      const rowOK=q.layout==='claim-reason' ? verdict?.[i-i%2] && verdict?.[i-i%2+1] :
+        verdict?.[i] && (q.methodStep==null || verdict[q.methodStep]);
+      el.dataset.result=!verdict?'':rowOK?'yes':!verdict[i]?'no':'';
+      el.querySelector('[data-verdict]').textContent=rowOK?w('✓ נבדק ב־Lean','✓ Checked by Lean'):
+        verdict && !verdict[i]?w('נדרשת תשובה נוספת או תיקון','Incomplete or incorrect'):'';
     });
-    const done=verdict.every(Boolean);
-    root.querySelector('[data-score]').textContent=!checked?'':done?w('✓ התרגיל הושלם','✓ Exercise complete'):w('סעיפים נכונים','Correct parts')+' '+verdict.filter(Boolean).length+'/'+verdict.length;
-    return done;
+    const score=root.querySelector('[data-score]');
+    score.dataset.leanState=state;
+    score.textContent=state==='checking'?w('Lean בודק במכשיר… בבדיקה הראשונה נטען הבודק.','Lean is checking on this device… The checker downloads on first use.'):
+      state==='unavailable'?w('Lean לא השלים את הבדיקה. התשובות נשמרו. אפשר ללחוץ שוב על בדיקת הפתרון.','Lean could not finish. Your answers are kept. Check again to retry.'):
+      state==='verified'?w('✓ התרגיל הושלם ב־Lean','✓ Exercise verified by Lean'):
+      state==='rejected'?w('Lean מצא סעיפים לתיקון.','Lean found parts to revise.'):'';
+    form.querySelector('[type=submit]').disabled=state==='checking';
   }
   const form=root.querySelector('form.trig-form');
   form.oninput=e=>{
@@ -116,13 +125,27 @@ export function mountPractice(root, q, { back, next, nextMixed=false, builtin, s
     else answers[i][Number(input.dataset.cell)]=input.value;
     const g=root.querySelector('[data-graph="'+i+'"]');
     if(g) g.innerHTML=graph(answers[i]);
-    checked=false; feedback(); persist?.({answers,checked});
+    revision++; verdict=null; state='draft'; feedback();
+    persist?.({answers,checked:false,solved:false,kernelProof:null});
   };
-  form.onsubmit=e=>{
-    e.preventDefault(); checked=true;
-    const done=feedback();
-    persist?.({answers,checked,...(done?{solved:true}:{})});
-    if(done) onSolved?.(answers);
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const version=++revision, submission=structuredClone(answers);
+    state='checking'; verdict=null; feedback();
+    persist?.({answers:submission,checked:false,solved:false,kernelProof:null});
+    try {
+      const rows=await verify(guidedJob(q,submission),q.steps.map((s,i)=>correct(s,submission[i])));
+      if(version!==revision || !form.isConnected)return;
+      verdict=rows;
+      const done=rows.every(Boolean);
+      state=done?'verified':'rejected';
+      persist?.({answers:submission,checked:true,solved:done,kernelProof:done?stamp(proofKey,submission):null});
+      if(done)onSolved?.(submission);
+    } catch {
+      if(version!==revision || !form.isConnected)return;
+      state='unavailable';
+    }
+    feedback();
   };
   feedback();
 }

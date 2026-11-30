@@ -1,4 +1,5 @@
 import { insertPick } from './play-extras.js';
+import { earned } from './trig-credit.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 
 // Loaded by the live geometry site for installed phone apps. Keep the site's diagram, editor,
@@ -40,7 +41,10 @@ import { MIXED_STAGE } from './mixed-stage.js';
       if (!hero.isConnected) return;
       const list = data.problemList().concat(mixed.questions.map(problem => ({stage: MIXED_STAGE.id, n: problem.n, problem})));
       const progress = readProgress();
-      const saved = item => progress[data.progressKey(item.stage, item.n)] || {};
+      const saved = item => {
+        const key=data.progressKey(item.stage,item.n), record=progress[key];
+        return {...record,solved:earned(key,record)};
+      };
       const last = sessionStorage.getItem('lg.phone.question');
       const pending = list.filter(item => !saved(item).solved);
       const href = item => '#/hs/geometry/' + item.stage + '/' + item.n;
