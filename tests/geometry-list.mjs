@@ -155,7 +155,7 @@ for (const [goal, premises, ok] of [
   ['AB', [...tangencies, 'PA∥QB'], true], ['AB', tangencies, false],
   ['AB', ['PA∥QB'], false], ['AC', [...tangencies, 'PA∥QB'], false],
   ['AB', [tangencies[0], 'QB משיק למעגל שמרכזו M', 'PA∥QB'], false],
-]) assert.equal(checkCited('parallel_tangents_diameter', goal + ' קוטר במעגל שמרכזו O',
+]) assert.equal(checkCited('par_tangents_diam', goal + ' קוטר במעגל שמרכזו O',
   premises, tangentPoints, tangentCircles), ok);
 const cyclic = prepareProblem(
   {

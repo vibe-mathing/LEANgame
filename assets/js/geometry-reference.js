@@ -1,4 +1,5 @@
 import { geometryList, appendixAdditions, appendixLabel, appendixUrl } from './geometry-list.js';
+import { geometryFormulas } from './geometry-formulas.js';
 const en = new URLSearchParams(location.search).get('lang') === 'en',
   lang = en ? 'en' : 'he';
 document.documentElement.lang = lang;
@@ -24,7 +25,7 @@ const sources = [
   ],
   [
     en ? 'Ministry middle-school summary' : 'תמצית הגיאומטריה לחטיבת הביניים',
-    'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/geo_hatab_2015.pdf',
+    'https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/geometria.pdf',
   ],
 ];
 for (const [text, url] of sources) {
@@ -143,6 +144,27 @@ function render() {
   hits += additions.length;
   const total = options.size + appendixAdditions.length;
   byId('count').textContent = en ? hits + ' of ' + total + ' theorems' : hits + ' מתוך ' + total + ' משפטים';
+  const formulas = num ? [] : geometryFormulas.filter(row =>
+    normalize([row.title.he, row.title.en, row.condition.he, row.condition.en, row.formula].join(' ')).includes(term));
+  if (formulas.length) {
+    const heading = document.createElement('h2'), list = document.createElement('ul');
+    heading.textContent = en ? 'Geometry formulas from the Ministry curriculum' : 'נוסחאות גיאומטריות מתוכנית משרד החינוך';
+    for (const row of formulas) {
+      const li = document.createElement('li'), name = document.createElement('strong'), math = document.createElement('bdi');
+      const explanation = document.createElement('p'), link = document.createElement('a');
+      li.id = 'formula-' + row.id;
+      name.textContent = row.title[lang];
+      math.dir = 'ltr';
+      math.textContent = row.formula;
+      explanation.textContent = row.condition[lang];
+      link.href = row.source;
+      link.textContent = en ? 'Ministry source' : 'מקור במשרד החינוך';
+      li.append(name, ' ', math, explanation, link);
+      list.append(li);
+    }
+    byId('list').append(heading, list);
+    byId('count').append(en ? ' · ' + formulas.length + ' formulas' : ' · ' + formulas.length + ' נוסחאות');
+  }
 }
 byId('query').addEventListener('input', render);
 render();

@@ -122,7 +122,7 @@ export const geometryList = [
 export const appendixAdditions = [
   { id: 'cyclic_trap_iso', appendix: 57, page: 42, stage: 'L10', units: [4, 5], out: [],
     he: 'טרפז החסום במעגל הוא טרפז שווה שוקיים.', en: 'A trapezoid inscribed in a circle is isosceles.' },
-  { id: 'parallel_tangents_diameter', appendix: 83, page: 43, stage: 'L10', units: [4, 5], out: [],
+  { id: 'par_tangents_diam', appendix: 83, page: 43, stage: 'L10', units: [4, 5], out: [4],
     he: 'אם שני משיקים לאותו מעגל מקבילים זה לזה, הקטע המחבר את נקודות ההשקה הוא קוטר במעגל.',
     en: 'If two tangents to the same circle are parallel, the segment joining their points of tangency is a diameter.' },
 ];

@@ -46,11 +46,11 @@ for (const goal of ['ABCD טרפז שווה שוקיים', 'AD=BC']) {
   rule('cyclic_trap_iso', goal, ['ABCD טרפז', 'ABCD חסום במעגל'], ['convex ABCD']);
   rule('cyclic_trap_iso', goal, ['ABCD טרפז'], ['convex ABCD', 'circle OABCD']);
 }
-rule('parallel_tangents_diameter', 'AB קוטר במעגל שמרכזו O',
+rule('par_tangents_diam', 'AB קוטר במעגל שמרכזו O',
   ['PA משיק למעגל שמרכזו O', 'QB משיק למעגל שמרכזו O', 'PA∥QB'], ['circle OAB']);
-rule('parallel_tangents_diameter', 'AB קוטר במעגל שמרכזו O',
+rule('par_tangents_diam', 'AB קוטר במעגל שמרכזו O',
   ['PA משיק למעגל שמרכזו O', 'PA∥QB'], ['circle OAB', 'tangent QBO']);
-rule('parallel_tangents_diameter', 'AB קוטר במעגל שמרכזו O',
+rule('par_tangents_diam', 'AB קוטר במעגל שמרכזו O',
   ['PA∥QB'], ['circle OAB', 'tangent PAO', 'tangent QBO']);
 rule('diag_pg', 'ABCD מקבילית', ['AO=OC', 'BO=OD'], ['convex ABCD', 'between AOC', 'between BOD']);
 rule('opp_angles_pg', 'ABCD מקבילית', ['∢ABC=∢CDA', '∢DAB=∢BCD'], ['convex ABCD']);
