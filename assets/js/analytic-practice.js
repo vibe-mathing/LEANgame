@@ -1,7 +1,8 @@
 import { esc, L } from './i18n.js';
 import { word } from './analytic-player.js';
 import { sourceGoal, sourceHref, unitName } from './analytic-sources.js';
-import { matchesAnswer } from './analytic-answer.js';
+import { matchesAnswer, leanInputs } from './analytic-answer.js?v=analytic-kernel-1';
+import { certified, proofStamp, verifyExercise } from './analytic-lean.js?v=analytic-kernel-1';
 import { coordinatePlot } from './analytic-practice-graph.js';
 
 const reasons={
@@ -35,9 +36,11 @@ export const practiceKey=(topic,id)=>'analytic-'+topic+'-'+id;
 export function checkedStep(step,entry) {
   return !!entry && (entry.reason===step.reason || !!step.also?.includes(entry.reason)) && matchesAnswer(step,entry.value);
 }
-export function mountPractice(host,q,topic,index,{saved={},persist,next,back,source}) {
+export function mountPractice(host,q,topic,index,{saved={},persist,next,back,source,canonical=q,alive=()=>true,current=()=>saved}) {
+  const key=practiceKey(topic.id,canonical.id);
   const entries=q.steps.map((_,i)=>saved.entries?.[i] || {value:'',reason:''});
-  const passed=q.steps.map((s,i)=>entries[i].accepted===true && checkedStep(s,entries[i]));
+  const restored=certified(key,saved) && saved.entries.length===q.steps.length;
+  let revision=0;
   const options=[...new Set([...q.steps.flatMap(s=>[s.reason,...(s.also||[])]),'substitute','distance','slope','midpoint'])].sort();
   const src=!source && q.source ? word('מבוסס על תרגיל '+q.source.split('.')[1]+' במאגר '+q.units+' יח״ל','Adapted from exercise '+q.source.split('.')[1]+' in the '+q.units+'-unit collection'):'';
   const picture=coordinatePlot(q.figure,word('הנתונים במערכת צירים','Givens on the coordinate plane'));
@@ -51,7 +54,7 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
       <label>${word('נימוק','Reason')}<select name="reason-${i}"><option value="">${word('בחירת נימוק','Choose a reason')}</option>
       ${options.map(k=>`<option value="${k}" ${entries[i].reason===k?'selected':''}>${esc(reason(k))}</option>`).join('')}</select></label></div><span class="ag-row-result" aria-live="polite"></span></fieldset>`).join('')}</div>
       <p class="ag-entry-help">${word('לנקודה הקלידו (x,y). למספר תשובות באותה שורה הפרידו בנקודה־פסיק. אפשר להזין שברים ומשוואות שקולות.','Enter points as (x,y). Separate multiple answers on one row with a semicolon. Fractions and equivalent equations are accepted.')}</p>
-      <button class="btn btn-primary" type="submit">${word('בדיקה','Check')}</button> <span id="agPracticeStatus" role="status"></span></form>
+      <button class="btn btn-primary" type="submit">${word('בדיקה','Check')}</button> <span id="agPracticeStatus" class="exam-lean-status" role="status"></span></form>
       <details id="agWorked"><summary>${word('הצגת פתרון','Show solution')}</summary><table class="ag-table"><thead><tr><th>${word('מבוקש','Find')}</th><th>${word('טענה','Claim')}</th><th>${word('נימוק','Reason')}</th></tr></thead><tbody>
       ${q.steps.map(s=>`<tr><td>${esc(label(s.label))}</td><td>${display(s.answer)}</td><td>${esc(reason(s.reason))}</td></tr>`).join('')}</tbody></table>
       ${source ? '<p class="ag-source-worked">'+esc(L(source.record.worked))+'</p>' : q.calculation?`<ul>${q.calculation.map(line=>`<li>${math(line)}</li>`).join('')}</ul>`:''}</details>
@@ -63,28 +66,75 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
     fields[i].classList.toggle('ag-correct',ok);
     fields[i].querySelector('.ag-row-result').textContent=text;
   }
-  function showComplete(){
-    status.textContent=passed.every(Boolean)?word('✓ השאלה הושלמה','✓ Question complete'):'';
+  const button=form.querySelector('button[type="submit"]');
+  function showStatus(state,message){
+    status.dataset.state=state;
+    status.textContent=message;
   }
-  passed.forEach((ok,i)=>{if(ok)rowState(i,word('✓ התקבל','✓ Accepted'),true);});
-  showComplete();
+  const doneText=word('✓ Lean אימת את הפתרון. השאלה הושלמה.','✓ Lean verified your solution. Question complete.');
+  if(restored){
+    fields.forEach((_,i)=>rowState(i,word('✓ התקבל','✓ Accepted'),true));
+    showStatus('verified',doneText);
+  }else if(saved.solved){
+    showStatus('draft',word('הפתרון שלך שמור. לחצו על בדיקה כדי לאמת אותו ב־Lean.','Your solution is saved. Press Check to verify it in Lean.'));
+  }
   function read(i){return {value:fields[i].querySelector('input').value,reason:fields[i].querySelector('select').value};}
-  function record(){persist({entries:fields.map((_,i)=>({...read(i),accepted:passed[i]})),solved:!!saved.solved || passed.every(Boolean)});}
+  const readAll=()=>fields.map((_,i)=>read(i));
+  function record(rows,verified){
+    saved={entries:rows.map(r=>({...r,accepted:verified})),solved:verified,kernelProof:verified?proofStamp(key,rows):null};
+    persist(saved);
+  }
   form.oninput=e=>{
-    const i=Number(e.target.closest('fieldset').dataset.step);
-    passed[i]=false;rowState(i);showComplete();record();
+    if(!e.target.closest('fieldset'))return;
+    revision++;
+    button.disabled=false;
+    fields.forEach((_,i)=>rowState(i));
+    showStatus('draft','');record(readAll(),false);
   };
-  form.onsubmit=e=>{
+  form.onsubmit=async e=>{
     e.preventDefault();
+    if(button.disabled)return;
+    const rows=readAll(),stamp=proofStamp(key,rows),request=++revision;
+    if(certified(key,current()) && current().kernelProof===stamp){
+      showStatus('verified',doneText);
+      return;
+    }
+    let ready=true;
     q.steps.forEach((s,i)=>{
-      const entry=read(i);
-      passed[i]=checkedStep(s,entry);
-      if(passed[i])rowState(i,word('✓ התקבל','✓ Accepted'),true);
-      else if(!entry.value.trim())rowState(i,word('השלימו את הטענה.','Enter the claim.'));
-      else if(!matchesAnswer(s,entry.value))rowState(i,word('בדקו שוב את החישוב או המשוואה.','Check the calculation or equation.'));
-      else rowState(i,word('בחרו נימוק המתאים לטענה.','Choose a reason that establishes the claim.'));
+      const row=rows[i];
+      let message='';
+      if(!row.value.trim())message=word('השלימו את הטענה.','Enter the claim.');
+      else if(!row.reason)message=word('בחרו נימוק.','Choose a reason.');
+      else try{leanInputs(s,row.value);}catch{message=word('בדקו את סימון הנקודה, המספר או המשוואה.','Check the notation for the point, number or equation.');}
+      if(message)ready=false;
+      rowState(i,message);
     });
-    if(passed.every(Boolean))saved={...saved,solved:true};
-    showComplete();record();
+    record(rows,false);
+    if(!ready){showStatus('incomplete',word('יש להשלים את השורות המסומנות.','Complete the indicated rows.'));return;}
+    button.disabled=true;
+    showStatus('checking',word('Lean בודק את הפתרון במכשיר. בפתיחה הראשונה המנוע יורד לדפדפן.','Lean is checking on your device. The first check downloads the engine.'));
+    let result;
+    try{result=await verifyExercise(topic.id,canonical,q,rows);}catch{result={state:'unavailable'};}
+    if(!alive() || !form.isConnected || request!==revision)return;
+    button.disabled=false;
+    const latest=current()?.entries;
+    if(proofStamp(key,readAll())!==stamp || (latest && proofStamp(key,latest)!==stamp)){
+      showStatus('draft',word('הפתרון השתנה בזמן הבדיקה. לחצו על בדיקה מחדש.','The draft changed during verification. Press Check again.'));
+      return;
+    }
+    if(result.state==='verified'){
+      fields.forEach((_,i)=>rowState(i,word('✓ התקבל','✓ Accepted'),true));
+      record(rows,true);
+      showStatus('verified',doneText);
+    }else if(result.state==='rejected'){
+      result.rows.forEach((ok,i)=>{
+        if(ok)return;
+        const s=q.steps[i],r=rows[i].reason;
+        rowState(i,r!==s.reason && !s.also?.includes(r)?word('בדקו את הנימוק שבחרתם.','Check the selected reason.'):word('בדקו שוב את החישוב או המשוואה.','Check the calculation or equation.'));
+      });
+      showStatus('rejected',word('Lean דחה את הפתרון. אפשר לתקן את השורות המסומנות ולבדוק שוב.','Lean rejected the solution. Correct the indicated rows and check again.'));
+    }else{
+      showStatus('unavailable',word('אימות Lean לא הסתיים. הפתרון שמור ואפשר ללחוץ שוב על בדיקה.','Lean verification could not finish. Your draft is saved. Press Check to retry.'));
+    }
   };
 }

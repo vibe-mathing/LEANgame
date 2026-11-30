@@ -1,0 +1,59 @@
+-- 4-7
+return [ [.length (d2 K P)],
+  [.eqn (circle K (d2 K P))],
+  [.num (d2 K Q)] ]
+
+-- 4-10
+let K := mid A B
+return [ [.point (K)],
+  [.eqn (circle K (d2 K A))],
+  [.num (d2 A C)],
+  [.num (d2 B C)] ]
+
+-- 4-17
+return [ [.point (center g1)],
+  [.length (radius2 g1)],
+  [.onBoth g1 xAxis, .onBoth g1 xAxis] ]
+
+-- 4-19
+let K := meet (bisect A B) (bisect A C)
+return [ [.point (K)],
+  [.eqn (circle K (d2 K A))] ]
+
+-- 4-25
+let K := meet g1 (bisect A B)
+let c := circle K (d2 K A)
+return [ [.point (K)],
+  [.eqn (c)],
+  [.onBoth c yAxis, .onBoth c yAxis] ]
+
+-- 4-28
+let l := perpAt g1 T
+let K := meet l xAxis
+return [ [.eqn (l)],
+  [.point (K)],
+  [.eqn (circle K (d2 K T))] ]
+
+-- 4-29
+let s := P.1+P.2
+let h ← exactRoot (2*P.1*P.2)
+let K := pt (s+h) (s+h)
+let M := pt (s-h) (s-h)
+return [ [.point (K), .point (M)],
+  [.eqn (circle K (sq K.1)), .eqn (circle M (sq M.1))] ]
+
+-- 5-4
+let K := center g1
+return [ [.point (K)],
+  [.length (radius2 g1)],
+  [.length (lineDist2 g2 K)],
+  [.num (circleCount g1 g2)] ]
+
+-- extra-1
+return [ [.point (foot xAxis K)],
+  [.eqn (circle K (lineDist2 xAxis K))] ]
+
+-- extra-2
+let K := meet yAxis (bisect A B)
+return [ [.point (K)],
+  [.eqn (circle K (d2 K A))] ]

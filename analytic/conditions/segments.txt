@@ -1,0 +1,57 @@
+-- 3-3
+return [ [.point (mid A B)] ]
+
+-- 3-11
+return [ [.point (sectionPt A M 2)] ]
+
+-- 3-18
+let M := mid A C
+return [ [.point (M)],
+  [.point (sectionPt B M 2)] ]
+
+-- 3-23
+let M := mid B C
+return [ [.point (M)],
+  [.length (d2 A M)] ]
+
+-- 3-25
+let M := mid B C
+return [ [.point (M)],
+  [.length (d2 M A)],
+  [.length (d2 M B)],
+  [.length (d2 M C)] ]
+
+-- 3-29
+let P := mid A B
+let Q := mid B C
+let R := mid C D
+return [ [.point (P)],
+  [.point (Q)],
+  [.point (R)],
+  [.point (mid D A)],
+  [.point (mid P R)] ]
+
+-- 4-1
+return [ [.point (mid A B)],
+  [.length (d2 A B)] ]
+
+-- 4-13
+let M := mid A D
+let N := mid B C
+return [ [.point (M)],
+  [.point (N)],
+  [.num (slope M N)],
+  [.num (d2 M N)] ]
+
+-- 4-30
+let D := mid B C
+let E := mid A C
+let G := sectionPt A D (2/3)
+return [ [.point (D)],
+  [.point (E)],
+  [.point (G)],
+  [.num (area G B C)],
+  [.num (area A B C)] ]
+
+-- 5-1
+return [ [.point (sectionPt A B (1/(1+2)))] ]

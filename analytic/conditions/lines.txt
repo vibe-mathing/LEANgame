@@ -1,0 +1,49 @@
+-- 3-4
+return [ [.num (slope A B)],
+  [.eqn (through A B)] ]
+
+-- 3-12
+let S := meet g1 (horizontal 8)
+return [ [.num (S.1)],
+  [.point (S)] ]
+
+-- 4-11
+let l := through A B
+return [ [.num (lineSlope l)],
+  [.eqn (l)],
+  [.num ((meet l (vertical 6)).2)] ]
+
+-- 4-12
+let k := parallelAt g1 P
+let A := meet k xAxis
+let B := meet k yAxis
+return [ [.eqn (k)],
+  [.point (A), .point (B)],
+  [.num (area origin A B)] ]
+
+-- extra-1
+let l := through A B
+return [ [.eqn (l)],
+  [.point (meet l xAxis)] ]
+
+-- extra-2
+return [ [.num (slope A B)],
+  [.eqn (through A B)] ]
+
+-- extra-3
+return [ [.num (slope origin P)],
+  [.eqn (through origin P)] ]
+
+-- extra-4
+let l := normal (3/2) (-1) A
+return [ [.point (meet l yAxis)],
+  [.eqn (l)] ]
+
+-- extra-5
+return [ [.num (lineSlope g1)],
+  [.point (meet g1 xAxis), .point (meet g1 yAxis)] ]
+
+-- extra-6
+let M := mid B C
+return [ [.point (M)],
+  [.eqn (through A M)] ]

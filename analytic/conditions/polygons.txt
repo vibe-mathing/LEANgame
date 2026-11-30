@@ -1,0 +1,97 @@
+-- 3-9
+let A := meet g1 xAxis
+let B := meet g2 xAxis
+let C := meet g1 g2
+return [ [.length (d2 A B)],
+  [.length (lineDist2 xAxis C)],
+  [.num (area A B C)] ]
+
+-- 3-10
+return [ [.num (d2 A B)],
+  [.num (d2 B C)],
+  [.num (d2 C D)],
+  [.num (d2 D A)],
+  [.num (slope A B * slope B C)] ]
+
+-- 3-17
+return [ [.length (d2 A B)],
+  [.length (d2 D C)],
+  [.length (lineDist2 (through A B) C)],
+  [.num (area A B C + area A C D)] ]
+
+-- 3-26
+return [ [.length (d2 A C)],
+  [.num (area A B C)],
+  [.num (area A C D)],
+  [.num (area A B C + area A C D)] ]
+
+-- 3-27
+let C := meet yAxis (perpAt (through A B) A)
+return [ [.point (C)],
+  [.num (area A B C)] ]
+
+-- 3-28
+return [ [.length (d2 A B)],
+  [.length (d2 A C)],
+  [.length (d2 B D)],
+  [.num (area A B C + area A C D)] ]
+
+-- 4-4
+let M := mid B C
+return [ [.num (d2 A B)],
+  [.num (d2 A C)],
+  [.point (M)],
+  [.num (slope A M * slope B C)],
+  [.num (area A B C)] ]
+
+-- 4-5
+return [ [.length (d2 A B)],
+  [.length (d2 B C)],
+  [.length (d2 C D)],
+  [.length (d2 D A)],
+  [.num (area A B C + area A C D)] ]
+
+-- 4-6
+return [ [.point (sectionPt B (mid A C) 2)],
+  [.num (d2 A B)],
+  [.num (d2 B C)],
+  [.num (slope A B * slope B C)] ]
+
+-- 4-14
+return [ [.num (d2 A B)],
+  [.num (d2 A D)],
+  [.num (d2 C B)],
+  [.num (d2 C D)],
+  [.point (mid B D)],
+  [.num (area A B C + area A C D)] ]
+
+-- 4-15
+return [ [.point (mid A C)],
+  [.point (mid B D)],
+  [.length (d2 A C)],
+  [.length (d2 B D)],
+  [.num (area A B C + area A C D)] ]
+
+-- 4-24
+let M := mid A C
+let B := meet (bisect A C) yAxis
+let D := sectionPt B M 2
+return [ [.point (M)],
+  [.point (B)],
+  [.point (D)],
+  [.num (area A B C + area A C D)] ]
+
+-- 4-26
+let D := reflectPt yAxis C
+return [ [.point (D)],
+  [.num (d2 A D)],
+  [.num (d2 B C)],
+  [.num (area A B C + area A C D)] ]
+
+-- 5-3
+return [ [.length (d2 A B)],
+  [.length (d2 B C)],
+  [.length (d2 C D)],
+  [.length (d2 D A)],
+  [.num (d2 A C)],
+  [.num (d2 B D)] ]

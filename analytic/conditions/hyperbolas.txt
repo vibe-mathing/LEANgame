@@ -1,0 +1,70 @@
+-- 5-9
+let c ← exactRoot (axisX2 g1-axisY2 g1)
+let m ← exactRoot (-(axisY2 g1)/(axisX2 g1))
+return [ [.point (pt c 0), .point (pt (-c) 0)],
+  [.eqn (ln m (-1) 0), .eqn (ln (-m) (-1) 0)],
+  [.onBoth g1 g2] ]
+
+-- 5-17
+let a := (8/2 : Rat)
+let K := mid F₁ F₂
+let b2 := d2 K F₂-sq a
+return [ [.num (sq a)],
+  [.num (b2)],
+  [.eqn (conic K (sq a) (-b2))],
+  [.length (d2 F₂ (pt 5 (9/4)))] ]
+
+-- 5-27
+let m ← exactRoot (-(axisY2 g1)/(axisX2 g1))
+let l := ln m (-1) 0
+let k := ln (-m) (-1) 0
+return [ [.eqn (l), .eqn (k)],
+  [.num ((-axisY2 g1)/(sq m+1))] ]
+
+-- 5-28
+let m := lineSlope g1
+let a2 := sq P.1 - sq P.2 / sq m
+let b2 := a2*sq m
+let c := conic origin a2 (-b2)
+let f ← exactRoot (a2+b2)
+let l := tangent c P
+return [ [.eqn (c)],
+  [.point (pt f 0), .point (pt (-f) 0)],
+  [.eqn (l)],
+  [.point (meet l xAxis)] ]
+
+-- extra-1
+let a2 := axisY2 g1
+let a ← exactRoot a2
+let c ← exactRoot (a2-axisX2 g1)
+return [ [.point (pt 0 a), .point (pt 0 (-a))],
+  [.point (pt 0 c), .point (pt 0 (-c))] ]
+
+-- extra-2
+let K := center g1
+let m ← exactRoot (-(axisY2 g1)/(axisX2 g1))
+return [ [.point (K)],
+  [.eqn (normal m (-1) K), .eqn (normal (-m) (-1) K)] ]
+
+-- extra-3
+let a2 := d2 origin V
+let b2 := d2 origin F-a2
+return [ [.num (b2)],
+  [.eqn (conic origin a2 (-b2))] ]
+
+-- extra-4
+let a ← exactRoot (axisX2 g1)
+let V := pt (-a) 0
+return [ [.point (V)],
+  [.eqn (tangent g1 V)] ]
+
+-- extra-5
+let x := (meet g2 xAxis).1
+return [ [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))] ]
+
+-- extra-6
+let a2 := axisX2 g1
+let c ← exactRoot (a2-axisY2 g1)
+return [ [.point (pt c 0), .point (pt (-c) 0)],
+  [.length (4*a2)] ]

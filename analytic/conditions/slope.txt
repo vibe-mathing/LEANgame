@@ -1,0 +1,46 @@
+-- 3-1
+return [ [.num (B.2-A.2)],
+  [.num (slope A B)] ]
+
+-- 3-8
+return [ [.num (slope A B)],
+  [.num (slope B C)],
+  [.num (slope A B * slope B C)] ]
+
+-- 3-14
+return [ [.num (slope A B)],
+  [.num (slope B C)] ]
+
+-- 3-21
+return [ [.num (lineSlope g1)],
+  [.num (lineSlope g2)],
+  [.point (meet g1 yAxis), .point (meet g2 yAxis)] ]
+
+-- 4-21
+let m := lineSlope g1
+return [ [.num (m)],
+  [.num (2-1/m)],
+  [.num (2+m)] ]
+
+-- extra-1
+return [ [.num (B.2-A.2)],
+  [.num (slope A B)] ]
+
+-- extra-2
+return [ [.num (slope P Q)],
+  [.eqn (through P Q)] ]
+
+-- extra-3
+let dy := (10-A.1)*(3/4)
+return [ [.num (dy)],
+  [.num (A.2+dy)] ]
+
+-- extra-4
+let l := through A B
+return [ [.num (slope A B)],
+  [.num ((meet l (vertical 8)).2)] ]
+
+-- extra-5
+let m := lineSlope g1
+return [ [.num (m)],
+  [.num (6*m)] ]

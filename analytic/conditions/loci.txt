@@ -1,0 +1,55 @@
+-- 3-19
+let l := bisect A B
+return [ [.eqn (l)],
+  [.point (meet l xAxis)] ]
+
+-- 5-2
+let l := bisect A B
+return [ [.eqn (l)],
+  [.point (mid A B)],
+  [.num (lineSlope l)] ]
+
+-- 5-6
+let c := sub (circle A 0) (times 4 (circle B 0))
+return [ [.eqn (c)],
+  [.point (center c)],
+  [.length (radius2 c)] ]
+
+-- 5-10
+let a := (10-4 : Rat)
+let b := (4 : Rat)
+return [ [.eqn (conic origin (sq a) (sq b))],
+  [.num (2*a)] ]
+
+-- 5-16
+let a ← exactRoot (sq g1.x+sq g1.y)
+let b ← exactRoot (sq g2.x+sq g2.y)
+let l := sub (times b g1) (times a g2)
+let k := plus (times b g1) (times a g2)
+return [ [.eqn (l), .eqn (k)],
+  [.num (lineSlope l * lineSlope k)] ]
+
+-- 5-24
+return [ [.eqn (focalParabola F 0)],
+  [.point (mid F (foot xAxis F))] ]
+
+-- 5-30
+let r2 := radius2 g1
+return [ [.num (2*r2)],
+  [.eqn (circle (center g1) (2*r2))] ]
+
+-- extra-1
+let c := circle A (sq 5)
+return [ [.eqn (c)],
+  [.onBoth c xAxis, .onBoth c xAxis] ]
+
+-- extra-2
+let B := pt 4 8
+let l := through (mid A origin) (mid A (meet g1 (vertical 1)))
+return [ [.eqn (l)],
+  [.point (mid A B)] ]
+
+-- extra-3
+let M := mid (meet g1 xAxis) (meet g2 xAxis)
+return [ [.eqn (parallelAt g1 M)],
+  [.length (lineDist2 g1 M)] ]

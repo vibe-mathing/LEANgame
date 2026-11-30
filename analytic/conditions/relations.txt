@@ -1,0 +1,60 @@
+-- 3-5
+return [ [.point (meet g1 g2)] ]
+
+-- 3-6
+let l := parallelAt g1 P
+return [ [.num (lineSlope l)],
+  [.eqn (l)] ]
+
+-- 3-7
+let l := perpAt g1 P
+return [ [.num (lineSlope l)],
+  [.eqn (l)] ]
+
+-- 3-15
+let l := bisect A B
+return [ [.point (mid A B)],
+  [.num (lineSlope l)],
+  [.eqn (l)] ]
+
+-- 3-20
+let l := perpAt (through A B) C
+let H := meet l (through A B)
+return [ [.eqn (l)],
+  [.point (H)],
+  [.num (d2 C H)] ]
+
+-- 3-22
+let l := perpAt g1 B
+return [ [.num (lineSlope l)],
+  [.num ((meet l (vertical 1)).2)] ]
+
+-- 3-24
+let J := meet g1 g2
+return [ [.point (J)],
+  [.num (J.1+2*J.2)] ]
+
+-- 4-2
+return [ [.num (lineSlope g1)],
+  [.num (lineSlope g2)],
+  [.point (meet g1 g2)] ]
+
+-- 4-16
+let l := perpAt (through B C) A
+return [ [.eqn (l)],
+  [.point (meet l (through B C))],
+  [.num (area A B C)] ]
+
+-- 4-23
+let l := perpAt (through B C) A
+let k := perpAt (through A C) B
+return [ [.eqn (l)],
+  [.eqn (k)],
+  [.point (meet l k)] ]
+
+-- 5-12
+let l := perpAt (through A B) C
+let k := perpAt (through A C) B
+return [ [.eqn (l)],
+  [.eqn (k)],
+  [.point (meet l k)] ]

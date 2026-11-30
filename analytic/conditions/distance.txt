@@ -1,0 +1,51 @@
+-- 3-2
+return [ [.length (d2 A B)],
+  [.length (d2 A B * sq (100/1000))] ]
+
+-- 3-13
+return [ [.length (d2 A C)],
+  [.length (d2 B C)] ]
+
+-- 3-16
+let A := meet g1 xAxis
+let B := meet g1 yAxis
+return [ [.point (A), .point (B)],
+  [.length (d2 A B)],
+  [.length (100*d2 A B)] ]
+
+-- 3-30
+return [ [.point (foot g1 P)],
+  [.point (reflectPt g1 P)] ]
+
+-- 4-22
+let Q := reflectPt (ln 2 (-1) 0) P
+return [ [.point (Q)],
+  [.length (d2 origin Q)] ]
+
+-- 5-11
+return [ [.num (lineSlope g1)],
+  [.length (lineDist2 g2 (meet g1 yAxis))] ]
+
+-- 5-21
+let l := through A B
+return [ [.length (d2 A B)],
+  [.eqn (l)],
+  [.length (lineDist2 l C)],
+  [.num (area A B C)] ]
+
+-- 5-22
+let R := reflectPt g1 B
+return [ [.point (R)],
+  [.point (meet (through A R) g1)],
+  [.num (d2 A R)] ]
+
+-- extra-1
+let B := reflectPt g1 A
+return [ [.point (B)],
+  [.length (d2 A B)] ]
+
+-- extra-2
+let u ← exactRoot (d2 A B)
+let v ← exactRoot (d2 B C)
+return [ [.length (d2 A C)],
+  [.num (u+v)] ]

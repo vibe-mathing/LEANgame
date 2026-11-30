@@ -1,0 +1,69 @@
+-- 5-8
+let a := (10/2 : Rat)
+let K := mid F₁ F₂
+let b2 := sq a-d2 F₁ K
+let c := conic K (sq a) b2
+return [ [.num (sq a)],
+  [.num (b2)],
+  [.eqn (c)],
+  [.contact c g1] ]
+
+-- 5-18
+let a2 := radius2 g1
+let b2 := a2/4
+return [ [.eqn (conic origin a2 b2)],
+  [.num (a2-b2)],
+  [.length (4*a2)] ]
+
+-- 5-19
+let a2 := axisX2 g1
+let b2 := axisY2 g1
+let c ← exactRoot (a2-b2)
+let yy := (a2-radius2 g2)/(a2/b2-1)
+return [ [.point (pt c 0), .point (pt (-c) 0)],
+  [.num (yy)],
+  [.length (sq c * yy)] ]
+
+-- 5-26
+let l := tangent g1 M
+return [ [.num ((evaluate g1 M - g1.c))],
+  [.eqn (l)],
+  [.onBoth g1 l, .onBoth g1 l] ]
+
+-- 5-29
+let S := foot g1 origin
+let c := sub (circle F 0) (times (1/4) ⟨sq S.1, -2*S.1, 0, 1, 0, 0⟩)
+let K := center c
+return [ [.eqn (c)],
+  [.point (F), .point (sectionPt F K 2)] ]
+
+-- extra-1
+let c ← exactRoot (axisY2 g1-axisX2 g1)
+return [ [.point (pt 0 c), .point (pt 0 (-c))],
+  [.length (4*axisY2 g1)] ]
+
+-- extra-2
+let a2 := d2 origin A
+let b2 := d2 origin B
+return [ [.eqn (conic origin a2 b2)],
+  [.length (4*(a2-b2))] ]
+
+-- extra-3
+let K := pt 3 (-2)
+let a2 := axisX2 g1
+let b2 := axisY2 g1
+let c ← exactRoot (a2-b2)
+return [ [.eqn (conic K a2 b2)],
+  [.point (pt (K.1-c) K.2), .point (pt (K.1+c) K.2)] ]
+
+-- extra-4
+let K := center g1
+let a ← exactRoot (axisX2 g1)
+let V := pt (K.1-a) K.2
+return [ [.point (V)],
+  [.eqn (tangent g1 V)] ]
+
+-- extra-5
+let x := (meet g2 xAxis).1
+return [ [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))] ]

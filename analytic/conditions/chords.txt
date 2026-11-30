@@ -1,0 +1,60 @@
+-- 4-8
+return [ [.onBoth g1 g2, .onBoth g1 g2],
+  [.num (chordSq g1 g2)] ]
+
+-- 4-9
+return [ [.num (d2 (center g1) A)],
+  [.eqn (tangent g1 A)] ]
+
+-- 4-18
+let l := perpAt (through (center g1) M) M
+return [ [.eqn (l)],
+  [.onBoth g1 l, .onBoth g1 l] ]
+
+-- 4-20
+let m := (2 : Rat)
+let b ← exactRoot (radius2 g1*(1+sq m))
+let l := ln m (-1) b
+let k := ln m (-1) (-b)
+return [ [.eqn (l), .eqn (k)],
+  [.point (foot l (center g1)), .point (foot k (center g1))] ]
+
+-- 4-27
+return [ [.num (circleCount g1 g2)],
+  [.eqn (tangent g1 P)] ]
+
+-- 5-5
+let A := center g1
+let B := center g2
+let r ← exactRoot (radius2 g1)
+let s ← exactRoot (radius2 g2)
+let T := sectionPt A B (r/(r+s))
+return [ [.length (d2 A B)],
+  [.point (T)],
+  [.eqn (tangent g1 T)] ]
+
+-- 5-14
+let l := sub g1 g2
+return [ [.eqn (l)],
+  [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (chordSq g1 l)] ]
+
+-- 5-15
+let K := center g1
+let m ← exactRoot (d2 P K / radius2 g1 - 1)
+let l := normal m (-1) P
+let k := normal (-m) (-1) P
+let c := circlePolar g1 P
+return [ [.eqn (l), .eqn (k)],
+  [.onBoth g1 c, .onBoth g1 c],
+  [.num (d2 P K-radius2 g1)] ]
+
+-- 5-23
+let l := tangent g1 M
+return [ [.point (center g1)],
+  [.eqn (l)],
+  [.num (chordSq g1 l)] ]
+
+-- extra-1
+return [ [.length (chordSq g1 g2)],
+  [.length (chordSq g1 g3)] ]

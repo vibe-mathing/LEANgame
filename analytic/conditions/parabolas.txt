@@ -1,0 +1,58 @@
+-- 5-7
+let V := mid F (foot g1 F)
+let c := focalParabola F (foot g1 F).2
+return [ [.point (V)],
+  [.eqn (c)],
+  [.eqn (tangent c (pt 6 3))] ]
+
+-- 5-20
+let l := tangent g1 (pt 2 4)
+let Q := meet l xAxis
+return [ [.eqn (l)],
+  [.point (Q)],
+  [.length (d2 F Q)] ]
+
+-- 5-25
+let l := tangent g1 P
+let k := tangent g1 Q
+return [ [.eqn (through P Q)],
+  [.eqn (l)],
+  [.eqn (k)],
+  [.point (meet l k)] ]
+
+-- extra-1
+let p0 := F.2-V.2
+return [ [.eqn (horizontal (V.2-p0))],
+  [.eqn (parabY V p0)] ]
+
+-- extra-2
+let p0 := (-g1.x/(4*g1.yy))
+let k := (-g1.y/(2*g1.yy))
+let h := -(evaluate g1 (pt 0 k))/g1.x
+return [ [.point (pt h k)],
+  [.point (pt (h+p0) k)],
+  [.eqn (vertical (h-p0))] ]
+
+-- extra-3
+return [ [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (4*12*3)] ]
+
+-- extra-4
+let p0 := sq P.1/(4*P.2)
+return [ [.eqn (parabY origin p0)],
+  [.point (pt 0 p0)] ]
+
+-- extra-5
+let l := tangent g1 T
+return [ [.eqn (l)],
+  [.point (meet l xAxis)] ]
+
+-- extra-6
+let D := foot g1 F
+return [ [.point (mid D F)],
+  [.eqn (focalParabola F D.2)] ]
+
+-- extra-7
+let l := vertical (-g1.x/(2*g1.xx))
+return [ [.eqn (l)],
+  [.point (reflectPt l A)] ]

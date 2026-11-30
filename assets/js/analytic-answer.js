@@ -33,7 +33,28 @@ function root(n) {
   if (a*a!==n) throw Error('irrational root');
   return a;
 }
-function polynomial(source) {
+const coefficients = {
+  number: (n,d) => term(0,rational(n,d)),
+  variable: t => term(t==='x'?1:2,rational(1n)),
+  sqrt(p) {
+    if (!isScalar(p)) throw Error('variable radicand');
+    return term(0,rational(root(p[0][0]),root(p[0][1])));
+  },
+  divide(p,b) {
+    if (!isScalar(b)) throw Error('variable divisor');
+    return scale(p,rational(b[0][1],b[0][0]));
+  },
+  square:p=>product(p,p), negate:p=>scale(p,rational(-1n)), plus, product
+};
+// Emit the parsed expression before doing any algebra. Only decimal integer
+// tokens reach Lean literals; none of the student's source is Lean code.
+const leanSyntax = {
+  number:(n,d)=>d===1n?`(.n ${n})`:`(.n (${n}/${d}))`,
+  variable:t=>t==='x'?'.x':'.y',
+  sqrt:a=>`(.root ${a})`, square:a=>`(.square ${a})`, negate:a=>`(.neg ${a})`,
+  divide:(a,b)=>`(.div ${a} ${b})`, product:(a,b)=>`(.mul ${a} ${b})`, plus:(a,b)=>`(.add ${a} ${b})`
+};
+function polynomial(source,ops=coefficients) {
   const s=normalize(source).replaceAll('²','^2').replaceAll('√','sqrt').replaceAll('⅔','(2/3)').replaceAll('¾','(3/4)').replaceAll('÷','/');
   if (!s || s.length>160) throw Error('length');
   const tokens=s.match(/\d+(?:\.\d+)?|\.\d+|sqrt|[()+*/^xy-]/g) || [];
@@ -47,21 +68,19 @@ function polynomial(source) {
       return p;
     }
     if (t==='sqrt') {
-      const p=atom();
-      if (!isScalar(p)) throw Error('variable radicand');
-      return term(0,rational(root(p[0][0]),root(p[0][1])));
+      return ops.sqrt(atom());
     }
-    if (t==='x' || t==='y') return term(t==='x'?1:2,rational(1n));
+    if (t==='x' || t==='y') return ops.variable(t);
     if (!t || !/^[\d.]/.test(t)) throw Error('number');
-    return term(0,rational(BigInt(t.replace('.','')),10n**BigInt(t.split('.')[1]?.length || 0)));
+    return ops.number(BigInt(t.replace('.','')),10n**BigInt(t.split('.')[1]?.length || 0));
   }
   function signed() {
     if (tokens[i]==='+') { i++; return signed(); }
-    if (tokens[i]==='-') { i++; return scale(signed(),rational(-1n)); }
+    if (tokens[i]==='-') { i++; return ops.negate(signed()); }
     let p=atom();
     if (tokens[i]==='^') {
       if (tokens[++i]!=='2') throw Error('power');
-      i++; p=product(p,p);
+      i++; p=ops.square(p);
     }
     return p;
   }
@@ -72,10 +91,7 @@ function polynomial(source) {
       if (/^[\d.]/.test(op) && /^[\d.]/.test(tokens[i-1])) throw Error('adjacent numerals');
       if (op==='/' || op==='*') i++;
       const b=signed();
-      if (op==='/') {
-        if (!isScalar(b)) throw Error('variable divisor');
-        p=scale(p,rational(b[0][1],b[0][0]));
-      } else p=product(p,b);
+      p=op==='/' ? ops.divide(p,b) : ops.product(p,b);
     }
     return p;
   }
@@ -83,7 +99,7 @@ function polynomial(source) {
     let p=factors();
     while (tokens[i]==='+' || tokens[i]==='-') {
       const op=tokens[i++], b=factors();
-      p=plus(p,op==='+'?b:scale(b,rational(-1n)));
+      p=ops.plus(p,op==='+'?b:ops.negate(b));
     }
     return p;
   }
@@ -116,9 +132,8 @@ function itemKey(s) {
 function parts(s) {
   return s.replace(/\)\s*,\s*\(/g,');(').split(/[;&\n]/).map(x=>x.trim());
 }
-export function matchesAnswer(step, input) {
-  try {
-    if (typeof input!=='string' || input.length>360) return false;
+function answerParts(step,input) {
+    if (typeof input!=='string' || input.length>360) throw Error('length');
     let s=input.trim();
     // The named quantity is printed beside the input. Accept it again in the answer.
     if (typeof step.label==='string' && !step.answer.includes('=')) {
@@ -128,7 +143,23 @@ export function matchesAnswer(step, input) {
       if (expr.startsWith(name+'=')) s=expr.slice(name.length+1);
       else if (step.answer.startsWith('(') && expr.startsWith(name+'(')) s=expr.slice(name.length);
     }
-    const wanted=parts(step.answer).map(itemKey).sort(), got=parts(s).map(itemKey).sort();
+    return parts(s);
+}
+export function leanInputs(step,input) {
+  const expr=s=>polynomial(s,leanSyntax);
+  return answerParts(step,input).map(s=>{
+    if(s.includes('=')){
+      const sides=s.split('=');
+      if(sides.length!==2)throw Error('equation');
+      return `(.equation ${expr(sides[0])} ${expr(sides[1])})`;
+    }
+    const point=s.match(/^\((.+),(.+)\)$/);
+    return point?`(.point ${expr(point[1])} ${expr(point[2])})`:`(.number ${expr(s)})`;
+  });
+}
+export function matchesAnswer(step, input) {
+  try {
+    const wanted=parts(step.answer).map(itemKey).sort(), got=answerParts(step,input).map(itemKey).sort();
     return got.length===wanted.length && got.every((v,i)=>v===wanted[i]);
   } catch { return false; }
 }

@@ -4,7 +4,8 @@ import { word,mountPlayer } from './analytic-player.js?v=source-index-1';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js';
 import { analyticTopics } from '../../analytic/topics.js';
-import { mountPractice, practiceKey } from './analytic-practice.js?v=source-index-1';
+import { mountPractice, practiceKey } from './analytic-practice.js?v=analytic-kernel-1';
+import { certified } from './analytic-lean.js?v=analytic-kernel-1';
 
 import { loadSources, showSourceList, sourceHref, sourceLinks, sourceNav, sourcePractice } from './analytic-sources.js';
 
@@ -40,9 +41,13 @@ function topicList(t,list,progress) {
     <ol class="ag-stage-list">${list.map(q=>`<li><a href="${questionHref(t,q)}" class="${progress(progressId(t,q)).solved?'ag-done':''}">${esc(L(q.title))}</a><small>${level(q.units)}</small></li>`).join('')}</ol></section>`;
 }
 export async function mountAnalytic(host,parts,{alive,progress,save}) {
+  const mapProgress=key=>{
+    const saved=progress(key);
+    return key==='analytic-bisector-1'?saved:{solved:certified(key,saved)};
+  };
   const isEditor=parts[0]==='author';
   const style=document.querySelector('link[data-analytic]') || document.createElement('link');
-  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css?v=source-index-1',import.meta.url);style.dataset.analytic='';document.head.append(style);}
+  if(!style.isConnected){style.rel='stylesheet';style.href=new URL('../css/analytic.css?v=analytic-kernel-1',import.meta.url);style.dataset.analytic='';document.head.append(style);}
   const loadBuiltin=async()=>{
     const response=await fetch(file);
     if(!response.ok)throw Error('question unavailable');
@@ -64,7 +69,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       const originals = await loadSources(unit);
       if (!alive()) return;
       if (parts.length <= 4) {
-        showSourceList(host, unit, originals, q => progress(q.exercise ? practiceKey(q.topic, q.exercise) : progressId(null, pilot)).solved);
+        showSourceList(host, unit, originals, q => mapProgress(q.exercise ? practiceKey(q.topic, q.exercise) : progressId(null, pilot)).solved);
         return;
       }
       const record = originals.find(q => String(q.n) === parts[4]);
@@ -77,7 +82,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       if(!alive())return;
       host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/">${word('תיכון','High school')}</a></nav>
         <h1>${title()}</h1><h2>${word('שאלות המקור לפי יחידות לימוד','Original questions by study units')}</h2>
-        ${sourceLinks()}<h2>${word('תרגול לפי נושא','Practice by topic')}</h2><ol class="journey">${analyticTopics.map((t,i)=>mapCard(t,groups[i],i,progress)).join('')}</ol>
+        ${sourceLinks()}<h2>${word('תרגול לפי נושא','Practice by topic')}</h2><ol class="journey">${analyticTopics.map((t,i)=>mapCard(t,groups[i],i,mapProgress)).join('')}</ol>
         <div class="ag-actions"><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
         <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>
         <div id="agLocal"></div></section>`;
@@ -103,12 +108,12 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
     if(!t)throw Error('unknown topic');
     const list=await questions(t);
     if(!alive())return;
-    if(parts.length===3){host.innerHTML=topicList(t,list,progress);document.title=L(t.name)+' · LEANgame';return;}
+    if(parts.length===3){host.innerHTML=topicList(t,list,mapProgress);document.title=L(t.name)+' · LEANgame';return;}
     const index=list.findIndex(q=>q.id===parts[3] && q!==pilot);
     if(index<0)throw Error('unknown question');
     const q=list[index],key=progressId(t,q);
     const edition = source ? sourcePractice(q, source.record, source.unit) : q;
-    mountPractice(host,edition,t,source?.record.n || index+1,{source,saved:progress(key),persist:data=>save(key,data),back:source?.back || topicHref(t),
+    mountPractice(host,edition,t,source?.record.n || index+1,{source,canonical:q,alive,current:()=>progress(key),saved:progress(key),persist:data=>save(key,data),back:source?.back || topicHref(t),
       next:list[index+1]?questionHref(t,list[index+1]):null});
     document.title=L(edition.title)+' · LEANgame';
   } catch(e) {
