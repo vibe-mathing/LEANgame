@@ -43,7 +43,8 @@ for(const entry of citableGeometry) {
         const wrong = {...given[0],claim:geo.parseClaim('AB=19',p).claim};
         assert(!geo.curriculumApplication(geo,p,row,[wrong,...given.slice(1)]),'wrong citation accepted');
       }
-      cases.push({id,source:cert.source});
+      cases.push({id,source:cert.source,example:{points:p.points,config:p.config,segments:[],
+        givens:r.refs.map(claim=>({claim})),goal:r.goal}});
       break;
     } catch(e) {errors.push(String(e.message));}
   }
