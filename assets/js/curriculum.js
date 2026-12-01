@@ -83,6 +83,9 @@ export const REASON_CURRICULUM = {
   quad_props: C(ALL, { ms: true }), quad_test: C(HS, { ms: true }),
   coord_calc: C(ALL), coord_mid: C(ALL), coord_slope: C(ALL), slope_perp: C(ALL), slope_par: C(ALL),
   line_eq: C(ALL), line_point: C(ALL), circle_eq: C(HS),
+  // Reasons used in mixed analytic geometry claim-and-reason rows.
+  diagonals: C(ALL), equidistant: C(ALL), symmetry: C(ALL), quadrilateral: C(ALL),
+  nonnegative: C(ALL), discriminant: C(HS), restriction: C(ALL),
 };
 
 export const curriculumOf = (id) => REASON_CURRICULUM[id] || null;

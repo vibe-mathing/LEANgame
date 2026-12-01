@@ -6,7 +6,7 @@ import { certified, proofStamp, verifyExercise } from './analytic-lean.js?v=anal
 import { coordinatePlot } from './analytic-practice-graph.js?v=diagram-symbols';
 import { mountCoordinateVariables } from './analytic-variables.js';
 
-const reasons={
+export const practiceReasons={
   delta:['הפרש שיעורים','Difference of coordinates'],
   distance:['נוסחת המרחק','Distance formula'],
   scale:['המרת יחידות','Unit conversion'],
@@ -30,7 +30,7 @@ const reasons={
   asymptote:['נוסחת האסימפטוטות של היפרבולה','Hyperbola asymptote formula']
 };
 const label=s=>typeof s==='string'?s:L(s);
-const reason=k=>word(...reasons[k]);
+const reason=k=>word(...practiceReasons[k]);
 const math=s=>'<bdi dir="ltr">'+esc(s)+'</bdi>';
 const display=s=>s.split('&').map(math).join(' ; ');
 export const practiceKey=(topic,id)=>'analytic-'+topic+'-'+id;

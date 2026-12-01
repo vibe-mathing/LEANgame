@@ -43,4 +43,14 @@
 .ag-source-list li::marker{font-variant-numeric:tabular-nums}
 .ag-source-list a{display:inline-block;padding:.25rem;line-height:1.45}
 .ag-actions a[aria-current="page"]{font-weight:bold;text-decoration:underline}
+.ag-workbook form + form{margin-block-start:1rem}
+.ag-workbook [data-status]{display:inline-block;margin:.4rem}
+.ag-workbook [data-state="verified"],.ag-workbook [data-complete]{color:var(--green-ink,#287659);font-weight:700}
+.ag-workbook .ag-goals button{text-align:start}
+.ag-workbook .ag-tags{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}
+.ag-workbook .ag-tags label{display:flex;align-items:center;gap:.35rem}
+.ag-workbook .ag-tags input{width:auto}
+.ag-workbook textarea{width:100%;box-sizing:border-box;font:inherit;resize:vertical;padding:.45rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.45rem}
+.ag-workbook .ag-fields,.ag-workbook-row label{margin-block:.45rem}
+.ag-workbook [data-preview]:not(:empty){margin-block-start:2rem}
 .ag-source-goal,.ag-source-worked{max-width:78ch;line-height:1.7;overflow-wrap:anywhere}

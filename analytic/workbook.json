@@ -1,0 +1,3243 @@
+[
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "segments",
+      "lines",
+      "distance",
+      "polygons"
+    ],
+    "title": {
+      "he": "שביל הגישה לגשר",
+      "en": "The path to the bridge"
+    },
+    "given": {
+      "he": "קצות הגשר במפה הם $A(−4,2)$ ו־$B(8,2)$. שביל ישר יוצא מהשער $K(2,−6)$ ומסתיים באמצע הגשר $M$.",
+      "en": "A bridge runs from $A(−4,2)$ to $B(8,2)$ on a map. A straight path leads from gate $K(2,−6)$ to the midpoint $M$ of the bridge."
+    },
+    "diagram": {
+      "points": "A(-4,2)\nB(8,2)\nK(2,-6)",
+      "curves": "",
+      "segments": "AB AK BK"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את $M$, את משוואת השביל ואת אורכו.",
+          "en": "Find $M$, the equation of the path and its length."
+        },
+        "worked": {
+          "he": "ממוצעי השיעורים נותנים $M(2,2)$. לשער ולאמצע אותו שיעור אופקי, ולכן משוואת השביל היא $x=2$ ואורכו $KM=2−(−6)=8$.",
+          "en": "Averaging the endpoint coordinates gives $M(2,2)$. The gate and midpoint share an x-coordinate, so the path is on $x=2$ and has length $KM=2−(−6)=8$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "M",
+              "en": "M"
+            },
+            "mode": "math",
+            "answer": "((@Ax+@Bx)/2,(@Ay+@By)/2)",
+            "reason": "midpoint",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת הישר KM",
+              "en": "Equation of line KM"
+            },
+            "mode": "math",
+            "answer": "x=@Kx",
+            "reason": "line",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "KM",
+              "en": "KM"
+            },
+            "mode": "math",
+            "answer": "(@Ay+@By)/2-@Ky",
+            "reason": "distance",
+            "also": [
+              "delta"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "הסבירו מדוע השביל הוא גובה במשולש $AKB$ וחשבו את שטח המשולש.",
+          "en": "Explain why the path is an altitude of triangle $AKB$ and find the area."
+        },
+        "worked": {
+          "he": "הגשר אופקי והשביל אנכי. אורך הבסיס $AB=12$, ולכן שטח המשולש הוא $12·8/2=48$.",
+          "en": "The bridge is horizontal and the path vertical. With base $AB=12$, the area is $12·8/2=48$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מדוע KM גובה לבסיס AB?",
+              "en": "Why is KM an altitude to AB?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "כל תיכון הוא גובה",
+                "en": "Every median is an altitude"
+              },
+              {
+                "he": "KM מקביל ל־AB",
+                "en": "KM is parallel to AB"
+              },
+              {
+                "he": "KM אנכי ו־AB אופקי",
+                "en": "KM is vertical and AB is horizontal"
+              }
+            ],
+            "reason": "perpendicular",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש AKB",
+              "en": "Area of triangle AKB"
+            },
+            "mode": "math",
+            "answer": "(@Bx-@Ax)*(@Ay-@Ky)/2",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "slope",
+      "lines",
+      "relations",
+      "distance"
+    ],
+    "title": {
+      "he": "שני נתיבים מקבילים",
+      "en": "Two parallel routes"
+    },
+    "given": {
+      "he": "נתיב אחד עובר דרך $A(−2,1)$ ו־$B(4,4)$. נתיב שני מקביל לו ועובר דרך $C(0,7)$.",
+      "en": "One route passes through $A(−2,1)$ and $B(4,4)$. A second route passes through $C(0,7)$ and is parallel to the first."
+    },
+    "diagram": {
+      "points": "A(-2,1)\nB(4,4)\nC(0,7)\nW(10,7)",
+      "curves": "x=6",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את משוואות שני הנתיבים ובדקו אם הנקודה $W(10,7)$ נמצאת על ישר אחד עם $A$ ו־$B$.",
+          "en": "Find the two route equations and decide whether $W(10,7)$ is collinear with $A$ and $B$."
+        },
+        "worked": {
+          "he": "שיפוע הנתיב הראשון הוא $(4−1)/(4−(−2))=1/2$. הצבת $B$ נותנת $y=x/2+2$. גם $W$ מקיימת את המשוואה, ולכן שלוש הנקודות על ישר אחד. לנתיב השני אותו שיפוע והוא עובר דרך $C$, ולכן $y=x/2+7$.",
+          "en": "The first slope is $(4−1)/(4−(−2))=1/2$. Substituting $B$ gives $y=x/2+2$. Point $W$ also satisfies this equation, so the three points are collinear. The parallel route has the same slope and passes through $C$, giving $y=x/2+7$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת AB",
+              "en": "Equation of AB"
+            },
+            "mode": "math",
+            "answer": "y-@Ay=(@By-@Ay)*(x-@Ax)/(@Bx-@Ax)",
+            "reason": "line",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת הנתיב דרך C",
+              "en": "Route through C"
+            },
+            "mode": "math",
+            "answer": "y-@Cy=(@By-@Ay)*(x-@Cx)/(@Bx-@Ax)",
+            "reason": "parallel",
+            "also": [
+              "line"
+            ]
+          },
+          {
+            "label": {
+              "he": "היכן נמצאת W?",
+              "en": "Where does W lie?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "מחוץ לשני הנתיבים",
+                "en": "On neither route"
+              },
+              {
+                "he": "על הישר AB",
+                "en": "On line AB"
+              },
+              {
+                "he": "רק על הנתיב דרך C",
+                "en": "Only on the route through C"
+              }
+            ],
+            "reason": "substitute",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "כביש שלישי עובר לאורך הישר $x=6$ וחוצה את שני הנתיבים. מצאו את נקודות המפגש ואת המרחק ביניהן לאורך הכביש.",
+          "en": "A road follows $x=6$ across both routes. Find the crossing points and the distance between them along this road."
+        },
+        "worked": {
+          "he": "הצבת $x=6$ נותנת $(6,5)$ ו־$(6,10)$. לאורך הדרך האנכית המרחק הוא $10−5=5$.",
+          "en": "Substitution of $x=6$ gives $(6,5)$ and $(6,10)$. The distance along the vertical road is $10−5=5$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שתי נקודות המפגש",
+              "en": "Both crossings"
+            },
+            "mode": "math",
+            "answer": "(6,5);(6,10)",
+            "reason": "intersection",
+            "also": [
+              "substitute"
+            ]
+          },
+          {
+            "label": {
+              "he": "המרחק לאורך הכביש",
+              "en": "Distance along the road"
+            },
+            "mode": "math",
+            "answer": "5",
+            "reason": "distance",
+            "also": [
+              "delta"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "slope",
+      "relations",
+      "polygons",
+      "distance"
+    ],
+    "title": {
+      "he": "איזו צלע יכולה לשמש גובה?",
+      "en": "Which side can serve as an altitude?"
+    },
+    "given": {
+      "he": "נתונים קודקודי המשולש $A(−2,−1)$, $B(4,1)$ ו־$C(3,4)$.",
+      "en": "A triangle has vertices $A(−2,−1)$, $B(4,1)$ and $C(3,4)$."
+    },
+    "diagram": {
+      "points": "A(-2,-1)\nB(4,1)\nC(3,4)",
+      "curves": "",
+      "segments": "AB BC CA"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "הוכיחו בעזרת שיפועים שהמשולש ישר־זווית וקבעו היכן הזווית הישרה.",
+          "en": "Use slopes to prove that the triangle is right-angled. Identify the right angle."
+        },
+        "worked": {
+          "he": "שיפוע $AB$ הוא $2/6=1/3$ ושיפוע $BC$ הוא $3/(−1)=−3$. המכפלה היא $−1$, ולכן הזווית בקודקוד $B$ ישרה.",
+          "en": "The slope of $AB$ is $2/6=1/3$ and that of $BC$ is $3/(−1)=−3$. Their product is $−1$, so the angle at $B$ is right."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שיפוע AB",
+              "en": "Slope of AB"
+            },
+            "mode": "math",
+            "answer": "(@By-@Ay)/(@Bx-@Ax)",
+            "reason": "slope",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שיפוע BC",
+              "en": "Slope of BC"
+            },
+            "mode": "math",
+            "answer": "(@Cy-@By)/(@Cx-@Bx)",
+            "reason": "slope",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "באיזה קודקוד הזווית ישרה?",
+              "en": "At which vertex is the right angle?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "A",
+                "en": "A"
+              },
+              {
+                "he": "C",
+                "en": "C"
+              },
+              {
+                "he": "B",
+                "en": "B"
+              }
+            ],
+            "reason": "perpendicular",
+            "also": [
+              "product"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "חשבו את שטח המשולש בעזרת אורכי שתי הצלעות הניצבות.",
+          "en": "Find the area using the lengths of the perpendicular sides."
+        },
+        "worked": {
+          "he": "לפי נוסחת המרחק מתקבל $AB²=40$ ו־$BC²=10$. מאחר שאלה הניצבים, השטח הוא $√40·√10/2=10$.",
+          "en": "The distance formula gives $AB²=40$ and $BC²=10$. These sides are perpendicular, so the area is $√40·√10/2=10$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "AB",
+              "en": "AB"
+            },
+            "mode": "math",
+            "answer": "sqrt((@Bx-@Ax)^2+(@By-@Ay)^2)",
+            "reason": "distance",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "BC",
+              "en": "BC"
+            },
+            "mode": "math",
+            "answer": "sqrt((@Cx-@Bx)^2+(@Cy-@By)^2)",
+            "reason": "distance",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש",
+              "en": "Area of the triangle"
+            },
+            "mode": "math",
+            "answer": "sqrt(40)*sqrt(10)/2",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "segments",
+      "relations",
+      "loci"
+    ],
+    "title": {
+      "he": "שחזור קצה ותחנת איסוף",
+      "en": "A missing endpoint and a pickup stop"
+    },
+    "given": {
+      "he": "בקצה אחד של שביל נמצאת $B(−1,4)$, ואמצע השביל הוא $M(2,1)$. הקצה השני הוא $A$.",
+      "en": "One end of a path is $B(−1,4)$ and its midpoint is $M(2,1)$. Its other end is $A$."
+    },
+    "diagram": {
+      "points": "B(-1,4)\nM(2,1)",
+      "curves": "",
+      "segments": "BM"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "שחזרו את שיעורי $A$.",
+          "en": "Recover the coordinates of $A$."
+        },
+        "worked": {
+          "he": "מן הקצה $B$ לאמצע משתנים השיעורים ב־$(3,−3)$. חוזרים על אותה תזוזה מן האמצע ומקבלים $A(5,−2)$.",
+          "en": "The displacement from $B$ to the midpoint is $(3,−3)$. Repeating that displacement from the midpoint gives $A(5,−2)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "A",
+              "en": "A"
+            },
+            "mode": "math",
+            "answer": "(2*@Mx-@Bx,2*@My-@By)",
+            "reason": "midpoint",
+            "also": [
+              "reflection"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "היכן על ציר $x$ יש למקם תחנת איסוף כדי שמרחקיה בקו ישר משני קצות השביל יהיו שווים? הסבירו מדוע יש רק מיקום אחד כזה.",
+          "en": "Where on the x-axis should a stop be placed to make its straight-line distances to the two endpoints equal? Explain why the location is unique."
+        },
+        "worked": {
+          "he": "לשביל שיפוע $−1$. האנך האמצעי עובר דרך $M$ ושיפועו $1$, ולכן משוואתו $y=x−1$. הוא חותך את ציר $x$ פעם אחת, בנקודה $(1,0)$.",
+          "en": "The path has slope $−1$. Its perpendicular bisector passes through $M$ with slope $1$, giving $y=x−1$. It meets the x-axis exactly once, at $(1,0)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "האנך האמצעי לשביל",
+              "en": "Perpendicular bisector of the path"
+            },
+            "mode": "math",
+            "answer": "y=x-1",
+            "reason": "equidistant",
+            "also": [
+              "perpendicular"
+            ]
+          },
+          {
+            "label": {
+              "he": "מיקום התחנה",
+              "en": "Location of the stop"
+            },
+            "mode": "math",
+            "answer": "(1,0)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מדוע יש מיקום אחד בלבד?",
+              "en": "Why is the location unique?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "כל נקודה על ציר x מתאימה",
+                "en": "Every point on the x-axis works"
+              },
+              {
+                "he": "האנך האמצעי חותך את ציר x פעם אחת",
+                "en": "The perpendicular bisector meets the x-axis once"
+              },
+              {
+                "he": "לשביל יש שני קצוות",
+                "en": "The path has two endpoints"
+              }
+            ],
+            "reason": "intersection",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "segments",
+      "polygons",
+      "lines"
+    ],
+    "title": {
+      "he": "מלבן משני קודקודים",
+      "en": "A rectangle from opposite corners"
+    },
+    "given": {
+      "he": "שתי פינות נגדיות של חלקה מלבנית הן $A(−3,−2)$ ו־$C(3,2)$. צלעות החלקה מקבילות לצירים.",
+      "en": "Opposite corners of a rectangular plot are $A(−3,−2)$ and $C(3,2)$. Its sides are parallel to the axes."
+    },
+    "diagram": {
+      "points": "A(-3,-2)\nC(3,2)",
+      "curves": "",
+      "segments": "AC"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את שתי הפינות החסרות ואת שטח החלקה.",
+          "en": "Find the two missing corners and the area of the plot."
+        },
+        "worked": {
+          "he": "צלע אופקית שומרת על שיעור $y$ וצלע אנכית שומרת על שיעור $x$. לכן הפינות הן $(3,−2)$ ו־$(−3,2)$. אורכי הצלעות הם שש וארבע, והשטח $6·4=24$.",
+          "en": "Horizontal sides keep the same y-coordinate and vertical sides the same x-coordinate. The corners are $(3,−2)$ and $(−3,2)$. The sides measure six and four, giving area $6·4=24$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "הפינות החסרות",
+              "en": "The missing corners"
+            },
+            "mode": "math",
+            "answer": "(@Ax,@Cy);(@Cx,@Ay)",
+            "reason": "parallel",
+            "also": [
+              "line"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח החלקה",
+              "en": "Area of the plot"
+            },
+            "mode": "math",
+            "answer": "(@Cx-@Ax)*(@Cy-@Ay)",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את נקודת מפגש האלכסונים ואת משוואת האלכסון שעובר דרך שתי הפינות שמצאתם.",
+          "en": "Find the intersection of the diagonals and the equation of the diagonal through the two corners you found."
+        },
+        "worked": {
+          "he": "האלכסונים חוצים זה את זה. אמצע $AC$ הוא $(0,0)$. שיפוע האלכסון השני הוא $(2−(−2))/(−3−3)=−2/3$, ולכן משוואתו $y=−2x/3$.",
+          "en": "The diagonals bisect one another. The midpoint of $AC$ is $(0,0)$. The other diagonal has slope $(2−(−2))/(−3−3)=−2/3$, so its equation is $y=−2x/3$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מפגש האלכסונים",
+              "en": "Diagonal intersection"
+            },
+            "mode": "math",
+            "answer": "((@Ax+@Cx)/2,(@Ay+@Cy)/2)",
+            "reason": "diagonals",
+            "also": [
+              "midpoint"
+            ]
+          },
+          {
+            "label": {
+              "he": "האלכסון דרך שתי הפינות החסרות",
+              "en": "Diagonal through the two missing corners"
+            },
+            "mode": "math",
+            "answer": "y=-2x/3",
+            "reason": "line",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "distance",
+      "lines",
+      "segments"
+    ],
+    "title": {
+      "he": "הקיצור לרוכבת",
+      "en": "A cyclist’s shortcut"
+    },
+    "given": {
+      "he": "במפה כל יחידה מייצגת 100 מטר. רוכבת יוצאת מ־$P(−3,1)$ אל $Q(5,7)$. אפשר לרכוב תחילה במקביל לציר האופקי ואחר כך במקביל לאנכי, או לרכוב ישר.",
+      "en": "Each map unit represents 100 metres. A cyclist rides from $P(−3,1)$ to $Q(5,7)$. She can ride horizontally then vertically, or take a straight shortcut."
+    },
+    "diagram": {
+      "points": "P(-3,1)\nQ(5,7)",
+      "curves": "y=4",
+      "segments": "PQ"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "כמה מטרים חוסכת הרכיבה הישירה?",
+          "en": "How many metres does the shortcut save?"
+        },
+        "worked": {
+          "he": "המסלול לאורך הצירים הוא $8+6=14$ יחידות. המרחק הישיר הוא $√(8²+6²)=10$ יחידות. ההפרש הוא ארבע יחידות, כלומר 400 מטר.",
+          "en": "The horizontal and vertical legs total $8+6=14$ units. The direct route is $√(8²+6²)=10$ units. It saves four units, or 400 metres."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "אורך המסלול לאורך הצירים במטרים",
+              "en": "Axis-aligned route in metres"
+            },
+            "mode": "math",
+            "answer": "100*(@Qx-@Px+@Qy-@Py)",
+            "reason": "scale",
+            "also": [
+              "distance"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורך המסלול הישיר במטרים",
+              "en": "Direct route in metres"
+            },
+            "mode": "math",
+            "answer": "100*sqrt((@Qx-@Px)^2+(@Qy-@Py)^2)",
+            "reason": "distance",
+            "also": [
+              "scale"
+            ]
+          },
+          {
+            "label": {
+              "he": "החיסכון במטרים",
+              "en": "Distance saved in metres"
+            },
+            "mode": "math",
+            "answer": "400",
+            "reason": "delta",
+            "also": [
+              "algebra"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו היכן הקיצור פוגש את הישר $y=4$. בדקו אם נקודה זו מחלקת את הקיצור לשני קטעים שווים.",
+          "en": "Where does the shortcut meet $y=4$? Determine whether this point bisects the shortcut."
+        },
+        "worked": {
+          "he": "לישר משוואה $y−1=3(x+3)/4$. הצבת $y=4$ נותנת $x=1$. ממוצעי שיעורי הקצוות נותנים גם הם $(1,4)$, ולכן זו נקודת האמצע.",
+          "en": "The line is $y−1=3(x+3)/4$. Setting $y=4$ gives $x=1$. Averaging the endpoint coordinates also gives $(1,4)$, so this is the midpoint."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מפגש הקיצור עם הישר הנתון",
+              "en": "Intersection of the shortcut and given line"
+            },
+            "mode": "math",
+            "answer": "(1,4)",
+            "reason": "intersection",
+            "also": [
+              "midpoint"
+            ]
+          },
+          {
+            "label": {
+              "he": "מה היחס בין חלקי הקיצור?",
+              "en": "How does the crossing split the shortcut?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "החלק הקרוב ל־P ארוך פי שניים",
+                "en": "The part nearer P is twice as long"
+              },
+              {
+                "he": "החלק הקרוב ל־Q ארוך פי שניים",
+                "en": "The part nearer Q is twice as long"
+              },
+              {
+                "he": "שני החלקים שווים",
+                "en": "The lengths are equal"
+              }
+            ],
+            "reason": "midpoint",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "distance",
+      "polygons",
+      "relations"
+    ],
+    "title": {
+      "he": "שיקוף מעבר לשביל",
+      "en": "Reflection across a path"
+    },
+    "given": {
+      "he": "הנקודה $T(2,5)$ משתקפת בנקודה $U$ ביחס לשביל הישר $y=1$. על השביל נמצאת $R(−4,1)$.",
+      "en": "Point $T(2,5)$ is reflected across the path $y=1$ to point $U$. Point $R(−4,1)$ lies on the path."
+    },
+    "diagram": {
+      "points": "T(2,5)\nR(-4,1)",
+      "curves": "y=1",
+      "segments": "RT"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את $U$ והסבירו מדוע $RT=RU$.",
+          "en": "Find $U$ and explain why $RT=RU$."
+        },
+        "worked": {
+          "he": "הנקודה $T$ גבוהה מן השביל בארבע יחידות, ולכן תמונתה היא $U(2,−3)$. השביל הוא האנך האמצעי לקטע $TU$, וכל נקודה עליו שווה במרחקיה מקצות הקטע.",
+          "en": "Point $T$ is four units above the path, so its image is $U(2,−3)$. The path is the perpendicular bisector of $TU$, so every point on it is equidistant from the endpoints."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "U",
+              "en": "U"
+            },
+            "mode": "math",
+            "answer": "(@Tx,2*@Ry-@Ty)",
+            "reason": "reflection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מה מסביר את שוויון המרחקים?",
+              "en": "Why are the distances equal?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "R נמצאת על TU",
+                "en": "R lies on TU"
+              },
+              {
+                "he": "הישרים RT ו־RU מקבילים",
+                "en": "RT and RU are parallel"
+              },
+              {
+                "he": "R נמצאת על האנך האמצעי ל־TU",
+                "en": "R lies on the perpendicular bisector of TU"
+              }
+            ],
+            "reason": "equidistant",
+            "also": [
+              "reflection"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "חשבו את שטח המשולש $RTU$ באמצעות בסיס אנכי.",
+          "en": "Find the area of triangle $RTU$ using a vertical base."
+        },
+        "worked": {
+          "he": "אורך הבסיס $TU$ הוא שמונה. המרחק האופקי מ־$R$ לישר $x=2$ הוא שש. לכן השטח הוא $8·6/2=24$.",
+          "en": "The base $TU$ has length eight. The horizontal distance from $R$ to $x=2$ is six. The area is $8·6/2=24$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "אורך הבסיס TU",
+              "en": "Length of base TU"
+            },
+            "mode": "math",
+            "answer": "2*(@Ty-@Ry)",
+            "reason": "distance",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש RTU",
+              "en": "Area of triangle RTU"
+            },
+            "mode": "math",
+            "answer": "(@Ty-@Ry)*(@Tx-@Rx)",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "lines",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "חלקה בין שני ישרים",
+      "en": "A plot between two lines"
+    },
+    "given": {
+      "he": "שני גבולות של חלקה הם הישרים $y=2x+2$ ו־$y=−x+8$. הגבול השלישי הוא ציר $x$.",
+      "en": "Two boundaries of a plot follow $y=2x+2$ and $y=−x+8$. The third boundary is the x-axis."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "y=2x+2\ny=-x+8\ny=0",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את שלושת קודקודי החלקה ואת שטחה.",
+          "en": "Find the three vertices of the plot and its area."
+        },
+        "worked": {
+          "he": "הצבת $y=0$ נותנת $(−1,0)$ ו־$(8,0)$. השוואת הישרים נותנת $3x=6$ ומכאן $(2,6)$. הבסיס באורך תשע והגובה שש, ולכן השטח $9·6/2=27$.",
+          "en": "Setting $y=0$ gives $(−1,0)$ and $(8,0)$. Equating the lines yields $3x=6$, giving $(2,6)$. With base nine and height six, the area is $9·6/2=27$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שלושת הקודקודים",
+              "en": "The three vertices"
+            },
+            "mode": "math",
+            "answer": "(-1,0);(8,0);(2,6)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח החלקה",
+              "en": "Area of the plot"
+            },
+            "mode": "math",
+            "answer": "27",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "גדר אופקית עוברת בתוך החלקה בגובה $y=2$, מגבול אל גבול. מה אורכה?",
+          "en": "A horizontal fence spans the plot at $y=2$ from one sloping boundary to the other. How long is it?"
+        },
+        "worked": {
+          "he": "בגובה הנתון מתקבל $x=0$ בגבול הראשון ו־$x=6$ בשני. אורך הגדר האופקית הוא שש יחידות.",
+          "en": "At the given height, the first boundary has $x=0$ and the second $x=6$. The fence spans six units."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "קצות הגדר",
+              "en": "Fence endpoints"
+            },
+            "mode": "math",
+            "answer": "(0,2);(6,2)",
+            "reason": "intersection",
+            "also": [
+              "substitute"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורך הגדר",
+              "en": "Fence length"
+            },
+            "mode": "math",
+            "answer": "6",
+            "reason": "distance",
+            "also": [
+              "delta"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "loci",
+      "slope",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "קודקוד בתנאי כפול",
+      "en": "A vertex under two conditions"
+    },
+    "given": {
+      "he": "נתונות $A(−4,0)$ ו־$B(4,0)$. מחפשים נקודה $P$ מעל ציר $x$ כך שהמשולש $APB$ שווה־שוקיים עם בסיס $AB$, והזווית בקודקוד $P$ ישרה.",
+      "en": "Points $A(−4,0)$ and $B(4,0)$ are fixed. A point $P$ above the x-axis forms an isosceles triangle with base $AB$ and a right angle at $P$."
+    },
+    "diagram": {
+      "points": "A(-4,0)\nB(4,0)",
+      "curves": "",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "על איזה ישר חייבת $P$ להימצא בגלל שוויון השוקיים? נמקו.",
+          "en": "Which line must contain $P$ because of the equal sides? Justify your answer."
+        },
+        "worked": {
+          "he": "הנקודה נמצאת על האנך האמצעי לבסיס האופקי. אמצע הבסיס הוא הראשית, ולכן האנך האמצעי הוא $x=0$.",
+          "en": "The point lies on the perpendicular bisector of the horizontal base. Its midpoint is the origin, so the bisector is $x=0$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת הישר שעליו נמצאת P מכוח שוויון השוקיים",
+              "en": "Line containing P by equality of the legs"
+            },
+            "mode": "math",
+            "answer": "x=(@Ax+@Bx)/2",
+            "reason": "equidistant",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "השתמשו בתנאי הניצבות כדי למצוא את $P$ ואת שטח המשולש.",
+          "en": "Use perpendicularity to find $P$ and the area of the triangle."
+        },
+        "worked": {
+          "he": "נסמן $P(0,h)$ כאשר $h>0$. שיפועי השוקיים הם $h/4$ ו־$−h/4$. מכפלתם $−1$, ולכן $h²=16$. מתקבלים $P(0,4)$ ושטח $8·4/2=16$.",
+          "en": "Write $P(0,h)$ with $h>0$. The leg slopes are $h/4$ and $−h/4$. Their product is $−1$, so $h²=16$. Thus $P(0,4)$ and the area is $8·4/2=16$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שיעורי הקודקוד P שמקיים את שני התנאים",
+              "en": "Vertex P satisfying both conditions"
+            },
+            "mode": "math",
+            "answer": "(0,4)",
+            "reason": "perpendicular",
+            "also": [
+              "product"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח המשולש",
+              "en": "Area of the triangle"
+            },
+            "mode": "math",
+            "answer": "16",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 3,
+    "topics": [
+      "segments",
+      "polygons",
+      "relations"
+    ],
+    "title": {
+      "he": "הפינה הרביעית של רחבה",
+      "en": "The fourth corner of a plaza"
+    },
+    "given": {
+      "he": "שלוש פינות עוקבות של רחבה בצורת מקבילית הן $A(−2,0)$, $B(4,0)$ ו־$C(6,3)$.",
+      "en": "Three consecutive corners of a parallelogram-shaped plaza are $A(−2,0)$, $B(4,0)$ and $C(6,3)$."
+    },
+    "diagram": {
+      "points": "A(-2,0)\nB(4,0)\nC(6,3)",
+      "curves": "",
+      "segments": "AB BC AC"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "השתמשו בתכונה של האלכסונים כדי למצוא את הפינה הרביעית $D$.",
+          "en": "Use a property of the diagonals to find the fourth corner $D$."
+        },
+        "worked": {
+          "he": "אמצע $AC$ הוא $(2,1.5)$. במקבילית הוא גם אמצע $BD$. שיקוף $B$ בנקודה זו נותן $D(0,3)$.",
+          "en": "The midpoint of $AC$ is $(2,1.5)$. In a parallelogram this is also the midpoint of $BD$. Reflecting $B$ across it gives $D(0,3)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודת מפגש האלכסונים",
+              "en": "Intersection of the diagonals"
+            },
+            "mode": "math",
+            "answer": "((@Ax+@Cx)/2,(@Ay+@Cy)/2)",
+            "reason": "midpoint",
+            "also": [
+              "diagonals"
+            ]
+          },
+          {
+            "label": {
+              "he": "D",
+              "en": "D"
+            },
+            "mode": "math",
+            "answer": "(@Ax+@Cx-@Bx,@Ay+@Cy-@By)",
+            "reason": "diagonals",
+            "also": [
+              "midpoint"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "חשבו את שטח הרחבה. האם האלכסון $AC$ מחלק אותה לשני משולשים שווי־שטח? נמקו.",
+          "en": "Find the area. Does diagonal $AC$ divide the plaza into two equal-area triangles? Explain."
+        },
+        "worked": {
+          "he": "אורך $AB$ הוא שש והמרחק בין הישרים המקבילים $AB$ ו־$CD$ הוא שלוש. שטח המקבילית הוא 18. לכל משולש בסיס באורך שש וגובה שלוש, ולכן שטחו תשע.",
+          "en": "Side $AB$ has length six and the parallel lines $AB$ and $CD$ are three units apart. The area is 18. Each triangle has a base of six and a height of three, so each has area nine."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שטח המקבילית",
+              "en": "Area of the parallelogram"
+            },
+            "mode": "math",
+            "answer": "(@Bx-@Ax)*(@Cy-@Ay)",
+            "reason": "area",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש ABC",
+              "en": "Area of ABC"
+            },
+            "mode": "math",
+            "answer": "(@Bx-@Ax)*(@Cy-@Ay)/2",
+            "reason": "area",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מדוע לשני המשולשים אותו שטח?",
+              "en": "Why do the triangles have equal areas?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "אלכסוני כל מקבילית שווים",
+                "en": "All parallelograms have equal diagonals"
+              },
+              {
+                "he": "יש להם בסיסים שווים וגבהים שווים",
+                "en": "They have equal bases and equal heights"
+              },
+              {
+                "he": "מדובר בהכרח במשולשים ישרי־זווית",
+                "en": "They must be right triangles"
+              }
+            ],
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "segments",
+      "circles",
+      "chords",
+      "slope"
+    ],
+    "title": {
+      "he": "משיק למעגל שקוטרו נתון",
+      "en": "A tangent from a given diameter"
+    },
+    "given": {
+      "he": "הקטע שקצותיו $A(−2,−1)$ ו־$B(4,7)$ הוא קוטר של מעגל. נתונה גם הנקודה $T(5,0)$.",
+      "en": "The segment with endpoints $A(−2,−1)$ and $B(4,7)$ is a diameter of a circle. Point $T(5,0)$ is also given."
+    },
+    "diagram": {
+      "points": "A(-2,-1)\nB(4,7)\nT(5,0)",
+      "curves": "",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המעגל ובדקו אם $T$ עליו.",
+          "en": "Find the equation of the circle and determine whether $T$ lies on it."
+        },
+        "worked": {
+          "he": "אמצע הקוטר הוא $K(1,3)$. אורך הקוטר הוא $√(6²+8²)=10$, ולכן משוואת המעגל היא $(x−1)²+(y−3)²=25$. בהצבת $T$ מתקבל $16+9=25$.",
+          "en": "The centre is the midpoint $K(1,3)$. The diameter is $√(6²+8²)=10$, so the circle is $(x−1)²+(y−3)²=25$. Substitution of $T$ gives $16+9=25$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מרכז המעגל",
+              "en": "Centre of the circle"
+            },
+            "mode": "math",
+            "answer": "((@Ax+@Bx)/2,(@Ay+@By)/2)",
+            "reason": "midpoint",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל",
+              "en": "Circle equation"
+            },
+            "mode": "math",
+            "answer": "(x-1)^2+(y-3)^2=25",
+            "reason": "circle",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "היכן נמצאת T ביחס למעגל?",
+              "en": "Where is T relative to the circle?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "מחוץ למעגל",
+                "en": "Outside the circle"
+              },
+              {
+                "he": "על המעגל",
+                "en": "On the circle"
+              },
+              {
+                "he": "בתוך המעגל",
+                "en": "Inside the circle"
+              }
+            ],
+            "reason": "substitute",
+            "also": [
+              "distance"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המשיק בנקודה $T$.",
+          "en": "Find the equation of the tangent at $T$."
+        },
+        "worked": {
+          "he": "שיפוע הרדיוס $KT$ הוא $−3/4$, ולכן למשיק המאונך לו שיפוע $4/3$. הצבת נקודת ההשקה נותנת $y=4(x−5)/3$, או $4x−3y=20$.",
+          "en": "Radius $KT$ has slope $−3/4$, so its perpendicular tangent has slope $4/3$. Using the point of contact gives $y=4(x−5)/3$, or $4x−3y=20$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת המשיק ב־T",
+              "en": "Tangent at T"
+            },
+            "mode": "math",
+            "answer": "4x-3y=20",
+            "reason": "tangent",
+            "also": [
+              "perpendicular"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "chords",
+      "relations",
+      "circles",
+      "distance"
+    ],
+    "title": {
+      "he": "שני מיתרים משני צדי המרכז",
+      "en": "Two chords on opposite sides of the centre"
+    },
+    "given": {
+      "he": "קצות מיתר הם $A(−2,3)$ ו־$B(4,3)$. מרכז המעגל $K$ נמצא על הישר $y=x+1$.",
+      "en": "A chord has endpoints $A(−2,3)$ and $B(4,3)$. The centre $K$ lies on $y=x+1$."
+    },
+    "diagram": {
+      "points": "A(-2,3)\nB(4,3)",
+      "curves": "y=x+1\ny=1",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את $K$ ואת משוואת המעגל.",
+          "en": "Find $K$ and the circle equation."
+        },
+        "worked": {
+          "he": "האנך האמצעי למיתר האופקי הוא $x=1$. חיתוכו עם הישר הנתון נותן $K(1,2)$. מתקבל $KA²=9+1=10$, ולכן $(x−1)²+(y−2)²=10$.",
+          "en": "The perpendicular bisector of the horizontal chord is $x=1$. Its intersection with the given line is $K(1,2)$. Since $KA²=9+1=10$, the circle is $(x−1)²+(y−2)²=10$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "K",
+              "en": "K"
+            },
+            "mode": "math",
+            "answer": "(1,2)",
+            "reason": "equidistant",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל",
+              "en": "Circle equation"
+            },
+            "mode": "math",
+            "answer": "(x-1)^2+(y-2)^2=10",
+            "reason": "circle",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "הישר $y=1$ חותך את המעגל בשתי נקודות. מצאו אותן והסבירו מדוע המיתר החדש שווה באורכו למיתר המקורי.",
+          "en": "The line $y=1$ cuts the circle twice. Find the two points and explain why the new chord has the same length as the original."
+        },
+        "worked": {
+          "he": "בהצבת $y=1$ מקבלים $(x−1)²=9$. הקצוות הם $(−2,1)$ ו־$(4,1)$. שיקוף ביחס לישר $y=2$ מעביר כל קצה מקורי לקצה החדש המתאים, ולכן שני האורכים שווים לשש.",
+          "en": "Setting $y=1$ gives $(x−1)²=9$. The endpoints are $(−2,1)$ and $(4,1)$. Reflection across $y=2$ carries the original endpoints to these endpoints, so both lengths are six."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "קצות המיתר החדש",
+              "en": "Endpoints of the new chord"
+            },
+            "mode": "math",
+            "answer": "(@Ax,1);(@Bx,1)",
+            "reason": "intersection",
+            "also": [
+              "reflection"
+            ]
+          },
+          {
+            "label": {
+              "he": "איזו העתקה מעבירה את המיתר הראשון לשני ושומרת על אורכו?",
+              "en": "Which transformation maps the first chord to the second and preserves length?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "שיקוף ביחס לציר x",
+                "en": "Reflection across the x-axis"
+              },
+              {
+                "he": "שיקוף ביחס לישר x=1",
+                "en": "Reflection across x=1"
+              },
+              {
+                "he": "שיקוף ביחס לישר y=2",
+                "en": "Reflection across y=2"
+              }
+            ],
+            "reason": "reflection",
+            "also": [
+              "symmetry"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "circles",
+      "chords",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "המרובע שבין שני מעגלים",
+      "en": "A quadrilateral between two circles"
+    },
+    "given": {
+      "he": "נתונים שני מעגלים שרדיוס כל אחד מהם חמש. מרכזיהם הם $K(1,1)$ ו־$L(7,1)$. נקודת החיתוך העליונה היא $T$ והתחתונה היא $B$.",
+      "en": "Two circles of radius five have centres $K(1,1)$ and $L(7,1)$. Call their upper intersection $T$ and their lower intersection $B$."
+    },
+    "diagram": {
+      "points": "K(1,1)\nL(7,1)",
+      "curves": "(x-1)^2+(y-1)^2=25\n(x-7)^2+(y-1)^2=25",
+      "segments": "KL"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המיתר המשותף ואת שתי נקודות החיתוך.",
+          "en": "Find the line of the common chord and both intersection points."
+        },
+        "worked": {
+          "he": "כל נקודת חיתוך שווה במרחקיה מהמרכזים. האנך האמצעי לקטע $KL$ הוא $x=4$. הצבה במעגל הראשון נותנת $(y−1)²=25−9=16$, ולכן $T(4,5)$ ו־$B(4,−3)$.",
+          "en": "Each intersection is equidistant from the two centres. The perpendicular bisector of $KL$ is $x=4$. Substituting in the first circle gives $(y−1)²=25−9=16$, so $T(4,5)$ and $B(4,−3)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "הישר המכיל את המיתר",
+              "en": "Line containing the common chord"
+            },
+            "mode": "math",
+            "answer": "x=(@Kx+@Lx)/2",
+            "reason": "equidistant",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "T",
+              "en": "T"
+            },
+            "mode": "math",
+            "answer": "(4,5)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "B",
+              "en": "B"
+            },
+            "mode": "math",
+            "answer": "(4,-3)",
+            "reason": "intersection",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "קבעו איזה מרובע הוא $KTLB$ וחשבו את שטחו.",
+          "en": "Classify quadrilateral $KTLB$ and find its area."
+        },
+        "worked": {
+          "he": "ארבע הצלעות הן רדיוסים באורך חמש, ולכן המרובע מעוין. אלכסוניו המאונכים הם $KL=6$ ו־$TB=8$, ושטחו $6·8/2=24$.",
+          "en": "All four sides are radii of length five, so the quadrilateral is a rhombus. Its perpendicular diagonals measure $KL=6$ and $TB=8$, giving area $6·8/2=24$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מהו סוג המרובע המדויק?",
+              "en": "Which classification fits the quadrilateral most precisely?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "מלבן שאינו ריבוע",
+                "en": "Nonsquare rectangle"
+              },
+              {
+                "he": "ריבוע",
+                "en": "Square"
+              },
+              {
+                "he": "מעוין שאינו ריבוע",
+                "en": "Rhombus with unequal diagonals"
+              }
+            ],
+            "reason": "quadrilateral",
+            "also": [
+              "distance"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח המרובע KTLB",
+              "en": "Area of KTLB"
+            },
+            "mode": "math",
+            "answer": "24",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "circles",
+      "chords",
+      "distance",
+      "lines"
+    ],
+    "title": {
+      "he": "שני משיקים מאותה נקודה",
+      "en": "Two tangents from one point"
+    },
+    "given": {
+      "he": "מנקודה $P(13,0)$ מעבירים שני משיקים למעגל $x²+y²=25$. נסמן את נקודות ההשקה ב־$T$ וב־$U$.",
+      "en": "Two tangents from $P(13,0)$ touch the circle $x²+y²=25$ at $T$ and $U$."
+    },
+    "diagram": {
+      "points": "O(0,0)\nP(13,0)",
+      "curves": "x^2+y^2=25",
+      "segments": "OP"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "חשבו את אורך קטע המשיק $PT$ בעזרת משולש ישר־זווית.",
+          "en": "Use a right triangle to find the tangent length $PT$."
+        },
+        "worked": {
+          "he": "הרדיוס מאונך למשיק בנקודת ההשקה. מרכז המעגל הוא הראשית $O$, ולכן $PT²=OP²−OT²=13²−5²=144$. מכאן $PT=12$, וכך גם $PU=12$.",
+          "en": "The radius is perpendicular to the tangent at contact. The centre is the origin $O$, so $PT²=OP²−OT²=13²−5²=144$. Hence $PT=12$ and likewise $PU=12$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "PT",
+              "en": "PT"
+            },
+            "mode": "math",
+            "answer": "sqrt((@Px-@Ox)^2-25)",
+            "reason": "pythagoras",
+            "also": [
+              "tangent"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת הישר $TU$ ואת אורך המיתר $TU$.",
+          "en": "Find the line through $T$ and $U$ and the length of chord $TU$."
+        },
+        "worked": {
+          "he": "לכל נקודת השקה מתקיימות $x²+y²=25$ וגם $(x−13)²+y²=144$. חיסור המשוואות נותן $−26x+169=119$, ולכן $x=25/13$. בהצבה במעגל מתקבל $y=±60/13$, ומכאן $TU=120/13$.",
+          "en": "Each contact point satisfies $x²+y²=25$ and $(x−13)²+y²=144$. Subtraction gives $−26x+169=119$, hence $x=25/13$. Substitution in the circle gives $y=±60/13$, so $TU=120/13$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת TU",
+              "en": "Equation of TU"
+            },
+            "mode": "math",
+            "answer": "x=25/@Px",
+            "reason": "intersection",
+            "also": [
+              "chord"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורך המיתר TU",
+              "en": "Length of chord TU"
+            },
+            "mode": "math",
+            "answer": "120/13",
+            "reason": "distance",
+            "also": [
+              "chord"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "slope",
+      "polygons",
+      "segments",
+      "circles"
+    ],
+    "title": {
+      "he": "ממלבן נטוי למעגל חוסם",
+      "en": "From a tilted rectangle to its circumcircle"
+    },
+    "given": {
+      "he": "נתונים שלושה קודקודים עוקבים במקבילית $ABCD$. שיעוריהם $A(0,1)$, $B(6,3)$ ו־$C(5,6)$.",
+      "en": "Three consecutive vertices of parallelogram $ABCD$ are $A(0,1)$, $B(6,3)$ and $C(5,6)$."
+    },
+    "diagram": {
+      "points": "A(0,1)\nB(6,3)\nC(5,6)",
+      "curves": "",
+      "segments": "AB BC AC"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "הוכיחו שהמקבילית מלבן ומצאו את $D$.",
+          "en": "Prove that the parallelogram is a rectangle and find $D$."
+        },
+        "worked": {
+          "he": "שיפוע $AB$ הוא $1/3$ ושיפוע $BC$ הוא $−3$, ולכן יש זווית ישרה במקבילית. התזוזה מ־$B$ ל־$C$ היא $(−1,3)$, והוספתה ל־$A$ נותנת $D(−1,4)$.",
+          "en": "The slopes of $AB$ and $BC$ are $1/3$ and $−3$, so the parallelogram has a right angle. The displacement from $B$ to $C$ is $(−1,3)$, which takes $A$ to $D(−1,4)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שיפוע AB",
+              "en": "Slope of AB"
+            },
+            "mode": "math",
+            "answer": "(@By-@Ay)/(@Bx-@Ax)",
+            "reason": "slope",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שיפוע BC",
+              "en": "Slope of BC"
+            },
+            "mode": "math",
+            "answer": "(@Cy-@By)/(@Cx-@Bx)",
+            "reason": "slope",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "כיצד השיפועים מוכיחים שהמקבילית מלבן?",
+              "en": "How do the slopes prove this parallelogram is a rectangle?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "השיפועים שווים ולכן יש זווית ישרה",
+                "en": "Equal slopes give a right angle"
+              },
+              {
+                "he": "שני השיפועים חיוביים",
+                "en": "Both slopes are positive"
+              },
+              {
+                "he": "מכפלת השיפועים היא מינוס אחת ויש זווית ישרה",
+                "en": "Their product is minus one, giving a right angle"
+              }
+            ],
+            "reason": "perpendicular",
+            "also": [
+              "product"
+            ]
+          },
+          {
+            "label": {
+              "he": "D",
+              "en": "D"
+            },
+            "mode": "math",
+            "answer": "(@Ax+@Cx-@Bx,@Ay+@Cy-@By)",
+            "reason": "diagonals",
+            "also": [
+              "parallel"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המעגל העובר דרך כל ארבעת הקודקודים ונמקו מדוע מרכזו נמצא על $AC$.",
+          "en": "Find the equation of the circle through all four vertices. Explain why its centre lies on $AC$."
+        },
+        "worked": {
+          "he": "אלכסוני מלבן שווים וחוצים זה את זה, ולכן נקודת מפגשם שווה במרחקיה מכל ארבעת הקודקודים. אמצע $AC$ הוא $(5/2,7/2)$, וריבוע המרחק ממנו ל־$A$ הוא $25/2$. מכאן $(x−5/2)²+(y−7/2)²=25/2$.",
+          "en": "The diagonals of a rectangle are equal and bisect each other. Their intersection is therefore equidistant from all four vertices. The midpoint of $AC$ is $(5/2,7/2)$ and its squared distance to $A$ is $25/2$, giving $(x−5/2)²+(y−7/2)²=25/2$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מדוע אמצע AC שווה במרחקיו מכל ארבעת הקודקודים?",
+              "en": "Why is the midpoint of AC equidistant from all four vertices?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "כל צלעות המלבן שוות",
+                "en": "All sides of a rectangle are equal"
+              },
+              {
+                "he": "אלכסוני המלבן שווים וחוצים זה את זה",
+                "en": "The diagonals are equal and bisect each other"
+              },
+              {
+                "he": "אלכסוני כל מלבן מאונכים",
+                "en": "All rectangles have perpendicular diagonals"
+              }
+            ],
+            "reason": "diagonals",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל החוסם",
+              "en": "Circumcircle equation"
+            },
+            "mode": "math",
+            "answer": "(x-5/2)^2+(y-7/2)^2=25/2",
+            "reason": "circle",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "circles",
+      "chords",
+      "relations"
+    ],
+    "title": {
+      "he": "היכן ייפגשו המשיקים?",
+      "en": "Where will the tangents meet?"
+    },
+    "given": {
+      "he": "מרכזו של מעגל הוא $K(2,−1)$ ורדיוסו חמש. הישר $x=5$ חותך אותו בנקודה עליונה $A$ ובנקודה תחתונה $B$.",
+      "en": "A circle of radius five has centre $K(2,−1)$. The line $x=5$ cuts it at an upper point $A$ and a lower point $B$."
+    },
+    "diagram": {
+      "points": "K(2,-1)",
+      "curves": "(x-2)^2+(y+1)^2=25\nx=5",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את קצות המיתר.",
+          "en": "Find the endpoints of the chord."
+        },
+        "worked": {
+          "he": "משוואת המעגל היא $(x−2)²+(y+1)²=25$. בהצבת $x=5$ מתקבל $(y+1)²=16$. לכן $A(5,3)$ ו־$B(5,−5)$.",
+          "en": "The circle is $(x−2)²+(y+1)²=25$. Substitution gives $(y+1)²=16$, so $A(5,3)$ and $B(5,−5)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "A",
+              "en": "A"
+            },
+            "mode": "math",
+            "answer": "(5,@Ky+sqrt(25-(5-@Kx)^2))",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "B",
+              "en": "B"
+            },
+            "mode": "math",
+            "answer": "(5,@Ky-sqrt(25-(5-@Kx)^2))",
+            "reason": "intersection",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את נקודת המפגש של המשיקים בקצות המיתר. אפשר להיעזר בסימטריה.",
+          "en": "Find the intersection of the tangents at the two endpoints. You may use symmetry."
+        },
+        "worked": {
+          "he": "שיקוף בישר $y=−1$ מחליף בין המשיקים, ומפגשם על הישר הזה. לרדיוס $KA$ שיפוע $4/3$, ולכן המשיק העליון הוא $y−3=−3(x−5)/4$. מציבים $y=−1$ ומקבלים $(31/3,−1)$.",
+          "en": "Reflection across $y=−1$ interchanges the tangents, so their intersection lies on this line. Radius $KA$ has slope $4/3$, hence the upper tangent is $y−3=−3(x−5)/4$. Setting $y=−1$ gives $(31/3,−1)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודת מפגש המשיקים",
+              "en": "Intersection of the tangents"
+            },
+            "mode": "math",
+            "answer": "(@Kx+25/(5-@Kx),@Ky)",
+            "reason": "tangent",
+            "also": [
+              "intersection"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "loci",
+      "segments",
+      "circles",
+      "distance"
+    ],
+    "title": {
+      "he": "מרכז המעגל של משולש",
+      "en": "Locating a triangle’s circumcentre"
+    },
+    "given": {
+      "he": "נתון משולש שקודקודיו $A(−3,0)$, $B(5,0)$ ו־$C(1,6)$.",
+      "en": "A triangle has vertices $A(−3,0)$, $B(5,0)$ and $C(1,6)$."
+    },
+    "diagram": {
+      "points": "A(-3,0)\nB(5,0)\nC(1,6)",
+      "curves": "",
+      "segments": "AB BC CA"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את מרכז המעגל החוסם ואת רדיוסו בעזרת שוויון מרחקים.",
+          "en": "Use equal distances to find the circumcentre and radius."
+        },
+        "worked": {
+          "he": "המרכז על האנך האמצעי ל־$AB$, לכן נסמן אותו $K(1,k)$. השוואת ריבועי המרחקים ל־$A$ ול־$C$ נותנת $16+k²=(6−k)²$, ומכאן $k=5/3$. לכן $K(1,5/3)$ והרדיוס $6−5/3=13/3$.",
+          "en": "The centre lies on the perpendicular bisector of $AB$, so write $K(1,k)$. Equating squared distances to $A$ and $C$ gives $16+k²=(6−k)²$, hence $k=5/3$. Thus $K(1,5/3)$ and the radius is $6−5/3=13/3$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מרכז המעגל החוסם",
+              "en": "Circumcentre"
+            },
+            "mode": "math",
+            "answer": "(1,5/3)",
+            "reason": "equidistant",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "רדיוס המעגל החוסם",
+              "en": "Circumradius"
+            },
+            "mode": "math",
+            "answer": "@Cy-5/3",
+            "reason": "distance",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "הישר $x=1$ חותך את המעגל גם בנקודה $D$ השונה מ־$C$. מצאו את $D$ בלי לפתור משוואה ריבועית נוספת.",
+          "en": "The line $x=1$ meets the circle again at $D$, distinct from $C$. Find $D$ without solving another quadratic."
+        },
+        "worked": {
+          "he": "הישר עובר במרכז, ולכן $CD$ קוטר ו־$K$ אמצעו. שיעור הגובה של $D$ הוא $2·5/3−6=−8/3$, כלומר $D(1,−8/3)$.",
+          "en": "The line passes through the centre, so $CD$ is a diameter with midpoint $K$. The vertical coordinate of $D$ is $2·5/3−6=−8/3$, giving $D(1,−8/3)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "D",
+              "en": "D"
+            },
+            "mode": "math",
+            "answer": "(@Cx,2*(5/3)-@Cy)",
+            "reason": "midpoint",
+            "also": [
+              "reflection",
+              "diagonals"
+            ]
+          },
+          {
+            "label": {
+              "he": "מדוע CD קוטר?",
+              "en": "Why is CD a diameter?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "שני הקצוות על אותו חצי מעגל",
+                "en": "Both ends lie on the same semicircle"
+              },
+              {
+                "he": "המיתר עובר במרכז המעגל",
+                "en": "The chord passes through the centre"
+              },
+              {
+                "he": "כל מיתר אנכי הוא קוטר",
+                "en": "Every vertical chord is a diameter"
+              }
+            ],
+            "reason": "circle",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "polygons",
+      "distance",
+      "circles",
+      "loci"
+    ],
+    "title": {
+      "he": "האם ארבע הנקודות על מעגל אחד?",
+      "en": "Do the four vertices lie on one circle?"
+    },
+    "given": {
+      "he": "נתונות הנקודות $A(−4,0)$, $B(4,0)$, $C(2,4)$ ו־$D(−2,4)$, בסדר הזה.",
+      "en": "Points $A(−4,0)$, $B(4,0)$, $C(2,4)$ and $D(−2,4)$ are taken in that order."
+    },
+    "diagram": {
+      "points": "A(-4,0)\nB(4,0)\nC(2,4)\nD(-2,4)",
+      "curves": "",
+      "segments": "AB BC CD DA"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "הוכיחו שהמרובע טרפז שווה־שוקיים.",
+          "en": "Prove that the quadrilateral is an isosceles trapezoid."
+        },
+        "worked": {
+          "he": "הבסיסים אופקיים ובאורכים שמונה וארבע. לשוקיים שיפועים מנוגדים, ואורך כל אחת מהן הוא $√(2²+4²)=√20$.",
+          "en": "The horizontal bases have lengths eight and four. The legs have opposite slopes and each has length $√(2²+4²)=√20$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "איזה זוג צלעות נגדיות מקביל?",
+              "en": "Which pair of opposite sides is parallel?"
+            },
+            "mode": "choice",
+            "answer": "1",
+            "choices": [
+              {
+                "he": "AB ו־CD",
+                "en": "AB and CD"
+              },
+              {
+                "he": "AD ו־BC",
+                "en": "AD and BC"
+              },
+              {
+                "he": "שני הזוגות",
+                "en": "Both pairs"
+              }
+            ],
+            "reason": "parallel",
+            "also": [
+              "slope"
+            ]
+          },
+          {
+            "label": {
+              "he": "האורך המשותף של השוקיים",
+              "en": "Common leg length"
+            },
+            "mode": "math",
+            "answer": "sqrt((@Dx-@Ax)^2+(@Dy-@Ay)^2)",
+            "reason": "distance",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו באמצעות שיעורים משוואת מעגל העובר בכל ארבע הנקודות. הסבירו מדוע די להשוות שני מרחקים לאחר שמזהים את ציר הסימטריה.",
+          "en": "Use coordinates to find a circle through all four points. Explain why two distances suffice once the symmetry axis is known."
+        },
+        "worked": {
+          "he": "ציר הסימטריה הוא $x=0$. כל מרכז $(0,k)$ שווה במרחקיו מ־$A,B$ ומ־$C,D$ בכל זוג בנפרד. השוואה בין הזוגות נותנת $16+k²=4+(4−k)²$, ולכן $k=1/2$. משוואת המעגל היא $x²+(y−1/2)²=65/4$.",
+          "en": "The symmetry axis is $x=0$. Any centre $(0,k)$ is equally far from $A$ and $B$, and equally far from $C$ and $D$. Equating the two distances gives $16+k²=4+(4−k)²$, so $k=1/2$. The circle is $x²+(y−1/2)²=65/4$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מדוע די לבדוק מרחק אחד מכל בסיס?",
+              "en": "Why is one distance per base sufficient?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "כל ארבע הנקודות על אותו ישר",
+                "en": "All four points are collinear"
+              },
+              {
+                "he": "השיקוף בציר y מחליף את קצות כל בסיס ומשאיר את המרכז במקומו",
+                "en": "Reflection in the y-axis exchanges the ends of each base and fixes the centre"
+              },
+              {
+                "he": "הבסיסים שווים באורכם",
+                "en": "The bases have the same length"
+              }
+            ],
+            "reason": "reflection",
+            "also": [
+              "symmetry"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל",
+              "en": "Circle equation"
+            },
+            "mode": "math",
+            "answer": "x^2+(y-1/2)^2=65/4",
+            "reason": "circle",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "distance",
+      "circles",
+      "chords",
+      "relations"
+    ],
+    "title": {
+      "he": "מעגל ותמונת הראי שלו",
+      "en": "A circle and its mirror image"
+    },
+    "given": {
+      "he": "מעגל שמרכזו $K(−3,2)$ עובר דרך $T(1,2)$. משקפים את המעגל כולו ביחס לישר $x=1$.",
+      "en": "A circle with centre $K(−3,2)$ passes through $T(1,2)$. Reflect the entire circle across $x=1$."
+    },
+    "diagram": {
+      "points": "K(-3,2)\nT(1,2)",
+      "curves": "x=1",
+      "segments": "KT"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את משוואות המעגל המקורי והמעגל המשתקף.",
+          "en": "Find the equations of the original circle and its image."
+        },
+        "worked": {
+          "he": "הרדיוס הוא ארבע. מרכז התמונה נמצא ארבע יחידות מימין לציר השיקוף, בנקודה $(5,2)$. המשוואות הן $(x+3)²+(y−2)²=16$ ו־$(x−5)²+(y−2)²=16$.",
+          "en": "The radius is four. The reflected centre lies four units to the right of the mirror, at $(5,2)$. The equations are $(x+3)²+(y−2)²=16$ and $(x−5)²+(y−2)²=16$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת המעגל המקורי",
+              "en": "Original circle equation"
+            },
+            "mode": "math",
+            "answer": "(x-@Kx)^2+(y-@Ky)^2=(@Tx-@Kx)^2",
+            "reason": "circle",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל המשתקף",
+              "en": "Reflected circle equation"
+            },
+            "mode": "math",
+            "answer": "(x-(2*@Tx-@Kx))^2+(y-@Ky)^2=(@Tx-@Kx)^2",
+            "reason": "reflection",
+            "also": [
+              "circle"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "קבעו כמה נקודות משותפות יש לשני המעגלים. מצאו את המשיק המשותף בנקודת המגע ונמקו.",
+          "en": "Determine how many points the two circles share. Find and justify their common tangent at the point of contact."
+        },
+        "worked": {
+          "he": "מרחק המרכזים שמונה ושווה לסכום הרדיוסים, ולכן יש השקה חיצונית בנקודה יחידה, $T$. הרדיוסים אליה אופקיים, והמשיק המשותף המאונך להם הוא $x=1$.",
+          "en": "The centre distance is eight, equal to the sum of the radii. The circles touch externally at the single point $T$. Both radii there are horizontal, so their common tangent is $x=1$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מספר נקודות החיתוך",
+              "en": "Number of common points"
+            },
+            "mode": "math",
+            "answer": "1",
+            "reason": "tangent",
+            "also": [
+              "distance"
+            ]
+          },
+          {
+            "label": {
+              "he": "נקודת המגע",
+              "en": "Point of contact"
+            },
+            "mode": "math",
+            "answer": "(@Tx,@Ty)",
+            "reason": "tangent",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "המשיק המשותף בנקודת המגע",
+              "en": "Common tangent at contact"
+            },
+            "mode": "math",
+            "answer": "x=@Tx",
+            "reason": "perpendicular",
+            "also": [
+              "tangent"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 4,
+    "topics": [
+      "polygons",
+      "slope",
+      "circles",
+      "chords"
+    ],
+    "title": {
+      "he": "באיזה צד לבנות את הריבוע?",
+      "en": "On which side should the square be built?"
+    },
+    "given": {
+      "he": "הקטע $AB$, שקצותיו $A(−2,1)$ ו־$B(2,5)$, הוא צלע של ריבוע $ABCD$. הקודקודים $C$ ו־$D$ נמצאים באותו צד של הישר $AB$ כמו הנקודה $(5,1)$.",
+      "en": "Segment $AB$, with $A(−2,1)$ and $B(2,5)$, is a side of square $ABCD$. Vertices $C$ and $D$ are on the same side of line $AB$ as $(5,1)$."
+    },
+    "diagram": {
+      "points": "A(-2,1)\nB(2,5)\nE(5,1)",
+      "curves": "",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את $C$ ואת $D$, והסבירו כיצד בחרתם בין שתי האפשרויות.",
+          "en": "Find $C$ and $D$ and explain how you chose between the two possible squares."
+        },
+        "worked": {
+          "he": "התזוזה מ־$A$ ל־$B$ היא $(4,4)$. לתזוזה $(4,−4)$ אותו אורך וכיוון מאונך. הוספתה ל־$B$ ול־$A$ נותנת $C(6,1)$ ו־$D(2,−3)$. שתיהן מתחת לישר $y=x+3$, כמו הנקודה הנתונה.",
+          "en": "The displacement from $A$ to $B$ is $(4,4)$. The perpendicular displacement $(4,−4)$ has the same length. Adding it to $B$ and $A$ gives $C(6,1)$ and $D(2,−3)$. Both lie below $y=x+3$, as does the given point."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "C",
+              "en": "C"
+            },
+            "mode": "math",
+            "answer": "(6,1)",
+            "reason": "perpendicular",
+            "also": [
+              "quadrilateral"
+            ]
+          },
+          {
+            "label": {
+              "he": "D",
+              "en": "D"
+            },
+            "mode": "math",
+            "answer": "(2,-3)",
+            "reason": "parallel",
+            "also": [
+              "diagonals"
+            ]
+          },
+          {
+            "label": {
+              "he": "איך נבחר הצד המבוקש של AB?",
+              "en": "What selects the required side of AB?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "הקודקודים נמצאים על AB",
+                "en": "Both vertices lie on AB"
+              },
+              {
+                "he": "שני הקודקודים מתחת לישר y=x+3 כמו הנקודה הנתונה",
+                "en": "Both vertices lie below y=x+3 like the given point"
+              },
+              {
+                "he": "שני הקודקודים מעל לישר y=x+3",
+                "en": "Both vertices lie above y=x+3"
+              }
+            ],
+            "reason": "substitute",
+            "also": [
+              "restriction"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את מרכז המעגל החוסם את הריבוע ואת משוואת המשיק למעגל בנקודה $C$.",
+          "en": "Find the centre of the circle through the square and the equation of its tangent at $C$."
+        },
+        "worked": {
+          "he": "מרכז המעגל הוא אמצע האלכסון $AC$, כלומר $K(2,1)$. הרדיוס $KC$ אופקי, ולכן המשיק ב־$C$ אנכי ומשוואתו $x=6$.",
+          "en": "The centre is the midpoint of diagonal $AC$, namely $K(2,1)$. Radius $KC$ is horizontal, so the tangent at $C$ is the vertical line $x=6$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מרכז המעגל החוסם",
+              "en": "Circumcentre"
+            },
+            "mode": "math",
+            "answer": "(2,1)",
+            "reason": "diagonals",
+            "also": [
+              "midpoint"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המשיק ב־C",
+              "en": "Tangent at C"
+            },
+            "mode": "math",
+            "answer": "x=6",
+            "reason": "tangent",
+            "also": [
+              "perpendicular"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "parabolas",
+      "chords",
+      "lines",
+      "polygons"
+    ],
+    "title": {
+      "he": "מיתר בפרבולה ושני המשיקים בקצותיו",
+      "en": "A parabola chord and its two tangents"
+    },
+    "given": {
+      "he": "הישר $x=8$ חותך את הפרבולה $y²=8x$ בנקודה עליונה $A$ ובנקודה תחתונה $B$. מוקד הפרבולה הוא $F$.",
+      "en": "The line $x=8$ meets the parabola $y²=8x$ at an upper point $A$ and a lower point $B$. Let $F$ be its focus."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "y^2=8x\nx=8",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את $A,B,F$ ואת שטח המשולש $AFB$.",
+          "en": "Find $A,B,F$ and the area of triangle $AFB$."
+        },
+        "worked": {
+          "he": "הצבה נותנת $y²=64$, ולכן $A(8,8)$ ו־$B(8,−8)$. בהשוואה לצורה $y²=4ax$ נקבל $a=2$ ומכאן $F(2,0)$. אורך המיתר 16 ומרחק המוקד ממנו שש, ולכן השטח $16·6/2=48$.",
+          "en": "Substitution gives $y²=64$, hence $A(8,8)$ and $B(8,−8)$. Comparing with $y²=4ax$ gives $a=2$ and $F(2,0)$. The chord has length 16 and its distance from the focus is six, so the area is $16·6/2=48$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "A",
+              "en": "A"
+            },
+            "mode": "math",
+            "answer": "(8,8)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "B",
+              "en": "B"
+            },
+            "mode": "math",
+            "answer": "(8,-8)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "F",
+              "en": "F"
+            },
+            "mode": "math",
+            "answer": "(2,0)",
+            "reason": "focus",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש AFB",
+              "en": "Area of triangle AFB"
+            },
+            "mode": "math",
+            "answer": "48",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את נקודת המפגש של המשיקים לפרבולה בשני קצות המיתר.",
+          "en": "Find the intersection of the tangents to the parabola at the ends of the chord."
+        },
+        "worked": {
+          "he": "משוואת המשיק ב־$(u,v)$ היא $vy=4(x+u)$. המשיקים כאן הם $y=(x+8)/2$ ו־$y=−(x+8)/2$. השוואתם נותנת $(−8,0)$.",
+          "en": "At $(u,v)$ the tangent satisfies $vy=4(x+u)$. Here the tangents are $y=(x+8)/2$ and $y=−(x+8)/2$. Equating them gives $(−8,0)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודת מפגש המשיקים",
+              "en": "Intersection of the tangents"
+            },
+            "mode": "math",
+            "answer": "(-8,0)",
+            "reason": "intersection",
+            "also": [
+              "tangent"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "ellipses",
+      "loci",
+      "chords",
+      "segments"
+    ],
+    "title": {
+      "he": "מיתר העובר דרך מוקד האליפסה",
+      "en": "A chord through an ellipse’s focus"
+    },
+    "given": {
+      "he": "מוקדי אליפסה הם $F₁(−4,0)$ ו־$F₂(4,0)$, והנקודה $T(0,3)$ נמצאת עליה.",
+      "en": "An ellipse has foci $F₁(−4,0)$ and $F₂(4,0)$ and passes through $T(0,3)$."
+    },
+    "diagram": {
+      "points": "F₁(-4,0)\nF₂(4,0)\nT(0,3)",
+      "curves": "",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "בנו את משוואת האליפסה מתוך הגדרת המקום הגאומטרי שלה.",
+          "en": "Use the locus definition of an ellipse to obtain its equation."
+        },
+        "worked": {
+          "he": "כל אחד מהמרחקים מ־$T$ למוקדים הוא חמש. סכומם הוא $2a=10$, ולכן $a=5$. מאחר ש־$c=4$, מתקבל $b²=a²−c²=9$. המשוואה היא $x²/25+y²/9=1$.",
+          "en": "Each focus is five units from $T$. The distance sum is $2a=10$, so $a=5$. Since $c=4$, we get $b²=a²−c²=9$. The equation is $x²/25+y²/9=1$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "סכום המרחקים למוקדים",
+              "en": "Sum of the focal distances"
+            },
+            "mode": "math",
+            "answer": "10",
+            "reason": "locus",
+            "also": [
+              "distance"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת האליפסה",
+              "en": "Ellipse equation"
+            },
+            "mode": "math",
+            "answer": "x^2/25+y^2/9=1",
+            "reason": "conic",
+            "also": [
+              "focus"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את אורך המיתר האנכי העובר דרך המוקד הימני. סמנו את קצהו התחתון ב־$U$ ואת העליון ב־$V$. היכן הנקודה $W$ על המיתר שעבורה $UW:WV=1:2$?",
+          "en": "Find the length of the vertical chord through the right focus. Call its lower end $U$ and its upper end $V$. Where is the point $W$ on the chord for which $UW:WV=1:2$?"
+        },
+        "worked": {
+          "he": "מציבים $x=4$ ומקבלים $y²/9=9/25$. הקצוות הם $U(4,−9/5)$ ו־$V(4,9/5)$, ואורך המיתר $18/5$. עולים מהקצה התחתון שליש מהאורך, כלומר $6/5$, ולכן $W(4,−3/5)$.",
+          "en": "Setting $x=4$ gives $y²/9=9/25$. The endpoints are $U(4,−9/5)$ and $V(4,9/5)$, so the length is $18/5$. Moving up one third of that length, or $6/5$, from the lower end gives $W(4,−3/5)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "אורך המיתר האנכי",
+              "en": "Vertical chord length"
+            },
+            "mode": "math",
+            "answer": "18/5",
+            "reason": "distance",
+            "also": [
+              "chord"
+            ]
+          },
+          {
+            "label": {
+              "he": "W",
+              "en": "W"
+            },
+            "mode": "math",
+            "answer": "(4,-3/5)",
+            "reason": "section",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "hyperbolas",
+      "lines",
+      "distance"
+    ],
+    "title": {
+      "he": "בין היפרבולה לאסימפטוטות שלה",
+      "en": "Between a hyperbola and its asymptotes"
+    },
+    "given": {
+      "he": "נתונה ההיפרבולה $x²/16−y²/9=1$. הישר האנכי $x=8$ חותך אותה בשתי נקודות ואת האסימפטוטות שלה בשתי נקודות נוספות.",
+      "en": "The vertical line $x=8$ cuts the hyperbola $x²/16−y²/9=1$ twice and meets its two asymptotes at two further points."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "x^2/16-y^2/9=1\nx=8",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את ארבע הנקודות וסדרו אותן מלמטה למעלה על הישר האנכי.",
+          "en": "Find all four points and order them from bottom to top on the vertical line."
+        },
+        "worked": {
+          "he": "האסימפטוטות הן $y=±3x/4$, ולכן בגובה החתך מתקבלים שיעורי $y$ של $±6$. בהיפרבולה נקבל $4−y²/9=1$, ולכן $y=±3√3$. הסדר הוא $(8,−6)$, $(8,−3√3)$, $(8,3√3)$, $(8,6)$.",
+          "en": "The asymptotes are $y=±3x/4$, giving ordinates $±6$ at the cut. On the hyperbola, $4−y²/9=1$, so $y=±3√3$. The order is $(8,−6)$, $(8,−3√3)$, $(8,3√3)$, $(8,6)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "ארבע הנקודות מלמטה למעלה",
+              "en": "Four points from bottom to top"
+            },
+            "mode": "ordered",
+            "answer": "(8,-6);(8,-3sqrt(3));(8,3sqrt(3));(8,6)",
+            "reason": "intersection",
+            "also": [
+              "asymptote"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מה היחס בין אורך הקטע שעל הישר התחום בהיפרבולה לבין אורך הקטע התחום באסימפטוטות?",
+          "en": "What is the ratio of the length between the two points on the hyperbola to the length between the two points on the asymptotes?"
+        },
+        "worked": {
+          "he": "שתי הנקודות בכל זוג סימטריות ביחס לציר האופקי. לפיכך האורכים הם $6√3$ ו־$12$ בהתאמה, והיחס הוא $√3/2$.",
+          "en": "Each pair is symmetric about the horizontal axis. The two lengths are $6√3$ and $12$, respectively, giving a ratio of $√3/2$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "היחס בין האורכים",
+              "en": "Ratio of lengths"
+            },
+            "mode": "math",
+            "answer": "sqrt(3)/2",
+            "reason": "distance",
+            "also": [
+              "delta"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "parabolas",
+      "circles",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "משולש מחיתוך מעגל ופרבולה",
+      "en": "A triangle cut out by a circle and a parabola"
+    },
+    "given": {
+      "he": "נתונות הפרבולה $y²=4x$ והמעגל $(x−3)²+y²=9$.",
+      "en": "Consider the parabola $y²=4x$ and the circle $(x−3)²+y²=9$."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "y^2=4x\n(x-3)^2+y^2=9",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את כל הנקודות המשותפות לשתי העקומות.",
+          "en": "Find every point common to the two curves."
+        },
+        "worked": {
+          "he": "מציבים $y²=4x$ במעגל ומקבלים $x(x−2)=0$. עבור $x=0$ מתקבלת $(0,0)$, ועבור $x=2$ מתקבלות $(2,2√2)$ ו־$(2,−2√2)$. כל שלוש הנקודות מקיימות את שתי המשוואות.",
+          "en": "Substitute $y²=4x$ into the circle to obtain $x(x−2)=0$. The root $x=0$ gives $(0,0)$, and $x=2$ gives $(2,2√2)$ and $(2,−2√2)$. All three satisfy both equations."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודות החיתוך",
+              "en": "Intersections"
+            },
+            "mode": "math",
+            "answer": "(0,0);(2,2sqrt(2));(2,-2sqrt(2))",
+            "reason": "intersection",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "שלוש הנקודות יוצרות משולש. בחרו בסיס שמאפשר לחשב את שטחו בלי לחשב שיפוע או זווית. מה השטח?",
+          "en": "The three points form a triangle. Choose a base that lets you find the area without computing a slope or an angle. What is the area?"
+        },
+        "worked": {
+          "he": "הקטע שעל הישר $x=2$ אנכי ואורכו $4√2$. המרחק של הראשית ממנו הוא שתיים, ולכן השטח הוא $4√2·2/2=4√2$.",
+          "en": "The segment on $x=2$ is vertical and has length $4√2$. The origin is two units from its line, so the area is $4√2·2/2=4√2$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "הישר המכיל את הבסיס האנכי",
+              "en": "Line containing the vertical base"
+            },
+            "mode": "math",
+            "answer": "x=2",
+            "reason": "line",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שטח המשולש",
+              "en": "Triangle area"
+            },
+            "mode": "math",
+            "answer": "4sqrt(2)",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "loci",
+      "circles",
+      "chords",
+      "relations"
+    ],
+    "title": {
+      "he": "מיחס מרחקים לשני משיקים",
+      "en": "From a distance ratio to two tangents"
+    },
+    "given": {
+      "he": "נתונות $A(−3,0)$ ו־$B(3,0)$. נקודה נעה $P$ מקיימת $PA=2PB$.",
+      "en": "Points $A(−3,0)$ and $B(3,0)$ are fixed. A moving point $P$ satisfies $PA=2PB$."
+    },
+    "diagram": {
+      "points": "A(-3,0)\nB(3,0)",
+      "curves": "",
+      "segments": "AB"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את המקום הגאומטרי של $P$, והסבירו מדוע כל נקודה על העקומה שקיבלתם מקיימת את התנאי המקורי.",
+          "en": "Find the locus of $P$. Explain why every point on the resulting curve satisfies the original condition."
+        },
+        "worked": {
+          "he": "ריבוע שני האגפים נותן $(x+3)²+y²=4((x−3)²+y²)$. לאחר פישוט והשלמה לריבוע מתקבל $(x−5)²+y²=16$. המרחקים אי־שליליים, ולכן הוצאת השורש מחזירה את התנאי המקורי בשני הכיוונים.",
+          "en": "Squaring gives $(x+3)²+y²=4((x−3)²+y²)$. Simplifying and completing the square gives $(x−5)²+y²=16$. Distances are nonnegative, so taking square roots recovers the original equality."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת המקום הגאומטרי",
+              "en": "Locus equation"
+            },
+            "mode": "math",
+            "answer": "(x-5)^2+y^2=16",
+            "reason": "locus",
+            "also": [
+              "circle"
+            ]
+          },
+          {
+            "label": {
+              "he": "מדוע המעבר לריבוע הפיך כאן?",
+              "en": "Why is squaring reversible here?"
+            },
+            "mode": "choice",
+            "answer": "3",
+            "choices": [
+              {
+                "he": "כל ריבוע חיובי ממש",
+                "en": "Every square is strictly positive"
+              },
+              {
+                "he": "שני המרחקים שווים",
+                "en": "The distances are equal"
+              },
+              {
+                "he": "שני אגפי השוויון המקורי אי־שליליים",
+                "en": "Both sides of the original equality are nonnegative"
+              }
+            ],
+            "reason": "nonnegative",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואות כל המשיקים למקום הגאומטרי שמקבילים לישר $y=x$.",
+          "en": "Find every tangent to the locus that is parallel to $y=x$."
+        },
+        "worked": {
+          "he": "משיק מבוקש הוא מהצורה $y=x+k$. מרחקו ממרכז המעגל $(5,0)$ צריך להיות הרדיוס ארבע, ולכן $|5+k|/√2=4$. מתקבלים שני הישרים $y=x−5+4√2$ ו־$y=x−5−4√2$.",
+          "en": "Write a candidate as $y=x+k$. Its distance from the centre $(5,0)$ must equal the radius four, so $|5+k|/√2=4$. The tangents are $y=x−5+4√2$ and $y=x−5−4√2$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שני המשיקים",
+              "en": "Both tangents"
+            },
+            "mode": "math",
+            "answer": "y=x-5+4sqrt(2);y=x-5-4sqrt(2)",
+            "reason": "tangent",
+            "also": [
+              "distance"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "ellipses",
+      "circles",
+      "polygons"
+    ],
+    "title": {
+      "he": "מלבן מחיתוך שתי עקומות",
+      "en": "A rectangle from two intersecting curves"
+    },
+    "given": {
+      "he": "אליפסה ומעגל נתונים על ידי $x²/25+y²/9=1$ ו־$x²+y²=17$.",
+      "en": "An ellipse and a circle have equations $x²/25+y²/9=1$ and $x²+y²=17$."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "x^2/25+y^2/9=1\nx^2+y^2=17",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את כל נקודות החיתוך. כיצד קובעים אילו שילובי סימנים מותרים?",
+          "en": "Find all intersections. How can you tell which combinations of signs are allowed?"
+        },
+        "worked": {
+          "he": "המשוואה הראשונה נותנת $9x²+25y²=225$. מציבים בה $y²=17−x²$ ומקבלים $x²=25/2$ ו־$y²=9/2$. שתי המשוואות תלויות רק בריבועים, ולכן כל ארבעת שילובי הסימנים מותרים בנקודות $(±5/√2,±3/√2)$.",
+          "en": "The first equation gives $9x²+25y²=225$. Substituting $y²=17−x²$ yields $x²=25/2$ and $y²=9/2$. Only squares occur, so all four sign combinations in $(±5/√2,±3/√2)$ satisfy both equations."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודות החיתוך",
+              "en": "Intersections"
+            },
+            "mode": "math",
+            "answer": "(5/sqrt(2),3/sqrt(2));(-5/sqrt(2),3/sqrt(2));(5/sqrt(2),-3/sqrt(2));(-5/sqrt(2),-3/sqrt(2))",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מדוע כל ארבעת שילובי הסימנים מותרים?",
+              "en": "Why do all four sign combinations work?"
+            },
+            "mode": "choice",
+            "answer": "1",
+            "choices": [
+              {
+                "he": "המשוואות תלויות רק בריבועי השיעורים",
+                "en": "Both equations involve only squares of coordinates"
+              },
+              {
+                "he": "המשוואות תלויות במכפלת השיעורים",
+                "en": "Both equations depend on the product of the coordinates"
+              },
+              {
+                "he": "שני השיעורים שווים בערכם המוחלט",
+                "en": "The coordinate magnitudes are equal"
+              }
+            ],
+            "reason": "symmetry",
+            "also": [
+              "substitute"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מחברים את הנקודות לפי סדרן סביב הראשית. הוכיחו שמתקבל מלבן וחשבו את שטחו.",
+          "en": "Join the points in order around the origin. Prove that they form a rectangle and find its area."
+        },
+        "worked": {
+          "he": "הצלעות עוברות לסירוגין על ישרים אופקיים ואנכיים, ולכן כל הזוויות ישרות. רוחב המלבן $5√2$, גובהו $3√2$, ושטחו $30$.",
+          "en": "The sides alternate between horizontal and vertical lines, so all four angles are right angles. The width is $5√2$, the height is $3√2$, and the area is $30$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מה מוכיח שהמרובע מלבן?",
+              "en": "What proves that the quadrilateral is a rectangle?"
+            },
+            "mode": "choice",
+            "answer": "1",
+            "choices": [
+              {
+                "he": "צלעותיו אופקיות ואנכיות לסירוגין ולכן כל הזוויות ישרות",
+                "en": "Its sides alternate between horizontal and vertical so all angles are right"
+              },
+              {
+                "he": "כל ארבע הצלעות שוות באורכן",
+                "en": "All four sides are equal"
+              },
+              {
+                "he": "רק זוג צלעות אחד מקביל",
+                "en": "Only one pair of sides is parallel"
+              }
+            ],
+            "reason": "quadrilateral",
+            "also": [
+              "perpendicular"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח המלבן",
+              "en": "Rectangle area"
+            },
+            "mode": "math",
+            "answer": "30",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "hyperbolas",
+      "loci",
+      "distance"
+    ],
+    "title": {
+      "he": "איזה ענף נשאר?",
+      "en": "Which branch survives?"
+    },
+    "given": {
+      "he": "מוקדי היפרבולה הם $L(−5,0)$ ו־$R(5,0)$. הערך המוחלט של הפרש מרחקי כל נקודה עליה מן המוקדים הוא שש.",
+      "en": "A hyperbola has foci $L(−5,0)$ and $R(5,0)$. The absolute difference of the distances from any point on it to the foci is six."
+    },
+    "diagram": {
+      "points": "L(-5,0)\nR(5,0)",
+      "curves": "",
+      "segments": "LR"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את המשוואה הקנונית. איזה ענף מתאר התנאי הנוסף $PL−PR=6$? נמקו.",
+          "en": "Find the standard equation. Which branch satisfies the additional condition $PL−PR=6$? Explain."
+        },
+        "worked": {
+          "he": "מתקבלים $a=3$, $c=5$ ולכן $b²=c²−a²=16$. המשוואה היא $x²/9−y²/16=1$. התנאי החתום דורש קרבה גדולה יותר למוקד הימני. אכן $PL²−PR²=20x$, ולכן הוא בוחר את הענף הימני.",
+          "en": "We have $a=3$, $c=5$ and $b²=c²−a²=16$, giving $x²/9−y²/16=1$. A positive signed difference means the point is closer to the right focus. Since $PL²−PR²=20x$, the right branch is selected."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת ההיפרבולה",
+              "en": "Hyperbola equation"
+            },
+            "mode": "math",
+            "answer": "x^2/9-y^2/16=1",
+            "reason": "conic",
+            "also": [
+              "focus"
+            ]
+          },
+          {
+            "label": {
+              "he": "איזה ענף מקיים את התנאי ומדוע?",
+              "en": "Which branch satisfies the condition and why?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "שניהם כי הערך המוחלט קבוע",
+                "en": "Both because the absolute difference is constant"
+              },
+              {
+                "he": "הימני כי המרחק אל R קטן מהמרחק אל L",
+                "en": "The right branch because R is nearer than L"
+              },
+              {
+                "he": "השמאלי כי L קרוב יותר",
+                "en": "The left branch because L is nearer"
+              }
+            ],
+            "reason": "locus",
+            "also": [
+              "distance"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את שתי הנקודות בענף זה ששיעורן האופקי חמש, ואת המרחק של כל אחת מהן מכל אחד מהמוקדים.",
+          "en": "Find both points on that branch with horizontal coordinate five, and the distance from each point to each focus."
+        },
+        "worked": {
+          "he": "בהצבת $x=5$ מתקבל $y²=256/9$, ולכן הנקודות הן $(5,16/3)$ ו־$(5,−16/3)$. המרחק ל־$R$ הוא $16/3$ בשני המקרים. מן התנאי החתום, המרחק ל־$L$ הוא $16/3+6=34/3$.",
+          "en": "Setting $x=5$ gives $y²=256/9$, so the points are $(5,16/3)$ and $(5,−16/3)$. Each is $16/3$ units from $R$. The signed difference gives the other distance as $16/3+6=34/3$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שתי הנקודות",
+              "en": "Both points"
+            },
+            "mode": "math",
+            "answer": "(5,16/3);(5,-16/3)",
+            "reason": "intersection",
+            "also": [
+              "substitute"
+            ]
+          },
+          {
+            "label": {
+              "he": "PR",
+              "en": "PR"
+            },
+            "mode": "math",
+            "answer": "16/3",
+            "reason": "distance",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "PL",
+              "en": "PL"
+            },
+            "mode": "math",
+            "answer": "34/3",
+            "reason": "distance",
+            "also": [
+              "locus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "ellipses",
+      "lines",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "משיק האליפסה והצירים",
+      "en": "An ellipse tangent and the coordinate axes"
+    },
+    "given": {
+      "he": "נתונה האליפסה $x²/9+y²/36=1$ והנקודה $T(9/5,24/5)$.",
+      "en": "An ellipse has equation $x²/9+y²/36=1$. Let $T(9/5,24/5)$."
+    },
+    "diagram": {
+      "points": "T(1.8,4.8)",
+      "curves": "x^2/9+y^2/36=1\n3x+2y=15",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "הראו שהישר $3x+2y=15$ משיק לאליפסה בנקודה $T$, באמצעות פתרון מערכת המשוואות.",
+          "en": "Solve the simultaneous equations to show that $3x+2y=15$ is tangent to the ellipse at $T$."
+        },
+        "worked": {
+          "he": "מציבים $y=(15−3x)/2$ באליפסה ומכפילים ב־144. מתקבל $16x²+(15−3x)²=144$, כלומר $(5x−9)²=0$. השורש הכפול הוא $x=9/5$, והצבה נותנת $y=24/5$. לכן $T$ נקודת ההשקה.",
+          "en": "Substitute $y=(15−3x)/2$ into the ellipse and multiply by 144. This gives $16x²+(15−3x)²=144$, or $(5x−9)²=0$. The double root is $x=9/5$, giving $y=24/5$. Thus $T$ is the point of tangency."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת החיתוך במשתנה x",
+              "en": "Intersection equation in x"
+            },
+            "mode": "math",
+            "answer": "(5x-9)^2=0",
+            "reason": "substitute",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "נקודת ההשקה",
+              "en": "Point of tangency"
+            },
+            "mode": "math",
+            "answer": "(9/5,24/5)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מה במשוואת החיתוך מוכיח השקה?",
+              "en": "What in the intersection equation proves tangency?"
+            },
+            "mode": "choice",
+            "answer": "1",
+            "choices": [
+              {
+                "he": "מתקבל שורש כפול",
+                "en": "There is a repeated root"
+              },
+              {
+                "he": "יש שני שורשים שונים",
+                "en": "There are two distinct roots"
+              },
+              {
+                "he": "אין שורש ממשי",
+                "en": "There are no real roots"
+              }
+            ],
+            "reason": "discriminant",
+            "also": [
+              "tangent"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את שטח המשולש המוגבל על ידי המשיק ושני צירי השיעורים.",
+          "en": "Find the area of the triangle bounded by the tangent and the coordinate axes."
+        },
+        "worked": {
+          "he": "חיתוכי המשיק עם הצירים הם $(5,0)$ ו־$(0,15/2)$. הצירים מאונכים, ולכן השטח הוא $5·(15/2)/2=75/4$.",
+          "en": "The intercepts are $(5,0)$ and $(0,15/2)$. Since the axes are perpendicular, the area is $5·(15/2)/2=75/4$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "חיתוכי המשיק עם הצירים",
+              "en": "Axis intercepts of the tangent"
+            },
+            "mode": "math",
+            "answer": "(5,0);(0,15/2)",
+            "reason": "intersection",
+            "also": [
+              "substitute"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח המשולש",
+              "en": "Triangle area"
+            },
+            "mode": "math",
+            "answer": "75/4",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "parabolas",
+      "segments",
+      "loci",
+      "lines"
+    ],
+    "title": {
+      "he": "מסלולו של אמצע מיתר",
+      "en": "The path of a chord midpoint"
+    },
+    "given": {
+      "he": "הנקודה $B$ נעה על הפרבולה $y²=12x$, פרט לקודקוד $A(0,0)$. הנקודה $M$ היא אמצע המיתר $AB$.",
+      "en": "Point $B$ moves on $y²=12x$, excluding its vertex $A(0,0)$. Point $M$ is the midpoint of chord $AB$."
+    },
+    "diagram": {
+      "points": "A(0,0)",
+      "curves": "y^2=12x",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את המקום הגאומטרי המדויק של $M$. הוכיחו גם את הכיוון ההפוך וציינו איזו נקודה יש להסיר.",
+          "en": "Find the exact locus of $M$. Prove the converse and specify the point to be removed."
+        },
+        "worked": {
+          "he": "אם $M(x,y)$ אז $B(2x,2y)$. ההצבה נותנת $4y²=24x$, ולכן $y²=6x$. הראשית אסורה כי אז $B=A$. להפך, לכל נקודה אחרת על $y²=6x$, הכפלת שני שיעוריה בשתיים נותנת נקודה מותרת על הפרבולה המקורית שאמצע המיתר אליה הוא $M$.",
+          "en": "If $M(x,y)$ then $B(2x,2y)$. Substitution gives $4y²=24x$, hence $y²=6x$. Exclude the origin because it would give $B=A$. Conversely, doubling the coordinates of any other point on $y²=6x$ produces an allowed point on the original parabola whose chord midpoint is $M$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "משוואת העקומה של M",
+              "en": "Equation of the curve traced by M"
+            },
+            "mode": "math",
+            "answer": "y^2=6x",
+            "reason": "midpoint",
+            "also": [
+              "locus"
+            ]
+          },
+          {
+            "label": {
+              "he": "הנקודה שיש להסיר",
+              "en": "Excluded point"
+            },
+            "mode": "math",
+            "answer": "(0,0)",
+            "reason": "restriction",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "כיצד בונים נקודה B לכל M מותרת?",
+              "en": "How do we construct B for every admissible M?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "משקפים את M בציר x",
+                "en": "Reflect M in the x-axis"
+              },
+              {
+                "he": "מכפילים את שני שיעורי M בשתיים וכך מתקבלת נקודה על הפרבולה המקורית",
+                "en": "Double both coordinates of M to obtain a point on the original parabola"
+              },
+              {
+                "he": "מחלקים את שני שיעורי M בשתיים",
+                "en": "Halve both coordinates of M"
+              }
+            ],
+            "reason": "midpoint",
+            "also": [
+              "locus"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "כאשר $M$ נמצאת על הישר $y=x$, מצאו את $B$ ואת אורך המיתר $AB$.",
+          "en": "When $M$ lies on $y=x$, find $B$ and the length of $AB$."
+        },
+        "worked": {
+          "he": "בהצבת $y=x$ מתקבל $x²=6x$. השורש אפס הוסר, ולכן $M(6,6)$ ו־$B(12,12)$. לפי נוסחת המרחק $AB=12√2$.",
+          "en": "Setting $y=x$ yields $x²=6x$. Zero is excluded, so $M(6,6)$ and $B(12,12)$. The distance formula gives $AB=12√2$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "B",
+              "en": "B"
+            },
+            "mode": "math",
+            "answer": "(12,12)",
+            "reason": "midpoint",
+            "also": [
+              "intersection"
+            ]
+          },
+          {
+            "label": {
+              "he": "AB",
+              "en": "AB"
+            },
+            "mode": "math",
+            "answer": "12sqrt(2)",
+            "reason": "distance",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "hyperbolas",
+      "parabolas",
+      "circles",
+      "loci"
+    ],
+    "title": {
+      "he": "מעגל דרך חיתוכי היפרבולה ופרבולה",
+      "en": "A circle through the intersections of two conics"
+    },
+    "given": {
+      "he": "נתונות ההיפרבולה $x²/9−y²/4=1$ והפרבולה $y²=3(x−3)$.",
+      "en": "Consider the hyperbola $x²/9−y²/4=1$ and the parabola $y²=3(x−3)$."
+    },
+    "diagram": {
+      "points": "",
+      "curves": "x^2/9-y^2/4=1\ny^2=3(x-3)",
+      "segments": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את כל נקודות החיתוך והסבירו מדוע אין נקודת חיתוך בענף השמאלי.",
+          "en": "Find all intersections and explain why none belongs to the left branch."
+        },
+        "worked": {
+          "he": "ממשוואת הפרבולה נובע $x≥3$. הצבת $y²$ בהיפרבולה נותנת $4x²−27x+45=(x−3)(4x−15)=0$. נקודות החיתוך הן $(3,0)$, $(15/4,3/2)$ ו־$(15/4,−3/2)$.",
+          "en": "The parabola requires $x≥3$. Substituting for $y²$ in the hyperbola gives $4x²−27x+45=(x−3)(4x−15)=0$. The intersections are $(3,0)$, $(15/4,3/2)$ and $(15/4,−3/2)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודות החיתוך",
+              "en": "Intersections"
+            },
+            "mode": "math",
+            "answer": "(3,0);(15/4,3/2);(15/4,-3/2)",
+            "reason": "intersection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "מדוע הענף השמאלי נפסל?",
+              "en": "Why is the left branch excluded?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "ההיפרבולה מוגדרת רק לימין הראשית",
+                "en": "The hyperbola is defined only to the right of the origin"
+              },
+              {
+                "he": "משוואת הפרבולה מחייבת x≥3 כי ריבוע הוא אי־שלילי",
+                "en": "The parabola requires x≥3 because a square is nonnegative"
+              },
+              {
+                "he": "בענף השמאלי y חיובי תמיד",
+                "en": "On the left branch y is always positive"
+              }
+            ],
+            "reason": "restriction",
+            "also": [
+              "nonnegative"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המעגל העובר בשלוש נקודות החיתוך. היעזרו בסימטריה כדי להציב נעלם אחד בלבד.",
+          "en": "Find the equation of the circle through the three intersections. Use symmetry to reduce the calculation to one unknown."
+        },
+        "worked": {
+          "he": "המרכז על האנך האמצעי לשתי הנקודות הסימטריות, ולכן הוא $(h,0)$. שוויון ריבועי הרדיוסים נותן $(h−3)²=(h−15/4)²+9/4$, ומכאן $h=39/8$. הרדיוס הוא $39/8−3=15/8$, ומשוואת המעגל $(x−39/8)²+y²=225/64$.",
+          "en": "The centre is on the perpendicular bisector of the two symmetric points, so write it as $(h,0)$. Equating squared radii gives $(h−3)²=(h−15/4)²+9/4$, hence $h=39/8$. The radius is $39/8−3=15/8$, giving $(x−39/8)²+y²=225/64$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "היכן נמצא מרכז המעגל ומדוע?",
+              "en": "Where is the circle centre and why?"
+            },
+            "mode": "choice",
+            "answer": "2",
+            "choices": [
+              {
+                "he": "בראשית כי שתי העקומות עוברות בה",
+                "en": "At the origin because both curves pass through it"
+              },
+              {
+                "he": "על ציר x כי הוא האנך האמצעי לשתי הנקודות הסימטריות",
+                "en": "On the x-axis which perpendicularly bisects the segment joining the symmetric points"
+              },
+              {
+                "he": "על ציר y כי כל מעגל סימטרי לציר זה",
+                "en": "On the y-axis because every circle is symmetric about it"
+              }
+            ],
+            "reason": "symmetry",
+            "also": [
+              "equidistant"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל",
+              "en": "Circle equation"
+            },
+            "mode": "math",
+            "answer": "(x-39/8)^2+y^2=225/64",
+            "reason": "circle",
+            "also": []
+          }
+        ]
+      }
+    ]
+  }
+]

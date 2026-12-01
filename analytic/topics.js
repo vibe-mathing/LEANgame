@@ -97,3 +97,4 @@ export const analyticTopics = [
   }
 ];
 export const analyticCount = analyticTopics.reduce((n, topic) => n + topic.count, 0);
+export const workbookCount = 30;

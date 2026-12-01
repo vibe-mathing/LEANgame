@@ -131,7 +131,18 @@ function itemKey(s) {
   return 'n:'+scalarKey(s);
 }
 function parts(s) {
-  return s.replace(/\)\s*,\s*\(/g,');(').split(/[;&\n]/).map(x=>x.trim());
+  let depth=0, start=0;
+  const items=[];
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==='(')depth++;
+    if(c===')')depth--;
+    if(c===';' || c==='&' || c==='\n' || (c===',' && depth===0)){
+      items.push(s.slice(start,i).trim());
+      start=i+1;
+    }
+  }
+  return [...items,s.slice(start).trim()];
 }
 function answerParts(step,input) {
     if (typeof input!=='string' || input.length>360) throw Error('length');

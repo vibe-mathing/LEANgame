@@ -872,6 +872,7 @@ function shellHTML() {
       <h1 class="acct-h">${esc(ED.id ? tt('ed.titleEdit') : tt('ed.titleNew'))}</h1>
       <a class="tool-btn" href="#/author/collection">${getLang()==='he'?'עריכת אסופת שאלות':'Edit a question collection'}</a>
       ${!ED.id && ED.step === 1 ? `<p><a class="btn btn-ghost" href="${editorHref()}">${esc(L({he:'כתיבת תרגיל בטריגונומטריה',en:'Write a trigonometry exercise'}))}</a>
+        <a class="btn btn-ghost" href="#/author/analytic/mixed">${esc(L({he:'כתיבת שאלה משולבת בגיאומטריה אנליטית',en:'Write a mixed analytic geometry question'}))}</a>
         <a class="btn btn-ghost" href="#/author/analytic">${esc(L({he:'כתיבת שאלת אנך אמצעי',en:'Write a perpendicular bisector exercise'}))}</a></p>` : ''}
       <ol class="au-steps" aria-label="steps">${steps}</ol>
       ${ED.restored && ED.step !== 3 ? `<p class="au-restored">${icon('info')} <span>${esc(tt('ed.restored'))}</span> <button type="button" class="linkish" id="auStartOver">${esc(tt('ed.startOver'))}</button></p>` : ''}

@@ -3,7 +3,7 @@
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
-import { analyticCount } from '../../analytic/topics.js';
+import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-workbook-1';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
@@ -203,7 +203,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js?v=analytic-path-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=analytic-workbook-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};
@@ -263,7 +263,7 @@ function mountTopicPractice(root,route) {
 function mountAuthor(root, route) {
   let alive = true;
   let off = null;
-  import('./author.js?v=analytic-path-1')
+  import('./author.js?v=analytic-workbook-1')
     .then((m) => { if (alive) off = m.bindAuthor(root, route.parts); })
     .catch((e) => console.error('[bank] editor not loaded', e));
   return () => { alive = false; if (off) off(); };
@@ -419,7 +419,7 @@ function viewHome() {
     const tag = open ? 'a' : 'div';
     const attrs = open ? `href="#/hs/${tp.id}"` : 'aria-disabled="true"';
     const units = tp.practiceUnits || TOPIC_LEVELS[tp.id];
-    const countLabel = tp.id === 'analytic' ? t('tp.problems', {n: analyticCount}) : tp.id === 'trigonometry' ?
+    const countLabel = tp.id === 'analytic' ? t('tp.problems', {n: analyticCount+workbookCount}) : tp.id === 'trigonometry' ?
       t('tp.problems', {n: practiceCount + trigList().length}) : tp.levels ? t('topic.levels', {n: tp.levels}) :
       t('tp.problems', {n: practiceTopics.filter(group => group.subject === tp.id).reduce((n, group) => n + group.count, 0)});
     return `<${tag} class="topic-card st-${tp.status}${tp === featured ? ' featured' : ''}" ${attrs}>

@@ -28,6 +28,7 @@ const errors={
 export function mountEditor(host,{question=null,id=''}={}) {
   host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/hs/analytic">${word('גיאומטריה אנליטית','Analytic geometry')}</a></nav>
     <h1>${word('עורך שאלות בגיאומטריה אנליטית','Analytic geometry question editor')}</h1>
+    <a class="btn btn-ghost" href="#/author/analytic/mixed">${word('כתיבת שאלה משולבת','Write a mixed question')}</a>
     <p>${word('האנך האמצעי · הגדירו את קצות הקטע AB ונקודה P הנמצאת במרחק שווה משני הקצוות.','Perpendicular bisector · Define the endpoints of AB and a point P equidistant from them.')}</p>
     <form class="ag-panel ag-editor" id="aeForm"><div class="ag-fields">
       <label>${word('כותרת בעברית','Hebrew title')}<input id="aeHe" maxlength="120" dir="rtl"></label>
