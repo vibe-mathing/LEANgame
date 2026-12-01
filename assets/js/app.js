@@ -1223,13 +1223,14 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   const browserContext = examContext || schoolContext;
   const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
   const examStatus = browserContext && document.createElement('div');
-  if (examStatus) leanStatusEl.after(examStatus);
+  if (schoolContext && !trigTable) $('#solved', root).before(examStatus);
+  else if (examStatus) leanStatusEl.after(examStatus);
   const checkOnDevice = schoolContext && document.createElement('button');
   if (checkOnDevice) {
     checkOnDevice.type = 'button';
     checkOnDevice.className = 'btn btn-small';
     checkOnDevice.textContent = L({he:'בדיקה ב־Lean במכשיר',en:'Check with Lean on this device'});
-    examStatus.before(checkOnDevice);
+    leanStatusEl.after(checkOnDevice);
     checkOnDevice.onclick = () => trigTable ? scheduleTrig(rowsKey(),checkProof(p,state.rows),true) : scheduleExam(rowsKey(), checkProof(p, state.rows), true);
   }
 
