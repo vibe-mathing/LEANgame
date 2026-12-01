@@ -27,6 +27,10 @@ result("solved",givens=["AB=1"],goal="AB=1",additionalGoals=["7AB=7"])
 result("counterexample",givens=["AB=1"],goal="AB=1",additionalGoals=["AC=1"])
 result("solved",goal="S△ABC=1/2")
 result("unsupported",goal="unknown=1")
+result("underdetermined",givens=["AB=1"],goal="x(A)=?")
+assert result("solved",givens=["A(5,7)","B(9,10)"],goal="AB=?")["goals"][0]["value"]=="5"
+assert result("solved",givens=["AB: y = 2x + 1", "x(B)=3"],goal="y(B)=?")["goals"][0]["value"]=="7"
+result("unsupported",givens=["AB: y=x²"],goal="y(B)=?")
 result("solved",points=list("ABCD"),givens=["ABCD rectangle","AB=12","AD=5"],goal="AC=13")
 result("solved",points=list("OABCD"),config=[{"type":"circle","o":"O","on":["A","B"]},
        {"type":"circle","o":"O","on":["C","D"]}],givens=["OA=2","OC=3"],goal="OB+OD=5")

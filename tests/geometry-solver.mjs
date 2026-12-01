@@ -58,6 +58,7 @@ const search = (givens, goal, extra = {}) =>
 assert.equal(search(['AB=1', 'AB=2'], 'AC=8').status, 'inconsistent-givens');
 assert.equal(search(['7AB=1'], 'AB=?').goals[0], 'AB = 1/7');
 assert.equal(search(['AC=2', 'BC=3', '∢ACB=90'], 'AB=?').goals[0], 'AB = √13');
+assert.equal(search(['∢ABC=90','∢BAC=53','AC=8'], 'BC=?').goals[0], 'BC = 8*sin53°');
 for (const goal of ['∢BAC=90', 'BC=5', 'AB=AC', 'AC=?']) {
   assert.notEqual(search([], goal).status, 'solved', goal);
 }

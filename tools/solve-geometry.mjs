@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PROBLEMS } from '../assets/js/data.js';
 import { solveGeometry } from '../assets/js/geometry-solver.js';
+import { solveLocus } from './geometry-loci.mjs';
 
 const args = process.argv.slice(2);
 const [source, number] = args;
@@ -17,6 +18,12 @@ const problem = builtin
   ? PROBLEMS[source].find((p) => p.n === Number(number))
   : JSON.parse(await readFile(source, 'utf8'));
 if (!problem) throw new Error('Unknown school geometry question');
+if (problem.family) {
+  const solution = solveLocus(problem);
+  console.log(JSON.stringify(solution, null, 2));
+  if (solution.status !== 'generated') process.exitCode = 1;
+  process.exit();
+}
 function option(name) {
   const at = args.indexOf(name);
   if (at < 0) return undefined;

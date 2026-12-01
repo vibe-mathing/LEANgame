@@ -100,10 +100,14 @@ class Figure:
         if len(names) < 2 or len(set(names)) != len(names) or not all(re.fullmatch("[A-Z]", p) for p in names):
             raise Unsupported("Use distinct single-letter point names")
         self.xy = {p: z3.Reals("x_" + p + " y_" + p) for p in names}
-        # Rigid motions preserve every predicate in this vocabulary.
-        a, b = names[:2]
-        self.constraints.extend([self.xy[a][0] == 0, self.xy[a][1] == 0,
-                                 self.xy[b][1] == 0, self.xy[b][0] > 0])
+        claims = [g if isinstance(g,str) else g["claim"] for g in question["givens"]]
+        claims += [question["goal"], *question.get("additionalGoals", [])]
+        # A coordinate query observes the axes even if none of the givens do.
+        absolute = any(re.search(r"[A-Z]\s*\(|[xy]\s*\(|:\s*[xy]\s*=", s) for s in claims)
+        if not absolute:
+            a, b = names[:2]
+            self.constraints.extend([self.xy[a][0] == 0, self.xy[a][1] == 0,
+                                     self.xy[b][1] == 0, self.xy[b][0] > 0])
         for a, b in itertools.combinations(names, 2):
             u = self.vector(a, b)
             self.constraints.append(z3.Or(u[0] != 0, u[1] != 0))
@@ -198,6 +202,7 @@ class Figure:
         text = re.sub(r"S△([A-Z]{3})",r"area_\1",text)
         text = re.sub(r"S□([A-Z]{4})",r"quad_\1",text)
         text = re.sub(r"(sin|cos|tan)\s*[∢∠]([A-Z]{3})",r"\1_\2",text)
+        text = re.sub(r"([xy])\(([A-Z])\)", r"\1_\2", text)
         text = re.sub(r"(?<=[0-9)])(?=[A-Za-z(])","*",text)
         try:
             tree = ast.parse(text,mode="eval")
@@ -212,6 +217,8 @@ class Figure:
                 return z3.RealVal(str(Fraction(literal)))
             if isinstance(node, ast.Name):
                 name = node.id
+                if re.fullmatch("[xy]_[A-Z]", name):
+                    return self.xy[name[2]][0 if name[0] == "x" else 1]
                 if re.fullmatch("[A-Z]{2}",name):
                     return self.length(*name)
                 if re.fullmatch("(sin|cos|tan)_[A-Z]{3}",name):
@@ -265,6 +272,24 @@ class Figure:
     def statement(self, text):
         text = re.sub(r"\s+", " ", text.strip())
         compact = text.replace(" ","")
+        coord = re.fullmatch(r"([A-Z])\(([^,]+),([^,]+)\)", compact)
+        if coord:
+            p,x,y = coord.groups()
+            return z3.And(self.xy[p][0] == self.expression(x), self.xy[p][1] == self.expression(y))
+        line = re.fullmatch(r"([A-Z]{2}):([xy])=(.+)", compact)
+        if line:
+            points,axis,rhs = line.groups()
+            rhs = rhs.replace("−", "-")
+            coefficient = r"\d+(?:\.\d+)?(?:/[1-9]\d*)?"
+            other = "y" if axis == "x" else "x"
+            if not (re.fullmatch(r"[+-]?"+coefficient,rhs) or
+                    re.fullmatch(r"[+-]?(?:"+coefficient+r"\*?)?"+other+r"(?:[+-]"+coefficient+r")?",rhs)):
+                raise Unsupported("A named line requires an affine coordinate equation")
+            if points[0] == points[1]:
+                raise Unsupported("A line needs two different point names")
+            return z3.And([self.xy[p][0 if axis == "x" else 1] ==
+                           self.expression(re.sub(r"([xy])", lambda m: m[1]+"("+p+")", rhs))
+                           for p in points])
         pair = re.fullmatch(r"([A-Z]{2})([⊥∥])([A-Z]{2})", compact)
         if pair:
             ab, op, cd = pair.groups()

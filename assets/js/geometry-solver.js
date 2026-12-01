@@ -2,6 +2,7 @@ import * as geo from './geo.js';
 import * as algebra from './algebra.js';
 import { rational, add as addRational, mul } from './analytic-math.js';
 import { groundRules } from './geometry-search-rules.js';
+import { directRules } from './geometry-direct-rules.js';
 
 const stopped = Symbol('search limit');
 const unique = (xs) => [...new Set(xs)];
@@ -319,6 +320,38 @@ function searchFigure(input, options = {}) {
     }
     return add(f, 'algebra', keep);
   }
+  // When a known leg and angle determine a second side, preserve the
+  // trigonometric expression. Its decimal expansion can be nonterminating.
+  function trigValues(target) {
+    if (target.left?.kind !== 'seg') return [];
+    const values = new Map();
+    const ratios = [];
+    for (const row of rows) {
+      const s = row.text.replace(/\s/g, '');
+      const measure = /^(∢?[A-Z]{2,3})=(\d+(?:\.\d+)?(?:\/\d+)?°?)$/.exec(s);
+      if (measure) {
+        const term = parse(row.text)?.claim.left;
+        if (term) values.set(geo.termKey(term), measure[2]);
+      }
+      if (['sin_def', 'cos_def', 'tan_def'].includes(row.reason)) {
+        const ratio = /^(sin|cos|tan)(∢[A-Z]{3})=([A-Z]{2})\/([A-Z]{2})$/i.exec(s);
+        if (ratio) ratios.push(ratio);
+      }
+    }
+    const wanted = geo.termKey(target.left),
+      answers = [];
+    for (const [, fn, angle, top, bottom] of ratios) {
+      const term = parse(angle + '=0')?.claim.left;
+      const degrees = term && values.get(geo.termKey(term));
+      if (!degrees) continue;
+      const trig = fn.toLowerCase() + degrees.replace(/°$/, '') + '°';
+      const a = geo.segKey(...top),
+        b = geo.segKey(...bottom);
+      if (a === wanted && values.has(b)) answers.push(values.get(b) + '*' + trig);
+      if (b === wanted && values.has(a)) answers.push(values.get(a) + '/' + trig);
+    }
+    return answers;
+  }
   function finish() {
     const ends = [],
       actual = [];
@@ -354,7 +387,8 @@ function searchFigure(input, options = {}) {
       const value = residual.get('1') || 0;
       if (!Number.isFinite(value)) return null;
       let partner;
-      for (const rhs of numericText(value, target.of === 'ang')) {
+      const answers = Number.isSafeInteger(value) ? [] : trigValues(target);
+      for (const rhs of unique([...answers, ...numericText(value, target.of === 'ang')])) {
         const f = parse(queries[i] + ' = ' + rhs);
         if (!f || Math.abs(f.claim.R.k - value) > 1e-12 * Math.max(1, Math.abs(value))) continue;
         const n = prove(f, true);
@@ -419,6 +453,26 @@ function searchFigure(input, options = {}) {
     }
     let result = finish();
     if (result) return result;
+    // Try direct consequences of the named figures before enumerating
+    // correspondences between arbitrary pairs of triangles.
+    const direct = [...directRules(p, tick)].filter((r) => p.allowed.includes(r.reason));
+    for (let pass = 0; pass < 2; pass++) {
+      const before = rows.length;
+      for (const rule of direct) {
+        tick();
+        const f = parse(rule.text);
+        if (!f || have.has(f.key)) continue;
+        const refs = rule.premises.map((s) => {
+          const premise = parse(s);
+          return premise && (have.get(premise.key) || prove(premise));
+        });
+        if (refs.every(Boolean)) add(f, rule.reason, refs);
+      }
+      result = finish();
+      if (result) return result;
+      if (before === rows.length) break;
+    }
+    if (options.directOnly) return { status: 'no-proof-found', rows: [], stats: stats() };
     for (const more of extended ? [false, true] : [false]) {
       let previous = '';
       for (const rule of groundRules(p, targets, more, tick)) {
@@ -465,8 +519,7 @@ function* constructions(p) {
               const along = numerical.get(geo.segKey(b, x));
               if (!(along > 0 && length > along) || Math.abs(2 * along - length) < 1e-8) return false;
               // Check the order assumed by the player's placement of the new point.
-              const d = (u, v) =>
-                Math.hypot(p.points[u][0] - p.points[v][0], p.points[u][1] - p.points[v][1]);
+              const d = (u, v) => Math.hypot(p.points[u][0] - p.points[v][0], p.points[u][1] - p.points[v][1]);
               return Math.sign(2 * along - length) === Math.sign(2 * d(b, x) - d(b, c));
             })
           )
@@ -493,8 +546,7 @@ export function solveGeometry(input, options = {}) {
     (input.segments &&
       (!Array.isArray(input.segments) ||
         !input.segments.every(
-          (s) =>
-            typeof s === 'string' && s.length === 2 && [...s].every((k) => Object.hasOwn(input.points, k)),
+          (s) => typeof s === 'string' && s.length === 2 && [...s].every((k) => Object.hasOwn(input.points, k)),
         ))) ||
     (input.additionalGoals && !Array.isArray(input.additionalGoals)) ||
     !Object.entries(input.points).every(
@@ -522,9 +574,10 @@ export function solveGeometry(input, options = {}) {
   );
   const deadline = performance.now() + (options.maxMs ?? 5000);
   let workLeft = options.maxWork ?? 2000000;
-  function attempt(question, extended) {
+  function attempt(question, extended, directOnly = false) {
     const r = searchFigure(question, {
       ...options,
+      directOnly,
       extended,
       maxWork: workLeft,
       maxMs: deadline - performance.now(),
@@ -532,7 +585,22 @@ export function solveGeometry(input, options = {}) {
     workLeft -= r.stats?.work || 0;
     return r;
   }
-  let result = attempt(input, false);
+  // An interior cevian in a metrically specified isosceles triangle often
+  // needs its altitude. Try direct deductions, then its standard median.
+  const requested = /^\s*([A-Z]{2})\s*=/.exec(input.goal)?.[1];
+  const givenTexts = input.givens.map((g) => (typeof g === 'string' ? g : g.claim).replace(/\s/g, ''));
+  const medianFirst =
+    options.constructions !== false &&
+    Object.keys(input.points).length === 4 &&
+    requested &&
+    givenTexts.filter((s) => /^[A-Z]{2}=\d/.test(s)).length >= 3 &&
+    givenTexts.some((s) => {
+      const m = /^([A-Z]{2})=([A-Z]{2})$/.exec(s);
+      if (!m) return false;
+      const apex = [...m[1]].find((x) => m[2].includes(x));
+      return apex && requested.includes(apex) && [...requested].some((x) => !s.includes(x));
+    });
+  let result = attempt(input, false, medianFirst);
   if (result.status !== 'no-proof-found') return result;
   const stage = options.stage || input.stage || 'L11';
   const givens = input.givens.map((g) => (typeof g === 'string' ? { claim: g } : g));
@@ -586,5 +654,7 @@ export function solveGeometry(input, options = {}) {
       if (check.solvedAt >= 0 && check.results.every((r) => r.ok && !r.numeric && !r.rounded))
         return { ...result, rows: proof };
     }
-  return options.extended === false ? { status: 'no-proof-found', rows: [] } : attempt(input, true);
+  if (options.extended === false)
+    return medianFirst ? attempt(input, false) : { status: 'no-proof-found', rows: [] };
+  return attempt(input, true);
 }

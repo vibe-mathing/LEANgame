@@ -12,6 +12,10 @@ node tools/solve-geometry.mjs question.json
 node tests/geometry-solver.mjs
 ```
 
+The exact engine also accepts stated coordinates such as `A(5,7)`, line equations such as `AB: y=2x+1`, and coordinate queries such as `y(B)=?`. It preserves the coordinate axes whenever the question refers to them.
+
+For a question about a whole family of figures, the CLI accepts a structured model. For example, save `{"family":"crossedLadders","rightHeight":6,"leftHeight":12}` as `question.json` and run `node tools/solve-geometry.mjs question.json`. It returns the height 4 and Lean source quantifying over every positive wall separation. The `pending-lean` field means the CLI has generated the theorem and proof. A kernel run is required to certify it. Other models in `geometry-loci.mjs` cover integer midsegment lengths in an isosceles triangle, parallel chords, a shortest path via a line, rectangles with equal diagonals, distances inside a rectangle and a rectangular opening in a semicircle. Each model checks its supported input range.
+
 The first example finds 13 by introducing the median of an isosceles triangle. This JSON example has a non-scale drawing and gives the answer `√13`.
 
 ```json
