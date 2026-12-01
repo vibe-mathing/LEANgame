@@ -308,8 +308,10 @@ class Figure:
         if quad:
             pts,kind=quad.groups()
             a,b,c,d=pts
-            u,v,w,t = (self.vector(*edge) for edge in (a+b,b+c,c+d,d+a))
-            conditions=[self.convex(pts),cross(u,w)==0,cross(v,t)==0]
+            u,v = self.vector(a,b), self.vector(b,c)
+            # Equal diagonal midpoints give d = a + c - b. With non-collinear
+            # adjacent sides this characterizes a nondegenerate parallelogram.
+            conditions=[self.orient(a,b,c)!=0,*[self.xy[a][k]+self.xy[c][k]==self.xy[b][k]+self.xy[d][k] for k in (0,1)]]
             if kind in ("מלבן","rectangle","ריבוע","square"): conditions.append(dot(u,v)==0)
             if kind in ("מעוין","rhombus","ריבוע","square"): conditions.append(dot(u,u)==dot(v,v))
             return z3.And(conditions)

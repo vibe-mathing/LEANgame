@@ -1,6 +1,6 @@
 import * as geo from './geo.js';
 import * as algebra from './algebra.js';
-import { rational, add as addRational, mul } from './analytic-math.js';
+import { rational, add as addRational, mul, affineExpression } from './analytic-math.js';
 import { groundRules } from './geometry-search-rules.js';
 import { directRules } from './geometry-direct-rules.js';
 
@@ -201,6 +201,37 @@ function searchFigure(input, options = {}) {
     eqs = [],
     inequalities = [];
   let arithmetic;
+  function exactSubstitution(text, cited) {
+    const values = new Map();
+    const atom = /(?:sin|cos|tan)?∢[A-Z]{3}|S△[A-Z]{3}|S□[A-Z]{4}|[A-Z]{2}/g;
+    function key(term) {
+      const left = parse(term + '=0')?.claim.left;
+      return left && geo.termKey(left);
+    }
+    function evaluate(s) {
+      const replaced = s.replace(new RegExp('(' + atom.source + ')([²³]?)', 'g'), (all, term, pow) => {
+        const v = values.get(key(term));
+        if (!v) return all;
+        const n = pow === '²' ? 2n : pow === '³' ? 3n : 1n;
+        return '(' + v[0] ** n + '/' + v[1] ** n + ')';
+      }).replace(/°/g, '');
+      if (!/^[\d.\s()+*/·×−–-]+$/.test(replaced)) return null;
+      try { return affineExpression(replaced)[2]; } catch { return null; }
+    }
+    const isAtom = new RegExp('^(?:' + atom.source + ')$');
+    const equations = cited.map(n => rows[n - 1].text.replace(/\s/g, '').split('=')).filter(s => s.length === 2);
+    for (;;) {
+      const count = values.size;
+      for (const [a,b] of equations) for (const [name, expr] of [[a,b],[b,a]]) {
+        if (!isAtom.test(name)) continue;
+        const k = key(name), value = k && !values.has(k) && evaluate(expr);
+        if (value) values.set(k, value);
+      }
+      if (count === values.size) break;
+    }
+    const [left,right] = text.split('=').map(evaluate);
+    return left && right && left[0] === right[0] && left[1] === right[1];
+  }
   function add(f, reason, refs) {
     const found = have.get(f.key);
     if (found) return found;
@@ -208,17 +239,18 @@ function searchFigure(input, options = {}) {
     const cited = refs.slice().sort((a, b) => a - b);
     if (reason === 'algebra' && f.claim.type === 'eq') {
       const claims = cited.map((n) => facts[n - 1].claim);
+      const fraction = f.text.split('=').some(s => /^\s*-?\d+\s*\/\s*\d+°?\s*$/.test(s));
       const linear = [f.claim, ...claims].every(
         (c) =>
           c.type === 'eq' &&
           [...geo.eqVec(c).keys()].every((k) => k === '1' || (/^[asS]:/.test(k) && !/[\^*]/.test(k))),
       );
       if (
-        linear &&
-        !exactLinearCombination(
+        (linear || fraction) && !(fraction && exactSubstitution(f.text, cited)) &&
+        ((fraction && [f.text, ...cited.map(n => rows[n - 1].text)].some(s => /π|√|sin|cos|tan/i.test(s))) || !exactLinearCombination(
           f,
           cited.map((n) => ({ ...facts[n - 1], text: rows[n - 1].text })),
-        )
+        ))
       )
         return 0;
     }
@@ -361,6 +393,28 @@ function searchFigure(input, options = {}) {
     }
     return answers;
   }
+  function piValue(query) {
+    if (!query.includes('π')) return null;
+    const refs = [], known = model().known;
+    const formula = query.replace(/(S△[A-Z]{3}|S□[A-Z]{4}|[A-Z]{2})([²³]?)/g, (_, term, power) => {
+      const f = parse(term + '=0');
+      if (!f?.claim.left) return term;
+      const v = basis.reduce(geo.eqVec(f.claim)).v;
+      const value = [...v.keys()].every(k => k === '1') ? v.get('1') || 0 : known.get(geo.termKey(f.claim.left));
+      if (!Number.isSafeInteger(value)) return term;
+      const n = prove(parse(term + '=' + value), true);
+      if (!n) return term;
+      refs.push(n);
+      return '(' + (BigInt(value) ** (power === '²' ? 2n : power === '³' ? 3n : 1n)) + ')';
+    });
+    if (!refs.length || /[A-Z]/.test(formula)) return null;
+    try {
+      const [coefficient, , constant] = affineExpression(formula.replaceAll('π','x'));
+      const format = ([n,d], p) => (p && n === 1n ? '' : String(n)) + p + (d === 1n ? '' : '/' + d);
+      const rhs = [constant[0] && format(constant,''), coefficient[0] && format(coefficient,'π')].filter(Boolean).join('+').replace(/\+\-/g,'-') || '0';
+      return { rhs, refs: unique(refs) };
+    } catch { return null; }
+  }
   function finish() {
     const ends = [],
       actual = [];
@@ -417,9 +471,11 @@ function searchFigure(input, options = {}) {
       if (!Number.isFinite(value)) return null;
       let partner;
       const answers = Number.isSafeInteger(value) ? [] : trigValues(target);
+      const exactPi = piValue(queries[i]);
+      if (exactPi) answers.unshift(exactPi);
       for (const { rhs, refs } of [...answers, ...numericText(value, target.of === 'ang').map(rhs => ({ rhs }))]) {
         const f = parse(queries[i] + ' = ' + rhs);
-        if (!f || Math.abs(f.claim.R.k - value) > 1e-12 * Math.max(1, Math.abs(value))) continue;
+        if (f?.claim.type !== 'eq' || Math.abs(f.claim.R.k - value) > 1e-12 * Math.max(1, Math.abs(value))) continue;
         // Keep the exact named ratio and its substitutions in a symbolic trig
         // proof. Equivalent numerical values can have different supporting rows.
         const n = refs ? add(f, 'algebra', refs) : prove(f, true);

@@ -59,6 +59,9 @@ function expression(input) {
   if (i!==tokens.length) throw Error('extra input');
   return value;
 }
+export function affineExpression(input) {
+  return expression(normalize(input));
+}
 export function scalarEquals(input,n,d=1) {
   try {
     const p=expression(normalize(input));

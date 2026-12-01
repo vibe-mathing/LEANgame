@@ -32,6 +32,8 @@ assert result("solved",givens=["A(5,7)","B(9,10)"],goal="AB=?")["goals"][0]["val
 assert result("solved",givens=["AB: y = 2x + 1", "x(B)=3"],goal="y(B)=?")["goals"][0]["value"]=="7"
 result("unsupported",givens=["AB: y=x²"],goal="y(B)=?")
 result("solved",points=list("ABCD"),givens=["ABCD rectangle","AB=12","AD=5"],goal="AC=13")
+result("inconsistent-givens",points=list("ABCD"),givens=["ABCD parallelogram","A(0,0)","B(1,0)","C(3,0)","D(2,0)"])
+result("solved",points=list("ABCD"),givens=["ABCD square","A(1,-1)","B(7,7)"],goal="AC²=200")
 result("solved",points=list("OABCD"),config=[{"type":"circle","o":"O","on":["A","B"]},
        {"type":"circle","o":"O","on":["C","D"]}],givens=["OA=2","OC=3"],goal="OB+OD=5")
 # Exact 36-degree value (1+sqrt(5))/4, selected independently of the drawing.

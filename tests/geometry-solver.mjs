@@ -69,6 +69,9 @@ assert.equal(parametric.goals[0], 'BC = AB+7');
 assert.equal(parametric.rows.at(-1).reason, 'algebra');
 assert.equal(search(['BC-AB=11'], 'BC=?', { parameters: ['AB'] }).goals[0], 'BC = AB+11');
 assert.notEqual(search(['BC-AB=7'], 'BC=?', { parameters: ['AC'] }).status, 'solved');
+assert.equal(search(['AB=10','AC=3'], 'π*AB²+AC²=?').goals[0], 'π*AB²+AC² = 9+100π');
+const trigArea = search(['∢ABC=90','∢BAC=53','AC=8'], 'S△ABC=?');
+assert(!/ = \d+\/\d+$/.test(trigArea.goals?.[0] || ''));
 for (const goal of ['∢BAC=90', 'BC=5', 'AB=AC', 'AC=?']) {
   assert.notEqual(search([], goal).status, 'solved', goal);
 }
