@@ -55,13 +55,19 @@ return [ [.num (b2)],
 -- extra-4
 let a ← exactRoot (axisX2 g1)
 let V := pt (-a) 0
+let b ← exactRoot (-(axisY2 g1))
 return [ [.point (V)],
-  [.eqn (tangent g1 V)] ]
+  [.eqn (tangent g1 V)],
+  [.point (pt V.1 b), .point (pt V.1 (-b))],
+  [.num (2*b)] ]
 
 -- extra-5
 let x := (meet g2 xAxis).1
+let a ← exactRoot (axisX2 g1)
+let len ← exactRoot (4*axisY2 g1*(1-sq x/axisX2 g1))
 return [ [.onBoth g1 g2, .onBoth g1 g2],
-  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))] ]
+  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))],
+  [.num (len*(x-a)/2)] ]
 
 -- extra-6
 let a2 := axisX2 g1

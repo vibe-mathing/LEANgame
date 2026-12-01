@@ -385,8 +385,8 @@
       "en": "A circle tangent to the x-axis"
     },
     "given": {
-      "he": "מרכז המעגל הוא K(−3,4), והוא משיק לציר x.",
-      "en": "A circle centred at K(−3,4) is tangent to the x-axis."
+      "he": "מרכז המעגל הוא K(−3,4), והוא משיק לציר x. ציר y חותך מיתר במעגל. מצאו את ריבוע אורך המיתר והסבירו מדוע השקה לציר x עדיין מאפשרת שתי נקודות חיתוך עם ציר y.",
+      "en": "A circle centred at K(−3,4) is tangent to the x-axis. The y-axis cuts a chord from the circle. Find the squared chord length and explain why touching the x-axis still allows two intersections with the y-axis."
     },
     "steps": [
       {
@@ -404,6 +404,14 @@
         },
         "reason": "circle",
         "answer": "(x+3)^2+(y-4)^2=16"
+      },
+      {
+        "label": {
+          "he": "ריבוע אורך המיתר שעל ציר y",
+          "en": "Squared length of the chord on the y-axis"
+        },
+        "answer": "28",
+        "reason": "chord"
       }
     ],
     "figure": {
@@ -418,7 +426,8 @@
     "calculation": [
       "T=(−3,0)",
       "KT=4",
-      "(x+3)²+(y−4)²=4²"
+      "(x+3)²+(y−4)²=4²",
+      "L²=4(4²−3²)=28"
     ]
   },
   {
@@ -429,8 +438,8 @@
       "en": "A centre on the y-axis"
     },
     "given": {
-      "he": "המעגל עובר דרך A(0,−2) ו־B(4,2) ומרכזו על ציר y.",
-      "en": "A circle through A(0,−2) and B(4,2) has its centre on the y-axis."
+      "he": "המעגל עובר דרך A(0,−2) ו־B(4,2) ומרכזו על ציר y. הישר האופקי דרך B פוגש שוב את המעגל ב־D. מצאו את D בעזרת סימטריה וחשבו את שטח המשולש ABD.",
+      "en": "A circle through A(0,−2) and B(4,2) has its centre on the y-axis. The horizontal line through B meets the circle again at D. Find D using symmetry and calculate the area of triangle ABD."
     },
     "steps": [
       {
@@ -448,6 +457,22 @@
         },
         "reason": "circle",
         "answer": "x^2+(y-2)^2=16"
+      },
+      {
+        "label": {
+          "he": "שיעורי D",
+          "en": "Coordinates of D"
+        },
+        "answer": "(-4,2)",
+        "reason": "reflection"
+      },
+      {
+        "label": {
+          "he": "שטח ABD",
+          "en": "Area of ABD"
+        },
+        "answer": "16",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -466,7 +491,8 @@
     "calculation": [
       "K=(0,k)",
       "(k+2)²=16+(k−2)² ⇒ k=2",
-      "r²=16"
+      "r²=16",
+      "D=(−4,2), S=8·4/2=16"
     ]
   }
 ]

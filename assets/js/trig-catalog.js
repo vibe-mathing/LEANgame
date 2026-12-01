@@ -19,34 +19,6 @@ export const topics = [
         }
       },
       {
-        "id": "right-triangles-2",
-        "title": {
-          "he": "מהפרש ניצבים להיקף",
-          "en": "From a difference to a perimeter"
-        }
-      },
-      {
-        "id": "right-triangles-3",
-        "title": {
-          "he": "איזה ניצב קרוב ל־15?",
-          "en": "Which leg is closer to 15?"
-        }
-      },
-      {
-        "id": "right-triangles-4",
-        "title": {
-          "he": "שתי זוויות משלימות",
-          "en": "Two complementary angles"
-        }
-      },
-      {
-        "id": "right-triangles-5",
-        "title": {
-          "he": "אותה זווית בשני משולשים",
-          "en": "One angle in two triangles"
-        }
-      },
-      {
         "id": "right-triangles-6",
         "title": {
           "he": "שני ניצבים ויתר חסר 7",
@@ -68,17 +40,45 @@ export const topics = [
         }
       },
       {
+        "id": "right-triangles-4",
+        "title": {
+          "he": "שתי זוויות משלימות",
+          "en": "Two complementary angles"
+        }
+      },
+      {
         "id": "right-triangles-9",
         "title": {
-          "he": "שני ניצבים ויתר חסר 20",
-          "en": "Two legs and a missing hypotenuse · 20"
+          "he": "הגובה ליתר",
+          "en": "Altitude to the hypotenuse"
+        }
+      },
+      {
+        "id": "right-triangles-3",
+        "title": {
+          "he": "איזה ניצב קרוב ל־15?",
+          "en": "Which leg is closer to 15?"
         }
       },
       {
         "id": "right-triangles-10",
         "title": {
-          "he": "שחזור ניצב מתוך סינוס ויתר 78",
-          "en": "Recover a leg from sine and a hypotenuse of 78"
+          "he": "אורך התפרים הכולל בסנטימטרים",
+          "en": "Total length of stitching in centimetres"
+        }
+      },
+      {
+        "id": "right-triangles-2",
+        "title": {
+          "he": "מהפרש ניצבים להיקף",
+          "en": "From a difference to a perimeter"
+        }
+      },
+      {
+        "id": "right-triangles-5",
+        "title": {
+          "he": "אותה זווית בשני משולשים",
+          "en": "One angle in two triangles"
         }
       }
     ]
@@ -103,34 +103,6 @@ export const topics = [
         }
       },
       {
-        "id": "surveying-2",
-        "title": {
-          "he": "שתי נקודות מתחת למרפסת",
-          "en": "Two points below a balcony"
-        }
-      },
-      {
-        "id": "surveying-3",
-        "title": {
-          "he": "מתקרבים למגדל",
-          "en": "Approaching a tower"
-        }
-      },
-      {
-        "id": "surveying-4",
-        "title": {
-          "he": "שיפוע הכבש המותר",
-          "en": "Ramp design limit"
-        }
-      },
-      {
-        "id": "surveying-5",
-        "title": {
-          "he": "צל העמוד וצל העץ",
-          "en": "Pole and tree shadows"
-        }
-      },
-      {
         "id": "surveying-6",
         "title": {
           "he": "מדידת גובה של אנטנה ממרחק 25 m",
@@ -152,17 +124,45 @@ export const topics = [
         }
       },
       {
+        "id": "surveying-2",
+        "title": {
+          "he": "שתי נקודות מתחת למרפסת",
+          "en": "Two points below a balcony"
+        }
+      },
+      {
         "id": "surveying-9",
         "title": {
-          "he": "מדידת גובה של אנטנה ממרחק 28 m",
-          "en": "Measuring an antenna from 28 m"
+          "he": "מרחק בקו הראייה",
+          "en": "Line-of-sight distance"
         }
       },
       {
         "id": "surveying-10",
         "title": {
-          "he": "שתי סירות מתחת למצוק בגובה 26 m",
-          "en": "Two boats below a cliff of height 26 m"
+          "he": "המרחק שעוברת כל סירה",
+          "en": "Distance each boat travels"
+        }
+      },
+      {
+        "id": "surveying-4",
+        "title": {
+          "he": "שיפוע הכבש המותר",
+          "en": "Ramp design limit"
+        }
+      },
+      {
+        "id": "surveying-5",
+        "title": {
+          "he": "צל העמוד וצל העץ",
+          "en": "Pole and tree shadows"
+        }
+      },
+      {
+        "id": "surveying-3",
+        "title": {
+          "he": "מתקרבים למגדל",
+          "en": "Approaching a tower"
         }
       }
     ]
@@ -186,34 +186,6 @@ export const topics = [
         }
       },
       {
-        "id": "slopes-2",
-        "title": {
-          "he": "ישר בזווית של 150°",
-          "en": "A line inclined at 150°"
-        }
-      },
-      {
-        "id": "slopes-3",
-        "title": {
-          "he": "הזווית בין שני ישרים",
-          "en": "Angle between two lines"
-        }
-      },
-      {
-        "id": "slopes-4",
-        "title": {
-          "he": "שש יחידות לאורך קרן",
-          "en": "Six units along a ray"
-        }
-      },
-      {
-        "id": "slopes-5",
-        "title": {
-          "he": "שני ישרים סביב ציר y",
-          "en": "Two lines around the y-axis"
-        }
-      },
-      {
         "id": "slopes-6",
         "title": {
           "he": "שיפוע מסילה העולה ב־ 5",
@@ -228,6 +200,13 @@ export const topics = [
         }
       },
       {
+        "id": "slopes-2",
+        "title": {
+          "he": "ישר בזווית של 150°",
+          "en": "A line inclined at 150°"
+        }
+      },
+      {
         "id": "slopes-8",
         "title": {
           "he": "חיתוך ציר דרך נקודה בגובה 9",
@@ -237,15 +216,36 @@ export const topics = [
       {
         "id": "slopes-9",
         "title": {
-          "he": "שיפוע מסילה העולה ב־ 6",
-          "en": "A track rising by 6"
+          "he": "השיפוע באחוזים",
+          "en": "Gradient as a percentage"
         }
       },
       {
         "id": "slopes-10",
         "title": {
-          "he": "ישר יורד בזווית נטייה 145°",
-          "en": "A descending line inclined at 145°"
+          "he": "שיעור x בנקודת החיתוך עם ציר x",
+          "en": "x-intercept"
+        }
+      },
+      {
+        "id": "slopes-4",
+        "title": {
+          "he": "שש יחידות לאורך קרן",
+          "en": "Six units along a ray"
+        }
+      },
+      {
+        "id": "slopes-3",
+        "title": {
+          "he": "הזווית בין שני ישרים",
+          "en": "Angle between two lines"
+        }
+      },
+      {
+        "id": "slopes-5",
+        "title": {
+          "he": "שני ישרים סביב ציר y",
+          "en": "Two lines around the y-axis"
         }
       }
     ]
@@ -266,34 +266,6 @@ export const topics = [
         "title": {
           "he": "הצלע מול הזווית השלישית",
           "en": "The side opposite the third angle"
-        }
-      },
-      {
-        "id": "sine-rule-2",
-        "title": {
-          "he": "תחנות המדידה על גדת הנהר",
-          "en": "Survey stations on a riverbank"
-        }
-      },
-      {
-        "id": "sine-rule-3",
-        "title": {
-          "he": "שני פתרונות לאותם נתונים",
-          "en": "Two triangles from the same data"
-        }
-      },
-      {
-        "id": "sine-rule-4",
-        "title": {
-          "he": "היקף ויחס הסינוסים",
-          "en": "Perimeter and sine ratios"
-        }
-      },
-      {
-        "id": "sine-rule-5",
-        "title": {
-          "he": "מתי יש משולש אחד?",
-          "en": "When is there exactly one triangle?"
         }
       },
       {
@@ -318,17 +290,45 @@ export const topics = [
         }
       },
       {
+        "id": "sine-rule-4",
+        "title": {
+          "he": "היקף ויחס הסינוסים",
+          "en": "Perimeter and sine ratios"
+        }
+      },
+      {
         "id": "sine-rule-9",
         "title": {
-          "he": "צלע מול זווית לא מסומנת במשולש עם 44°",
-          "en": "A missing angle opposite a missing side · 44°"
+          "he": "היקף המשולש",
+          "en": "Triangle perimeter"
         }
       },
       {
         "id": "sine-rule-10",
         "title": {
-          "he": "זווית חדה לפי צלע באורך 13",
-          "en": "Acute angle from a side of length 13"
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        }
+      },
+      {
+        "id": "sine-rule-2",
+        "title": {
+          "he": "תחנות המדידה על גדת הנהר",
+          "en": "Survey stations on a riverbank"
+        }
+      },
+      {
+        "id": "sine-rule-3",
+        "title": {
+          "he": "שני פתרונות לאותם נתונים",
+          "en": "Two triangles from the same data"
+        }
+      },
+      {
+        "id": "sine-rule-5",
+        "title": {
+          "he": "מתי יש משולש אחד?",
+          "en": "When is there exactly one triangle?"
         }
       }
     ]
@@ -348,34 +348,6 @@ export const topics = [
         "title": {
           "he": "הצלע שמול 60°",
           "en": "The side opposite 60°"
-        }
-      },
-      {
-        "id": "cosine-rule-2",
-        "title": {
-          "he": "האם הזווית הגדולה קהה?",
-          "en": "Is the largest angle obtuse?"
-        }
-      },
-      {
-        "id": "cosine-rule-3",
-        "title": {
-          "he": "המרחק בין שתי סירות",
-          "en": "Distance between two boats"
-        }
-      },
-      {
-        "id": "cosine-rule-4",
-        "title": {
-          "he": "שני אלכסוני מקבילית",
-          "en": "Two parallelogram diagonals"
-        }
-      },
-      {
-        "id": "cosine-rule-5",
-        "title": {
-          "he": "אורך התיכון",
-          "en": "Length of a median"
         }
       },
       {
@@ -400,17 +372,45 @@ export const topics = [
         }
       },
       {
+        "id": "cosine-rule-2",
+        "title": {
+          "he": "האם הזווית הגדולה קהה?",
+          "en": "Is the largest angle obtuse?"
+        }
+      },
+      {
         "id": "cosine-rule-9",
         "title": {
-          "he": "שביל מול פנייה של 120°",
-          "en": "A path opposite a turn of 120°"
+          "he": "החיסכון במעבר ישיר",
+          "en": "Distance saved by the direct path"
         }
       },
       {
         "id": "cosine-rule-10",
         "title": {
-          "he": "קוסינוס הזווית הגדולה במשולש שצלעו הארוכה 12",
-          "en": "Cosine of the largest angle when the longest side is 12"
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        }
+      },
+      {
+        "id": "cosine-rule-3",
+        "title": {
+          "he": "המרחק בין שתי סירות",
+          "en": "Distance between two boats"
+        }
+      },
+      {
+        "id": "cosine-rule-4",
+        "title": {
+          "he": "שני אלכסוני מקבילית",
+          "en": "Two parallelogram diagonals"
+        }
+      },
+      {
+        "id": "cosine-rule-5",
+        "title": {
+          "he": "אורך התיכון",
+          "en": "Length of a median"
         }
       }
     ]
@@ -431,34 +431,6 @@ export const topics = [
         "title": {
           "he": "מזווית קהה לגובה",
           "en": "From an obtuse angle to an altitude"
-        }
-      },
-      {
-        "id": "areas-2",
-        "title": {
-          "he": "מהשטח לזוויות המקבילית",
-          "en": "Parallelogram angles from its area"
-        }
-      },
-      {
-        "id": "areas-3",
-        "title": {
-          "he": "שטח מרובע לפי האלכסונים",
-          "en": "Quadrilateral area from diagonals"
-        }
-      },
-      {
-        "id": "areas-4",
-        "title": {
-          "he": "חלק משטח המשולש",
-          "en": "A portion of a triangle"
-        }
-      },
-      {
-        "id": "areas-5",
-        "title": {
-          "he": "חצי מהשטח המרבי",
-          "en": "Half the maximum area"
         }
       },
       {
@@ -483,17 +455,45 @@ export const topics = [
         }
       },
       {
+        "id": "areas-2",
+        "title": {
+          "he": "מהשטח לזוויות המקבילית",
+          "en": "Parallelogram angles from its area"
+        }
+      },
+      {
         "id": "areas-9",
         "title": {
-          "he": "שדה משולש עם זווית 150°",
-          "en": "A triangular field with a corner of 150°"
+          "he": "הגובה לצלע השנייה בנתונים",
+          "en": "Altitude to the second stated side"
         }
       },
       {
         "id": "areas-10",
         "title": {
-          "he": "אלכסון במקבילית שזוויתה 150°",
-          "en": "Diagonal in a parallelogram with angle 150°"
+          "he": "המרחק בין הצלעות המקבילות שאורכן כאורך הצלע הראשונה",
+          "en": "Distance between parallel sides of the first length"
+        }
+      },
+      {
+        "id": "areas-4",
+        "title": {
+          "he": "חלק משטח המשולש",
+          "en": "A portion of a triangle"
+        }
+      },
+      {
+        "id": "areas-3",
+        "title": {
+          "he": "שטח מרובע לפי האלכסונים",
+          "en": "Quadrilateral area from diagonals"
+        }
+      },
+      {
+        "id": "areas-5",
+        "title": {
+          "he": "חצי מהשטח המרבי",
+          "en": "Half the maximum area"
         }
       }
     ]
@@ -514,34 +514,6 @@ export const topics = [
         "title": {
           "he": "מיתר והמרחק מהמרכז",
           "en": "A chord and its distance from the centre"
-        }
-      },
-      {
-        "id": "circles-2",
-        "title": {
-          "he": "המעגל החוסם משולש",
-          "en": "A triangle's circumcircle"
-        }
-      },
-      {
-        "id": "circles-3",
-        "title": {
-          "he": "שמונה משולשים במתומן",
-          "en": "Eight triangles in an octagon"
-        }
-      },
-      {
-        "id": "circles-4",
-        "title": {
-          "he": "מיתר אחד ושתי קשתות",
-          "en": "One chord and two arcs"
-        }
-      },
-      {
-        "id": "circles-5",
-        "title": {
-          "he": "מצולע שצלעו כרדיוס",
-          "en": "A polygon with side equal to its radius"
         }
       },
       {
@@ -566,17 +538,45 @@ export const topics = [
         }
       },
       {
+        "id": "circles-2",
+        "title": {
+          "he": "המעגל החוסם משולש",
+          "en": "A triangle's circumcircle"
+        }
+      },
+      {
         "id": "circles-9",
         "title": {
-          "he": "צלע במשולש החסום במעגל שרדיוסו 8",
-          "en": "A side in a circle of radius 8"
+          "he": "מרחק המרכז מהמיתר",
+          "en": "Centre-to-chord distance"
         }
       },
       {
         "id": "circles-10",
         "title": {
-          "he": "מיתר הנשען על זווית מרכזית 124°",
-          "en": "Chord subtending a central angle of 124°"
+          "he": "שטח המשולש שבין שני הרדיוסים והמיתר",
+          "en": "Area between the two radii and the chord"
+        }
+      },
+      {
+        "id": "circles-4",
+        "title": {
+          "he": "מיתר אחד ושתי קשתות",
+          "en": "One chord and two arcs"
+        }
+      },
+      {
+        "id": "circles-3",
+        "title": {
+          "he": "שמונה משולשים במתומן",
+          "en": "Eight triangles in an octagon"
+        }
+      },
+      {
+        "id": "circles-5",
+        "title": {
+          "he": "מצולע שצלעו כרדיוס",
+          "en": "A polygon with side equal to its radius"
         }
       }
     ]
@@ -596,34 +596,6 @@ export const topics = [
         "title": {
           "he": "סיבוב שלילי על מעגל היחידה",
           "en": "A negative rotation on the unit circle"
-        }
-      },
-      {
-        "id": "unit-circle-2",
-        "title": {
-          "he": "נקודה ברביע הרביעי",
-          "en": "A point in quadrant IV"
-        }
-      },
-      {
-        "id": "unit-circle-3",
-        "title": {
-          "he": "אורך קשת של גלגל",
-          "en": "Arc travelled by a wheel"
-        }
-      },
-      {
-        "id": "unit-circle-4",
-        "title": {
-          "he": "שלושה ערכים בשלושה רביעים",
-          "en": "Three values in three quadrants"
-        }
-      },
-      {
-        "id": "unit-circle-5",
-        "title": {
-          "he": "סיבוב ואחריו שיקוף",
-          "en": "Rotation followed by reflection"
         }
       },
       {
@@ -648,17 +620,45 @@ export const topics = [
         }
       },
       {
+        "id": "unit-circle-2",
+        "title": {
+          "he": "נקודה ברביע הרביעי",
+          "en": "A point in quadrant IV"
+        }
+      },
+      {
         "id": "unit-circle-9",
         "title": {
-          "he": "קצה רדיוס לאחר סיבוב של 300°",
-          "en": "Radius endpoint after a rotation of 300°"
+          "he": "המרחק הישר מנקודת ההתחלה",
+          "en": "Straight distance from the starting point"
         }
       },
       {
         "id": "unit-circle-10",
         "title": {
-          "he": "קשת בגלגל שרדיוסו 10",
-          "en": "Arc on a wheel of radius 10"
+          "he": "המרחק הישר בין שני המקומות על ההיקף",
+          "en": "Straight distance between the two rim positions"
+        }
+      },
+      {
+        "id": "unit-circle-3",
+        "title": {
+          "he": "אורך קשת של גלגל",
+          "en": "Arc travelled by a wheel"
+        }
+      },
+      {
+        "id": "unit-circle-4",
+        "title": {
+          "he": "שלושה ערכים בשלושה רביעים",
+          "en": "Three values in three quadrants"
+        }
+      },
+      {
+        "id": "unit-circle-5",
+        "title": {
+          "he": "סיבוב ואחריו שיקוף",
+          "en": "Rotation followed by reflection"
         }
       }
     ]
@@ -678,34 +678,6 @@ export const topics = [
         "title": {
           "he": "פישוט עם תחום הגדרה",
           "en": "Simplification with a domain"
-        }
-      },
-      {
-        "id": "identities-2",
-        "title": {
-          "he": "סינוס וקוסינוס של 75°",
-          "en": "Sine and cosine of 75°"
-        }
-      },
-      {
-        "id": "identities-3",
-        "title": {
-          "he": "הזווית הכפולה והרביע שלה",
-          "en": "The double angle and its quadrant"
-        }
-      },
-      {
-        "id": "identities-4",
-        "title": {
-          "he": "הוכחת זהות עם שני מכנים",
-          "en": "Proving an identity with two denominators"
-        }
-      },
-      {
-        "id": "identities-5",
-        "title": {
-          "he": "איחוד ביטוי לסינוס יחיד",
-          "en": "Combining terms into one sine"
         }
       },
       {
@@ -730,17 +702,45 @@ export const topics = [
         }
       },
       {
+        "id": "identities-3",
+        "title": {
+          "he": "הזווית הכפולה והרביע שלה",
+          "en": "The double angle and its quadrant"
+        }
+      },
+      {
         "id": "identities-9",
         "title": {
-          "he": "זווית כפולה מתוך סינוס 20/29",
-          "en": "Double angle from sine 20/29"
+          "he": "טנגנס הזווית הכפולה",
+          "en": "Tangent of the double angle"
         }
       },
       {
         "id": "identities-10",
         "title": {
-          "he": "סכום זוויות חדות עם יתר ייחוס 29",
-          "en": "Sum of acute angles with reference hypotenuse 29"
+          "he": "שיפוע הקרן לאחר שני סיבובים",
+          "en": "Slope after two rotations"
+        }
+      },
+      {
+        "id": "identities-2",
+        "title": {
+          "he": "סינוס וקוסינוס של 75°",
+          "en": "Sine and cosine of 75°"
+        }
+      },
+      {
+        "id": "identities-5",
+        "title": {
+          "he": "איחוד ביטוי לסינוס יחיד",
+          "en": "Combining terms into one sine"
+        }
+      },
+      {
+        "id": "identities-4",
+        "title": {
+          "he": "הוכחת זהות עם שני מכנים",
+          "en": "Proving an identity with two denominators"
         }
       }
     ]
@@ -760,34 +760,6 @@ export const topics = [
         "title": {
           "he": "ארבע זוויות במחזור כפול",
           "en": "Four angles in a double cycle"
-        }
-      },
-      {
-        "id": "equations-2",
-        "title": {
-          "he": "משוואה ריבועית בסינוס",
-          "en": "A quadratic in sine"
-        }
-      },
-      {
-        "id": "equations-3",
-        "title": {
-          "he": "מתי סינוס וקוסינוס שווים?",
-          "en": "When do sine and cosine agree?"
-        }
-      },
-      {
-        "id": "equations-4",
-        "title": {
-          "he": "מעל סף הסינוס",
-          "en": "Above a sine threshold"
-        }
-      },
-      {
-        "id": "equations-5",
-        "title": {
-          "he": "כמה פתרונות יש לפי הפרמטר?",
-          "en": "Counting roots as a parameter varies"
         }
       },
       {
@@ -812,17 +784,45 @@ export const topics = [
         }
       },
       {
+        "id": "equations-2",
+        "title": {
+          "he": "משוואה ריבועית בסינוס",
+          "en": "A quadratic in sine"
+        }
+      },
+      {
         "id": "equations-9",
         "title": {
-          "he": "פתרונות למשוואת סינוס עם מקדם 6",
-          "en": "Sine equation with coefficient 6"
+          "he": "רוחב התחום במעלות",
+          "en": "Width of the interval in degrees"
         }
       },
       {
         "id": "equations-10",
         "title": {
-          "he": "חיתוכי קוסינוס לאחר הזזה בגובה 7",
-          "en": "Cosine intersections after a vertical shift by 7"
+          "he": "מידת התחום הכולל שבו הקוסינוס גדול מערך הגבול",
+          "en": "Total angle where the cosine exceeds the boundary value"
+        }
+      },
+      {
+        "id": "equations-3",
+        "title": {
+          "he": "מתי סינוס וקוסינוס שווים?",
+          "en": "When do sine and cosine agree?"
+        }
+      },
+      {
+        "id": "equations-4",
+        "title": {
+          "he": "מעל סף הסינוס",
+          "en": "Above a sine threshold"
+        }
+      },
+      {
+        "id": "equations-5",
+        "title": {
+          "he": "כמה פתרונות יש לפי הפרמטר?",
+          "en": "Counting roots as a parameter varies"
         }
       }
     ]
@@ -842,34 +842,6 @@ export const topics = [
         "title": {
           "he": "טווח ושיא ראשון",
           "en": "Range and first peak"
-        }
-      },
-      {
-        "id": "graphs-2",
-        "title": {
-          "he": "שחזור גרף מתוך השיאים",
-          "en": "Recovering a graph from its peaks"
-        }
-      },
-      {
-        "id": "graphs-3",
-        "title": {
-          "he": "שרטוט מחזור של סינוס מוזז",
-          "en": "Sketching a shifted sine cycle"
-        }
-      },
-      {
-        "id": "graphs-4",
-        "title": {
-          "he": "אסימפטוטות ואפסים של טנגנס",
-          "en": "Tangent asymptotes and zeros"
-        }
-      },
-      {
-        "id": "graphs-5",
-        "title": {
-          "he": "משיא ומשפל לפונקציה",
-          "en": "A cosine from a peak and trough"
         }
       },
       {
@@ -894,17 +866,45 @@ export const topics = [
         }
       },
       {
+        "id": "graphs-2",
+        "title": {
+          "he": "שחזור גרף מתוך השיאים",
+          "en": "Recovering a graph from its peaks"
+        }
+      },
+      {
         "id": "graphs-9",
         "title": {
-          "he": "מחזור ושיא בגל עם תדירות זוויתית 7",
-          "en": "Period and peak at angular frequency 7"
+          "he": "החצייה הראשונה של קו האמצע אחרי האפס",
+          "en": "First positive midline crossing"
         }
       },
       {
         "id": "graphs-10",
         "title": {
-          "he": "שחזור גל שערכו המרבי 17",
-          "en": "Reconstruct a wave with maximum 17"
+          "he": "ערך הפונקציה בגובה חצי משרעת מעל קו האמצע",
+          "en": "Value at half the amplitude above the midline"
+        }
+      },
+      {
+        "id": "graphs-4",
+        "title": {
+          "he": "אסימפטוטות ואפסים של טנגנס",
+          "en": "Tangent asymptotes and zeros"
+        }
+      },
+      {
+        "id": "graphs-3",
+        "title": {
+          "he": "שרטוט מחזור של סינוס מוזז",
+          "en": "Sketching a shifted sine cycle"
+        }
+      },
+      {
+        "id": "graphs-5",
+        "title": {
+          "he": "משיא ומשפל לפונקציה",
+          "en": "A cosine from a peak and trough"
         }
       }
     ]
@@ -924,34 +924,6 @@ export const topics = [
         "title": {
           "he": "מושב בגלגל ענק",
           "en": "A Ferris wheel seat"
-        }
-      },
-      {
-        "id": "models-2",
-        "title": {
-          "he": "עומק המים בנמל",
-          "en": "Harbour depth"
-        }
-      },
-      {
-        "id": "models-3",
-        "title": {
-          "he": "קפיץ יוצא מנקודת שיווי משקל",
-          "en": "A spring leaving equilibrium"
-        }
-      },
-      {
-        "id": "models-4",
-        "title": {
-          "he": "טמפרטורה לאורך היממה",
-          "en": "Temperature over a day"
-        }
-      },
-      {
-        "id": "models-5",
-        "title": {
-          "he": "מתי שני החיישנים מסכימים?",
-          "en": "When do two sensors agree?"
         }
       },
       {
@@ -976,17 +948,45 @@ export const topics = [
         }
       },
       {
+        "id": "models-2",
+        "title": {
+          "he": "עומק המים בנמל",
+          "en": "Harbour depth"
+        }
+      },
+      {
         "id": "models-9",
         "title": {
-          "he": "עומק מים לאורך מחזור גאות",
-          "en": "Water depth through a tidal cycle"
+          "he": "הזמן בשעות משיא הגאות עד לחציית קו האמצע הבאה",
+          "en": "Time from high tide to the next midline crossing in hours"
         }
       },
       {
         "id": "models-10",
         "title": {
-          "he": "העתק של בוכנה",
-          "en": "Piston displacement"
+          "he": "הדרך שעוברת הבוכנה במחזור אחד בס״מ",
+          "en": "Distance travelled in one complete cycle in cm"
+        }
+      },
+      {
+        "id": "models-4",
+        "title": {
+          "he": "טמפרטורה לאורך היממה",
+          "en": "Temperature over a day"
+        }
+      },
+      {
+        "id": "models-3",
+        "title": {
+          "he": "קפיץ יוצא מנקודת שיווי משקל",
+          "en": "A spring leaving equilibrium"
+        }
+      },
+      {
+        "id": "models-5",
+        "title": {
+          "he": "מתי שני החיישנים מסכימים?",
+          "en": "When do two sensors agree?"
         }
       }
     ]
@@ -1006,34 +1006,6 @@ export const topics = [
         "title": {
           "he": "המשיק לסינוס של זווית כפולה",
           "en": "Tangent to a double-angle sine"
-        }
-      },
-      {
-        "id": "derivatives-2",
-        "title": {
-          "he": "קיצון מוחלט בקטע סגור",
-          "en": "Absolute extrema on a closed interval"
-        }
-      },
-      {
-        "id": "derivatives-3",
-        "title": {
-          "he": "עלייה, ירידה ופיתול",
-          "en": "Increase, decrease and inflection"
-        }
-      },
-      {
-        "id": "derivatives-4",
-        "title": {
-          "he": "פרמטר של משיק אופקי",
-          "en": "Parameter for a horizontal tangent"
-        }
-      },
-      {
-        "id": "derivatives-5",
-        "title": {
-          "he": "המלבן הגדול בחצי המעגל",
-          "en": "Largest rectangle in a semicircle"
         }
       },
       {
@@ -1058,17 +1030,45 @@ export const topics = [
         }
       },
       {
+        "id": "derivatives-2",
+        "title": {
+          "he": "קיצון מוחלט בקטע סגור",
+          "en": "Absolute extrema on a closed interval"
+        }
+      },
+      {
         "id": "derivatives-9",
         "title": {
-          "he": "שיפועי משיקים לגל סינוס עם מקדם 6",
-          "en": "Tangent slopes on a sine wave with coefficient 6"
+          "he": "מקום המינימום המקומי החיובי הראשון",
+          "en": "First positive local minimum location"
         }
       },
       {
         "id": "derivatives-10",
         "title": {
-          "he": "משיק לגרף קוסינוס עם תדירות זוויתית 6",
-          "en": "Tangent to cosine at angular frequency 6"
+          "he": "שיעור החיתוך של המשיק עם ציר y",
+          "en": "y-intercept of the tangent"
+        }
+      },
+      {
+        "id": "derivatives-4",
+        "title": {
+          "he": "פרמטר של משיק אופקי",
+          "en": "Parameter for a horizontal tangent"
+        }
+      },
+      {
+        "id": "derivatives-3",
+        "title": {
+          "he": "עלייה, ירידה ופיתול",
+          "en": "Increase, decrease and inflection"
+        }
+      },
+      {
+        "id": "derivatives-5",
+        "title": {
+          "he": "המלבן הגדול בחצי המעגל",
+          "en": "Largest rectangle in a semicircle"
         }
       }
     ]
@@ -1088,34 +1088,6 @@ export const topics = [
         "title": {
           "he": "מציאת קדומה מתנאי התחלתי",
           "en": "An antiderivative with an initial condition"
-        }
-      },
-      {
-        "id": "integrals-2",
-        "title": {
-          "he": "אינטגרל בשתי דרכים",
-          "en": "One integral in two ways"
-        }
-      },
-      {
-        "id": "integrals-3",
-        "title": {
-          "he": "אינטגרל חתום ושטח גאומטרי",
-          "en": "Signed integral and geometric area"
-        }
-      },
-      {
-        "id": "integrals-4",
-        "title": {
-          "he": "השטח בין סינוס לקוסינוס",
-          "en": "Area between sine and cosine"
-        }
-      },
-      {
-        "id": "integrals-5",
-        "title": {
-          "he": "ערך ממוצע ונקודה מתאימה",
-          "en": "An average and a point attaining it"
         }
       },
       {
@@ -1140,17 +1112,45 @@ export const topics = [
         }
       },
       {
+        "id": "integrals-2",
+        "title": {
+          "he": "אינטגרל בשתי דרכים",
+          "en": "One integral in two ways"
+        }
+      },
+      {
         "id": "integrals-9",
         "title": {
-          "he": "אינטגרל של קשת סינוס עם מקדם 7",
-          "en": "Integrating a sine arch of amplitude 7"
+          "he": "הגובה הממוצע בקטע",
+          "en": "Mean height on the interval"
         }
       },
       {
         "id": "integrals-10",
         "title": {
-          "he": "פונקציה קדומה עם ערך התחלתי 5",
-          "en": "Antiderivative with initial value 5"
+          "he": "השינוי המצטבר מאפס עד קצה הקטע הנתון",
+          "en": "Net change from zero to the stated endpoint"
+        }
+      },
+      {
+        "id": "integrals-3",
+        "title": {
+          "he": "אינטגרל חתום ושטח גאומטרי",
+          "en": "Signed integral and geometric area"
+        }
+      },
+      {
+        "id": "integrals-4",
+        "title": {
+          "he": "השטח בין סינוס לקוסינוס",
+          "en": "Area between sine and cosine"
+        }
+      },
+      {
+        "id": "integrals-5",
+        "title": {
+          "he": "ערך ממוצע ונקודה מתאימה",
+          "en": "An average and a point attaining it"
         }
       }
     ]
@@ -1171,34 +1171,6 @@ export const topics = [
         "title": {
           "he": "אלכסון התיבה והיטל על הבסיס",
           "en": "A box diagonal and its projection"
-        }
-      },
-      {
-        "id": "space-2",
-        "title": {
-          "he": "הזווית בין פאה לבסיס",
-          "en": "Angle between a lateral face and the base"
-        }
-      },
-      {
-        "id": "space-3",
-        "title": {
-          "he": "שני אלכסונים בקובייה",
-          "en": "Two diagonals in a cube"
-        }
-      },
-      {
-        "id": "space-4",
-        "title": {
-          "he": "הזווית בין שני וקטורים",
-          "en": "Angle between two vectors"
-        }
-      },
-      {
-        "id": "space-5",
-        "title": {
-          "he": "מן האלכסון לנפח התיבה",
-          "en": "From the diagonal to the box volume"
         }
       },
       {
@@ -1223,17 +1195,45 @@ export const topics = [
         }
       },
       {
+        "id": "space-2",
+        "title": {
+          "he": "הזווית בין פאה לבסיס",
+          "en": "Angle between a lateral face and the base"
+        }
+      },
+      {
         "id": "space-9",
         "title": {
-          "he": "נטיית אלכסון של תיבה בגובה 9",
-          "en": "Inclination of a box diagonal at height 9"
+          "he": "אורך האלכסון המרחבי",
+          "en": "Space diagonal length"
         }
       },
       {
         "id": "space-10",
         "title": {
-          "he": "מקצוע צדדי בפירמידה שבסיסה ריבוע שצלעו 14",
-          "en": "Lateral edge of a square pyramid with base side 14"
+          "he": "זווית הנטייה של המקצוע הצדדי במעלות",
+          "en": "Inclination of the lateral edge in degrees"
+        }
+      },
+      {
+        "id": "space-4",
+        "title": {
+          "he": "הזווית בין שני וקטורים",
+          "en": "Angle between two vectors"
+        }
+      },
+      {
+        "id": "space-3",
+        "title": {
+          "he": "שני אלכסונים בקובייה",
+          "en": "Two diagonals in a cube"
+        }
+      },
+      {
+        "id": "space-5",
+        "title": {
+          "he": "מן האלכסון לנפח התיבה",
+          "en": "From the diagonal to the box volume"
         }
       }
     ]
@@ -1253,34 +1253,6 @@ export const topics = [
         "title": {
           "he": "מעבר להצגה קוטבית",
           "en": "Conversion to polar form"
-        }
-      },
-      {
-        "id": "complex-2",
-        "title": {
-          "he": "חילוק מספרים בהצגה קוטבית",
-          "en": "Division in polar form"
-        }
-      },
-      {
-        "id": "complex-3",
-        "title": {
-          "he": "חזקה לפי דה־מואבר",
-          "en": "A power by De Moivre's theorem"
-        }
-      },
-      {
-        "id": "complex-4",
-        "title": {
-          "he": "שורשים שלישיים ושטח משולש",
-          "en": "Cube roots and triangle area"
-        }
-      },
-      {
-        "id": "complex-5",
-        "title": {
-          "he": "מהכפלה מרוכבת להעתקה במישור",
-          "en": "Complex multiplication as a transformation"
         }
       },
       {
@@ -1305,17 +1277,45 @@ export const topics = [
         }
       },
       {
+        "id": "complex-2",
+        "title": {
+          "he": "חילוק מספרים בהצגה קוטבית",
+          "en": "Division in polar form"
+        }
+      },
+      {
         "id": "complex-9",
         "title": {
-          "he": "ארגומנט של נקודה במישור (-6, 6)",
-          "en": "Argument of the point (-6, 6)"
+          "he": "הערך המוחלט לאחר שמעלים את z בריבוע",
+          "en": "Modulus after squaring z"
         }
       },
       {
         "id": "complex-10",
         "title": {
-          "he": "מהצגה קוטבית לזוג רכיבים בזווית 330°",
-          "en": "Polar to rectangular components at 330°"
+          "he": "המרחק מהנקודה הצמודה",
+          "en": "Distance to the conjugate point"
+        }
+      },
+      {
+        "id": "complex-3",
+        "title": {
+          "he": "חזקה לפי דה־מואבר",
+          "en": "A power by De Moivre's theorem"
+        }
+      },
+      {
+        "id": "complex-4",
+        "title": {
+          "he": "שורשים שלישיים ושטח משולש",
+          "en": "Cube roots and triangle area"
+        }
+      },
+      {
+        "id": "complex-5",
+        "title": {
+          "he": "מהכפלה מרוכבת להעתקה במישור",
+          "en": "Complex multiplication as a transformation"
         }
       }
     ]

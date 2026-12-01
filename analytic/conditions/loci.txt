@@ -1,3 +1,7 @@
+-- meeting-1
+let l := bisect A B
+return [ [.point (mid A B)], [.eqn l], [.point (meet l g1)] ]
+
 -- 3-19
 let l := bisect A B
 return [ [.eqn (l)],
@@ -47,9 +51,12 @@ return [ [.eqn (c)],
 let B := pt 4 8
 let l := through (mid A origin) (mid A (meet g1 (vertical 1)))
 return [ [.eqn (l)],
-  [.point (mid A B)] ]
+  [.point (mid A B)],
+  [.point (mid A origin), .point (mid A B)] ]
 
 -- extra-3
 let M := mid (meet g1 xAxis) (meet g2 xAxis)
 return [ [.eqn (parallelAt g1 M)],
-  [.length (lineDist2 g1 M)] ]
+  [.length (lineDist2 g1 M)],
+  [.num (if sq M.1<25 then 2 else if sq M.1=25 then 1 else 0)],
+  [.num (25-sq M.1)] ]

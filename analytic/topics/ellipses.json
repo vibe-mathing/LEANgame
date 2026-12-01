@@ -372,8 +372,8 @@
       "en": "Tangent at the left vertex"
     },
     "given": {
-      "he": "נתונה האליפסה (x−1)²/16+(y+3)²/4=1.",
-      "en": "Consider (x−1)²/16+(y+3)²/4=1."
+      "he": "נתונה האליפסה (x−1)²/16+(y+3)²/4=1. משיק נוסף עובר בקדקוד העליון. מצאו היכן שני המשיקים נפגשים ואת שטח המשולש שנוצר מנקודת המפגש ומשתי נקודות ההשקה.",
+      "en": "Consider (x−1)²/16+(y+3)²/4=1. A second tangent passes through the upper vertex. Find where it meets the first tangent and give the area of the triangle formed by their intersection and the two contact points."
     },
     "steps": [
       {
@@ -391,6 +391,22 @@
         },
         "reason": "tangent",
         "answer": "x=-3"
+      },
+      {
+        "label": {
+          "he": "מפגש המשיקים",
+          "en": "Intersection of the tangents"
+        },
+        "answer": "(-3,-1)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש שבין המשיקים",
+          "en": "Area cut off by the two tangents"
+        },
+        "answer": "4",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -403,7 +419,8 @@
       "h=1",
       "a=4",
       "x=h−a=−3",
-      "y=−3"
+      "y=−3",
+      "U=(1,−1), T=(−3,−1), S=4·2/2=4"
     ]
   },
   {
@@ -414,8 +431,8 @@
       "en": "A chord parallel to the minor axis"
     },
     "given": {
-      "he": "נתונה האליפסה x²/25+y²/9=1 והישר x=3.",
-      "en": "Consider the ellipse x²/25+y²/9=1 and line x=3."
+      "he": "נתונה האליפסה x²/25+y²/9=1 והישר x=3. שני קצות המיתר ומרכז האליפסה יוצרים משולש. מצאו את שטחו. האם שיקוף המיתר בציר y משנה את השטח? נמקו.",
+      "en": "Consider the ellipse x²/25+y²/9=1 and line x=3. The two chord endpoints and the ellipse centre form a triangle. Find its area. Would reflecting the chord across the y-axis change this area? Justify."
     },
     "steps": [
       {
@@ -433,6 +450,14 @@
         },
         "reason": "distance",
         "answer": "24/5"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש עם המרכז",
+          "en": "Area of the central triangle"
+        },
+        "answer": "36/5",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -444,7 +469,8 @@
     },
     "calculation": [
       "9/25+y²/9=1 ⇒ y²=144/25",
-      "2·12/5=24/5"
+      "2·12/5=24/5",
+      "S=(24/5)·3/2=36/5"
     ]
   }
 ]

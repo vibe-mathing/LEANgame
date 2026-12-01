@@ -51,9 +51,12 @@ return [ [.point (K)],
 
 -- extra-1
 return [ [.point (foot xAxis K)],
-  [.eqn (circle K (lineDist2 xAxis K))] ]
+  [.eqn (circle K (lineDist2 xAxis K))],
+  [.num (chordSq (circle K (lineDist2 xAxis K)) yAxis)] ]
 
 -- extra-2
 let K := meet yAxis (bisect A B)
 return [ [.point (K)],
-  [.eqn (circle K (d2 K A))] ]
+  [.eqn (circle K (d2 K A))],
+  [.point (reflectPt yAxis B)],
+  [.num (area A B (reflectPt yAxis B))] ]

@@ -1,14 +1,14 @@
 import { esc,getLang } from './i18n.js';
 import { currentUser } from './auth.js';
 import * as bank from './qbank.js';
-import { topics } from './trig-catalog.js';
-import { stages } from './trig-stages.js';
-import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-diagrams-1';
+import { topics } from './trig-catalog.js?v=subject-exams-1';
+import { stages } from './trig-stages.js?v=subject-exams-1';
+import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=subject-exams-1';
 import { editCollectionDrawing } from './author.js';
 import { showFigure, resolveFigure } from './trig-drawing.js';
-import { exerciseSpec } from './trig-free-spec.js?v=trig-alternatives-2';
+import { exerciseSpec } from './trig-free-spec.js?v=subject-exams-1';
 import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
-import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-alternatives-2';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=subject-exams-1';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});

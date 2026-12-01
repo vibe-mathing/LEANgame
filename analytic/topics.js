@@ -93,7 +93,7 @@ export const analyticTopics = [
       "he": "מקומות גאומטריים",
       "en": "Loci"
     },
-    "count": 10
+    "count": 11
   }
 ];
 export const analyticStages = [
@@ -108,4 +108,4 @@ export const analyticStages = [
   }
 ];
 export const analyticCount = analyticStages.reduce((n, stage) => n + stage.count, 0);
-export const workbookCount = 30;
+export const workbookCount = 33;

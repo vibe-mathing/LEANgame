@@ -282,8 +282,8 @@
       "en": "A horizontal line"
     },
     "given": {
-      "he": "נתונות P(−7,3) ו־Q(4,3).",
-      "en": "The points are P(−7,3) and Q(4,3)."
+      "he": "נתונות P(−7,3) ו־Q(4,3). שביל מאונך ל־PQ יוצא מאמצעו ופוגש את ציר x. מצאו את נקודת המפגש בעזרת תכונות ישר אנכי.",
+      "en": "The points are P(−7,3) and Q(4,3). A perpendicular path leaves the midpoint of PQ and meets the x-axis. Find that meeting point without trying to assign a numerical slope to a vertical line."
     },
     "steps": [
       {
@@ -298,6 +298,14 @@
         },
         "reason": "line",
         "answer": "y=3"
+      },
+      {
+        "label": {
+          "he": "נקודת המפגש עם ציר x",
+          "en": "Meeting point on the x-axis"
+        },
+        "answer": "(-3/2,0)",
+        "reason": "perpendicular"
       }
     ],
     "figure": {
@@ -315,7 +323,8 @@
     },
     "calculation": [
       "Δy=3−3=0",
-      "y=3"
+      "y=3",
+      "M=(−3/2,3), x=−3/2"
     ]
   },
   {
@@ -326,8 +335,8 @@
       "en": "The missing elevation"
     },
     "given": {
-      "he": "שיפוע הרמפה מ־A(2,3) אל B(10,k) הוא 3/4.",
-      "en": "The ramp from A(2,3) to B(10,k) has slope 3/4."
+      "he": "שיפוע הרמפה מ־A(2,3) אל B(10,k) הוא 3/4. מ־B הרמפה ממשיכה אופקית עד C(14,k). מה העלייה הממוצעת ליחידת מרחק אופקי מ־A עד C? הסבירו מדוע היא שונה משיפוע הקטע הראשון.",
+      "en": "The ramp from A(2,3) to B(10,k) has slope 3/4. From B the ramp continues horizontally to C(14,k). What is the average rise per horizontal unit from A to C? Explain why it differs from the slope of the first part."
     },
     "steps": [
       {
@@ -342,6 +351,14 @@
         "label": "k",
         "reason": "substitute",
         "answer": "9"
+      },
+      {
+        "label": {
+          "he": "השיפוע הכולל",
+          "en": "Overall slope"
+        },
+        "answer": "1/2",
+        "reason": "slope"
       }
     ],
     "figure": {
@@ -355,7 +372,8 @@
     },
     "calculation": [
       "Δy=(10−2)·3/4=6",
-      "k=3+6=9"
+      "k=3+6=9",
+      "m=6/(14−2)=1/2"
     ]
   },
   {

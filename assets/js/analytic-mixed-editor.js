@@ -1,7 +1,7 @@
 import {esc,L} from './i18n.js';
-import {analyticTopics} from '../../analytic/topics.js';
-import {author,blankPart,blankQuestion,blankRow,blankText,completed,drafts,href,localHref,problemError,reasons,saveDraft,word} from './analytic-mixed-model.js';
-import {mountMixedPlayer} from './analytic-mixed-player.js';
+import {analyticTopics} from '../../analytic/topics.js?v=subject-exams-1';
+import {author,blankPart,blankQuestion,blankRow,blankText,completed,drafts,href,localHref,problemError,reasons,saveDraft,word} from './analytic-mixed-model.js?v=subject-exams-1';
+import {mountMixedPlayer} from './analytic-mixed-player.js?v=subject-exams-1';
 
 const errors={
   question:['בחרו לפחות נושא אחד ומלאו כותרת ונתונים בשתי השפות.','Select a topic and enter the title and givens in both languages.'],

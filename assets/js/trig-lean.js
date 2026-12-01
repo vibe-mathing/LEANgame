@@ -1,8 +1,8 @@
 import { numberSyntax } from './numeric-expression.js?v=trig-kernel-1';
-import { normalise, readValues } from './trig-practice-model.js?v=trig-diagrams-1';
+import { normalise, readValues } from './trig-practice-model.js?v=subject-exams-1';
 
-import { release, proofRelease } from './trig-credit.js?v=trig-alternatives-2';
-export { certified, stamp } from './trig-credit.js?v=trig-alternatives-2';
+import { release, proofRelease } from './trig-credit.js?v=subject-exams-1';
+export { certified, stamp } from './trig-credit.js?v=subject-exams-1';
 const list=xs=>'['+xs.join(', ')+']';
 const funcs=new Set('sqrt abs ln exp sin cos tan asin acos atan sind cosd tand asind acosd atand rad deg'.split(' '));
 const binary={'+':'add','*':'mul','/':'div','^':'pow'};

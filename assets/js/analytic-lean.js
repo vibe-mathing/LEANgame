@@ -1,4 +1,5 @@
 import { leanInputs } from './analytic-answer.js?v=analytic-kernel-1';
+import { revisedAnalytic } from '../../analytic/revised.js';
 
 const release='analytic-kernel-1';
 const urls=new Map();
@@ -14,7 +15,7 @@ export function loadEngine(){
 export function loadAnalyticFile(file) {
   if(!urls.has(file)){
     const url=new URL('../../analytic/'+file,import.meta.url);
-    url.searchParams.set('v',release);
+    url.searchParams.set('v','analytic-exam-1');
     urls.set(file,fetch(url).then(r=>{
       if(!r.ok)throw Error('Missing analytic proof definition');
       return r.text();
@@ -23,7 +24,7 @@ export function loadAnalyticFile(file) {
   return urls.get(file);
 }
 export function proofStamp(key,entries) {
-  return JSON.stringify([release,key,entries.map(e=>[e.value,e.reason])]);
+  return JSON.stringify([revisedAnalytic.has(key)?'analytic-exam-1':release,key,entries.map(e=>[e.value,e.reason])]);
 }
 export function certified(key,saved) {
   return !!saved?.solved && Array.isArray(saved.entries) && saved.entries.length>0 &&

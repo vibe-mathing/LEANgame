@@ -3,7 +3,7 @@
 import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
-import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-stages-1';
+import { analyticCount, workbookCount } from '../../analytic/topics.js?v=subject-exams-1';
 import { practiceTopics } from '../../curriculum/catalog.js?v=workbook-sequence-1';
 import { geometryStages, geometryQuestions, geometryMap, geometryHref } from './geometry-journey.js';
 import { unitJourneys } from './curriculum-journey.js?v=workbook-sequence-1';
@@ -22,12 +22,12 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js?v=ai-review-1';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=trig-alternatives-2';
-import { earned } from './trig-credit.js?v=trig-alternatives-2';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=subject-exams-1';
+import { earned } from './trig-credit.js?v=subject-exams-1';
 import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js?v=trig-alternatives-2';
 import { verify as verifyTrig } from './trig-lean.js?v=trig-alternatives-2';
-import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=trig-diagrams-1';
-import { topics as trigTopics } from './trig-catalog.js';
+import { isPractice, isCurriculum, stageList, journeyItems, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=subject-exams-1';
+import { topics as trigTopics } from './trig-catalog.js?v=subject-exams-1';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
 import { findTrigSubstitution } from './trig-substitution.js';
@@ -209,7 +209,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js?v=school-journeys-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=subject-exams-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};
@@ -246,20 +246,24 @@ window.addEventListener('hashchange', render);
 
 function mountTopicPractice(root,route) {
   let alive=true;
-  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=trig-alternatives-2')]).then(([all,ui])=>{
+  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=subject-exams-1')]).then(([all,ui])=>{
     if(!alive) return;
-    const core=isCurriculum(route.id);
+    const core=isCurriculum(route.id) || !!route.via;
     const groups=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level));
-    const list=groups.flatMap(group=>group.items);
-    const index=list.findIndex(q=>q.id===route.id);
+    const list=groups.flatMap(group=>journeyItems(group,route.level));
+    const matches=q=>q.id===route.id && q.via===route.via;
+    const link=q=>practiceHref(q.id,route.level,q.via);
+    const index=list.findIndex(matches);
     if(index<0 || !validExercise(all[route.id])) throw new Error();
     const key='trig-'+route.id, next=list[index+1];
     const back=core ? trigMap(route.level) : trigRoot+'/'+(route.level || 'all')+'/topic/'+all[route.id].topic;
-    const nextHref=next ? practiceHref(next.id,route.level) : core ? mixedHref(route.level) : trigHref(route.level,trigList(route.level)[0]);
-    const group = groups.find(group=>group.items.some(item=>item.id===route.id));
+    const nextHref=next ? link(next) : core ? mixedHref(route.level) : trigHref(route.level,trigList(route.level)[0]);
+    const group = groups.find(g=>journeyItems(g,route.level).some(matches));
+    const items=journeyItems(group,route.level);
     ui.mountPractice(root,all[route.id],{back,builtin:route.id,next:nextHref,nextMixed:core && !next,
-      prev:index>0 ? practiceHref(list[index-1].id,route.level) : null,
-      position:{n:group.items.findIndex(item=>item.id===route.id)+1,m:group.items.length},
+      prev:index>0 ? link(list[index-1]) : null,
+      position:{n:items.findIndex(matches)+1,m:items.length,group:group.id,
+        levels:route.level?[route.level]:group.units||[...new Set(group.sources.map(s=>Number(s[0])))]},
       saved:progress()[key],persist:data=>saveProgress(null,null,data,key)});
   }).catch(()=>{if(alive) root.innerHTML=`<div class="wrap"><p>${L({he:'לא ניתן לפתוח את התרגיל.',en:'The exercise could not be loaded.'})}</p><a href="${trigMap(route.level)}">${t('nav.trigonometry')}</a></div>`;});
   return ()=>{alive=false;};
@@ -298,7 +302,7 @@ function mountBankProblem(root, route) {
       return;
     }
     if (isPractice(r.problem)) {
-      const ui=await import('./trig-practice-ui.js?v=trig-alternatives-2');
+      const ui=await import('./trig-practice-ui.js?v=subject-exams-1');
       if (!alive) return;
       if (!validExercise(r.problem)) throw new Error('Invalid exercise');
       const key='tq-'+route.id, preview=!!r.meta.draft;

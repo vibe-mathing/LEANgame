@@ -1,9 +1,9 @@
 import { L, esc, mathSpan, rich, t } from './i18n.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { fmtClaim, parseClaim } from './geo.js';
-import { topics } from './trig-catalog.js';
-import { independentCertified as certified } from './trig-credit.js?v=trig-alternatives-2';
-import { practiceHref, stageList } from './trig-practice-model.js?v=trig-diagrams-1';
+import { topics } from './trig-catalog.js?v=subject-exams-1';
+import { independentCertified as certified } from './trig-credit.js?v=subject-exams-1';
+import { practiceHref, stageList, journeyItems } from './trig-practice-model.js?v=subject-exams-1';
 import { glyph, icon } from './icons.js';
 import { loadTrigReference } from '../../trigonometry/reference.js';
 
@@ -17,7 +17,7 @@ export const trigHref = (level, q) => `${trigRoot}/${level || 'all'}/${encodeURI
 
 export function trigRoute(parts) {
   const level = levels.includes(Number(parts[2])) ? Number(parts[2]) : null;
-  if (parts[3] === 'practice' && parts[4]) return {name:'trigPractice',trig:true,level,id:parts[4]};
+  if (parts[3] === 'practice' && parts[4]) return {name:'trigPractice',trig:true,level,id:parts[4],via:parts[5]};
   const problem = parts[3] && trigList(level).find(q => q.key === parts[3]);
   return problem ? { name: 'problem', trig: true, level, problem, stage: 'L11', n: problem.n }
     : { name: 'trigonometry', level, mixed:['topic','mixed'].includes(parts[3]), topic:parts[3] === 'topic' ? parts[4] : null };
@@ -55,16 +55,17 @@ function curriculumMap(level,isSolved,saved) {
   const count=mixed.length+proofs.length;
   const done=mixed.filter(q=>certified(q.id,saved['trig-'+q.id])).length+proofs.filter(q=>isSolved('L11',q.n)).length;
   const cards=stages.map((s,i)=>{
+    const items=journeyItems(s,level), link=q=>practiceHref(q.id,level,q.via);
     const solved=q=>certified(q.id,saved['trig-'+q.id]);
-    const completed=s.items.filter(solved).length;
-    const next=s.items.find(q=>!solved(q)) || s.items[0];
-    const links=s.items.map((q,index)=>{
+    const completed=items.filter(solved).length;
+    const next=items.find(q=>!solved(q)) || items[0];
+    const links=items.map((q,index)=>{
       const title=esc(L(q.title)), done=solved(q);
-      return `<a class="pip${done?' done':''}" href="${practiceHref(q.id,level)}" title="${title}" aria-label="${index+1}. ${title}">${done?icon('check'):index+1}</a>`;
+      return `<a class="pip${done?' done':''}" href="${link(q)}" title="${title}" aria-label="${index+1}. ${title}">${done?icon('check'):index+1}</a>`;
     }).join('');
-    return stageCard({id:s.id,number:i+1,title:L(s.title),done:completed,total:s.items.length,
-      body:`<p class="stage-blurb">${word(`${completed} מתוך ${s.items.length} שאלות הושלמו`,`${completed} of ${s.items.length} exercises complete`)} · <a href="${practiceHref(next.id,level)}">${esc(L(next.title))}</a></p><details><summary>${word('מקור בתוכנית הלימודים','Curriculum source')}</summary>${sourceLinks(s,level)}</details>`,
-      foot:`<div class="pips">${links}</div><a class="btn btn-primary btn-small" href="${practiceHref(next.id,level)}">${t(completed===s.items.length?'tp.review':completed?'tp.continue':'tp.start')}</a>`});
+    return stageCard({id:s.id,number:i+1,title:L(s.title),done:completed,total:items.length,
+      body:`<p class="stage-blurb">${word(`${completed} מתוך ${items.length} שאלות הושלמו`,`${completed} of ${items.length} exercises complete`)} · <a href="${link(next)}">${esc(L(next.title))}</a></p><details><summary>${word('מקור בתוכנית הלימודים','Curriculum source')}</summary>${sourceLinks(s,level)}</details>`,
+      foot:`<div class="pips">${links}</div><a class="btn btn-primary btn-small" href="${link(next)}">${t(completed===items.length?'tp.review':completed?'tp.continue':'tp.start')}</a><a class="tool-btn" href="${link(items.at(-1))}">${word('שאלה בסגנון הבגרות','Bagrut-style problem')}</a>`});
   });
   const mixedTitle=word('שאלות משולבות','Mixed questions');
   cards.push(stageCard({id:'mixed',number:stages.length+1,title:mixedTitle,done,total:count,
@@ -89,7 +90,7 @@ export function viewTrig(level, isSolved, saved = {}, selectedTopic, mixed=false
     ${levelTabs(level,mixedHref)}
   </div><div class="catalog">${topics.filter(topic=>!level || topic.units.includes(level)).map(topic=>`<details class="reason-card" data-topic-id="${topic.id}" ${topic.id===selectedTopic?'open':''}>
     <summary>${esc(L(topic.title))} <small>${topic.items.filter(q=>certified(q.id,saved['trig-'+q.id])).length}/${topic.items.length}</small></summary>
-    <ol>${topic.items.map(q=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${certified(q.id,saved['trig-'+q.id])?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
+    <ol>${topic.items.map((q,i)=>`<li><a href="${practiceHref(q.id,level)}">${esc(L(q.title))}${i===topic.items.length-1?' · '+word('שאלה בסגנון הבגרות','Bagrut-style problem'):''}${certified(q.id,saved['trig-'+q.id])?' ✓':''}</a></li>`).join('')}</ol></details>`).join('')}</div>
   </div></section><section class="section"><div class="wrap"><h2 class="h2">${word('תרגילים בטבלת הוכחה','Proof-table exercises')}</h2><div class="catalog">${questions.map(q => `<a class="reason-card" href="${trigHref(level, q)}">
     <h3>${esc(L(q.title))}</h3><p>${rich(L(q.intro))}</p><span>${units(q.units.join(' · '))}${isSolved('L11', q.n) ? ' · ✓ ' + t('tp.solved') : ''}</span>
   </a>`).join('')}</div></div></section>`;

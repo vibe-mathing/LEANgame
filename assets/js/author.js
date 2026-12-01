@@ -6,7 +6,7 @@
 // The reading and checking is in qparse.js, the storage in qbank.js. Strings live here, like account.js.
 
 import { getLang, esc, L, rich, mathSpan, t as siteT } from './i18n.js';
-import { editorHref, isPractice } from './trig-practice-model.js';
+import { editorHref, isPractice } from './trig-practice-model.js?v=subject-exams-1';
 import { STAGES, REASONS, stageNumber } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { parseClaim, leanClaim, prepareProblem } from './geo.js';
@@ -803,7 +803,7 @@ async function pageEditor(host, parts, alive) {
     return;
   }
   if (parts[1] === 'trigonometry') {
-    const m=await import('./trig-practice-author.js?v=trig-alternatives-2');
+    const m=await import('./trig-practice-author.js?v=subject-exams-1');
     if(alive()) return m.practiceAuthor(host,{template:parts[2],alive});
     return;
   }
@@ -819,7 +819,7 @@ async function pageEditor(host, parts, alive) {
       if (!bank.canEdit(q)) { host.innerHTML = `<div class="acct-card paper acct-narrow"><p class="au-msg">${esc(tt('acc.notYours'))}</p></div>`; ED = null; return; }
       if (isTrigRecord(q)) {
         ED=null;
-        const m=await import('./trig-practice-author.js?v=trig-alternatives-2');
+        const m=await import('./trig-practice-author.js?v=subject-exams-1');
         if(alive()) return m.practiceAuthor(host,{record:q,alive});
         return;
       }

@@ -2,12 +2,12 @@ import {esc, L} from './i18n.js';
 import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import {coordinatePlot} from './analytic-practice-graph.js';
 import {mountCoordinateVariables} from './analytic-variables.js';
-import {completed, figure, mixedTitle, partDone, reasons, rowInputs, showText, signature, stamp, verifyPart, word} from './analytic-mixed-model.js';
+import {completed, figure, mixedTitle, partDone, reasons, rowInputs, showText, signature, stamp, verifyPart, word} from './analytic-mixed-model.js?v=subject-exams-1';
 
 const select=(value,options,first)=>'<option value="">'+first+'</option>'+options.map(([id,label])=>
   '<option value="'+esc(id)+'" '+(id===value?'selected':'')+'>'+esc(label)+'</option>').join('');
 
-export function mountMixedPlayer(host,q,{scope,current,persist,back,next,edit,number,preview=false}){
+export function mountMixedPlayer(host,q,{scope,current,persist,back,backLabel,next,nextLabel,edit,number,preview=false}){
   const revision=signature(q);
   const saved=()=>{const s=current();return s?.signature===revision?s:{signature:revision,parts:{}};};
   const graph=figure(q);
@@ -27,13 +27,13 @@ export function mountMixedPlayer(host,q,{scope,current,persist,back,next,edit,nu
     }).join('')}<button type="submit" class="btn btn-primary">${word('בדיקת הסעיף','Check part')}</button>
     <span data-status class="exam-lean-status" role="status"></span><details><summary>${word('הצגת פתרון הסעיף','Show worked solution')}</summary><p>${showText(p.worked)}</p></details></form>`;
   }
-  host.innerHTML=`<section class="wrap ag-page ag-workbook">${back?'<nav class="crumbs"><a href="'+back+'">'+mixedTitle()+'</a></nav>':''}
+  host.innerHTML=`<section class="wrap ag-page ag-workbook">${back?'<nav class="crumbs"><a href="'+back+'">'+esc(backLabel||mixedTitle())+'</a></nav>':''}
     <p class="kicker">${word(q.units+' יח״ל',q.units+' units')}${number?' · '+word('שאלה ','Question ')+number:''}</p>
     <h1>${showText(q.title)}</h1><ol class="ag-goals" aria-label="${word('סעיפי השאלה','Question parts')}">${q.parts.map((p,i)=>`<li><button class="linkish" type="button" data-jump="${i}">${showText(p.prompt)}</button></li>`).join('')}</ol><p class="ag-givens">${showText(q.given)}</p>
     <div class="${picture?'ag-layout':'ag-single'}">${picture?'<section class="ag-panel"><div class="ag-drawing">'+picture+'</div></section>':''}
     <div><p>${word('כתבו נקודה בצורה (x,y). הפרידו כמה תשובות בנקודה־פסיק. אפשר לכתוב שבר, שורש כמו √2 או משוואה שקולה.','Enter a point as (x,y). Separate multiple answers with a semicolon. You can use fractions, roots such as √2 and equivalent equations.')}</p>
     ${q.parts.map(form).join('')}<p data-complete role="status"></p></div></div>
-    <nav class="ag-actions">${next?'<a class="btn btn-ghost" href="'+next+'">'+word('השאלה הבאה','Next question')+'</a>':''}
+    <nav class="ag-actions">${next?'<a class="btn btn-ghost" href="'+next+'">'+esc(nextLabel||word('השאלה הבאה','Next question'))+'</a>':''}
     ${edit?'<a class="tool-btn" href="'+edit+'">'+word('פתיחה בעורך השאלות','Open in the question editor')+'</a>':''}</nav></section>`;
   if(picture && Object.keys(graph.points).length>=2)mountCoordinateVariables(host.querySelector('.ag-drawing'),graph.points,{scope,signature:JSON.stringify(q.diagram),draft:preview});
   const complete=host.querySelector('[data-complete]');

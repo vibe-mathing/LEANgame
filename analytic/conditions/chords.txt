@@ -56,5 +56,8 @@ return [ [.point (center g1)],
   [.num (chordSq g1 l)] ]
 
 -- extra-1
+let u ← exactRoot (chordSq g1 g2)
+let v ← exactRoot (chordSq g1 g3)
 return [ [.length (chordSq g1 g2)],
-  [.length (chordSq g1 g3)] ]
+  [.length (chordSq g1 g3)],
+  [.num ((u+v)*(meet g3 yAxis).2/2-(u+v)*(meet g2 yAxis).2/2)] ]

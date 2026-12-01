@@ -3239,5 +3239,271 @@
         ]
       }
     ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "segments",
+      "relations",
+      "polygons"
+    ],
+    "title": {
+      "he": "חיתוך משולש במקביל לצלע",
+      "en": "Cutting a triangle parallel to a side"
+    },
+    "given": {
+      "he": "נתונים $A(-2,1), B(10,1), C(4,10)$. הנקודה D מחלקת את AB ביחס $AD:DB=1:2$. ישר דרך D המקביל ל־BC חותך את AC בנקודה E.",
+      "en": "Triangle ABC has vertices $A(-2,1), B(10,1), C(4,10)$. Point D divides AB in the ratio $AD:DB=1:2$. The parallel to BC through D meets AC at E."
+    },
+    "diagram": {
+      "points": "A(-2,1)\nB(10,1)\nC(4,10)",
+      "segments": "AB BC CA",
+      "curves": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את שיעורי D ו־E.",
+          "en": "Find the coordinates of D and E."
+        },
+        "worked": {
+          "he": "D נמצאת בשליש הדרך מ־A ל־B. מן המקבילות מתקבל דמיון, ולכן גם E נמצאת בשליש הדרך מ־A ל־C. מתקבלות $D(2,1), E(0,4)$.",
+          "en": "D lies one third of the way from A to B. The parallel lines give similar triangles, so E lies one third of the way from A to C. This gives $D(2,1), E(0,4)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שיעורי D",
+              "en": "Coordinates of D"
+            },
+            "mode": "math",
+            "answer": "(2,1)",
+            "reason": "section",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "שיעורי E",
+              "en": "Coordinates of E"
+            },
+            "mode": "math",
+            "answer": "(0,4)",
+            "reason": "section",
+            "also": [
+              "intersection"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "איזה שטח נותר במשולש ABC לאחר שמסירים את המשולש ADE? נמקו בעזרת אורכים או יחסי שטחים.",
+          "en": "What area remains in ABC after triangle ADE is removed? Justify using lengths or area ratios."
+        },
+        "worked": {
+          "he": "שטח המשולש הגדול הוא $12·9/2=54$. השטח של ADE הוא $4·3/2=6$, ולכן שטח המרובע DBCE הוא 48.",
+          "en": "The large triangle has area $12·9/2=54$. Triangle ADE has area $4·3/2=6$, so quadrilateral DBCE has area 48."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שטח DBCE",
+              "en": "Area of DBCE"
+            },
+            "mode": "math",
+            "answer": "48",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "chords",
+      "circles",
+      "distance"
+    ],
+    "title": {
+      "he": "משפחת מיתרים שווי אורך",
+      "en": "A family of equal-length chords"
+    },
+    "given": {
+      "he": "במעגל שמרכזו $O(1,2)$ ורדיוסו 5, ישר מהמשפחה $x-2y=k$ חותך מיתר AB שאורכו 8.",
+      "en": "A line in the family $x-2y=k$ cuts a chord AB of length 8 from a circle with centre $O(1,2)$ and radius 5."
+    },
+    "diagram": {
+      "points": "O(1,2)",
+      "segments": "",
+      "curves": "(x-1)^2+(y-2)^2=25"
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את מרחק המרכז מהמיתר ואת שני ערכי k האפשריים.",
+          "en": "Find the distance from O to the chord and both possible values of k."
+        },
+        "worked": {
+          "he": "האנך מהמרכז חוצה את המיתר לשני קטעים באורך 4. מפיתגורס המרחק הוא 3. מנוסחת המרחק מישר מתקבל $|-3-k|=3√5$, ולכן $k=-3±3√5$.",
+          "en": "The perpendicular from O bisects the chord into lengths of 4. Pythagoras gives the distance 3. The point-to-line distance formula gives $|-3-k|=3√5$, hence $k=-3±3√5$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "מרחק O מן המיתר",
+              "en": "Distance from O to the chord"
+            },
+            "mode": "math",
+            "answer": "3",
+            "reason": "chord",
+            "also": [
+              "pythagoras"
+            ]
+          },
+          {
+            "label": {
+              "he": "שני ערכי k",
+              "en": "Both values of k"
+            },
+            "mode": "math",
+            "answer": "-3+3sqrt(5);-3-3sqrt(5)",
+            "reason": "distance",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "האם הבחירה בין שני הישרים משנה את שטח המשולש OAB? חשבו ונמקו.",
+          "en": "Does the choice of line change the area of OAB? Calculate and explain."
+        },
+        "worked": {
+          "he": "בשני המקרים אורך הבסיס הוא 8 והגובה אליו הוא 3. לכן בשניהם השטח הוא $8·3/2=12$.",
+          "en": "Both chords have length 8 and their common perpendicular distance from O is 3. Each triangle therefore has area $8·3/2=12$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שטח OAB בכל אחד מהמקרים",
+              "en": "Area of OAB in each case"
+            },
+            "mode": "math",
+            "answer": "12",
+            "reason": "area",
+            "also": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "type": "analytic-mixed",
+    "units": 5,
+    "topics": [
+      "relations",
+      "slope",
+      "circles",
+      "polygons"
+    ],
+    "title": {
+      "he": "שיקוף מפגש הגבהים",
+      "en": "Reflecting the orthocentre"
+    },
+    "given": {
+      "he": "נתונים קדקודי המשולש $A(0,0), B(8,0), C(2,6)$. הגבהים מ־A ומ־C נפגשים בנקודה H.",
+      "en": "Triangle ABC has vertices $A(0,0), B(8,0), C(2,6)$. The altitudes from A and C meet at H."
+    },
+    "diagram": {
+      "points": "A(0,0)\nB(8,0)\nC(2,6)",
+      "segments": "AB BC CA",
+      "curves": ""
+    },
+    "parts": [
+      {
+        "prompt": {
+          "he": "מצאו את משוואות שני הגבהים ואת שיעורי H.",
+          "en": "Find the equations of the two altitudes and the coordinates of H."
+        },
+        "worked": {
+          "he": "הגובה מ־C אנכי לבסיס האופקי, ולכן משוואתו $x=2$. שיפוע BC הוא $-1$, ולכן הגובה מ־A הוא $y=x$. מכאן $H(2,2)$.",
+          "en": "The altitude from C is perpendicular to the horizontal base, so it is $x=2$. Line BC has slope $-1$, giving the altitude $y=x$ from A. The lines meet at $H(2,2)$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "שני הגבהים",
+              "en": "Both altitudes"
+            },
+            "mode": "math",
+            "answer": "x=2;y=x",
+            "reason": "perpendicular",
+            "also": [
+              "line"
+            ]
+          },
+          {
+            "label": {
+              "he": "נקודת המפגש",
+              "en": "Intersection"
+            },
+            "mode": "math",
+            "answer": "(2,2)",
+            "reason": "intersection",
+            "also": []
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "שקפו את H ביחס ל־AB. מצאו את מעגל המשולש ABC והראו שהשיקוף נמצא עליו.",
+          "en": "Reflect H across AB. Find the circumcircle of ABC and show that the reflected point lies on it."
+        },
+        "worked": {
+          "he": "השיקוף הוא $(2,-2)$. האנך האמצעי ל־AB הוא $x=4$. משוויון המרחקים ל־A ול־C מתקבל מרכז $(4,2)$ ורדיוס בריבוע 20. בהצבת השיקוף מקבלים $4+16=20$.",
+          "en": "The reflection is $(2,-2)$. The perpendicular bisector of AB is $x=4$. Equating the distances to A and C gives centre $(4,2)$ and squared radius 20. Substitution of the reflection gives $4+16=20$."
+        },
+        "rows": [
+          {
+            "label": {
+              "he": "נקודת השיקוף",
+              "en": "Reflected point"
+            },
+            "mode": "math",
+            "answer": "(2,-2)",
+            "reason": "reflection",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "משוואת המעגל",
+              "en": "Circumcircle equation"
+            },
+            "mode": "math",
+            "answer": "(x-4)^2+(y-2)^2=20",
+            "reason": "circle",
+            "also": []
+          },
+          {
+            "label": {
+              "he": "ריבוע המרחק מהשיקוף למרכז",
+              "en": "Squared distance from the reflection to the centre"
+            },
+            "mode": "math",
+            "answer": "20",
+            "reason": "substitute",
+            "also": [
+              "distance"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

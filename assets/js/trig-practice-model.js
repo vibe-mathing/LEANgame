@@ -1,6 +1,6 @@
 import { numberValue } from './numeric-expression.js';
-import { topics } from './trig-catalog.js';
-import { stages } from './trig-stages.js';
+import { topics } from './trig-catalog.js?v=subject-exams-1';
+import { stages } from './trig-stages.js?v=subject-exams-1';
 
 export const types = ['number', 'rounded', 'tuple', 'set', 'any', 'choice', 'graph'];
 export const isPractice = q => q?.kind === 'trig-practice';
@@ -15,7 +15,23 @@ export function stageList(level) {
     .map(ref => ({x:10,xi:11,xii:12})[ref.slice(1).split(':')[0]]));
   return stages.filter(stage => Number.isFinite(grade(stage))).sort((a,b) => grade(a) - grade(b));
 }
-export const practiceHref = (id, level) => '#/hs/trigonometry/' + (level || 'all') + '/practice/' + encodeURIComponent(id);
+// Later-unit journeys reuse these mixed problems with their existing proof and progress.
+const finalByUnit = {
+  'core-ratios': {4:'right-triangles-4',5:'right-triangles-5'},
+  'core-plane-measures': {4:'areas-4',5:'areas-3'},
+  'core-sight': {4:'surveying-4',5:'surveying-3'},
+  'core-slope': {4:'slopes-4',5:'slopes-5'},
+  'core-area': {5:'areas-5'},
+  'core-sines': {4:'sine-rule-4',5:'sine-rule-5'},
+  'core-circumradius': {4:'circles-3',5:'circles-4'},
+  'core-identities': {5:'identities-4'},
+};
+const mixedItems = new Map(topics.flatMap(topic => topic.items.map(q => [q.id,q])));
+export function journeyItems(stage, level) {
+  const final = finalByUnit[stage.id]?.[level];
+  return final ? [...stage.items,{...mixedItems.get(final),via:stage.id}] : stage.items;
+}
+export const practiceHref = (id, level, via) => '#/hs/trigonometry/' + (level || 'all') + '/practice/' + encodeURIComponent(id) + (via ? '/'+encodeURIComponent(via) : '');
 export const editorHref = id => '#/author/trigonometry' + (id ? '/' + encodeURIComponent(id) : '');
 export const readValues = step => String(step.value || '').split(';').map(v => v.trim());
 export const width = step => ['tuple', 'set', 'graph'].includes(step.type) ? readValues(step).length : 1;
@@ -24,7 +40,7 @@ export const exampleAnswer = step => step.type === 'choice' ? String(step.correc
 const catalogues = new Map();
 export function loadPractice(id) {
   const file = isCurriculum(id) ? 'curriculum-practice.json' : 'practice.json';
-  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file + '?v=trig-diagrams-1', import.meta.url)).then(r => {
+  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file + '?v=subject-exams-1', import.meta.url)).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).catch(e => { catalogues.delete(file); throw e; }));

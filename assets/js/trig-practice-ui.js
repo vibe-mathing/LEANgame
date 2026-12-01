@@ -3,14 +3,15 @@ import { getLang, esc, t } from './i18n.js';
 import { icon } from './icons.js';
 import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { numberValue } from './numeric-expression.js';
-import { correct, width, editorHref, proofAnswers } from './trig-practice-model.js?v=trig-diagrams-1';
+import { correct, width, editorHref, proofAnswers } from './trig-practice-model.js?v=subject-exams-1';
 import { guidedJob, verify } from './trig-lean.js?v=trig-alternatives-2';
-import { certified, stamp } from './trig-credit.js?v=trig-alternatives-2';
+import { certified, stamp } from './trig-credit.js?v=subject-exams-1';
 import { isStaff } from './auth.js';
 import { showFigure } from './trig-drawing.js';
-import { exerciseSpec } from './trig-free-spec.js?v=trig-alternatives-2';
+import { exerciseSpec } from './trig-free-spec.js?v=subject-exams-1';
 import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
-import { mountIndependent } from './trig-free-ui.js?v=trig-alternatives-2';
+import { mountIndependent } from './trig-free-ui.js?v=subject-exams-1';
+import { examExample } from './school-exam-examples.js';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
 export const label = value => value?.[getLang()] || value?.he || '';
@@ -188,9 +189,10 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
     <div class="pp-bar"><nav class="crumbs"><a href="#/">${t('nav.home')}</a><span>/</span><a href="${esc(back)}">${backLabel}</a></nav>
       ${position ? `<div class="pager">${pagerLink(prev,t('pp.prev'),true)}<span>${t('pp.problemOf',position)}</span>${pagerLink(next,nextLabel,false)}</div>` : ''}</div>
     <div class="pp-grid">
-      <section class="pp-problem"><header class="pp-head"><h1>${esc(label(q.title))}</h1></header>
+      <section class="pp-problem"><header class="pp-head">${position?.group && position.n===position.m?`<p class="kicker">${w('שאלה בסגנון הבגרות','Bagrut-style problem')}</p>`:''}<h1>${esc(label(q.title))}</h1></header>
         ${q.figure ? `<div class="diagram-card paper" id="diagram" data-figure><button type="button" class="dg-pin" aria-label="${w('הצמדת הסרטוט','Pin diagram')}" aria-pressed="true">${icon('pin')}</button></div>` : ''}
         ${questionFacts(q)}
+        ${position?.group && position.n===position.m?`<p>${position.levels.map(u=>examExample('trig',position.group,u)).join(' · ')}</p>`:''}
         <details class="lean-peek"><summary>${w('דרך פתרון','Worked solution')}</summary><p>${mathText(label(q.worked))}</p></details>
         ${builtin && isStaff()?`<a href="${editorHref(builtin)}">${w('פתחו עותק בעורך השאלות','Open a copy in the question editor')}</a>`:''}
       </section>

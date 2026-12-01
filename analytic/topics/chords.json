@@ -411,8 +411,8 @@
       "en": "Two horizontal chords"
     },
     "given": {
-      "he": "במעגל x²+y²=100 משווים את המיתרים שעל הישרים y=6 ו־y=8.",
-      "en": "In the circle x²+y²=100 compare the chords on y=6 and y=8."
+      "he": "במעגל x²+y²=100 משווים את המיתרים שעל הישרים y=6 ו־y=8. מצאו גם את שטח הטרפז שבסיסיו שני המיתרים ושוקיו מחברים קצוות הנמצאים באותו צד של ציר y.",
+      "en": "In the circle x²+y²=100 compare the chords on y=6 and y=8. Give the area of the trapezoid bounded by the two chords and the segments joining their corresponding endpoints on each side of the y-axis."
     },
     "steps": [
       {
@@ -436,6 +436,14 @@
         "also": [
           "distance"
         ]
+      },
+      {
+        "label": {
+          "he": "שטח הטרפז",
+          "en": "Trapezoid area"
+        },
+        "answer": "28",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -448,7 +456,8 @@
     },
     "calculation": [
       "2√(100−6²)=16",
-      "2√(100−8²)=12"
+      "2√(100−8²)=12",
+      "S=(16+12)(8−6)/2=28"
     ]
   }
 ]

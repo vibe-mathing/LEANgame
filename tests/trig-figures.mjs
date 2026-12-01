@@ -27,7 +27,7 @@ for (const file of ['curriculum-practice','practice']) {
       }
     } else assert(validFigure(f),id);
     const old={answers:[],solved:true,kernelProof:JSON.stringify(['trig-kernel-1',id,[]])};
-    assert.equal(certified(id,old),!q.legacyParts,id);
+    assert.equal(certified(id,old),!q.legacyParts && !q.followUp,id);
     assert(certified(id,{...old,kernelProof:stamp(id,[])}));
     figures++;rows+=q.steps.length/2;
   }

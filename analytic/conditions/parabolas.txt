@@ -34,8 +34,13 @@ return [ [.point (pt h k)],
   [.eqn (vertical (h-p0))] ]
 
 -- extra-3
+let h := (meet g2 yAxis).2
+let oldWidth ← exactRoot (4*12*h)
+let newWidth ← exactRoot (4*12*(4*h))
 return [ [.onBoth g1 g2, .onBoth g1 g2],
-  [.length (4*12*3)] ]
+  [.length (4*12*3)],
+  [.num (oldWidth*h/2)],
+  [.num ((newWidth*(4*h))/(oldWidth*h))] ]
 
 -- extra-4
 let p0 := sq P.1/(4*P.2)
@@ -54,5 +59,8 @@ return [ [.point (mid D F)],
 
 -- extra-7
 let l := vertical (-g1.x/(2*g1.xx))
+let xv := (meet l xAxis).1
+let V := pt xv (-(g1.xx*xv*xv+g1.x*xv+g1.c)/g1.y)
 return [ [.eqn (l)],
-  [.point (reflectPt l A)] ]
+  [.point (reflectPt l A)],
+  [.num (area A (reflectPt l A) V)] ]

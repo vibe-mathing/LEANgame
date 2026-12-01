@@ -31,8 +31,10 @@ return [ [.num (slope A B)],
   [.eqn (through A B)] ]
 
 -- extra-3
+let T := pt 0 6
 return [ [.num (slope origin P)],
-  [.eqn (through origin P)] ]
+  [.eqn (through origin P)],
+  [.point (meet (parallelAt (through origin P) T) xAxis)] ]
 
 -- extra-4
 let l := normal (3/2) (-1) A
@@ -41,7 +43,9 @@ return [ [.point (meet l yAxis)],
 
 -- extra-5
 return [ [.num (lineSlope g1)],
-  [.point (meet g1 xAxis), .point (meet g1 yAxis)] ]
+  [.point (meet g1 xAxis), .point (meet g1 yAxis)],
+  [.num (area origin (meet g1 xAxis) (meet g1 yAxis))],
+  [.num (4*area origin (meet g1 xAxis) (meet g1 yAxis))] ]
 
 -- extra-6
 let M := mid B C

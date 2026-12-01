@@ -4,12 +4,13 @@ import { word,mountPlayer } from './analytic-player.js?v=analytic-path-1';
 import { bisectorCertified } from './analytic-bisector-lean.js';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js?v=analytic-workbook-1';
-import { analyticStages } from '../../analytic/topics.js?v=analytic-stages-1';
-import { author as workbookEditor, mixedTitle } from './analytic-mixed-model.js';
-import { openWorkbook, openWorkbookEditor, workbookEntries, workbookLink, workbookList } from './analytic-workbook.js';
+import { analyticStages } from '../../analytic/topics.js?v=subject-exams-1';
+import { author as workbookEditor, mixedTitle } from './analytic-mixed-model.js?v=subject-exams-1';
+import { openWorkbook, openWorkbookEditor, workbookEntries, workbookLink, workbookList, workbookDone, openStageExam } from './analytic-workbook.js?v=subject-exams-1';
+import { unitJourney,stageUnits } from '../../analytic/journeys.js';
 import { curriculumSources, topicReference } from '../../analytic/reference.js?v=analytic-stages-1';
-import { mountPractice, practiceKey } from './analytic-practice.js?v=analytic-path-1';
-import { certified } from './analytic-lean.js?v=analytic-kernel-1';
+import { mountPractice, practiceKey } from './analytic-practice.js?v=subject-exams-1';
+import { certified } from './analytic-lean.js?v=subject-exams-1';
 
 import { loadSources, showSourceList, sourceHref, sourceLinks, sourceNav, sourcePractice } from './analytic-sources.js';
 
@@ -24,7 +25,7 @@ const progressId=(t,q)=>q===pilot?'analytic-bisector-1':practiceKey(t.id,q.id);
 const catalogue=new Map();
 async function questions(t) {
   if(catalogue.has(t.id))return catalogue.get(t.id);
-  const response=await fetch(new URL('../../analytic/topics/'+t.id+'.json',import.meta.url));
+  const response=await fetch(new URL('../../analytic/topics/'+t.id+'.json?v=subject-exams-1',import.meta.url));
   if(!response.ok)throw Error('topic unavailable');
   const list=await response.json();
   if(t.id==='relations')list.unshift(pilot);
@@ -37,24 +38,31 @@ function reference(topic) {
   const entry=topicReference[topic.id];
   return `<details class="lean-peek"><summary>${word('נוסחה והסבר','Formula and explanation')}</summary><p><bdi dir="ltr">${esc(entry.formula)}</bdi></p><p>${esc(L(entry))}</p></details>`;
 }
-function mapCard(t,list,i,progress,unit,mixed) {
-  const done=list.filter(q=>progress(progressId(t,q)).solved).length;
-  const next=list.find(q=>!progress(progressId(t,q)).solved) || list[0];
+const examHref=(t,u)=>topicHref(t,u)+'/exam';
+const examTitle=()=>word('שאלה בסגנון הבגרות','Bagrut-style problem');
+function examLinks(t,exams){
+  return exams.map(e=>`<a class="tool-btn" href="${examHref(t,e.q.units)}">${examTitle()} · ${level(e.q.units)} · ${esc(L(e.q.title))}${e.done?' ✓':''}</a>`).join('');
+}
+function mapCard(t,list,i,progress,unit,mixed,exams) {
+  const done=list.filter(q=>progress(progressId(t,q)).solved).length+exams.filter(e=>e.done).length;
+  const next=list.find(q=>!progress(progressId(t,q)).solved);
+  const nextHref=next?questionHref(t,next,unit):exams.some(e=>!e.done)?examHref(t,exams.find(e=>!e.done).q.units):list.length?questionHref(t,list[0],unit):topicHref(t,unit);
+  const total=list.length+exams.length;
   const units=[...new Set(list.map(q=>q.units))].sort().join(', ');
-  return `<li class="stage is-open ${list.length && done===list.length?'is-done':''}" style="--i:${i}"><div class="stage-node">${i+1}</div><article class="stage-card">
+  return `<li data-analytic-stage="${t.id}" class="stage is-open ${total && done===total?'is-done':''}" style="--i:${i}"><div class="stage-node">${i+1}</div><article class="stage-card">
     <div class="stage-glyph">${glyph('analytic','topic')}</div><div class="stage-body"><span class="stage-label">${word('שלב ','Stage ')+(i+1)}</span>
-    <h3><a href="${topicHref(t,unit)}">${esc(L(t.name))}</a></h3>${list.length?`<p>${level(units)} · ${word(done+' מתוך '+list.length+' הושלמו',done+' of '+list.length+' complete')}</p>`:''}
+    <h3><a href="${topicHref(t,unit)}">${esc(L(t.name))}</a></h3>${list.length?`<p>${level(unit||units)} · ${word(done+' מתוך '+total+' הושלמו',done+' of '+total+' complete')}</p>`:''}
     ${mixed.length?`<a href="${topicHref(t,unit)}">${mixedTitle()} · ${mixed.length}</a>`:''}
     ${reference(t)}
     ${t.id==='loci' && (!unit || unit==='5') ? `<p><a href="#/hs/practice/5/loci">${word('הוכחת שני הכיוונים · 10 שאלות ב־5 יח״ל','Proving both directions · 10 five-unit questions')}</a></p>` : ''}
     <div class="stage-foot"><div class="pips">${list.map((q,j)=>`<a class="pip ${progress(progressId(t,q)).solved?'done':''}" aria-label="${esc(L(q.title))}" title="${esc(L(q.title))}" href="${questionHref(t,q,unit)}">${j+1}</a>`).join('')}</div>
-    <a class="btn btn-primary btn-small" href="${next?questionHref(t,next,unit):topicHref(t,unit)}">${translate(next && done===list.length?'tp.review':done?'tp.continue':'tp.start')}</a></div>
+    <a class="btn btn-primary btn-small" href="${nextHref}">${translate(done===total?'tp.review':done?'tp.continue':'tp.start')}</a>${examLinks(t,exams)}</div>
     </div></article></li>`;
 }
-function topicList(t,list,progress,unit,mixed,rawProgress) {
+function topicList(t,list,progress,unit,mixed,rawProgress,exams) {
   return `<section class="wrap ag-page"><nav class="crumbs"><a href="${mapHref(unit)}">${title()}${unit?' · '+level(unit):''}</a></nav><h1>${esc(L(t.name))}</h1>
     ${reference(t)}<ol class="ag-stage-list">${list.map(q=>`<li><a href="${questionHref(t,q,unit)}" class="${progress(progressId(t,q)).solved?'ag-done':''}">${esc(L(q.title))}</a><small>${level(q.units)}</small></li>`).join('')}</ol>
-    ${mixed.length?'<h2>'+mixedTitle()+'</h2>'+workbookList(mixed,unit,rawProgress):''}</section>`;
+    <nav class="ag-actions">${examLinks(t,exams)}</nav>${mixed.length?'<h2>'+mixedTitle()+'</h2>'+workbookList(mixed,unit,rawProgress):''}</section>`;
 }
 export async function mountAnalytic(host,parts,{alive,progress,save}) {
   const marks=new Map();
@@ -91,12 +99,24 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
     const originals=unit?await loadSources(unit):[];
     // A source edition can use the same exercise at another study level (4.9 and 5.13).
     function selected(t,list) {
-      if(!unit)return list;
-      return list.flatMap(q=>{
-        if(q.units===Number(unit))return [q];
-        const record=originals.find(r=>r.topic===t.id && r.exercise===q.id);
-        return record?[{...sourcePractice(q,record,unit),source:unit+'.'+record.n}]:[];
+      if(!unit){
+        const byId=new Map(list.map(q=>[q.id,q]));
+        const ids=stageUnits(t.id).flatMap(u=>unitJourney(t.id,u).ids.filter(id=>byId.get(id)?.units===Number(u)));
+        return [...new Set([...ids,...byId.keys()])].map(id=>byId.get(id));
+      }
+      const plan=unitJourney(t.id,unit);
+      if(!plan)return [];
+      return plan.ids.map(id=>{
+        const q=list.find(item=>item.id===id);
+        if(!q)throw Error('Missing stage prerequisite '+t.id+'/'+id);
+        const record=q.units!==Number(unit) && originals.find(r=>r.topic===t.id && r.exercise===id);
+        return record?{...sourcePractice(q,record,unit),source:unit+'.'+record.n}:q;
       });
+    }
+    function finals(t,entries){
+      const levels=unit?[unit]:stageUnits(t.id);
+      return levels.map(u=>entries.find(e=>e.n===unitJourney(t.id,u)?.final)).filter(Boolean)
+        .map(e=>({...e,done:workbookDone(e,progress)}));
     }
     let source;
     if (parts[2] === 'originals') {
@@ -122,7 +142,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
         <h2>${word('שאלות המקור לפי יחידות לימוד','Original questions by study units')}</h2>
         ${unit?`<a class="tool-btn" href="${sourceHref(unit)}">${word('כל 30 שאלות המקור','All 30 original questions')} · ${level(unit)}</a>`:sourceLinks()}
         <h2>${word('חוברת שאלות משולבות','Mixed question workbook')}</h2>${workbookLink(unit,mixed.length)}
-        <h2>${translate('tp.journey')}</h2><ol class="journey in">${groups.filter(g=>g.list.length||g.mixed.length).map(({topic,list,mixed},i)=>mapCard(topic,list,i,mapProgress,unit,mixed)).join('')}</ol>
+        <h2>${translate('tp.journey')}</h2><ol class="journey in">${groups.filter(g=>g.list.length||g.mixed.length).map((g,i)=>mapCard(g.topic,g.list,i,mapProgress,unit,g.mixed,finals(g.topic,mixed))).join('')}</ol>
         <details><summary>${word('תוכנית הלימודים של משרד החינוך','Ministry of Education curriculum')}</summary><ul>${curriculumSources.filter(s=>!unit||s.unit===unit).map(s=>`<li><a href="${s.href}" target="_blank" rel="noopener">${level(s.unit)} · ${esc(L(s))}</a></li>`).join('')}</ul></details>
         <div class="ag-actions"><a class="btn btn-ghost" href="${workbookEditor}">${word('כתיבת שאלה משולבת','Write a mixed question')}</a><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
         <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>
@@ -142,18 +162,27 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       const key=local?'analytic-local-'+parts[3]:'analytic-bisector-1';
       const stamp=JSON.stringify(q.points),saved=progress(key);
       mountPlayer(host,q,{scope:key,source,back:source?.back || mapHref(unit),saved:saved.points===stamp?saved:{},current:()=>progress(key),persist:data=>save(key,{...data,points:stamp})});
-      if(!local && !source)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t,unit)}">${esc(L(t.name))}</a>${group[1]?`<a class="btn btn-ghost" href="${questionHref(t,group[1],unit)}">${word('השאלה הבאה','Next question')}</a>`:''}</nav>`);
+      const following=group[group.indexOf(pilot)+1];
+      if(!local && !source)host.querySelector('.ag-page').insertAdjacentHTML('beforeend',`<nav class="ag-actions"><a href="${topicHref(t,unit)}">${esc(L(t.name))}</a>${following?`<a class="btn btn-ghost" href="${questionHref(t,following,unit)}">${word('השאלה הבאה','Next question')}</a>`:''}</nav>`);
       document.title=L(q.title)+' · LEANgame';
       return;
     }
     const t=analyticStages.find(t=>t.id===parts[2]);
     if(!t)throw Error('unknown topic');
+    if(parts.length===4 && parts[3]==='exam' && unit){
+      const plan=unitJourney(t.id,unit);
+      if(!plan)throw Error('unknown stage at this level');
+      const stages=analyticStages.filter(s=>unitJourney(s.id,unit)),following=stages[stages.indexOf(t)+1];
+      await openStageExam(host,t,unit,plan.final,following&&topicHref(following,unit),{alive,progress,save});
+      return;
+    }
     const all=await questions(t),list=selected(t,all);
     if(!alive())return;
     if(parts.length===3){
-      const mixed=(await workbookEntries(unit)).filter(({q})=>q.topics.includes(t.id));
+      const entries=await workbookEntries(unit),exams=finals(t,entries);
+      const mixed=entries.filter(({q,n})=>q.topics.includes(t.id)&&!exams.some(e=>e.n===n));
       if(!list.length && !mixed.length)throw Error('unknown topic for study level');
-      if(alive()){host.innerHTML=topicList(t,list,mapProgress,unit,mixed,progress);document.title=L(t.name)+' · LEANgame';}
+      if(alive()){host.innerHTML=topicList(t,list,mapProgress,unit,mixed,progress,exams);document.title=L(t.name)+' · LEANgame';}
       return;
     }
     if(parts.length!==4)throw Error('unknown question');
@@ -162,7 +191,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
     const q=list[index],key=progressId(t,q);
     const edition = source ? sourcePractice(q, source.record, source.unit) : q;
     mountPractice(host,edition,t,source?.record.n || index+1,{source,canonical:all.find(entry=>entry.id===q.id),alive,current:()=>progress(key),saved:progress(key),persist:data=>save(key,data),map:mapHref(unit),back:source?.back || topicHref(t,unit),
-      next:list[index+1]?questionHref(t,list[index+1],unit):null});
+      next:list[index+1]?questionHref(t,list[index+1],unit):examHref(t,unit||q.units)});
     document.title=L(edition.title)+' · LEANgame';
   } catch(e) {
     if(alive())host.innerHTML=`<section class="wrap ag-page"><p role="alert">${word('טעינת השאלה נכשלה.','The question could not be loaded.')}</p><a href="${map}">${word('למסלול האנליטי','Analytic geometry')}</a></section>`;

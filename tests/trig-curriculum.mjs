@@ -27,6 +27,13 @@ const applied={
   integration:[['0'],['4']], space:[['5'],['13']], vectors:[['0'],['90']], polar:[['5'],['-4']]
 };
 const entries=stages.flatMap(s=>s.items);
+const closingAnswers={
+  ratios:'asind(3/5)-atand(5/12)', 'plane-measures':'100*16*tand(35)/(24+16*tand(35))',
+  sight:'atand(3/2)', slope:'sqrt(12^2+8^2)', area:'30*(1-sind(130))', sines:'8',
+  circumradius:'sqrt(18)', cosines:'3*sqrt(5)', circle:'pi/6', identities:'4/3', addition:'-7/25',
+  equations:'120', period:'5', derivatives:'-6*pi', integration:'2/pi', space:'atand(5/12)', vectors:'13', polar:'12.5'
+};
+for(const [topic,value] of Object.entries(closingAnswers)) applied[topic].push([value]);
 assert.deepEqual(entries.map(q=>q.id).sort(),Object.keys(bank).sort());
 assert.deepEqual(Object.keys(expected).map(k=>'core-'+k),ids);
 assert.equal(practiceCount,mixedPracticeCount+entries.length);
@@ -72,7 +79,7 @@ for(const {id:stageId,sources,items} of stages) {
 for(const level of [3,4,5]) {
   const html=viewTrig(level,()=>false);
   for(const stage of stages) for(const q of stage.items)
-    assert.equal(html.includes('href="#/hs/trigonometry/'+level+'/practice/'+q.id+'"'),stageList(level).includes(stage),q.id);
+    assert.equal(html.includes('href="#/hs/trigonometry/'+level+'/practice/'+q.id+'"'),stageList(level).some(s=>s.id===stage.id),q.id);
 }
 assert(!validExercise({...bank['core-ratios'],steps:bank['core-ratios'].steps.slice(1)}));
 console.log(entries.length+' curriculum exercises passed: claims, reason choices, both languages and study-level links.');

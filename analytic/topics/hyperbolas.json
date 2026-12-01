@@ -325,8 +325,8 @@
       "en": "Tangent at a vertex"
     },
     "given": {
-      "he": "הישר האנכי הנוגע בענף השמאלי של x²/36−y²/64=1 פוגש את ציר x.",
-      "en": "The vertical tangent to the left branch of x²/36−y²/64=1 meets the x-axis."
+      "he": "הישר האנכי הנוגע בענף השמאלי של x²/36−y²/64=1 פוגש את ציר x. מצאו את נקודות המפגש של המשיק עם שתי האסימפטוטות ואת אורך הקטע בין נקודות המפגש.",
+      "en": "The vertical tangent to the left branch of x²/36−y²/64=1 meets the x-axis. Find where that tangent meets both asymptotes. Calculate the length between the intersection points."
     },
     "steps": [
       {
@@ -344,6 +344,22 @@
         },
         "reason": "tangent",
         "answer": "x=-6"
+      },
+      {
+        "label": {
+          "he": "מפגשי המשיק עם האסימפטוטות",
+          "en": "Intersections with the asymptotes"
+        },
+        "answer": "(-6,8)&(-6,-8)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "אורך קטע המשיק שבין האסימפטוטות",
+          "en": "Intercepted tangent length"
+        },
+        "answer": "16",
+        "reason": "asymptote"
       }
     ],
     "figure": {
@@ -354,7 +370,8 @@
     },
     "calculation": [
       "x²/36=1 ⇒ x=±6",
-      "x=−6"
+      "x=−6",
+      "x=−6, y=±8, L=16"
     ]
   },
   {
@@ -365,8 +382,8 @@
       "en": "Intersection with a vertical line"
     },
     "given": {
-      "he": "הישר x=5 חותך את ההיפרבולה x²/9−y²/9=1.",
-      "en": "The line x=5 cuts x²/9−y²/9=1."
+      "he": "הישר x=5 חותך את ההיפרבולה x²/9−y²/9=1. מצאו את שטח המשולש שבסיסו המיתר וקדקודו השלישי הוא קדקוד אותו ענף של ההיפרבולה.",
+      "en": "The line x=5 cuts x²/9−y²/9=1. Find the area of the triangle whose base is this chord and whose third vertex is the vertex of the same branch."
     },
     "steps": [
       {
@@ -384,6 +401,14 @@
         },
         "reason": "distance",
         "answer": "8"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "answer": "8",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -395,7 +420,8 @@
     },
     "calculation": [
       "25/9−y²/9=1 ⇒ y²=16",
-      "4−(−4)=8"
+      "4−(−4)=8",
+      "V=(3,0), S=8·(5−3)/2=8"
     ]
   },
   {

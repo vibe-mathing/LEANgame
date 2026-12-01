@@ -3,7 +3,7 @@ import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-ans
 import { word } from './analytic-player.js';
 import { sourceGoal, sourceHref, unitName } from './analytic-sources.js';
 import { matchesAnswer, leanInputs, pointCoordinates } from './analytic-answer.js?v=diagram-symbols';
-import { certified, proofStamp, verifyExercise } from './analytic-lean.js?v=analytic-kernel-1';
+import { certified, proofStamp, verifyExercise } from './analytic-lean.js?v=subject-exams-1';
 import { coordinatePlot } from './analytic-practice-graph.js?v=diagram-symbols';
 import { mountCoordinateVariables } from './analytic-variables.js';
 

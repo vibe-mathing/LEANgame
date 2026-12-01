@@ -1972,16 +1972,16 @@
     "layout": "claim-reason",
     "topic": "core-ratios",
     "title": {
-      "he": "שני ניצבים ויתר חסר 8",
-      "en": "Two legs and a missing hypotenuse · 8"
+      "he": "הגובה ליתר",
+      "en": "Altitude to the hypotenuse"
     },
     "prompt": {
-      "he": "במשולש ישר זווית הניצבים הם $8,15$. הזווית $A$ מול הניצב הקצר. חשבו את היתר ואת הקוסינוס של $A$.",
-      "en": "A right triangle has legs $8,15$. Angle $A$ faces the shorter leg. Find the hypotenuse and the cosine of $A$."
+      "he": "במשולש ישר זווית הניצבים הם $8,15$. הזווית $A$ מול הניצב הקצר. חשבו את היתר ואת הקוסינוס של $A$. הביעו את השטח בשתי דרכים ומצאו את הגובה ליתר.",
+      "en": "A right triangle has legs $8,15$. Angle $A$ faces the shorter leg. Find the hypotenuse and the cosine of $A$. Use two expressions for the area to find the altitude to the hypotenuse."
     },
     "worked": {
-      "he": "אורך היתר — משפט פיתגורס. $\\sqrt{8^2+15^2}=17$. $\\cos A$ — קוסינוס הוא היחס בין הניצב שליד הזווית ליתר. $15/17\\approx 0.8824$.",
-      "en": "Hypotenuse — Pythagorean theorem. $\\sqrt{8^2+15^2}=17$. $\\cos A$ — Cosine is the adjacent leg divided by the hypotenuse. $15/17\\approx 0.8824$."
+      "he": "אורך היתר — משפט פיתגורס. $\\sqrt{8^2+15^2}=17$. $\\cos A$ — קוסינוס הוא היחס בין הניצב שליד הזווית ליתר. $15/17\\approx 0.8824$. משוויון מכפלות הבסיס והגובה מתקבל שהגובה ליתר שווה למכפלת הניצבים חלקי היתר. התוצאה בקירוב היא $7.059$.",
+      "en": "Hypotenuse — Pythagorean theorem. $\\sqrt{8^2+15^2}=17$. $\\cos A$ — Cosine is the adjacent leg divided by the hypotenuse. $15/17\\approx 0.8824$. Equating the two base–height products gives the product of the legs divided by the hypotenuse. The result is approximately $7.059$."
     },
     "steps": [
       {
@@ -2043,10 +2043,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הגובה ליתר",
+          "en": "Altitude to the hypotenuse"
+        },
+        "value": "(15)*(8)/(17)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח לפי שני בסיסים",
+            "en": "Two base–height expressions for area"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-ratios-8"
+    },
+    "followUp": {
+      "needs": [
+        "hyp",
+        "adj",
+        "opp"
+      ]
     }
   },
   "core-ratios-9": {
@@ -2054,16 +2091,16 @@
     "layout": "claim-reason",
     "topic": "core-ratios",
     "title": {
-      "he": "שחזור ניצב מתוך סינוס ויתר 116",
-      "en": "Recover a leg from sine and a hypotenuse of 116"
+      "he": "אורך התפרים הכולל בסנטימטרים",
+      "en": "Total length of stitching in centimetres"
     },
     "prompt": {
-      "he": "במשולש ישר זווית היתר הוא $116$ ו־$\\sin A=20/29$. מצאו את שני הניצבים.",
-      "en": "A right triangle has hypotenuse $116$ and $\\sin A=20/29$. Find its legs."
+      "he": "במשולש ישר זווית היתר הוא $116$ ו־$\\sin A=20/29$. מצאו את שני הניצבים. כל המידות בסנטימטרים. מחברים שני עותקים של המשולש לאורך היתר ויוצרים דגל מלבני. תופרים לאורך כל שפת הדגל וגם לאורך האלכסון המשותף. מהו אורך התפרים הכולל אם כל תפר נספר פעם אחת?",
+      "en": "A right triangle has hypotenuse $116$ and $\\sin A=20/29$. Find its legs. All lengths are in centimetres. Two copies of the triangle form a rectangular flag when joined along their hypotenuses. The tailor stitches both the outside edge and the shared diagonal. What total length does the tailor stitch if each seam is counted once?"
     },
     "worked": {
-      "he": "הניצב שמול A — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $116\\cdot 20/29=80$. הניצב שליד A — משפט פיתגורס. $\\sqrt{116^2-80^2}=84$.",
-      "en": "Leg opposite A — Sine is the opposite leg divided by the hypotenuse. $116\\cdot 20/29=80$. Leg adjacent to A — Pythagorean theorem. $\\sqrt{116^2-80^2}=84$."
+      "he": "הניצב שמול A — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $116\\cdot 20/29=80$. הניצב שליד A — משפט פיתגורס. $\\sqrt{116^2-80^2}=84$. הניצבים הם האורך והרוחב של הדגל. מכפילים את סכומם בשתיים כדי לקבל את אורך השפה, ומוסיפים יתר אחד בשביל התפר הפנימי. התוצאה היא $444$.",
+      "en": "Leg opposite A — Sine is the opposite leg divided by the hypotenuse. $116\\cdot 20/29=80$. Leg adjacent to A — Pythagorean theorem. $\\sqrt{116^2-80^2}=84$. The two legs give the length and width of the flag. Double their sum to obtain the outside edge and add one hypotenuse for the inside seam. The result is $444$."
     },
     "steps": [
       {
@@ -2125,10 +2162,47 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "אורך התפרים הכולל בסנטימטרים",
+          "en": "Total length of stitching in centimetres"
+        },
+        "value": "2*((80)+(84))+(116)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "היקף מלבן וחיבור אורכי קטעים",
+            "en": "Rectangle perimeter and segment addition"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-ratios-9"
+    },
+    "followUp": {
+      "needs": [
+        "hyp",
+        "opp",
+        "adj"
+      ]
     }
   },
   "core-plane-measures-2": {
@@ -2628,16 +2702,16 @@
     "layout": "claim-reason",
     "topic": "core-plane-measures",
     "title": {
-      "he": "אלכסון מלבן בזווית 52°",
-      "en": "Rectangle diagonal at 52°"
+      "he": "אורך המסגרת החיצונית",
+      "en": "Length of the outer frame"
     },
     "prompt": {
-      "he": "במלבן הגובה $8$ והאלכסון יוצר זווית $52^\\circ$ עם הבסיס. חשבו את הבסיס ואת השטח.",
-      "en": "A rectangle has height $8$. Its diagonal makes a $52^\\circ$ angle with the base. Find the base and the area."
+      "he": "במלבן הגובה $8$ והאלכסון יוצר זווית $52^\\circ$ עם הבסיס. חשבו את הבסיס ואת השטח. מקיפים את המלבן במסגרת. מה אורך המסגרת הדרוש מסביב למלבן?",
+      "en": "A rectangle has height $8$. Its diagonal makes a $52^\\circ$ angle with the base. Find the base and the area. A frame runs around the rectangle. How much framing is needed, excluding the diagonal?"
     },
     "worked": {
-      "he": "אורך הבסיס — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $8/\\tan\\left(52^\\circ\\right)\\approx 6.2503$. שטח המלבן — שטח מלבן הוא מכפלת אורכי הצלעות הסמוכות. $8^2/\\tan\\left(52^\\circ\\right)\\approx 50.0023$.",
-      "en": "Base length — Tangent is the opposite leg divided by the adjacent leg. $8/\\tan\\left(52^\\circ\\right)\\approx 6.2503$. Rectangle area — Rectangle area is the product of adjacent side lengths. $8^2/\\tan\\left(52^\\circ\\right)\\approx 50.0023$."
+      "he": "אורך הבסיס — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $8/\\tan\\left(52^\\circ\\right)\\approx 6.2503$. שטח המלבן — שטח מלבן הוא מכפלת אורכי הצלעות הסמוכות. $8^2/\\tan\\left(52^\\circ\\right)\\approx 50.0023$. כל זוג צלעות נגדיות שוות, ולכן מכפילים בשתיים את סכום הבסיס והגובה. התוצאה בקירוב היא $28.501$.",
+      "en": "Base length — Tangent is the opposite leg divided by the adjacent leg. $8/\\tan\\left(52^\\circ\\right)\\approx 6.2503$. Rectangle area — Rectangle area is the product of adjacent side lengths. $8^2/\\tan\\left(52^\\circ\\right)\\approx 50.0023$. Both pairs of opposite sides are equal, so double the sum of the base and the height. The result is approximately $28.501$."
     },
     "steps": [
       {
@@ -2699,10 +2773,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "אורך המסגרת החיצונית",
+          "en": "Length of the outer frame"
+        },
+        "value": "2*((8/tand(52))+(8))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "היקף מלבן",
+            "en": "Rectangle perimeter"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-plane-measures-8"
+    },
+    "followUp": {
+      "needs": [
+        "h",
+        "base"
+      ]
     }
   },
   "core-plane-measures-9": {
@@ -2710,16 +2820,16 @@
     "layout": "claim-reason",
     "topic": "core-plane-measures",
     "title": {
-      "he": "גובה ושטח במשולש שווה שוקיים שזווית הבסיס שלו 52°",
-      "en": "Altitude and area with base angle 52°"
+      "he": "אורך הבסיס",
+      "en": "Length of the base"
     },
     "prompt": {
-      "he": "אורך כל שוק במשולש שווה שוקיים הוא $12$ וזווית הבסיס $52^\\circ$. הגובה לבסיס מחלק אותו לשניים. חשבו את הגובה ואת שטח המשולש.",
-      "en": "An isosceles triangle has equal sides of $12$ and base angles of $52^\\circ$. The altitude bisects the base. Find the altitude and the area."
+      "he": "אורך כל שוק במשולש שווה שוקיים הוא $12$ וזווית הבסיס $52^\\circ$. הגובה לבסיס מחלק אותו לשניים. חשבו את הגובה ואת שטח המשולש. מצאו את אורך הבסיס השלם בעזרת השטח והגובה. בדקו אותו בעזרת שני חצאי הבסיס בסרטוט.",
+      "en": "An isosceles triangle has equal sides of $12$ and base angles of $52^\\circ$. The altitude bisects the base. Find the altitude and the area. Find the full length of the base using your area and altitude. Check it against the two halves of the base in the diagram."
     },
     "worked": {
-      "he": "גובה — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. שטח — שטח משולש הוא מחצית מכפלת בסיס בגובה שלו. $12\\cdot \\cos\\left(52^\\circ\\right)\\cdot 12\\cdot \\sin\\left(52^\\circ\\right)\\approx 69.8613$.",
-      "en": "Altitude — Sine is the opposite leg divided by the hypotenuse. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. Area — Triangle area is half the base times its altitude. $12\\cdot \\cos\\left(52^\\circ\\right)\\cdot 12\\cdot \\sin\\left(52^\\circ\\right)\\approx 69.8613$."
+      "he": "גובה — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. שטח — שטח משולש הוא מחצית מכפלת בסיס בגובה שלו. $12\\cdot \\cos\\left(52^\\circ\\right)\\cdot 12\\cdot \\sin\\left(52^\\circ\\right)\\approx 69.8613$. כפל השטח בשתיים וחלוקה בגובה נותנים את הבסיס. גם כפל ההיטל של אחת השוקיים על הבסיס בשתיים נותן אותו אורך. התוצאה בקירוב היא $14.776$.",
+      "en": "Altitude — Sine is the opposite leg divided by the hypotenuse. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. Area — Triangle area is half the base times its altitude. $12\\cdot \\cos\\left(52^\\circ\\right)\\cdot 12\\cdot \\sin\\left(52^\\circ\\right)\\approx 69.8613$. Twice the area divided by the altitude gives the base. It also equals twice the projection of an equal side onto the base. The result is approximately $14.776$."
     },
     "steps": [
       {
@@ -2781,10 +2891,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "אורך הבסיס",
+          "en": "Length of the base"
+        },
+        "value": "2*(12*cosd(52)*12*sind(52))/(12*sind(52))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח לפי בסיס וגובה",
+            "en": "Triangle area from base and height"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-plane-measures-9"
+    },
+    "followUp": {
+      "needs": [
+        "area",
+        "h"
+      ]
     }
   },
   "core-sight-2": {
@@ -3284,16 +3430,16 @@
     "layout": "claim-reason",
     "topic": "core-sight",
     "title": {
-      "he": "מדידת גובה של אנטנה ממרחק 22 m",
-      "en": "Measuring an antenna from 22 m"
+      "he": "מרחק בקו הראייה",
+      "en": "Line-of-sight distance"
     },
     "prompt": {
-      "he": "מודד עומד במרחק אופקי של $22$ מ׳ מבסיס אנטנה אנכית על קרקע מישורית. מגובה עין $1.7$ מ׳ זווית הגובה לקצה היא $52^\\circ$. חשבו את הגובה מעל קו העין ומעל הקרקע.",
-      "en": "A surveyor stands $22$ m horizontally from the foot of a vertical antenna on level ground. The top is seen at elevation $52^\\circ$ from eye height $1.7$ m. Find both vertical heights."
+      "he": "מודד עומד במרחק אופקי של $22$ מ׳ מבסיס אנטנה אנכית על קרקע מישורית. מגובה עין $1.7$ מ׳ זווית הגובה לקצה היא $52^\\circ$. חשבו את הגובה מעל קו העין ומעל הקרקע. מחזיקים מד לייזר בגובה העין. איזה מרחק בקו ישר הוא ימדוד עד לראש האנטנה?",
+      "en": "A surveyor stands $22$ m horizontally from the foot of a vertical antenna on level ground. The top is seen at elevation $52^\\circ$ from eye height $1.7$ m. Find both vertical heights. A laser is held at the surveyor’s eye. What straight-line distance will it measure to the top?"
     },
     "worked": {
-      "he": "גובה מעל קו העין במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $22\\cdot \\tan\\left(52^\\circ\\right)\\approx 28.1587$. גובה האנטנה במטרים — חיבור שני חלקים של אותו אורך. $1.7+22\\cdot \\tan\\left(52^\\circ\\right)\\approx 29.8587$.",
-      "en": "Height above eye level in metres — Tangent is the opposite leg divided by the adjacent leg. $22\\cdot \\tan\\left(52^\\circ\\right)\\approx 28.1587$. Antenna height in metres — Adding two parts of the same length. $1.7+22\\cdot \\tan\\left(52^\\circ\\right)\\approx 29.8587$."
+      "he": "גובה מעל קו העין במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $22\\cdot \\tan\\left(52^\\circ\\right)\\approx 28.1587$. גובה האנטנה במטרים — חיבור שני חלקים של אותו אורך. $1.7+22\\cdot \\tan\\left(52^\\circ\\right)\\approx 29.8587$. היתר שייך למשולש שניצביו המרחק האופקי והגובה מעל העין. גובה האנטנה מעל הקרקע שייך למשולש אחר. התוצאה בקירוב היא $35.734$.",
+      "en": "Height above eye level in metres — Tangent is the opposite leg divided by the adjacent leg. $22\\cdot \\tan\\left(52^\\circ\\right)\\approx 28.1587$. Antenna height in metres — Adding two parts of the same length. $1.7+22\\cdot \\tan\\left(52^\\circ\\right)\\approx 29.8587$. The hypotenuse uses the rise above eye level and the horizontal distance. The height measured from the ground would give a different triangle. The result is approximately $35.734$."
     },
     "steps": [
       {
@@ -3355,10 +3501,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "מרחק בקו הראייה",
+          "en": "Line-of-sight distance"
+        },
+        "value": "sqrt((22*tand(52))^2+(22)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "משפט פיתגורס",
+            "en": "Pythagorean theorem"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sight-8"
+    },
+    "followUp": {
+      "needs": [
+        "rise",
+        "run"
+      ]
     }
   },
   "core-sight-9": {
@@ -3366,16 +3548,16 @@
     "layout": "claim-reason",
     "topic": "core-sight",
     "title": {
-      "he": "שתי סירות מתחת למצוק בגובה 22 m",
-      "en": "Two boats below a cliff of height 22 m"
+      "he": "המרחק שעוברת כל סירה",
+      "en": "Distance each boat travels"
     },
     "prompt": {
-      "he": "ממצוק אנכי בגובה $22$ מ׳ נראות שתי סירות בזוויות עומק $52^\\circ$ ו־$64^\\circ$. שתיהן על אותה קרן אופקית מבסיס המצוק. חשבו את מרחק הסירה הרחוקה מהבסיס ואת המרחק בין הסירות.",
-      "en": "Two boats on the same horizontal ray from the foot of a vertical $22$ m cliff are seen at depression angles $52^\\circ$ and $64^\\circ$. Find the far boat's distance from the foot, then the gap."
+      "he": "ממצוק אנכי בגובה $22$ מ׳ נראות שתי סירות בזוויות עומק $52^\\circ$ ו־$64^\\circ$. שתיהן על אותה קרן אופקית מבסיס המצוק. חשבו את מרחק הסירה הרחוקה מהבסיס ואת המרחק בין הסירות. הסירות יוצאות יחד זו לקראת זו באותו קו ובאותה מהירות קבועה. איזה מרחק עוברת כל אחת עד המפגש?",
+      "en": "Two boats on the same horizontal ray from the foot of a vertical $22$ m cliff are seen at depression angles $52^\\circ$ and $64^\\circ$. Find the far boat's distance from the foot, then the gap. The boats head straight towards each other at equal constant speeds and start together. How far does each travel before they meet?"
     },
     "worked": {
-      "he": "מרחק אופקי לסירה הרחוקה במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $22/\\tan\\left(52^\\circ\\right)\\approx 17.1883$. המרחק בין הסירות במטרים — הפרש המרחקים לאורך אותו ישר. $22/\\tan\\left(52^\\circ\\right)-22/\\tan\\left(64^\\circ\\right)\\approx 6.4582$.",
-      "en": "Horizontal distance to the far boat in metres — Tangent is the opposite leg divided by the adjacent leg. $22/\\tan\\left(52^\\circ\\right)\\approx 17.1883$. Separation in metres — Difference of distances along the same line. $22/\\tan\\left(52^\\circ\\right)-22/\\tan\\left(64^\\circ\\right)\\approx 6.4582$."
+      "he": "מרחק אופקי לסירה הרחוקה במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $22/\\tan\\left(52^\\circ\\right)\\approx 17.1883$. המרחק בין הסירות במטרים — הפרש המרחקים לאורך אותו ישר. $22/\\tan\\left(52^\\circ\\right)-22/\\tan\\left(64^\\circ\\right)\\approx 6.4582$. בזמנים שווים הסירות עוברות מרחקים שווים, ולכן כל אחת עוברת מחצית מהמרחק ההתחלתי ביניהן. התוצאה בקירוב היא $3.229$.",
+      "en": "Horizontal distance to the far boat in metres — Tangent is the opposite leg divided by the adjacent leg. $22/\\tan\\left(52^\\circ\\right)\\approx 17.1883$. Separation in metres — Difference of distances along the same line. $22/\\tan\\left(52^\\circ\\right)-22/\\tan\\left(64^\\circ\\right)\\approx 6.4582$. In equal times they cover equal distances, so each travels half the initial separation. The result is approximately $3.229$."
     },
     "steps": [
       {
@@ -3437,10 +3619,45 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק שעוברת כל סירה",
+          "en": "Distance each boat travels"
+        },
+        "value": "(22/tand(52)-22/tand(64))/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "דרך במהירות קבועה",
+            "en": "Distance at constant speed"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sight-9"
+    },
+    "followUp": {
+      "needs": [
+        "gap"
+      ]
     }
   },
   "core-slope-2": {
@@ -3940,16 +4157,16 @@
     "layout": "claim-reason",
     "topic": "core-slope",
     "title": {
-      "he": "שיפוע מסילה העולה ב־ 4",
-      "en": "A track rising by 4"
+      "he": "השיפוע באחוזים",
+      "en": "Gradient as a percentage"
     },
     "prompt": {
-      "he": "מסילה ישרה עולה $4$ מ׳ לאורך מרחק אופקי של $6$ מ׳ בכיוון החיובי של ציר $x$. מצאו את השיפוע ואת זווית הנטייה עם האופק.",
-      "en": "A straight track rises $4$ m over a horizontal run of $6$ m in the positive $x$ direction. Find the slope and inclination."
+      "he": "מסילה ישרה עולה $4$ מ׳ לאורך מרחק אופקי של $6$ מ׳ בכיוון החיובי של ציר $x$. מצאו את השיפוע ואת זווית הנטייה עם האופק. איזה שיפוע באחוזים יש לכתוב בתמרור? הסבירו מדוע המספר שונה מהזווית במעלות.",
+      "en": "A straight track rises $4$ m over a horizontal run of $6$ m in the positive $x$ direction. Find the slope and inclination. What gradient should a road sign show as a percentage? Explain why the number differs from the angle in degrees."
     },
     "worked": {
-      "he": "שיפוע — שיפוע הוא השינוי האנכי חלקי השינוי האופקי. $4/6\\approx 0.6667$. זווית הנטייה במעלות — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\arctan\\left(4/6\\right)\\approx 33.6901$.",
-      "en": "Slope — Slope is vertical change divided by horizontal change. $4/6\\approx 0.6667$. Inclination in degrees — The tangent of the inclination equals the slope. $\\arctan\\left(4/6\\right)\\approx 33.6901$."
+      "he": "שיפוע — שיפוע הוא השינוי האנכי חלקי השינוי האופקי. $4/6\\approx 0.6667$. זווית הנטייה במעלות — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\arctan\\left(4/6\\right)\\approx 33.6901$. שיפוע באחוזים שווה למאה כפול היחס בין העלייה להתקדמות האופקית. זווית הנטייה היא הארקטנגנס של אותו יחס. התוצאה בקירוב היא $66.667$.",
+      "en": "Slope — Slope is vertical change divided by horizontal change. $4/6\\approx 0.6667$. Inclination in degrees — The tangent of the inclination equals the slope. $\\arctan\\left(4/6\\right)\\approx 33.6901$. Percentage gradient is one hundred times rise over horizontal run. Inclination is the inverse tangent of that ratio. The result is approximately $66.667$."
     },
     "steps": [
       {
@@ -4011,10 +4228,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "השיפוע באחוזים",
+          "en": "Gradient as a percentage"
+        },
+        "value": "100*(4)/(6)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שיפוע באחוזים",
+            "en": "Percentage gradient"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-slope-8"
+    },
+    "followUp": {
+      "needs": [
+        "rise",
+        "run"
+      ]
     }
   },
   "core-slope-9": {
@@ -4022,16 +4275,16 @@
     "layout": "claim-reason",
     "topic": "core-slope",
     "title": {
-      "he": "ישר יורד בזווית נטייה 150°",
-      "en": "A descending line inclined at 150°"
+      "he": "שיעור x בנקודת החיתוך עם ציר x",
+      "en": "x-intercept"
     },
     "prompt": {
-      "he": "ישר בעל זווית נטייה $150^\\circ$ עובר בנקודה $(0,3)$. חשבו את השיפוע ואת שיעור $y$ כאשר $x=2$.",
-      "en": "A line inclined at $150^\\circ$ passes through $(0,3)$. Find its slope and its $y$-coordinate at $x=2$."
+      "he": "ישר בעל זווית נטייה $150^\\circ$ עובר בנקודה $(0,3)$. חשבו את השיפוע ואת שיעור $y$ כאשר $x=2$. באיזה מרחק מראשית הצירים בכיוון החיובי של ציר x מגיע הישר למפלס y=0? היעזרו בנקודה שמצאתם עבור x=2.",
+      "en": "A line inclined at $150^\\circ$ passes through $(0,3)$. Find its slope and its $y$-coordinate at $x=2$. How far along the positive x-axis is the crossing with ground level y=0? Use the point you found at x=2."
     },
     "worked": {
-      "he": "שיפוע — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\tan\\left(150^\\circ\\right)\\approx -0.5774$. שיעור y — הצבה במשוואת ישר לפי נקודה ושיפוע. $3+2\\cdot \\tan\\left(150^\\circ\\right)\\approx 1.8453$.",
-      "en": "Slope — The tangent of the inclination equals the slope. $\\tan\\left(150^\\circ\\right)\\approx -0.5774$. Value of y — Point–slope equation of a line. $3+2\\cdot \\tan\\left(150^\\circ\\right)\\approx 1.8453$."
+      "he": "שיפוע — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\tan\\left(150^\\circ\\right)\\approx -0.5774$. שיעור y — הצבה במשוואת ישר לפי נקודה ושיפוע. $3+2\\cdot \\tan\\left(150^\\circ\\right)\\approx 1.8453$. כדי לרדת מהנקודה שבה x=2 אל ציר x, השינוי האופקי הוא מינוס גובה הנקודה חלקי השיפוע. התוצאה בקירוב היא $5.196$.",
+      "en": "Slope — The tangent of the inclination equals the slope. $\\tan\\left(150^\\circ\\right)\\approx -0.5774$. Value of y — Point–slope equation of a line. $3+2\\cdot \\tan\\left(150^\\circ\\right)\\approx 1.8453$. From the point with x=2 the horizontal change needed to lose its height is minus that height divided by the slope. The result is approximately $5.196$."
     },
     "steps": [
       {
@@ -4093,10 +4346,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שיעור x בנקודת החיתוך עם ציר x",
+          "en": "x-intercept"
+        },
+        "value": "2-(3+2*tand(150))/(tand(150))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "משוואת ישר לפי נקודה ושיפוע",
+            "en": "Point-slope equation"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-slope-9"
+    },
+    "followUp": {
+      "needs": [
+        "m",
+        "y"
+      ]
     }
   },
   "core-area-2": {
@@ -4596,16 +4885,16 @@
     "layout": "claim-reason",
     "topic": "core-area",
     "title": {
-      "he": "שדה משולש עם זווית 135°",
-      "en": "A triangular field with a corner of 135°"
+      "he": "הגובה לצלע השנייה בנתונים",
+      "en": "Altitude to the second stated side"
     },
     "prompt": {
-      "he": "שתי צלעות של חלקה משולשת הן $7,12$ מ׳ והזווית ביניהן $135^\\circ$. השתמשו בזווית החדה המשלימה ל־180° כדי לחשב את סינוס הזווית ואת השטח.",
-      "en": "Two sides of a triangular field measure $7,12$ m and enclose $135^\\circ$. Use the supplementary acute angle to find the sine and the area."
+      "he": "שתי צלעות של חלקה משולשת הן $7,12$ מ׳ והזווית ביניהן $135^\\circ$. השתמשו בזווית החדה המשלימה ל־180° כדי לחשב את סינוס הזווית ואת השטח. מצאו את הגובה לצלע השנייה מבין השתיים שבנתונים. האם עקב הגובה נמצא על המשך הצלע כאשר הזווית הכלואה קהה?",
+      "en": "Two sides of a triangular field measure $7,12$ m and enclose $135^\\circ$. Use the supplementary acute angle to find the sine and the area. Find the altitude to the second of the two given sides. Does the foot lie on that side’s extension when the included angle is obtuse?"
     },
     "worked": {
-      "he": "סינוס הזווית הקהה — לזוויות משלימות ל־180° אותו סינוס. $\\sin\\left(45^\\circ\\right)\\approx 0.7071$. שטח במ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $7\\cdot 12\\cdot \\sin\\left(135^\\circ\\right)/2\\approx 29.6985$.",
-      "en": "Sine of the obtuse angle — Supplementary angles have equal sines. $\\sin\\left(45^\\circ\\right)\\approx 0.7071$. Area in square metres — Triangle area is half the product of two sides and the sine of their included angle. $7\\cdot 12\\cdot \\sin\\left(135^\\circ\\right)/2\\approx 29.6985$."
+      "he": "סינוס הזווית הקהה — לזוויות משלימות ל־180° אותו סינוס. $\\sin\\left(45^\\circ\\right)\\approx 0.7071$. שטח במ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $7\\cdot 12\\cdot \\sin\\left(135^\\circ\\right)/2\\approx 29.6985$. מחלקים פעמיים את השטח בבסיס שנבחר. ההיטל של הצלע האחרת פונה לאחור מהקדקוד הקהה, ולכן עקב הגובה נמצא על המשך הצלע. התוצאה בקירוב היא $4.95$.",
+      "en": "Sine of the obtuse angle — Supplementary angles have equal sines. $\\sin\\left(45^\\circ\\right)\\approx 0.7071$. Area in square metres — Triangle area is half the product of two sides and the sine of their included angle. $7\\cdot 12\\cdot \\sin\\left(135^\\circ\\right)/2\\approx 29.6985$. Divide twice the area by the chosen base. The projection of the other side points backwards from the obtuse vertex, so the foot lies on the extension. The result is approximately $4.95$."
     },
     "steps": [
       {
@@ -4667,10 +4956,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הגובה לצלע השנייה בנתונים",
+          "en": "Altitude to the second stated side"
+        },
+        "value": "2*(7*12*sind(135)/2)/(12)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח משולש לפי בסיס וגובה",
+            "en": "Triangle area from base and height"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-area-8"
+    },
+    "followUp": {
+      "needs": [
+        "area",
+        "c"
+      ]
     }
   },
   "core-area-9": {
@@ -4678,16 +5003,16 @@
     "layout": "claim-reason",
     "topic": "core-area",
     "title": {
-      "he": "אלכסון במקבילית שזוויתה 140°",
-      "en": "Diagonal in a parallelogram with angle 140°"
+      "he": "המרחק בין הצלעות המקבילות שאורכן כאורך הצלע הראשונה",
+      "en": "Distance between parallel sides of the first length"
     },
     "prompt": {
-      "he": "צלעות סמוכות במקבילית הן $8,13$ והזווית ביניהן $140^\\circ$. העבירו את האלכסון שמול הזווית. חשבו את שטח אחד המשולשים ואת שטח המקבילית.",
-      "en": "Adjacent sides of a parallelogram are $8,13$ with included angle $140^\\circ$. Draw the diagonal opposite that angle. Find one triangle's area and the parallelogram's area."
+      "he": "צלעות סמוכות במקבילית הן $8,13$ והזווית ביניהן $140^\\circ$. העבירו את האלכסון שמול הזווית. חשבו את שטח אחד המשולשים ואת שטח המקבילית. מצאו את המרחק המאונך בין שתי הצלעות המקבילות שאורכן כאורך הצלע הראשונה בנתונים.",
+      "en": "Adjacent sides of a parallelogram are $8,13$ with included angle $140^\\circ$. Draw the diagonal opposite that angle. Find one triangle's area and the parallelogram's area. Find the perpendicular distance between the two parallel sides of the first stated length."
     },
     "worked": {
-      "he": "שטח משולש אחד — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2\\approx 33.425$. שטח המקבילית — אלכסון מחלק מקבילית לשני משולשים שווי שטח. $2\\cdot (8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2)\\approx 66.8499$.",
-      "en": "Area of one triangle — Triangle area is half the product of two sides and the sine of their included angle. $8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2\\approx 33.425$. Parallelogram area — A diagonal divides a parallelogram into two equal-area triangles. $2\\cdot (8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2)\\approx 66.8499$."
+      "he": "שטח משולש אחד — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2\\approx 33.425$. שטח המקבילית — אלכסון מחלק מקבילית לשני משולשים שווי שטח. $2\\cdot (8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2)\\approx 66.8499$. מחלקים את שטח המקבילית כולה באורך הצלע הראשונה. מחצית השטח שייכת רק לאחד המשולשים. התוצאה בקירוב היא $8.356$.",
+      "en": "Area of one triangle — Triangle area is half the product of two sides and the sine of their included angle. $8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2\\approx 33.425$. Parallelogram area — A diagonal divides a parallelogram into two equal-area triangles. $2\\cdot (8\\cdot 13\\cdot \\sin\\left(140^\\circ\\right)/2)\\approx 66.8499$. Use the whole parallelogram area divided by the first side length. Half the area belongs to just one triangle. The result is approximately $8.356$."
     },
     "steps": [
       {
@@ -4749,10 +5074,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק בין הצלעות המקבילות שאורכן כאורך הצלע הראשונה",
+          "en": "Distance between parallel sides of the first length"
+        },
+        "value": "(2*(8*13*sind(140)/2))/(8)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח מקבילית לפי בסיס וגובה",
+            "en": "Parallelogram area from base and height"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-area-9"
+    },
+    "followUp": {
+      "needs": [
+        "par",
+        "b"
+      ]
     }
   },
   "core-sines-2": {
@@ -5252,16 +5613,16 @@
     "layout": "claim-reason",
     "topic": "core-sines",
     "title": {
-      "he": "צלע מול זווית לא מסומנת במשולש עם 38°",
-      "en": "A missing angle opposite a missing side · 38°"
+      "he": "היקף המשולש",
+      "en": "Triangle perimeter"
     },
     "prompt": {
-      "he": "במשולש $ABC$ נתון $A=38^\\circ$, $B=73^\\circ$, $a=9$. מצאו את $C$ ואת הצלע שמולה.",
-      "en": "In triangle $ABC$, $A=38^\\circ$, $B=73^\\circ$, $a=9$. Find $C$ and the side opposite it."
+      "he": "במשולש $ABC$ נתון $A=38^\\circ$, $B=73^\\circ$, $a=9$. מצאו את $C$ ואת הצלע שמולה. פס תוחם עובר לאורך שלוש הצלעות. מצאו את אורכו הכולל.",
+      "en": "In triangle $ABC$, $A=38^\\circ$, $B=73^\\circ$, $a=9$. Find $C$ and the side opposite it. A border follows all three sides. Find its total length without assuming the triangle is isosceles."
     },
     "worked": {
-      "he": "זווית C במעלות — סכום הזוויות במשולש הוא 180°. $180-38-73=69$. צלע c — משפט הסינוסים. $9\\cdot \\sin\\left(69^\\circ\\right)/\\sin\\left(38^\\circ\\right)\\approx 13.6475$.",
-      "en": "Angle C in degrees — The angles of a triangle sum to 180°. $180-38-73=69$. Side c — Sine rule. $9\\cdot \\sin\\left(69^\\circ\\right)/\\sin\\left(38^\\circ\\right)\\approx 13.6475$."
+      "he": "זווית C במעלות — סכום הזוויות במשולש הוא 180°. $180-38-73=69$. צלע c — משפט הסינוסים. $9\\cdot \\sin\\left(69^\\circ\\right)/\\sin\\left(38^\\circ\\right)\\approx 13.6475$. משייכים את הצלע הנותרת לזווית B לפי משפט הסינוסים ומחברים את שלוש הצלעות. התוצאה בקירוב היא $36.627$.",
+      "en": "Angle C in degrees — The angles of a triangle sum to 180°. $180-38-73=69$. Side c — Sine rule. $9\\cdot \\sin\\left(69^\\circ\\right)/\\sin\\left(38^\\circ\\right)\\approx 13.6475$. Match the remaining side to angle B using the sine rule. Add all three side lengths. The result is approximately $36.627$."
     },
     "steps": [
       {
@@ -5323,10 +5684,48 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "היקף המשולש",
+          "en": "Triangle perimeter"
+        },
+        "value": "(9)+(9*sind(69)/sind(38))+(9)*sind((73))/sind((38))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "משפט הסינוסים והיקף משולש",
+            "en": "Sine rule and perimeter"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sines-8"
+    },
+    "followUp": {
+      "needs": [
+        "A",
+        "B",
+        "side",
+        "other"
+      ]
     }
   },
   "core-sines-9": {
@@ -5334,16 +5733,16 @@
     "layout": "claim-reason",
     "topic": "core-sines",
     "title": {
-      "he": "זווית חדה לפי צלע באורך 11",
-      "en": "Acute angle from a side of length 11"
+      "he": "שטח המשולש",
+      "en": "Triangle area"
     },
     "prompt": {
-      "he": "במשולש נתון $A=52^\\circ$, $a=14$ ו־$b=11$. הזווית $B$ חדה. מצאו את הסינוס של $B$ ואת הזווית $C$.",
-      "en": "A triangle has $A=52^\\circ$, $a=14$ and $b=11$, with $B$ acute. Find the sine of $B$ and the remaining angle $C$."
+      "he": "במשולש נתון $A=52^\\circ$, $a=14$ ו־$b=11$. הזווית $B$ חדה. מצאו את הסינוס של $B$ ואת הזווית $C$. השתמשו בזווית C שמצאתם כדי לחשב את השטח. הסבירו מדוע זו הזווית הכלואה בין שתי הצלעות הנתונות.",
+      "en": "A triangle has $A=52^\\circ$, $a=14$ and $b=11$, with $B$ acute. Find the sine of $B$ and the remaining angle $C$. Use your result for C to find the area. Explain why C is the included angle of the two given sides."
     },
     "worked": {
-      "he": "סינוס B — משפט הסינוסים. $11\\cdot \\sin\\left(52^\\circ\\right)/14\\approx 0.6192$. זווית C במעלות — סכום הזוויות במשולש הוא 180°. $180-52-\\arcsin\\left(11\\cdot \\sin\\left(52^\\circ\\right)/14\\right)\\approx 89.7458$.",
-      "en": "Sine of B — Sine rule. $11\\cdot \\sin\\left(52^\\circ\\right)/14\\approx 0.6192$. Angle C in degrees — The angles of a triangle sum to 180°. $180-52-\\arcsin\\left(11\\cdot \\sin\\left(52^\\circ\\right)/14\\right)\\approx 89.7458$."
+      "he": "סינוס B — משפט הסינוסים. $11\\cdot \\sin\\left(52^\\circ\\right)/14\\approx 0.6192$. זווית C במעלות — סכום הזוויות במשולש הוא 180°. $180-52-\\arcsin\\left(11\\cdot \\sin\\left(52^\\circ\\right)/14\\right)\\approx 89.7458$. הצלעות שמול A ו־B נפגשות ב־C. השטח הוא מחצית מכפלתן בסינוס C. התוצאה בקירוב היא $76.999$.",
+      "en": "Sine of B — Sine rule. $11\\cdot \\sin\\left(52^\\circ\\right)/14\\approx 0.6192$. Angle C in degrees — The angles of a triangle sum to 180°. $180-52-\\arcsin\\left(11\\cdot \\sin\\left(52^\\circ\\right)/14\\right)\\approx 89.7458$. The sides opposite A and B meet at C. Use half their product times sin C. The result is approximately $76.999$."
     },
     "steps": [
       {
@@ -5405,10 +5804,47 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "value": "(14)*(11)*sind((180-52-asind(11*sind(52)/14)))/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח לפי שתי צלעות והזווית שביניהן",
+            "en": "Area from two sides and their included angle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sines-9"
+    },
+    "followUp": {
+      "needs": [
+        "a",
+        "b",
+        "C"
+      ]
     }
   },
   "core-circumradius-2": {
@@ -5908,16 +6344,16 @@
     "layout": "claim-reason",
     "topic": "core-circumradius",
     "title": {
-      "he": "צלע במשולש החסום במעגל שרדיוסו 6",
-      "en": "A side in a circle of radius 6"
+      "he": "מרחק המרכז מהמיתר",
+      "en": "Centre-to-chord distance"
     },
     "prompt": {
-      "he": "המשולש $ABC$ חסום במעגל שרדיוסו $6$. נתון $A=52^\\circ$. חשבו את קוטר המעגל ואת אורך $BC$.",
-      "en": "Triangle $ABC$ is inscribed in a circle of radius $6$ with $A=52^\\circ$. Find the diameter and $BC$."
+      "he": "המשולש $ABC$ חסום במעגל שרדיוסו $6$. נתון $A=52^\\circ$. חשבו את קוטר המעגל ואת אורך $BC$. מצאו את המרחק המאונך ממרכז המעגל למיתר BC. הסבירו באיזה חצי מיתר משתמשים בחישוב.",
+      "en": "Triangle $ABC$ is inscribed in a circle of radius $6$ with $A=52^\\circ$. Find the diameter and $BC$. Find the perpendicular distance from the centre to chord BC. Explain which half-chord enters your calculation."
     },
     "worked": {
-      "he": "קוטר — הקוטר שווה לפעמיים הרדיוס. $2\\cdot 6=12$. אורך BC — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$.",
-      "en": "Diameter — The diameter is twice the radius. $2\\cdot 6=12$. Length of BC — A side divided by the sine of its opposite angle equals the circumdiameter. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$."
+      "he": "קוטר — הקוטר שווה לפעמיים הרדיוס. $2\\cdot 6=12$. אורך BC — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. האנך מהמרכז חוצה את BC. הרדיוס הוא היתר ומחצית BC היא ניצב במשולש שנוצר. התוצאה בקירוב היא $3.694$.",
+      "en": "Diameter — The diameter is twice the radius. $2\\cdot 6=12$. Length of BC — A side divided by the sine of its opposite angle equals the circumdiameter. $12\\cdot \\sin\\left(52^\\circ\\right)\\approx 9.4561$. The perpendicular from the centre bisects BC. Use the radius as hypotenuse and half of BC as one leg. The result is approximately $3.694$."
     },
     "steps": [
       {
@@ -5979,10 +6415,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "מרחק המרכז מהמיתר",
+          "en": "Centre-to-chord distance"
+        },
+        "value": "sqrt((6)^2-((12*sind(52))/2)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "האנך מהמרכז למיתר ופיתגורס",
+            "en": "Perpendicular to a chord and Pythagoras"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circumradius-8"
+    },
+    "followUp": {
+      "needs": [
+        "r",
+        "a"
+      ]
     }
   },
   "core-circumradius-9": {
@@ -5990,16 +6462,16 @@
     "layout": "claim-reason",
     "topic": "core-circumradius",
     "title": {
-      "he": "מיתר הנשען על זווית מרכזית 100°",
-      "en": "Chord subtending a central angle of 100°"
+      "he": "שטח המשולש שבין שני הרדיוסים והמיתר",
+      "en": "Area between the two radii and the chord"
     },
     "prompt": {
-      "he": "מיתר חותך ממעגל שרדיוסו $10$ קשת שזוויתה המרכזית $100^\\circ$. מצאו זווית היקפית הנשענת על אותה קשת ואת אורך המיתר בעזרת משפט הסינוסים המורחב.",
-      "en": "A chord cuts off an arc with central angle $100^\\circ$ in a circle of radius $10$. Find an inscribed angle subtending that arc and obtain the chord length using the extended sine rule."
+      "he": "מיתר חותך ממעגל שרדיוסו $10$ קשת שזוויתה המרכזית $100^\\circ$. מצאו זווית היקפית הנשענת על אותה קשת ואת אורך המיתר בעזרת משפט הסינוסים המורחב. מצאו את שטח המשולש שנוצר משני הרדיוסים ומהמיתר.",
+      "en": "A chord cuts off an arc with central angle $100^\\circ$ in a circle of radius $10$. Find an inscribed angle subtending that arc and obtain the chord length using the extended sine rule. Find the area of the triangle formed by the two radii and this chord."
     },
     "worked": {
-      "he": "זווית היקפית הנשענת על הקשת במעלות — הזווית המרכזית כפולה מהזווית ההיקפית הנשענת על אותה קשת. $100/2=50$. אורך המיתר — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $2\\cdot 10\\cdot \\sin\\left(50^\\circ\\right)\\approx 15.3209$.",
-      "en": "Inscribed angle subtending the arc in degrees — The central angle is twice the inscribed angle subtending the same arc. $100/2=50$. Chord length — A side divided by the sine of its opposite angle equals the circumdiameter. $2\\cdot 10\\cdot \\sin\\left(50^\\circ\\right)\\approx 15.3209$."
+      "he": "זווית היקפית הנשענת על הקשת במעלות — הזווית המרכזית כפולה מהזווית ההיקפית הנשענת על אותה קשת. $100/2=50$. אורך המיתר — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $2\\cdot 10\\cdot \\sin\\left(50^\\circ\\right)\\approx 15.3209$. הגובה מהמרכז למיתר נמצא בעזרת פיתגורס בחצי המשולש. מכפילים אותו במחצית אורך המיתר השלם. התוצאה בקירוב היא $49.24$.",
+      "en": "Inscribed angle subtending the arc in degrees — The central angle is twice the inscribed angle subtending the same arc. $100/2=50$. Chord length — A side divided by the sine of its opposite angle equals the circumdiameter. $2\\cdot 10\\cdot \\sin\\left(50^\\circ\\right)\\approx 15.3209$. The centre-to-chord altitude is found by Pythagoras on half the chord. Multiply it by half the full chord length. The result is approximately $49.24$."
     },
     "steps": [
       {
@@ -6061,10 +6533,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש שבין שני הרדיוסים והמיתר",
+          "en": "Area between the two radii and the chord"
+        },
+        "value": "((2*10*sind(50))/2)*sqrt((10)^2-((2*10*sind(50))/2)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "גובה מהמרכז למיתר ושטח משולש",
+            "en": "Chord altitude and triangle area"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circumradius-9"
+    },
+    "followUp": {
+      "needs": [
+        "r",
+        "a"
+      ]
     }
   },
   "core-cosines-2": {
@@ -6564,16 +7072,16 @@
     "layout": "claim-reason",
     "topic": "core-cosines",
     "title": {
-      "he": "שביל מול פנייה של 100°",
-      "en": "A path opposite a turn of 100°"
+      "he": "החיסכון במעבר ישיר",
+      "en": "Distance saved by the direct path"
     },
     "prompt": {
-      "he": "שני שבילים באורך $7$ ו־$10$ יוצאים מאותה נקודה וביניהם זווית $100^\\circ$. מצאו את המרחק הישר בין הקצוות ואת היקף המשולש שנוצר.",
-      "en": "Two paths of lengths $7$ and $10$ start at one point and enclose $100^\\circ$. Find the straight distance between their ends and the triangular circuit's perimeter."
+      "he": "שני שבילים באורך $7$ ו־$10$ יוצאים מאותה נקודה וביניהם זווית $100^\\circ$. מצאו את המרחק הישר בין הקצוות ואת היקף המשולש שנוצר. הולכים מקצה אחד לקצה האחר. כמה דרך חוסכים במעבר ישיר בהשוואה למעבר דרך נקודת המוצא המשותפת?",
+      "en": "Two paths of lengths $7$ and $10$ start at one point and enclose $100^\\circ$. Find the straight distance between their ends and the triangular circuit's perimeter. A walker goes from one endpoint to the other. How much distance does the direct path save compared with returning through their common starting point?"
     },
     "worked": {
-      "he": "מרחק בין הקצוות — משפט הקוסינוסים. $\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 13.1648$. היקף המסלול — היקף הוא סכום אורכי הצלעות. $7+10+\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 30.1648$.",
-      "en": "Distance between ends — Cosine rule. $\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 13.1648$. Circuit perimeter — Perimeter is the sum of the side lengths. $7+10+\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 30.1648$."
+      "he": "מרחק בין הקצוות — משפט הקוסינוסים. $\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 13.1648$. היקף המסלול — היקף הוא סכום אורכי הצלעות. $7+10+\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 30.1648$. המסלול העקיף עובר בשני השבילים הנתונים. מחסרים מסכומם את המרחק הישיר שהתקבל ממשפט הקוסינוסים. התוצאה בקירוב היא $3.835$.",
+      "en": "Distance between ends — Cosine rule. $\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 13.1648$. Circuit perimeter — Perimeter is the sum of the side lengths. $7+10+\\sqrt{7^2+10^2-2\\cdot 7\\cdot 10\\cdot \\cos\\left(100^\\circ\\right)}\\approx 30.1648$. The indirect route uses both original paths. Subtract the endpoint distance obtained by the cosine rule. The result is approximately $3.835$."
     },
     "steps": [
       {
@@ -6635,10 +7143,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "החיסכון במעבר ישיר",
+          "en": "Distance saved by the direct path"
+        },
+        "value": "(7)+(10)-(sqrt(7^2+10^2-2*7*10*cosd(100)))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "השוואת אורכי מסלולים",
+            "en": "Comparison of route lengths"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-cosines-8"
+    },
+    "followUp": {
+      "needs": [
+        "b",
+        "c",
+        "side"
+      ]
     }
   },
   "core-cosines-9": {
@@ -6646,16 +7191,16 @@
     "layout": "claim-reason",
     "topic": "core-cosines",
     "title": {
-      "he": "קוסינוס הזווית הגדולה במשולש שצלעו הארוכה 10",
-      "en": "Cosine of the largest angle when the longest side is 10"
+      "he": "שטח המשולש",
+      "en": "Triangle area"
     },
     "prompt": {
-      "he": "אורכי צלעות משולש הם $7,8,10$. מצאו את קוסינוס הזווית הגדולה $C$, ואז את סכום שתי הזוויות האחרות.",
-      "en": "A triangle has sides $7,8,10$. Find the cosine of its largest angle $C$, then the sum of its two other angles."
+      "he": "אורכי צלעות משולש הם $7,8,10$. מצאו את קוסינוס הזווית הגדולה $C$, ואז את סכום שתי הזוויות האחרות. חשבו את השטח בעזרת הקוסינוס שמצאתם בלי לעגל את הזווית עצמה.",
+      "en": "A triangle has sides $7,8,10$. Find the cosine of its largest angle $C$, then the sum of its two other angles. Use the cosine you found to calculate the area without rounding the angle itself."
     },
     "worked": {
-      "he": "קוסינוס C — משפט הקוסינוסים. $(7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\approx 0.1161$. סכום שתי הזוויות האחרות במעלות — סכום הזוויות במשולש הוא 180°. $180-\\arccos\\left((7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\right)\\approx 96.6654$.",
-      "en": "Cosine of C — Cosine rule. $(7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\approx 0.1161$. Sum of the other two angles in degrees — The angles of a triangle sum to 180°. $180-\\arccos\\left((7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\right)\\approx 96.6654$."
+      "he": "קוסינוס C — משפט הקוסינוסים. $(7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\approx 0.1161$. סכום שתי הזוויות האחרות במעלות — סכום הזוויות במשולש הוא 180°. $180-\\arccos\\left((7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\right)\\approx 96.6654$. סינוס של זווית במשולש חיובי. מוצאים אותו מהקוסינוס ומשתמשים בשתי הצלעות הכולאות את C. התוצאה בקירוב היא $27.811$.",
+      "en": "Cosine of C — Cosine rule. $(7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\approx 0.1161$. Sum of the other two angles in degrees — The angles of a triangle sum to 180°. $180-\\arccos\\left((7^2+8^2-10^2)/(2\\cdot 7\\cdot 8)\\right)\\approx 96.6654$. A triangle angle has positive sine. Recover it from the cosine and use the two sides enclosing C. The result is approximately $27.811$."
     },
     "steps": [
       {
@@ -6717,10 +7262,47 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "value": "(7)*(8)*sqrt(1-((7^2+8^2-10^2)/(2*7*8))^2)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "הזהות הטריגונומטרית ונוסחת השטח",
+            "en": "Pythagorean identity and area formula"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-cosines-9"
+    },
+    "followUp": {
+      "needs": [
+        "a",
+        "b",
+        "cos"
+      ]
     }
   },
   "core-circle-2": {
@@ -7220,16 +7802,16 @@
     "layout": "claim-reason",
     "topic": "core-circle",
     "title": {
-      "he": "קצה רדיוס לאחר סיבוב של 210°",
-      "en": "Radius endpoint after a rotation of 210°"
+      "he": "המרחק הישר מנקודת ההתחלה",
+      "en": "Straight distance from the starting point"
     },
     "prompt": {
-      "he": "נקודה יוצאת מ־$(1,0)$ ומסתובבת נגד כיוון השעון $210^\\circ$ במעגל היחידה. מצאו את הזווית ברדיאנים ואת שיעור $x$ הסופי.",
-      "en": "A point on the unit circle rotates $210^\\circ$ counterclockwise from $(1,0)$. Give the angle in radians and the final $x$-coordinate."
+      "he": "נקודה יוצאת מ־$(1,0)$ ומסתובבת נגד כיוון השעון $210^\\circ$ במעגל היחידה. מצאו את הזווית ברדיאנים ואת שיעור $x$ הסופי. מצאו את המרחק הישר מ־(1,0) לנקודת הסיום בעזרת משוואת מעגל היחידה.",
+      "en": "A point on the unit circle rotates $210^\\circ$ counterclockwise from $(1,0)$. Give the angle in radians and the final $x$-coordinate. Find the straight distance from (1,0) to the endpoint of the rotation. Use the unit-circle equation."
     },
     "worked": {
-      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $210\\cdot \\pi /180\\approx 3.6652$. שיעור x — שיעור האופק במעגל היחידה הוא הקוסינוס. $\\cos\\left(210^\\circ\\right)\\approx -0.866$.",
-      "en": "Angle in radians — A half turn is π radians or 180°. $210\\cdot \\pi /180\\approx 3.6652$. x-coordinate — The horizontal unit-circle coordinate is cosine. $\\cos\\left(210^\\circ\\right)\\approx -0.866$."
+      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $210\\cdot \\pi /180\\approx 3.6652$. שיעור x — שיעור האופק במעגל היחידה הוא הקוסינוס. $\\cos\\left(210^\\circ\\right)\\approx -0.866$. ריבוע המרחק הוא (x−1)²+y². לאחר הצבת x²+y²=1 נשאר 2−2x. התוצאה בקירוב היא $1.932$.",
+      "en": "Angle in radians — A half turn is π radians or 180°. $210\\cdot \\pi /180\\approx 3.6652$. x-coordinate — The horizontal unit-circle coordinate is cosine. $\\cos\\left(210^\\circ\\right)\\approx -0.866$. The distance squared is (x−1)²+y². Substituting x²+y²=1 leaves 2−2x. The result is approximately $1.932$."
     },
     "steps": [
       {
@@ -7291,10 +7873,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק הישר מנקודת ההתחלה",
+          "en": "Straight distance from the starting point"
+        },
+        "value": "sqrt(2-2*(cosd(210)))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "נוסחת המרחק ומעגל היחידה",
+            "en": "Distance formula and unit circle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circle-8"
+    },
+    "followUp": {
+      "needs": [
+        "point",
+        "start"
+      ]
     }
   },
   "core-circle-9": {
@@ -7302,16 +7920,16 @@
     "layout": "claim-reason",
     "topic": "core-circle",
     "title": {
-      "he": "קשת בגלגל שרדיוסו 8",
-      "en": "Arc on a wheel of radius 8"
+      "he": "המרחק הישר בין שני המקומות על ההיקף",
+      "en": "Straight distance between the two rim positions"
     },
     "prompt": {
-      "he": "גלגל שרדיוסו $8$ ס״מ מסתובב $60^\\circ$. מצאו את זווית הסיבוב ברדיאנים ואת אורך הקשת שעוברת נקודה על ההיקף ביחס למרכז.",
-      "en": "A wheel of radius $8$ cm rotates through $60^\\circ$. Find the angle in radians and the arc length traced by a point on the rim relative to the centre."
+      "he": "גלגל שרדיוסו $8$ ס״מ מסתובב $60^\\circ$. מצאו את זווית הסיבוב ברדיאנים ואת אורך הקשת שעוברת נקודה על ההיקף ביחס למרכז. מיתר מחבר את מיקומי ההתחלה והסיום על ההיקף כאשר המרכז קבוע. מצאו את אורכו והשוו אותו לאורך הקשת.",
+      "en": "A wheel of radius $8$ cm rotates through $60^\\circ$. Find the angle in radians and the arc length traced by a point on the rim relative to the centre. A cord joins the starting and final rim positions while the centre stays fixed. Find its length and compare it with the arc."
     },
     "worked": {
-      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $60\\cdot \\pi /180\\approx 1.0472$. אורך קשת בס״מ — אורך קשת הוא רדיוס כפול זווית מרכזית ברדיאנים. $8\\cdot 60\\cdot \\pi /180\\approx 8.3776$.",
-      "en": "Angle in radians — A half turn is π radians or 180°. $60\\cdot \\pi /180\\approx 1.0472$. Arc length in cm — Arc length equals radius times central angle in radians. $8\\cdot 60\\cdot \\pi /180\\approx 8.3776$."
+      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $60\\cdot \\pi /180\\approx 1.0472$. אורך קשת בס״מ — אורך קשת הוא רדיוס כפול זווית מרכזית ברדיאנים. $8\\cdot 60\\cdot \\pi /180\\approx 8.3776$. חוצים את הזווית המרכזית. המיתר שווה לפעמיים הרדיוס כפול סינוס מחצית הזווית, והוא קצר מהקשת. התוצאה היא $8$.",
+      "en": "Angle in radians — A half turn is π radians or 180°. $60\\cdot \\pi /180\\approx 1.0472$. Arc length in cm — Arc length equals radius times central angle in radians. $8\\cdot 60\\cdot \\pi /180\\approx 8.3776$. Bisect the central angle. The chord is twice the radius times the sine of the half-angle and is shorter than the arc. The result is $8$."
     },
     "steps": [
       {
@@ -7373,10 +7991,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק הישר בין שני המקומות על ההיקף",
+          "en": "Straight distance between the two rim positions"
+        },
+        "value": "2*(8)*sind((60)/2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "מיתר לפי מחצית הזווית המרכזית",
+            "en": "Chord from half the central angle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circle-9"
+    },
+    "followUp": {
+      "needs": [
+        "radius",
+        "rotation"
+      ]
     }
   },
   "core-identities-2": {
@@ -7876,16 +8530,16 @@
     "layout": "claim-reason",
     "topic": "core-identities",
     "title": {
-      "he": "זווית חדה שסינוסה 8/17",
-      "en": "An acute angle with sine 8/17"
+      "he": "שטח המשולש כאשר אורך היתר יחידה אחת",
+      "en": "Twice the area for unit hypotenuse"
     },
     "prompt": {
-      "he": "נתון $\\sin A=8/17$ והזווית $A$ חדה. מצאו את הקוסינוס ואת הטנגנס בלי לחשב את הזווית.",
-      "en": "Given $\\sin A=8/17$ with $A$ acute, find cosine and tangent without finding the angle."
+      "he": "נתון $\\sin A=8/17$ והזווית $A$ חדה. מצאו את הקוסינוס ואת הטנגנס בלי לחשב את הזווית. בנו משולש ישר זווית שבו זווית זו והיתר באורך יחידה. מהו כפליים שטח המשולש?",
+      "en": "Given $\\sin A=8/17$ with $A$ acute, find cosine and tangent without finding the angle. Use the angle in a right triangle with hypotenuse one. What is twice the area of that triangle?"
     },
     "worked": {
-      "he": "$\\cos A$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $\\sqrt{1-(8/17)^2}\\approx 0.8824$. $\\tan A$ — טנגנס הוא סינוס חלקי קוסינוס. $(8/17)/(15/17)\\approx 0.5333$.",
-      "en": "$\\cos A$ — Sine squared plus cosine squared equals one. $\\sqrt{1-(8/17)^2}\\approx 0.8824$. $\\tan A$ — Tangent is sine divided by cosine. $(8/17)/(15/17)\\approx 0.5333$."
+      "he": "$\\cos A$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $\\sqrt{1-(8/17)^2}\\approx 0.8824$. $\\tan A$ — טנגנס הוא סינוס חלקי קוסינוס. $(8/17)/(15/17)\\approx 0.5333$. כאשר היתר באורך יחידה, הניצבים שווים לסינוס ולקוסינוס. מכפלתם היא כפליים השטח. התוצאה בקירוב היא $0.415$.",
+      "en": "$\\cos A$ — Sine squared plus cosine squared equals one. $\\sqrt{1-(8/17)^2}\\approx 0.8824$. $\\tan A$ — Tangent is sine divided by cosine. $(8/17)/(15/17)\\approx 0.5333$. For unit hypotenuse the legs are the sine and cosine. Their product is twice the area. The result is approximately $0.415$."
     },
     "steps": [
       {
@@ -7947,10 +8601,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש כאשר אורך היתר יחידה אחת",
+          "en": "Twice the area for unit hypotenuse"
+        },
+        "value": "(8/17)*(15/17)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח משולש ישר זווית",
+            "en": "Area of a right triangle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-identities-8"
+    },
+    "followUp": {
+      "needs": [
+        "sin",
+        "cos"
+      ]
     }
   },
   "core-identities-9": {
@@ -7958,16 +8648,16 @@
     "layout": "claim-reason",
     "topic": "core-identities",
     "title": {
-      "he": "סינוס של זווית משלימה לקוסינוס 21/29",
-      "en": "Complementary sine from cosine 21/29"
+      "he": "שיפוע ישר שזווית הנטייה שלו B",
+      "en": "Slope of a line inclined at B"
     },
     "prompt": {
-      "he": "הזוויות $A,B$ חדות וסכומן $90^\\circ$. נתון $\\cos A=21/29$. מצאו את $\\sin B$ ואת $\\cos B$.",
-      "en": "Acute angles $A,B$ sum to $90^\\circ$ and $\\cos A=21/29$. Find $\\sin B$ and $\\cos B$."
+      "he": "הזוויות $A,B$ חדות וסכומן $90^\\circ$. נתון $\\cos A=21/29$. מצאו את $\\sin B$ ואת $\\cos B$. מצאו את שיפועו של ישר שזווית הנטייה שלו ביחס לכיוון האופקי החיובי היא B, בעזרת שני היחסים שמצאתם.",
+      "en": "Acute angles $A,B$ sum to $90^\\circ$ and $\\cos A=21/29$. Find $\\sin B$ and $\\cos B$. Find the slope of a line making angle B with the positive horizontal direction, using the two ratios already found."
     },
     "worked": {
-      "he": "$\\sin B$ — סינוס זווית חדה שווה לקוסינוס הזווית המשלימה ל־90°. $21/29\\approx 0.7241$. $\\cos B$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $\\sqrt{1-(21/29)^2}\\approx 0.6897$.",
-      "en": "$\\sin B$ — The sine of an acute angle equals the cosine of its complement. $21/29\\approx 0.7241$. $\\cos B$ — Sine squared plus cosine squared equals one. $\\sqrt{1-(21/29)^2}\\approx 0.6897$."
+      "he": "$\\sin B$ — סינוס זווית חדה שווה לקוסינוס הזווית המשלימה ל־90°. $21/29\\approx 0.7241$. $\\cos B$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $\\sqrt{1-(21/29)^2}\\approx 0.6897$. השיפוע הוא טנגנס B, ולכן מחלקים את סינוס B בקוסינוס B. התוצאה היא $1.05$.",
+      "en": "$\\sin B$ — The sine of an acute angle equals the cosine of its complement. $21/29\\approx 0.7241$. $\\cos B$ — Sine squared plus cosine squared equals one. $\\sqrt{1-(21/29)^2}\\approx 0.6897$. The slope is tan B, obtained by dividing sin B by cos B. The result is $1.05$."
     },
     "steps": [
       {
@@ -8029,10 +8719,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שיפוע ישר שזווית הנטייה שלו B",
+          "en": "Slope of a line inclined at B"
+        },
+        "value": "(21/29)/(20/29)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שיפוע כטנגנס זווית הנטייה",
+            "en": "Slope as tangent of inclination"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-identities-9"
+    },
+    "followUp": {
+      "needs": [
+        "sinB",
+        "cosB"
+      ]
     }
   },
   "core-addition-2": {
@@ -8532,16 +9258,16 @@
     "layout": "claim-reason",
     "topic": "core-addition",
     "title": {
-      "he": "זווית כפולה מתוך סינוס 8/17",
-      "en": "Double angle from sine 8/17"
+      "he": "טנגנס הזווית הכפולה",
+      "en": "Tangent of the double angle"
     },
     "prompt": {
-      "he": "הזווית $A$ חדה. נתון $\\sin A=8/17$ ו־$\\cos A=15/17$. חשבו את הסינוס ואת הקוסינוס של הזווית הכפולה.",
-      "en": "Angle $A$ is acute with $\\sin A=8/17$ and $\\cos A=15/17$. Find the sine and cosine of its double."
+      "he": "הזווית $A$ חדה. נתון $\\sin A=8/17$ ו־$\\cos A=15/17$. חשבו את הסינוס ואת הקוסינוס של הזווית הכפולה. קרן יוצרת עם הכיוון החיובי של ציר x את הזווית הכפולה. מצאו את השיפוע ובדקו את הרביע בעזרת סימני היחסים.",
+      "en": "Angle $A$ is acute with $\\sin A=8/17$ and $\\cos A=15/17$. Find the sine and cosine of its double. A ray forms the double angle with the positive x-axis. Find its slope and use its sign to check the quadrant against your two ratios."
     },
     "worked": {
-      "he": "$\\sin(2A)$ — נוסחת הסינוס של זווית כפולה. $2\\cdot (8/17)\\cdot (15/17)\\approx 0.8304$. $\\cos(2A)$ — נוסחת הקוסינוס של זווית כפולה. $(15/17)^2-(8/17)^2\\approx 0.5571$.",
-      "en": "$\\sin(2A)$ — Double-angle formula for sine. $2\\cdot (8/17)\\cdot (15/17)\\approx 0.8304$. $\\cos(2A)$ — Double-angle formula for cosine. $(15/17)^2-(8/17)^2\\approx 0.5571$."
+      "he": "$\\sin(2A)$ — נוסחת הסינוס של זווית כפולה. $2\\cdot (8/17)\\cdot (15/17)\\approx 0.8304$. $\\cos(2A)$ — נוסחת הקוסינוס של זווית כפולה. $(15/17)^2-(8/17)^2\\approx 0.5571$. שיפוע הקרן הוא מנת הסינוס והקוסינוס של הזווית הכפולה. סימני הסינוס והקוסינוס קובעים את הרביע. התוצאה בקירוב היא $1.491$.",
+      "en": "$\\sin(2A)$ — Double-angle formula for sine. $2\\cdot (8/17)\\cdot (15/17)\\approx 0.8304$. $\\cos(2A)$ — Double-angle formula for cosine. $(15/17)^2-(8/17)^2\\approx 0.5571$. The ray’s slope is the quotient of the double-angle sine and cosine. The separate signs locate its quadrant. The result is approximately $1.491$."
     },
     "steps": [
       {
@@ -8603,10 +9329,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "טנגנס הזווית הכפולה",
+          "en": "Tangent of the double angle"
+        },
+        "value": "(240/289)/(161/289)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "טנגנס כמנת סינוס וקוסינוס",
+            "en": "Tangent as a quotient"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-addition-8"
+    },
+    "followUp": {
+      "needs": [
+        "sin",
+        "cos"
+      ]
     }
   },
   "core-addition-9": {
@@ -8614,16 +9376,16 @@
     "layout": "claim-reason",
     "topic": "core-addition",
     "title": {
-      "he": "סכום זוויות חדות עם יתר ייחוס 17",
-      "en": "Sum of acute angles with reference hypotenuse 17"
+      "he": "שיפוע הקרן לאחר שני סיבובים",
+      "en": "Slope after two rotations"
     },
     "prompt": {
-      "he": "נתון $\\sin A=8/17$, $\\cos A=15/17$, $\\sin B=7/25$ ו־$\\cos B=24/25$. חשבו את הסינוס ואת הקוסינוס של $A+B$.",
-      "en": "Given $\\sin A=8/17$, $\\cos A=15/17$, $\\sin B=7/25$ and $\\cos B=24/25$, find the sine and cosine of $A+B$."
+      "he": "נתון $\\sin A=8/17$, $\\cos A=15/17$, $\\sin B=7/25$ ו־$\\cos B=24/25$. חשבו את הסינוס ואת הקוסינוס של $A+B$. מסובבים את הכיוון החיובי של ציר x נגד כיוון השעון בזווית A ואחריה B. מה שיפוע הקרן שהתקבלה ובאיזה רביע היא נמצאת?",
+      "en": "Given $\\sin A=8/17$, $\\cos A=15/17$, $\\sin B=7/25$ and $\\cos B=24/25$, find the sine and cosine of $A+B$. Rotate the positive x-axis counterclockwise by A and then B. What is the slope of the resulting ray? Determine its quadrant from your two results."
     },
     "worked": {
-      "he": "$\\sin(A+B)$ — נוסחת הסינוס לסכום או להפרש זוויות. $(8\\cdot 24+15\\cdot 7)/(17\\cdot 25)\\approx 0.6988$. $\\cos(A+B)$ — נוסחת הקוסינוס לסכום או להפרש זוויות. $(15\\cdot 24-8\\cdot 7)/(17\\cdot 25)\\approx 0.7153$.",
-      "en": "$\\sin(A+B)$ — Sine addition or subtraction formula. $(8\\cdot 24+15\\cdot 7)/(17\\cdot 25)\\approx 0.6988$. $\\cos(A+B)$ — Cosine addition or subtraction formula. $(15\\cdot 24-8\\cdot 7)/(17\\cdot 25)\\approx 0.7153$."
+      "he": "$\\sin(A+B)$ — נוסחת הסינוס לסכום או להפרש זוויות. $(8\\cdot 24+15\\cdot 7)/(17\\cdot 25)\\approx 0.6988$. $\\cos(A+B)$ — נוסחת הקוסינוס לסכום או להפרש זוויות. $(15\\cdot 24-8\\cdot 7)/(17\\cdot 25)\\approx 0.7153$. שיעורי נקודת הקצה על מעגל היחידה הם הקוסינוס והסינוס של סכום הזוויות. היחס בין השיעור האנכי לאופקי נותן את השיפוע. התוצאה בקירוב היא $0.977$.",
+      "en": "$\\sin(A+B)$ — Sine addition or subtraction formula. $(8\\cdot 24+15\\cdot 7)/(17\\cdot 25)\\approx 0.6988$. $\\cos(A+B)$ — Cosine addition or subtraction formula. $(15\\cdot 24-8\\cdot 7)/(17\\cdot 25)\\approx 0.7153$. The coordinates of the unit endpoint are cos(A+B) and sin(A+B). Their vertical-to-horizontal ratio is the slope. The result is approximately $0.977$."
     },
     "steps": [
       {
@@ -8685,10 +9447,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שיפוע הקרן לאחר שני סיבובים",
+          "en": "Slope after two rotations"
+        },
+        "value": "(297/425)/(304/425)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "טנגנס כמנת סינוס וקוסינוס",
+            "en": "Tangent as a quotient"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-addition-9"
+    },
+    "followUp": {
+      "needs": [
+        "sin",
+        "cos"
+      ]
     }
   },
   "core-equations-2": {
@@ -9188,16 +9986,16 @@
     "layout": "claim-reason",
     "topic": "core-equations",
     "title": {
-      "he": "פתרונות למשוואת סינוס עם מקדם 2",
-      "en": "Sine equation with coefficient 2"
+      "he": "רוחב התחום במעלות",
+      "en": "Width of the interval in degrees"
     },
     "prompt": {
-      "he": "פתרו $2 \\sin x=\\sqrt{3}$ בתחום $0^\\circ≤x<360^\\circ$. חשבו את ערך הסינוס ואת כל הזוויות בתחום.",
-      "en": "Solve $2 \\sin x=\\sqrt{3}$ for $0^\\circ≤x<360^\\circ$. Give the sine value and all angles in the interval."
+      "he": "פתרו $2 \\sin x=\\sqrt{3}$ בתחום $0^\\circ≤x<360^\\circ$. חשבו את ערך הסינוס ואת כל הזוויות בתחום. בין שני הפתרונות, האם הסינוס גדול מערך הגבול או קטן ממנו? מצאו את רוחב תחום הזוויות במעלות.",
+      "en": "Solve $2 \\sin x=\\sqrt{3}$ for $0^\\circ≤x<360^\\circ$. Give the sine value and all angles in the interval. Between the two solutions, does the sine exceed or fall below its boundary value? Find the angular width of that interval."
     },
     "worked": {
-      "he": "סינוס x — בידוד הנעלם במשוואה. $(\\sqrt{3})/2\\approx 0.866$. כל הפתרונות במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו סינוס. $(60,120)=(60,\\;120)$.",
-      "en": "Sine of x — Isolating the unknown in the equation. $(\\sqrt{3})/2\\approx 0.866$. All solutions in degrees — Reflection on the unit circle gives angles with the same sine. $(60,120)=(60,\\;120)$."
+      "he": "סינוס x — בידוד הנעלם במשוואה. $(\\sqrt{3})/2\\approx 0.866$. כל הפתרונות במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו סינוס. $(60,120)=(60,\\;120)$. בין הפתרונות שברביע הראשון והשני הסינוס עולה מעל ערך הגבול. מחסרים את הזווית הקטנה מהגדולה. התוצאה היא $60$.",
+      "en": "Sine of x — Isolating the unknown in the equation. $(\\sqrt{3})/2\\approx 0.866$. All solutions in degrees — Reflection on the unit circle gives angles with the same sine. $(60,120)=(60,\\;120)$. Between these first- and second-quadrant solutions the sine rises above the boundary. Subtract the smaller angle from the larger. The result is $60$."
     },
     "steps": [
       {
@@ -9259,10 +10057,45 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "רוחב התחום במעלות",
+          "en": "Width of the interval in degrees"
+        },
+        "value": "(120)-(60)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "תחומי הסינוס במעגל היחידה",
+            "en": "Sine intervals on the unit circle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-equations-8"
+    },
+    "followUp": {
+      "needs": [
+        "roots"
+      ]
     }
   },
   "core-equations-9": {
@@ -9270,16 +10103,16 @@
     "layout": "claim-reason",
     "topic": "core-equations",
     "title": {
-      "he": "חיתוכי קוסינוס לאחר הזזה בגובה 5",
-      "en": "Cosine intersections after a vertical shift by 5"
+      "he": "מידת התחום הכולל שבו הקוסינוס גדול מערך הגבול",
+      "en": "Total angle where the cosine exceeds the boundary value"
     },
     "prompt": {
-      "he": "פתרו $\\cos x+5=11/2$ בתחום $0^\\circ≤x<360^\\circ$. חשבו את ערך הקוסינוס ואת כל הפתרונות.",
-      "en": "Solve $\\cos x+5=11/2$ for $0^\\circ≤x<360^\\circ$. Give the cosine value and every solution."
+      "he": "פתרו $\\cos x+5=11/2$ בתחום $0^\\circ≤x<360^\\circ$. חשבו את ערך הקוסינוס ואת כל הפתרונות. באותו סיבוב שלם, בכמה מעלות בסך הכול הקוסינוס גדול ממש מהערך שמצאתם? ציינו את שני התחומים המרכיבים את התשובה.",
+      "en": "Solve $\\cos x+5=11/2$ for $0^\\circ≤x<360^\\circ$. Give the cosine value and every solution. In the same full turn, for how many degrees in total is the cosine strictly greater than the value you found? Identify both component intervals."
     },
     "worked": {
-      "he": "קוסינוס x — בידוד הנעלם במשוואה. $(11/2)-5=0.5$. כל הפתרונות במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו קוסינוס. $(60,360-60)=(60,\\;300)$.",
-      "en": "Cosine of x — Isolating the unknown in the equation. $(11/2)-5=0.5$. All solutions in degrees — Reflection on the unit circle gives angles with the same cosine. $(60,360-60)=(60,\\;300)$."
+      "he": "קוסינוס x — בידוד הנעלם במשוואה. $(11/2)-5=0.5$. כל הפתרונות במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו קוסינוס. $(60,360-60)=(60,\\;300)$. לוקחים את התחום שלפני החצייה הראשונה ואת התחום שאחרי השנייה. סכומם משלים לסיבוב שלם את התחום שבין שתי החציות. התוצאה היא $120$.",
+      "en": "Cosine of x — Isolating the unknown in the equation. $(11/2)-5=0.5$. All solutions in degrees — Reflection on the unit circle gives angles with the same cosine. $(60,360-60)=(60,\\;300)$. Use the part before the first crossing and the part after the second. Together they cover the complement of the angle between the crossings. The result is $120$."
     },
     "steps": [
       {
@@ -9341,10 +10174,45 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "מידת התחום הכולל שבו הקוסינוס גדול מערך הגבול",
+          "en": "Total angle where the cosine exceeds the boundary value"
+        },
+        "value": "360-((300)-(60))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "תחומי הקוסינוס במעגל היחידה",
+            "en": "Cosine intervals on the unit circle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-equations-9"
+    },
+    "followUp": {
+      "needs": [
+        "roots"
+      ]
     }
   },
   "core-period-2": {
@@ -9844,16 +10712,16 @@
     "layout": "claim-reason",
     "topic": "core-period",
     "title": {
-      "he": "מחזור ושיא בגל עם תדירות זוויתית 5",
-      "en": "Period and peak at angular frequency 5"
+      "he": "החצייה הראשונה של קו האמצע אחרי האפס",
+      "en": "First positive midline crossing"
     },
     "prompt": {
-      "he": "נתונה הפונקציה $f(x)=3+4 \\cos(5x)$, כאשר $x$ ברדיאנים. מצאו את המחזור היסודי ואת הערך המרבי.",
-      "en": "Let $f(x)=3+4 \\cos(5x)$ with $x$ in radians. Find the fundamental period and maximum value."
+      "he": "נתונה הפונקציה $f(x)=3+4 \\cos(5x)$, כאשר $x$ ברדיאנים. מצאו את המחזור היסודי ואת הערך המרבי. החל מ־x=0 מצאו את ערך x החיובי הראשון שבו הגרף חוצה את קו האמצע וקבעו אם הוא בעלייה או בירידה.",
+      "en": "Let $f(x)=3+4 \\cos(5x)$ with $x$ in radians. Find the fundamental period and maximum value. Starting at x=0, find the first positive x where the curve crosses its midline and decide whether it is rising or falling."
     },
     "worked": {
-      "he": "מחזור יסודי — המחזור של סינוס או קוסינוס הוא 2π חלקי הערך המוחלט של המקדם של המשתנה. $2\\cdot \\pi /5\\approx 1.2566$. ערך מרבי — הסינוס והקוסינוס מקבלים ערכים בין מינוס אחת לאחת. $3+4=7$.",
-      "en": "Fundamental period — The sine or cosine period is 2π divided by the absolute angular frequency. $2\\cdot \\pi /5\\approx 1.2566$. Maximum value — Sine and cosine take values from minus one to one. $3+4=7$."
+      "he": "מחזור יסודי — המחזור של סינוס או קוסינוס הוא 2π חלקי הערך המוחלט של המקדם של המשתנה. $2\\cdot \\pi /5\\approx 1.2566$. ערך מרבי — הסינוס והקוסינוס מקבלים ערכים בין מינוס אחת לאחת. $3+4=7$. גרף הקוסינוס הנתון מתחיל בשיא. כעבור רבע מחזור הוא חוצה את קו האמצע בירידה. התוצאה בקירוב היא $0.314$.",
+      "en": "Fundamental period — The sine or cosine period is 2π divided by the absolute angular frequency. $2\\cdot \\pi /5\\approx 1.2566$. Maximum value — Sine and cosine take values from minus one to one. $3+4=7$. The cosine begins at its maximum. A quarter of the fundamental period later it crosses the midline while decreasing. The result is approximately $0.314$."
     },
     "steps": [
       {
@@ -9915,10 +10783,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "החצייה הראשונה של קו האמצע אחרי האפס",
+          "en": "First positive midline crossing"
+        },
+        "value": "(2*pi/5)/4"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "רבע מחזור מהקיצון לקו האמצע",
+            "en": "Quarter-period from an extremum to the midline"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-period-8"
+    },
+    "followUp": {
+      "needs": [
+        "period",
+        "extreme",
+        "f"
+      ]
     }
   },
   "core-period-9": {
@@ -9926,16 +10831,16 @@
     "layout": "claim-reason",
     "topic": "core-period",
     "title": {
-      "he": "שחזור גל שערכו המרבי 11",
-      "en": "Reconstruct a wave with maximum 11"
+      "he": "ערך הפונקציה בגובה חצי משרעת מעל קו האמצע",
+      "en": "Value at half the amplitude above the midline"
     },
     "prompt": {
-      "he": "גרף סינוס נע בין $-1$ ל־$11$. מצאו את המשרעת ואת גובה קו האמצע.",
-      "en": "A sinusoidal graph ranges from $-1$ to $11$. Find the amplitude and midline height."
+      "he": "גרף סינוס נע בין $-1$ ל־$11$. מצאו את המשרעת ואת גובה קו האמצע. מעבירים ישר אופקי בגובה חצי משרעת מעל קו האמצע. מצאו את גובהו והסבירו כמה פעמים הסינוסואידה פוגשת אותו במחזור אחד, כשקצה משותף נספר פעם אחת.",
+      "en": "A sinusoidal graph ranges from $-1$ to $11$. Find the amplitude and midline height. A horizontal line is drawn half an amplitude above the midline. Find its height and explain how often a sinusoid meets it during one complete period, counting a shared endpoint once."
     },
     "worked": {
-      "he": "משרעת — המשרעת היא מחצית ההפרש בין הערך המרבי לערך המזערי. $(11-(-1))/2=6$. גובה קו האמצע — גובה קו האמצע הוא ממוצע הערכים הקיצוניים. $(11+(-1))/2=5$.",
-      "en": "Amplitude — Amplitude is half the difference of the extremes. $(11-(-1))/2=6$. Midline height — The midline is the mean of the extremes. $(11+(-1))/2=5$."
+      "he": "משרעת — המשרעת היא מחצית ההפרש בין הערך המרבי לערך המזערי. $(11-(-1))/2=6$. גובה קו האמצע — גובה קו האמצע הוא ממוצע הערכים הקיצוניים. $(11+(-1))/2=5$. מוסיפים חצי משרעת לגובה קו האמצע. הגובה נמצא ממש בין הקצוות ולכן יש שתי חציות בכל מחזור. התוצאה היא $8$.",
+      "en": "Amplitude — Amplitude is half the difference of the extremes. $(11-(-1))/2=6$. Midline height — The midline is the mean of the extremes. $(11+(-1))/2=5$. Add half the amplitude to the midline. This lies strictly between the extremes, so there are two crossings per period. The result is $8$."
     },
     "steps": [
       {
@@ -9997,10 +10902,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "ערך הפונקציה בגובה חצי משרעת מעל קו האמצע",
+          "en": "Value at half the amplitude above the midline"
+        },
+        "value": "(5)+(6)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "גובה ביחס לקו האמצע",
+            "en": "Height relative to the midline"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-period-9"
+    },
+    "followUp": {
+      "needs": [
+        "amp",
+        "mid"
+      ]
     }
   },
   "core-derivatives-2": {
@@ -10500,16 +11441,16 @@
     "layout": "claim-reason",
     "topic": "core-derivatives",
     "title": {
-      "he": "שיפועי משיקים לגל סינוס עם מקדם 4",
-      "en": "Tangent slopes on a sine wave with coefficient 4"
+      "he": "מקום המינימום המקומי החיובי הראשון",
+      "en": "First positive local minimum location"
     },
     "prompt": {
-      "he": "נתונה $f(x)=4 \\sin(5x)$ ברדיאנים. כתבו את המקדם $K$ בנגזרת $f'(x)=K \\cos(5x)$ ומצאו את שיפוע המשיק ב־$x=\\pi /10$.",
-      "en": "For $f(x)=4 \\sin(5x)$ in radians, find $K$ in $f'(x)=K \\cos(5x)$ and the tangent slope at $x=\\pi /10$."
+      "he": "נתונה $f(x)=4 \\sin(5x)$ ברדיאנים. כתבו את המקדם $K$ בנגזרת $f'(x)=K \\cos(5x)$ ומצאו את שיפוע המשיק ב־$x=\\pi /10$. סווגו נקודה נייחת זו. היכן נמצא המינימום המקומי הראשון עבור x חיובי? נמקו בעזרת סימן הנגזרת.",
+      "en": "For $f(x)=4 \\sin(5x)$ in radians, find $K$ in $f'(x)=K \\cos(5x)$ and the tangent slope at $x=\\pi /10$. Classify this stationary point. Where is the first positive local minimum? Justify using the sign of the derivative."
     },
     "worked": {
-      "he": "$K$ — נגזרת סינוס היא קוסינוס, עם כלל השרשרת. $4\\cdot 5=20$. שיפוע המשיק — שיפוע המשיק שווה לערך הנגזרת בנקודת ההשקה. $20\\cdot \\cos(\\pi /2)=0$.",
-      "en": "$K$ — Differentiate sine using cosine and the chain rule. $4\\cdot 5=20$. Tangent slope — The tangent slope equals the derivative at the point of contact. $20\\cdot \\cos(\\pi /2)=0$."
+      "he": "$K$ — נגזרת סינוס היא קוסינוס, עם כלל השרשרת. $4\\cdot 5=20$. שיפוע המשיק — שיפוע המשיק שווה לערך הנגזרת בנקודת ההשקה. $20\\cdot \\cos(\\pi /2)=0$. בארגומנט π/2 הנגזרת עוברת מחיובי לשלילי. ב־3π/2 היא חוזרת לחיובית, ולכן שיעור x של המינימום הראשון הוא פי שלושה מזה של המקסימום. התוצאה בקירוב היא $0.942$.",
+      "en": "$K$ — Differentiate sine using cosine and the chain rule. $4\\cdot 5=20$. Tangent slope — The tangent slope equals the derivative at the point of contact. $20\\cdot \\cos(\\pi /2)=0$. At argument π/2 the derivative changes from positive to negative. At 3π/2 it changes back, so the first minimum is at three times the x-coordinate of that maximum. The result is approximately $0.942$."
     },
     "steps": [
       {
@@ -10571,10 +11512,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "מקום המינימום המקומי החיובי הראשון",
+          "en": "First positive local minimum location"
+        },
+        "value": "3*(pi/10)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שינוי סימן הנגזרת",
+            "en": "Sign changes of the derivative"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-derivatives-8"
+    },
+    "followUp": {
+      "needs": [
+        "m",
+        "f",
+        "point"
+      ]
     }
   },
   "core-derivatives-9": {
@@ -10582,16 +11560,16 @@
     "layout": "claim-reason",
     "topic": "core-derivatives",
     "title": {
-      "he": "משיק לגרף קוסינוס עם תדירות זוויתית 4",
-      "en": "Tangent to cosine at angular frequency 4"
+      "he": "שיעור החיתוך של המשיק עם ציר y",
+      "en": "y-intercept of the tangent"
     },
     "prompt": {
-      "he": "נתונה $f(x)=6 \\cos(4x)$ ברדיאנים. מצאו את $K$ בנגזרת $K \\sin(4x)$ ואת שיפוע המשיק ב־$x=\\pi /8$.",
-      "en": "For $f(x)=6 \\cos(4x)$ in radians, find $K$ in its derivative $K \\sin(4x)$ and the tangent slope at $x=\\pi /8$."
+      "he": "נתונה $f(x)=6 \\cos(4x)$ ברדיאנים. מצאו את $K$ בנגזרת $K \\sin(4x)$ ואת שיפוע המשיק ב־$x=\\pi /8$. מצאו את שיעור החיתוך של המשיק בנקודה הנתונה עם ציר y. הסבירו מדוע נקודת ההשקה עצמה נמצאת על הציר האופקי.",
+      "en": "For $f(x)=6 \\cos(4x)$ in radians, find $K$ in its derivative $K \\sin(4x)$ and the tangent slope at $x=\\pi /8$. Find the y-intercept of the tangent at the specified x. Explain why the tangent point itself lies on the horizontal axis."
     },
     "worked": {
-      "he": "$K$ — נגזרת קוסינוס היא מינוס סינוס, עם כלל השרשרת. $-6\\cdot 4=-24$. שיפוע המשיק — שיפוע המשיק שווה לערך הנגזרת בנקודת ההשקה. $-24\\cdot \\sin(\\pi /2)=-24$.",
-      "en": "$K$ — Differentiate cosine using negative sine and the chain rule. $-6\\cdot 4=-24$. Tangent slope — The tangent slope equals the derivative at the point of contact. $-24\\cdot \\sin(\\pi /2)=-24$."
+      "he": "$K$ — נגזרת קוסינוס היא מינוס סינוס, עם כלל השרשרת. $-6\\cdot 4=-24$. שיפוע המשיק — שיפוע המשיק שווה לערך הנגזרת בנקודת ההשקה. $-24\\cdot \\sin(\\pi /2)=-24$. הארגומנט של הקוסינוס הוא π/2 ולכן גובה הנקודה אפס. משוואת המשיק היא השיפוע כפול ההפרש מערך x הנתון. התוצאה בקירוב היא $9.425$.",
+      "en": "$K$ — Differentiate cosine using negative sine and the chain rule. $-6\\cdot 4=-24$. Tangent slope — The tangent slope equals the derivative at the point of contact. $-24\\cdot \\sin(\\pi /2)=-24$. The cosine argument is π/2, so the point has height zero. The tangent equation is its slope times the difference from the given x. The result is approximately $9.425$."
     },
     "steps": [
       {
@@ -10653,10 +11631,47 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שיעור החיתוך של המשיק עם ציר y",
+          "en": "y-intercept of the tangent"
+        },
+        "value": "0-(-24)*(pi/8)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "משוואת המשיק",
+            "en": "Tangent line equation"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-derivatives-9"
+    },
+    "followUp": {
+      "needs": [
+        "m",
+        "point",
+        "f"
+      ]
     }
   },
   "core-integration-2": {
@@ -11156,16 +12171,16 @@
     "layout": "claim-reason",
     "topic": "core-integration",
     "title": {
-      "he": "אינטגרל של קשת סינוס עם מקדם 5",
-      "en": "Integrating a sine arch of amplitude 5"
+      "he": "הגובה הממוצע בקטע",
+      "en": "Mean height on the interval"
     },
     "prompt": {
-      "he": "נתונה $f(x)=5 \\sin(4x)$ ברדיאנים. מצאו את $K$ כך ש־$F(x)=K \\cos(4x)$ קדומה ל־$f$. חשבו את האינטגרל מ־0 עד $\\pi /4$.",
-      "en": "Let $f(x)=5 \\sin(4x)$ in radians. Find $K$ so that $F(x)=K \\cos(4x)$ is an antiderivative. Evaluate the integral from 0 to $\\pi /4$."
+      "he": "נתונה $f(x)=5 \\sin(4x)$ ברדיאנים. מצאו את $K$ כך ש־$F(x)=K \\cos(4x)$ קדומה ל־$f$. חשבו את האינטגרל מ־0 עד $\\pi /4$. מלבן שבסיסו אותו קטע צריך להיות שווה בשטחו לשטח שמתחת לקשת. מצאו את גובהו.",
+      "en": "Let $f(x)=5 \\sin(4x)$ in radians. Find $K$ so that $F(x)=K \\cos(4x)$ is an antiderivative. Evaluate the integral from 0 to $\\pi /4$. A rectangle on the same interval must have the same area as the sine arch. Find its height."
     },
     "worked": {
-      "he": "$K$ — פונקציה קדומה לסינוס מתקבלת ממינוס קוסינוס וכלל השרשרת ההפוך. $-5/4=-1.25$. ערך האינטגרל — ערך אינטגרל מסוים הוא הפרש ערכי פונקציה קדומה בקצוות. $(-5/4)\\cdot (\\cos(\\pi )-\\cos(0))=2.5$.",
-      "en": "$K$ — Integrate sine using negative cosine and the reverse chain rule. $-5/4=-1.25$. Integral value — A definite integral is the difference of antiderivative values at the endpoints. $(-5/4)\\cdot (\\cos(\\pi )-\\cos(0))=2.5$."
+      "he": "$K$ — פונקציה קדומה לסינוס מתקבלת ממינוס קוסינוס וכלל השרשרת ההפוך. $-5/4=-1.25$. ערך האינטגרל — ערך אינטגרל מסוים הוא הפרש ערכי פונקציה קדומה בקצוות. $(-5/4)\\cdot (\\cos(\\pi )-\\cos(0))=2.5$. הקשת נמצאת מעל הציר. מחלקים את האינטגרל באורך הבסיס ומקבלים את הגובה המבוקש. התוצאה בקירוב היא $3.183$.",
+      "en": "$K$ — Integrate sine using negative cosine and the reverse chain rule. $-5/4=-1.25$. Integral value — A definite integral is the difference of antiderivative values at the endpoints. $(-5/4)\\cdot (\\cos(\\pi )-\\cos(0))=2.5$. The arch lies above the axis. Divide its integral by the length of the base to obtain the required height. The result is approximately $3.183$."
     },
     "steps": [
       {
@@ -11227,10 +12242,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הגובה הממוצע בקטע",
+          "en": "Mean height on the interval"
+        },
+        "value": "(2*5/4)/((pi/4)-(0))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "גובה מלבן שווה שטח",
+            "en": "Height of an equal-area rectangle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-integration-8"
+    },
+    "followUp": {
+      "needs": [
+        "value",
+        "a",
+        "b"
+      ]
     }
   },
   "core-integration-9": {
@@ -11238,16 +12290,16 @@
     "layout": "claim-reason",
     "topic": "core-integration",
     "title": {
-      "he": "פונקציה קדומה עם ערך התחלתי 3",
-      "en": "Antiderivative with initial value 3"
+      "he": "השינוי המצטבר מאפס עד קצה הקטע הנתון",
+      "en": "Net change from zero to the stated endpoint"
     },
     "prompt": {
-      "he": "נתון $F'(x)=7 \\cos(4x)$ ו־$F(0)=3$ ברדיאנים. מצאו את $K$ בביטוי $F(x)=K \\sin(4x)+C$ ואת $F(\\pi /8)$.",
-      "en": "Given $F'(x)=7 \\cos(4x)$ and $F(0)=3$ in radians, find $K$ in $F(x)=K \\sin(4x)+C$ and evaluate $F(\\pi /8)$."
+      "he": "נתון $F'(x)=7 \\cos(4x)$ ו־$F(0)=3$ ברדיאנים. מצאו את $K$ בביטוי $F(x)=K \\sin(4x)+C$ ואת $F(\\pi /8)$. מה האינטגרל של הנגזרת הנתונה מאפס עד קצה הקטע? הסבירו מה יקרה לערכו אם נוסיף קבוע ל־F.",
+      "en": "Given $F'(x)=7 \\cos(4x)$ and $F(0)=3$ in radians, find $K$ in $F(x)=K \\sin(4x)+C$ and evaluate $F(\\pi /8)$. What is the integral of the given derivative from zero to the specified endpoint? Explain what happens if one adds a constant to F."
     },
     "worked": {
-      "he": "$K$ — פונקציה קדומה לקוסינוס מתקבלת מסינוס וכלל השרשרת ההפוך. $7/4=1.75$. ערך הפונקציה בקצה — הצבה בפונקציה הנתונה. $3+(7/4)\\cdot \\sin(\\pi /2)=4.75$.",
-      "en": "$K$ — Integrate cosine using sine and the reverse chain rule. $7/4=1.75$. Endpoint value — Substitution into the given function. $3+(7/4)\\cdot \\sin(\\pi /2)=4.75$."
+      "he": "$K$ — פונקציה קדומה לקוסינוס מתקבלת מסינוס וכלל השרשרת ההפוך. $7/4=1.75$. ערך הפונקציה בקצה — הצבה בפונקציה הנתונה. $3+(7/4)\\cdot \\sin(\\pi /2)=4.75$. מחסרים את הערך ההתחלתי מהסופי. תוספת אותו קבוע לשני ערכי הקצה מצטמצמת בהפרש. התוצאה היא $1.75$.",
+      "en": "$K$ — Integrate cosine using sine and the reverse chain rule. $7/4=1.75$. Endpoint value — Substitution into the given function. $3+(7/4)\\cdot \\sin(\\pi /2)=4.75$. Subtract the initial value from the terminal value. Adding the same constant to both endpoints cancels in the difference. The result is $1.75$."
     },
     "steps": [
       {
@@ -11309,10 +12361,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "השינוי המצטבר מאפס עד קצה הקטע הנתון",
+          "en": "Net change from zero to the stated endpoint"
+        },
+        "value": "(3+7/4)-(3)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "המשפט היסודי של החדו״א",
+            "en": "Fundamental theorem of calculus"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-integration-9"
+    },
+    "followUp": {
+      "needs": [
+        "value",
+        "init"
+      ]
     }
   },
   "core-space-2": {
@@ -11812,16 +12900,16 @@
     "layout": "claim-reason",
     "topic": "core-space",
     "title": {
-      "he": "נטיית אלכסון של תיבה בגובה 7",
-      "en": "Inclination of a box diagonal at height 7"
+      "he": "אורך האלכסון המרחבי",
+      "en": "Space diagonal length"
     },
     "prompt": {
-      "he": "בסיסה של תיבה הוא מלבן שצלעותיו $8,15$ וגובה התיבה $7$. חשבו את אורך היטל אלכסון התיבה על הבסיס ואת הזווית בין האלכסון למישור הבסיס.",
-      "en": "A rectangular box has base sides $8,15$ and height $7$. Find the length of the space diagonal's projection on the base and its angle to the base plane."
+      "he": "בסיסה של תיבה הוא מלבן שצלעותיו $8,15$ וגובה התיבה $7$. חשבו את אורך היטל אלכסון התיבה על הבסיס ואת הזווית בין האלכסון למישור הבסיס. מוט ישר מחבר קדקודים נגדיים בתיבה. חשבו את אורכו והסבירו מדוע היטל על צלע אחת בבסיס אינו מתאים למוט הזה.",
+      "en": "A rectangular box has base sides $8,15$ and height $7$. Find the length of the space diagonal's projection on the base and its angle to the base plane. A straight brace joins the opposite corners of the box. Calculate its length and explain why using a single base edge as its projection gives the wrong brace."
     },
     "worked": {
-      "he": "אורך ההיטל — משפט פיתגורס. $\\sqrt{8^2+15^2}=17$. הזווית עם המישור במעלות — הזווית בין ישר למישור היא הזווית בין הישר להיטלו על המישור. $\\arctan\\left(7/17\\right)\\approx 22.3801$.",
-      "en": "Projection length — Pythagorean theorem. $\\sqrt{8^2+15^2}=17$. Angle with the plane in degrees — The line–plane angle is the angle between the line and its projection. $\\arctan\\left(7/17\\right)\\approx 22.3801$."
+      "he": "אורך ההיטל — משפט פיתגורס. $\\sqrt{8^2+15^2}=17$. הזווית עם המישור במעלות — הזווית בין ישר למישור היא הזווית בין הישר להיטלו על המישור. $\\arctan\\left(7/17\\right)\\approx 22.3801$. האלכסון בבסיס והגובה האנכי הם ניצבים מאונכים. היתר הוא המוט המבוקש. התוצאה בקירוב היא $18.385$.",
+      "en": "Projection length — Pythagorean theorem. $\\sqrt{8^2+15^2}=17$. Angle with the plane in degrees — The line–plane angle is the angle between the line and its projection. $\\arctan\\left(7/17\\right)\\approx 22.3801$. Use the base diagonal and the vertical height as perpendicular legs. Their hypotenuse is the brace. The result is approximately $18.385$."
     },
     "steps": [
       {
@@ -11883,10 +12971,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "אורך האלכסון המרחבי",
+          "en": "Space diagonal length"
+        },
+        "value": "sqrt((17)^2+(7)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "משפט פיתגורס במישור ההיטל",
+            "en": "Pythagoras in the projection triangle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-space-8"
+    },
+    "followUp": {
+      "needs": [
+        "d",
+        "h"
+      ]
     }
   },
   "core-space-9": {
@@ -11894,16 +13018,16 @@
     "layout": "claim-reason",
     "topic": "core-space",
     "title": {
-      "he": "מקצוע צדדי בפירמידה שבסיסה ריבוע שצלעו 10",
-      "en": "Lateral edge of a square pyramid with base side 10"
+      "he": "זווית הנטייה של המקצוע הצדדי במעלות",
+      "en": "Inclination of the lateral edge in degrees"
     },
     "prompt": {
-      "he": "קדקוד פירמידה נמצא $6$ יחידות מעל מרכז בסיס ריבועי שצלעו $10$. חשבו את המרחק ממרכז הבסיס לקדקוד בבסיס ואת אורך המקצוע הצדדי.",
-      "en": "A pyramid apex is $6$ units vertically above the centre of a square base of side $10$. Find the distance from the centre to a base vertex and then the lateral edge length."
+      "he": "קדקוד פירמידה נמצא $6$ יחידות מעל מרכז בסיס ריבועי שצלעו $10$. חשבו את המרחק ממרכז הבסיס לקדקוד בבסיס ואת אורך המקצוע הצדדי. מצאו את הזווית שבין המקצוע הצדדי למישור הבסיס. זהו את ההיטל המגדיר אותה.",
+      "en": "A pyramid apex is $6$ units vertically above the centre of a square base of side $10$. Find the distance from the centre to a base vertex and then the lateral edge length. Find the angle between the lateral edge and the base plane. Identify the projection that defines this angle."
     },
     "worked": {
-      "he": "מרחק מהמרכז לקדקוד בבסיס — משפט פיתגורס. $\\sqrt{2\\cdot (10/2)^2}\\approx 7.0711$. אורך המקצוע הצדדי — משפט פיתגורס. $\\sqrt{2\\cdot (10/2)^2+6^2}\\approx 9.2736$.",
-      "en": "Centre-to-vertex distance — Pythagorean theorem. $\\sqrt{2\\cdot (10/2)^2}\\approx 7.0711$. Lateral edge length — Pythagorean theorem. $\\sqrt{2\\cdot (10/2)^2+6^2}\\approx 9.2736$."
+      "he": "מרחק מהמרכז לקדקוד בבסיס — משפט פיתגורס. $\\sqrt{2\\cdot (10/2)^2}\\approx 7.0711$. אורך המקצוע הצדדי — משפט פיתגורס. $\\sqrt{2\\cdot (10/2)^2+6^2}\\approx 9.2736$. ההיטל מחבר קדקוד בבסיס עם מרכזו. טנגנס זווית הנטייה הוא גובה הפירמידה חלקי אורך ההיטל. התוצאה בקירוב היא $40.316$.",
+      "en": "Centre-to-vertex distance — Pythagorean theorem. $\\sqrt{2\\cdot (10/2)^2}\\approx 7.0711$. Lateral edge length — Pythagorean theorem. $\\sqrt{2\\cdot (10/2)^2+6^2}\\approx 9.2736$. The projection runs from a base vertex to the centre. The tangent of the inclination is the pyramid height divided by that projection. The result is approximately $40.316$."
     },
     "steps": [
       {
@@ -11965,10 +13089,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית הנטייה של המקצוע הצדדי במעלות",
+          "en": "Inclination of the lateral edge in degrees"
+        },
+        "value": "atand((6)/(sqrt(2*(10/2)^2)))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "הזווית בין ישר למישור",
+            "en": "Angle between a line and a plane"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-space-9"
+    },
+    "followUp": {
+      "needs": [
+        "h",
+        "r"
+      ]
     }
   },
   "core-vectors-2": {
@@ -12468,16 +13628,16 @@
     "layout": "claim-reason",
     "topic": "core-vectors",
     "title": {
-      "he": "הזווית בין ציר לווקטור שרכיבו האופקי 4",
-      "en": "Angle with the axis for horizontal component 4"
+      "he": "גודל הרכיב המאונך ל־u",
+      "en": "Magnitude perpendicular to u"
     },
     "prompt": {
-      "he": "נתונים הווקטורים $u=(1,0)$ ו־$v=(4,5)$. חשבו את המכפלה הסקלרית ואת הזווית ביניהם.",
-      "en": "For vectors $u=(1,0)$ and $v=(4,5)$, find the dot product and the angle between them."
+      "he": "נתונים הווקטורים $u=(1,0)$ ו־$v=(4,5)$. חשבו את המכפלה הסקלרית ואת הזווית ביניהם. פרקו את v לרכיב מקביל ל־u ולרכיב מאונך לו. מצאו בעזרת הזווית את גודל הרכיב המאונך ובדקו אותו לפי השיעורים.",
+      "en": "For vectors $u=(1,0)$ and $v=(4,5)$, find the dot product and the angle between them. Resolve v into directions parallel and perpendicular to u. Find the magnitude of the perpendicular component by using the angle and check it against the given coordinates."
     },
     "worked": {
-      "he": "מכפלה סקלרית — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $1\\cdot 4+0\\cdot 5=4$. הזווית בין הווקטורים במעלות — מכפלה סקלרית שווה למכפלת אורכי הווקטורים בקוסינוס הזווית. $\\arccos\\left(4/\\sqrt{4^2+5^2}\\right)\\approx 51.3402$.",
-      "en": "Dot product — A dot product is the sum of corresponding component products. $1\\cdot 4+0\\cdot 5=4$. Angle between the vectors in degrees — Dot product equals the product of the vector lengths and the cosine of their angle. $\\arccos\\left(4/\\sqrt{4^2+5^2}\\right)\\approx 51.3402$."
+      "he": "מכפלה סקלרית — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $1\\cdot 4+0\\cdot 5=4$. הזווית בין הווקטורים במעלות — מכפלה סקלרית שווה למכפלת אורכי הווקטורים בקוסינוס הזווית. $\\arccos\\left(4/\\sqrt{4^2+5^2}\\right)\\approx 51.3402$. הווקטור u בכיוון ציר x. גודל הרכיב המבוקש הוא האורך של v כפול סינוס הזווית, השווה לערך המוחלט של שיעור y, כלומר 5. התוצאה היא $5$.",
+      "en": "Dot product — A dot product is the sum of corresponding component products. $1\\cdot 4+0\\cdot 5=4$. Angle between the vectors in degrees — Dot product equals the product of the vector lengths and the cosine of their angle. $\\arccos\\left(4/\\sqrt{4^2+5^2}\\right)\\approx 51.3402$. Since u points along the x-axis, the required magnitude is the length of v times the sine of the angle. It equals the absolute y-coordinate, 5. The result is $5$."
     },
     "steps": [
       {
@@ -12539,10 +13699,46 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "גודל הרכיב המאונך ל־u",
+          "en": "Magnitude perpendicular to u"
+        },
+        "value": "sqrt(4^2+5^2)*sind((acosd(4/sqrt(4^2+5^2))))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "רכיב מאונך של וקטור",
+            "en": "Perpendicular vector component"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-vectors-8"
+    },
+    "followUp": {
+      "needs": [
+        "v",
+        "angle"
+      ]
     }
   },
   "core-vectors-9": {
@@ -12550,16 +13746,16 @@
     "layout": "claim-reason",
     "topic": "core-vectors",
     "title": {
-      "he": "רכיב חסר בווקטורים מאונכים עם רכיב ראשון 4",
-      "en": "Missing component of perpendicular vectors starting with 4"
+      "he": "המרחק בין קצות v ו־w",
+      "en": "Distance between the tips of v and w"
     },
     "prompt": {
-      "he": "הווקטורים $u=(4,1)$ ו־$v=(5,t)$ מאונכים. חשבו את $t$, ואז מצאו את המכפלה של $u$ בווקטור $w=(5,6)$.",
-      "en": "Vectors $u=(4,1)$ and $v=(5,t)$ are perpendicular. Find $t$, then find the dot product of $u$ with $w=(5,6)$."
+      "he": "הווקטורים $u=(4,1)$ ו־$v=(5,t)$ מאונכים. חשבו את $t$, ואז מצאו את המכפלה של $u$ בווקטור $w=(5,6)$. הציבו את v ואת w בראשית הצירים. לאחר הטלת תנאי המאונכות של v ל־u, מה המרחק בין קצות v ו־w?",
+      "en": "Vectors $u=(4,1)$ and $v=(5,t)$ are perpendicular. Find $t$, then find the dot product of $u$ with $w=(5,6)$. Place both v and w at the origin. What is the distance between their tips after imposing perpendicularity to u on v?"
     },
     "worked": {
-      "he": "$t$ — המכפלה הסקלרית של וקטורים מאונכים היא אפס. $-4\\cdot 5=-20$. $u · w$ — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $4\\cdot 5+6=26$.",
-      "en": "$t$ — Perpendicular vectors have zero dot product. $-4\\cdot 5=-20$. $u · w$ — A dot product is the sum of corresponding component products. $4\\cdot 5+6=26$."
+      "he": "$t$ — המכפלה הסקלרית של וקטורים מאונכים היא אפס. $-4\\cdot 5=-20$. $u · w$ — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $4\\cdot 5+6=26$. לשני הקצוות אותו שיעור x, שערכו 5. המרחק הוא הערך המוחלט של ההפרש בין שיעורי y שהם t ו־6. התוצאה היא $26$.",
+      "en": "$t$ — Perpendicular vectors have zero dot product. $-4\\cdot 5=-20$. $u · w$ — A dot product is the sum of corresponding component products. $4\\cdot 5+6=26$. The tips have the same x-coordinate, 5. Their distance is the absolute difference between the y-coordinates t and 6. The result is $26$."
     },
     "steps": [
       {
@@ -12621,10 +13817,47 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק בין קצות v ו־w",
+          "en": "Distance between the tips of v and w"
+        },
+        "value": "abs((-20)-6)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "מרחק בין נקודות על ישר אנכי",
+            "en": "Distance on a vertical line"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-vectors-9"
+    },
+    "followUp": {
+      "needs": [
+        "t",
+        "v",
+        "w"
+      ]
     }
   },
   "core-polar-2": {
@@ -13124,16 +14357,16 @@
     "layout": "claim-reason",
     "topic": "core-polar",
     "title": {
-      "he": "ארגומנט של נקודה במישור (-4, -4)",
-      "en": "Argument of the point (-4, -4)"
+      "he": "הערך המוחלט לאחר שמעלים את z בריבוע",
+      "en": "Modulus after squaring z"
     },
     "prompt": {
-      "he": "במישור המרוכב נקודה בעלת שיעורים $(-4,-4)$. חשבו את הערך המוחלט ואת הארגומנט ברדיאנים בתחום $0≤θ<2\\pi $.",
-      "en": "A complex number has coordinates $(-4,-4)$. Find its modulus and its argument in radians in $0≤θ<2\\pi $."
+      "he": "במישור המרוכב נקודה בעלת שיעורים $(-4,-4)$. חשבו את הערך המוחלט ואת הארגומנט ברדיאנים בתחום $0≤θ<2\\pi $. העלו את המספר המרוכב בריבוע. מצאו את הערך המוחלט של התמונה וקבעו על איזה ציר היא נמצאת בעזרת הזווית הכפולה.",
+      "en": "A complex number has coordinates $(-4,-4)$. Find its modulus and its argument in radians in $0≤θ<2\\pi $. Square the complex number. Find the modulus of the image and identify the axis on which it lies using the doubled argument."
     },
     "worked": {
-      "he": "ערך מוחלט — ערך מוחלט של מספר מרוכב הוא מרחקו מראשית הצירים. $\\sqrt{(-4)^2+(-4)^2}\\approx 5.6569$. ארגומנט ברדיאנים — קובעים ארגומנט לפי זווית הייחוס והרביע. $5\\cdot \\pi /4\\approx 3.927$.",
-      "en": "Modulus — The modulus of a complex number is its distance from the origin. $\\sqrt{(-4)^2+(-4)^2}\\approx 5.6569$. Argument in radians — Determine the argument from the reference angle and quadrant. $5\\cdot \\pi /4\\approx 3.927$."
+      "he": "ערך מוחלט — ערך מוחלט של מספר מרוכב הוא מרחקו מראשית הצירים. $\\sqrt{(-4)^2+(-4)^2}\\approx 5.6569$. ארגומנט ברדיאנים — קובעים ארגומנט לפי זווית הייחוס והרביע. $5\\cdot \\pi /4\\approx 3.927$. בהעלאה בריבוע מעלים בריבוע את הערך המוחלט ומכפילים את הארגומנט. לערכים המוחלטים של השיעורים המקוריים אותו גודל ולכן התמונה על הציר המדומה. התוצאה היא $32$.",
+      "en": "Modulus — The modulus of a complex number is its distance from the origin. $\\sqrt{(-4)^2+(-4)^2}\\approx 5.6569$. Argument in radians — Determine the argument from the reference angle and quadrant. $5\\cdot \\pi /4\\approx 3.927$. Squaring squares the modulus and doubles the argument. Since the original coordinates have equal absolute values, the square lies on the imaginary axis. The result is $32$."
     },
     "steps": [
       {
@@ -13195,10 +14428,47 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הערך המוחלט לאחר שמעלים את z בריבוע",
+          "en": "Modulus after squaring z"
+        },
+        "value": "(4*sqrt(2))^2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "העלאה בחזקה בהצגה קוטבית",
+            "en": "Powers in polar form"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-polar-8"
+    },
+    "followUp": {
+      "needs": [
+        "x",
+        "y",
+        "r"
+      ]
     }
   },
   "core-polar-9": {
@@ -13206,16 +14476,16 @@
     "layout": "claim-reason",
     "topic": "core-polar",
     "title": {
-      "he": "מהצגה קוטבית לזוג רכיבים בזווית 150°",
-      "en": "Polar to rectangular components at 150°"
+      "he": "המרחק מהנקודה הצמודה",
+      "en": "Distance to the conjugate point"
     },
     "prompt": {
-      "he": "למספר $z$ ערך מוחלט $6$ וארגומנט $150^\\circ$. חשבו את החלק הממשי ואת החלק המדומה.",
-      "en": "The modulus of $z$ is $6$ and its argument is $150^\\circ$. Find the real and imaginary parts."
+      "he": "למספר $z$ ערך מוחלט $6$ וארגומנט $150^\\circ$. חשבו את החלק הממשי ואת החלק המדומה. סמנו את הנקודה המייצגת את המספר הצמוד. מצאו את המרחק בין שתי הנקודות במישור המרוכב.",
+      "en": "The modulus of $z$ is $6$ and its argument is $150^\\circ$. Find the real and imaginary parts. Mark the point representing the conjugate. Find the distance between the two points on the complex plane."
     },
     "worked": {
-      "he": "חלק ממשי — החלק הממשי הוא הרדיוס כפול קוסינוס הארגומנט. $6\\cdot \\cos\\left(150^\\circ\\right)\\approx -5.1962$. חלק מדומה — החלק המדומה הוא הרדיוס כפול סינוס הארגומנט. $6\\cdot \\sin\\left(150^\\circ\\right)=3$.",
-      "en": "Real part — The real part is the radius times the cosine of the argument. $6\\cdot \\cos\\left(150^\\circ\\right)\\approx -5.1962$. Imaginary part — The imaginary part is the radius times the sine of the argument. $6\\cdot \\sin\\left(150^\\circ\\right)=3$."
+      "he": "חלק ממשי — החלק הממשי הוא הרדיוס כפול קוסינוס הארגומנט. $6\\cdot \\cos\\left(150^\\circ\\right)\\approx -5.1962$. חלק מדומה — החלק המדומה הוא הרדיוס כפול סינוס הארגומנט. $6\\cdot \\sin\\left(150^\\circ\\right)=3$. הצמדה משמרת את החלק הממשי והופכת את סימן החלק המדומה. המרחק האנכי הוא פעמיים הערך המוחלט של החלק המדומה. התוצאה היא $6$.",
+      "en": "Real part — The real part is the radius times the cosine of the argument. $6\\cdot \\cos\\left(150^\\circ\\right)\\approx -5.1962$. Imaginary part — The imaginary part is the radius times the sine of the argument. $6\\cdot \\sin\\left(150^\\circ\\right)=3$. Conjugation preserves the real part and reverses the imaginary part. The vertical separation is twice the magnitude of the imaginary part. The result is $6$."
     },
     "steps": [
       {
@@ -13277,10 +14547,46 @@
           }
         ],
         "correct": 2
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק מהנקודה הצמודה",
+          "en": "Distance to the conjugate point"
+        },
+        "value": "2*abs((6*sind(150)))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "הצמדה כשיקוף בציר הממשי",
+            "en": "Conjugation as reflection in the real axis"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-polar-9"
+    },
+    "followUp": {
+      "needs": [
+        "real",
+        "imag"
+      ]
     }
   },
   "core-ratios-10": {
@@ -13292,12 +14598,12 @@
       "en": "One shared leg, two viewing angles"
     },
     "prompt": {
-      "he": "במשולשים ישרי הזווית $ABC,ADC$, הניצב $AC=12$ משותף והזווית הישרה בשניהם היא ב־$C$. נתון $BC=5$, $DC=9$. מצאו את $\\tan BAC$ ואת $\\sin DAC$.",
-      "en": "Right triangles $ABC,ADC$ share the leg $AC=12$ and are both right-angled at $C$. Given $BC=5$ and $DC=9$, find $\\tan BAC$ and $\\sin DAC$."
+      "he": "במשולשים ישרי הזווית $ABC,ADC$, הניצב $AC=12$ משותף והזווית הישרה בשניהם היא ב־$C$. נתון $BC=5$, $DC=9$. מצאו את $\\tan BAC$ ואת $\\sin DAC$. איזו מהזוויות בקדקוד A גדולה יותר? מצאו את ההפרש במעלות בעזרת שני היחסים שחישבתם.",
+      "en": "Right triangles $ABC,ADC$ share the leg $AC=12$ and are both right-angled at $C$. Given $BC=5$ and $DC=9$, find $\\tan BAC$ and $\\sin DAC$. Which angle at A is larger? Find the difference in degrees using the two ratios you calculated."
     },
     "worked": {
-      "he": "$\\tan BAC$ — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $5/12\\approx 0.4167$. $\\sin DAC$ — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $9/\\sqrt{12^2+9^2}=0.6$.",
-      "en": "$\\tan BAC$ — Tangent is the opposite leg divided by the adjacent leg. $5/12\\approx 0.4167$. $\\sin DAC$ — Sine is the opposite leg divided by the hypotenuse. $9/\\sqrt{12^2+9^2}=0.6$."
+      "he": "$\\tan BAC$ — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $5/12\\approx 0.4167$. $\\sin DAC$ — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $9/\\sqrt{12^2+9^2}=0.6$. שתי הזוויות חדות. מחשבים את זווית DAC בעזרת הסינוס ההפוך של 9/15 ואת זווית BAC בעזרת הטנגנס ההפוך של 5/12. מחסרים את הזווית הקטנה BAC מהגדולה DAC. התוצאה בקירוב היא $14.25$.",
+      "en": "$\\tan BAC$ — Tangent is the opposite leg divided by the adjacent leg. $5/12\\approx 0.4167$. $\\sin DAC$ — Sine is the opposite leg divided by the hypotenuse. $9/\\sqrt{12^2+9^2}=0.6$. Both angles are acute. The inverse sine of 9/15 gives angle DAC and the inverse tangent of 5/12 gives angle BAC. Subtract the smaller angle BAC from DAC. The result is approximately $14.25$."
     },
     "steps": [
       {
@@ -13359,10 +14665,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הפרש הזוויות החדות בקדקוד A במעלות",
+          "en": "Difference between the acute angles at A in degrees"
+        },
+        "value": "asind((3/5))-atand((5/12))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "פונקציות טריגונומטריות הפוכות והפרש זוויות",
+            "en": "Inverse trigonometric functions and angle subtraction"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-ratios-10"
+    },
+    "followUp": {
+      "needs": [
+        "t",
+        "s"
+      ]
     }
   },
   "core-plane-measures-10": {
@@ -13374,12 +14716,12 @@
       "en": "The triangular pane above a window"
     },
     "prompt": {
-      "he": "חלון מורכב ממלבן שרוחבו 8 מ׳ וגובהו 3 מ׳, ומעליו משולש שווה שוקיים שבסיסו כל צלע המלבן העליונה. זוויות הבסיס של המשולש הן $35^\\circ$. חשבו את גובה המשולש ואת שטחו של החלק המשולש.",
-      "en": "A window consists of a rectangle 8 m wide and 3 m tall, topped by an isosceles triangle spanning the entire width. The triangle has base angles of $35^\\circ$. Find the altitude and area of the triangular pane."
+      "he": "חלון מורכב ממלבן שרוחבו 8 מ׳ וגובהו 3 מ׳, ומעליו משולש שווה שוקיים שבסיסו כל צלע המלבן העליונה. זוויות הבסיס של המשולש הן $35^\\circ$. חשבו את גובה המשולש ואת שטחו של החלק המשולש. איזה אחוז משטח הזכוכית בחלון כולו נמצא בחלק המשולש?",
+      "en": "A window consists of a rectangle 8 m wide and 3 m tall, topped by an isosceles triangle spanning the entire width. The triangle has base angles of $35^\\circ$. Find the altitude and area of the triangular pane. What percentage of the entire glazed window is triangular?"
     },
     "worked": {
-      "he": "גובה החלק המשולש במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $4\\cdot \\tan\\left(35^\\circ\\right)\\approx 2.8008$. שטח החלק המשולש במ״ר — שטח משולש הוא מחצית מכפלת בסיס בגובה שלו. $8\\cdot 4\\cdot \\tan\\left(35^\\circ\\right)/2\\approx 11.2033$.",
-      "en": "Triangular pane height in metres — Tangent is the opposite leg divided by the adjacent leg. $4\\cdot \\tan\\left(35^\\circ\\right)\\approx 2.8008$. Triangular pane area in square metres — Triangle area is half the base times its altitude. $8\\cdot 4\\cdot \\tan\\left(35^\\circ\\right)/2\\approx 11.2033$."
+      "he": "גובה החלק המשולש במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $4\\cdot \\tan\\left(35^\\circ\\right)\\approx 2.8008$. שטח החלק המשולש במ״ר — שטח משולש הוא מחצית מכפלת בסיס בגובה שלו. $8\\cdot 4\\cdot \\tan\\left(35^\\circ\\right)/2\\approx 11.2033$. מחברים את שטח המלבן לשטח המשולש. מחלקים את שטח המשולש בשטח הכולל וממירים לאחוזים. התוצאה בקירוב היא $31.825$.",
+      "en": "Triangular pane height in metres — Tangent is the opposite leg divided by the adjacent leg. $4\\cdot \\tan\\left(35^\\circ\\right)\\approx 2.8008$. Triangular pane area in square metres — Triangle area is half the base times its altitude. $8\\cdot 4\\cdot \\tan\\left(35^\\circ\\right)/2\\approx 11.2033$. Add the rectangle area to the triangle area before dividing the triangle area by the total and converting to a percentage. The result is approximately $31.825$."
     },
     "steps": [
       {
@@ -13441,10 +14783,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "אחוז שטח הזכוכית שבחלק המשולש",
+          "en": "Percentage of glass in the triangular pane"
+        },
+        "value": "100*(8*4*tand(35)/2)/((8*4*tand(35)/2)+(8)*(3))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "אחוז החלק מתוך השלם",
+            "en": "Part as a percentage of the whole"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-plane-measures-10"
+    },
+    "followUp": {
+      "needs": [
+        "base",
+        "height",
+        "area"
+      ]
     }
   },
   "core-sight-10": {
@@ -13452,16 +14831,16 @@
     "layout": "claim-reason",
     "topic": "core-sight",
     "title": {
-      "he": "שתי תצפיות מאותו קו גובה",
-      "en": "Two sightings at the same elevation"
+      "he": "מדידת מגדל משתי נקודות",
+      "en": "A tower observed from two distances"
     },
     "prompt": {
-      "he": "שני מודדים עומדים על קרקע אופקית, באותו צד של מגדל ובקו ישר עם בסיסו. מרחקיהם מהבסיס הם $x$ ו־$x+20$ מ׳. מזוויות הגובה לקצה המגדל התקבלו בהתאמה טנגנסים $3/4$ ו־$1/2$, במדידה מגובה הקרקע. מצאו את $x$ ואת גובה המגדל.",
-      "en": "Two surveyors on level ground stand on the same side of a tower, in line with its base, at distances $x$ and $x+20$ m. The tangents of their ground-level elevation angles to the top are respectively $3/4$ and $1/2$. Find $x$ and the tower height."
+      "he": "שני מודדים עומדים על קרקע אופקית, באותו צד של מגדל ובקו ישר עם בסיסו. מרחקיהם מהבסיס הם $x$ ו־$x+20$ מ׳. מזוויות הגובה לקצה המגדל התקבלו בהתאמה טנגנסים $3/4$ ו־$1/2$, במדידה מגובה הקרקע. מצאו את $x$ ואת גובה המגדל. המודד הקרוב הולך מחצית מהדרך למגדל. מצאו את זווית ההגבהה החדשה מגובה הקרקע והסבירו אם הזווית הוכפלה.",
+      "en": "Two surveyors on level ground stand on the same side of a tower, in line with its base, at distances $x$ and $x+20$ m. The tangents of their ground-level elevation angles to the top are respectively $3/4$ and $1/2$. Find $x$ and the tower height. The nearer surveyor walks halfway to the tower. Find the new elevation angle from ground level and explain whether the angle doubled."
     },
     "worked": {
-      "he": "המרחק הקרוב במטרים — בידוד הנעלם במשוואה. $10/(3/4-1/2)=40$. גובה המגדל במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $40\\cdot 3/4=30$.",
-      "en": "Near distance in metres — Isolating the unknown in the equation. $10/(3/4-1/2)=40$. Tower height in metres — Tangent is the opposite leg divided by the adjacent leg. $40\\cdot 3/4=30$."
+      "he": "המרחק הקרוב במטרים — בידוד הנעלם במשוואה. $10/(3/4-1/2)=40$. גובה המגדל במטרים — טנגנס הוא היחס בין הניצב שמול הזווית לניצב שלידה. $40\\cdot 3/4=30$. הקטנת המרחק האופקי למחצית מכפילה את הטנגנס. הזווית החדשה היא כ־56.31° והמקורית כ־36.87°. התוצאה בקירוב היא $56.31$.",
+      "en": "Near distance in metres — Isolating the unknown in the equation. $10/(3/4-1/2)=40$. Tower height in metres — Tangent is the opposite leg divided by the adjacent leg. $40\\cdot 3/4=30$. Halving the horizontal distance doubles the tangent. The new angle is arctan(30/20), about 56.31°, while the original was about 36.87°. The result is approximately $56.31$."
     },
     "steps": [
       {
@@ -13523,10 +14902,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית ההגבהה החדשה במעלות",
+          "en": "New elevation angle in degrees"
+        },
+        "value": "atand((30)/((40)/2))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "הגדרת הטנגנס",
+            "en": "Tangent in a right triangle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sight-10"
+    },
+    "followUp": {
+      "needs": [
+        "h",
+        "x"
+      ]
     }
   },
   "core-slope-10": {
@@ -13538,12 +14953,12 @@
       "en": "Where a climbing track crosses a height mark"
     },
     "prompt": {
-      "he": "מסילה ישרה עוברת דרך $(2,3)$ ו־$(8,7)$. באיזה $x$ מגיעה המסילה לגובה $y=11$, ומהי זווית הנטייה שלה?",
-      "en": "A straight track passes through $(2,3)$ and $(8,7)$. At what $x$ does it reach $y=11$, and what is its inclination?"
+      "he": "מסילה ישרה עוברת דרך $(2,3)$ ו־$(8,7)$. באיזה $x$ מגיעה המסילה לגובה $y=11$, ומהי זווית הנטייה שלה? מצאו את המרחק לאורך המסילה מהנקודה (2,3) עד החצייה. הבחינו בינו לבין ההתקדמות האופקית.",
+      "en": "A straight track passes through $(2,3)$ and $(8,7)$. At what $x$ does it reach $y=11$, and what is its inclination? Find the distance along the track from (2,3) to this crossing. Distinguish it from the horizontal run."
     },
     "worked": {
-      "he": "$x$ — הצבה במשוואת ישר לפי נקודה ושיפוע. $2+(11-3)/((7-3)/(8-2))=14$. זווית הנטייה במעלות — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\arctan\\left(2/3\\right)\\approx 33.6901$.",
-      "en": "$x$ — Point–slope equation of a line. $2+(11-3)/((7-3)/(8-2))=14$. Inclination in degrees — The tangent of the inclination equals the slope. $\\arctan\\left(2/3\\right)\\approx 33.6901$."
+      "he": "$x$ — הצבה במשוואת ישר לפי נקודה ושיפוע. $2+(11-3)/((7-3)/(8-2))=14$. זווית הנטייה במעלות — הטנגנס של זווית הנטייה שווה לשיפוע הישר. $\\arctan\\left(2/3\\right)\\approx 33.6901$. ההתקדמות האופקית היא 12 והעלייה 8. אורך המסילה הוא היתר של משולש זה. התוצאה בקירוב היא $14.422$.",
+      "en": "$x$ — Point–slope equation of a line. $2+(11-3)/((7-3)/(8-2))=14$. Inclination in degrees — The tangent of the inclination equals the slope. $\\arctan\\left(2/3\\right)\\approx 33.6901$. The increments are 12 horizontally and 8 vertically. The distance along the track is their hypotenuse. The result is approximately $14.422$."
     },
     "steps": [
       {
@@ -13605,10 +15020,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק לאורך המסילה",
+          "en": "Distance travelled along the track"
+        },
+        "value": "sqrt(((14)-2)^2+(11-3)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "נוסחת המרחק",
+            "en": "Distance formula"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-slope-10"
+    },
+    "followUp": {
+      "needs": [
+        "x",
+        "P",
+        "target"
+      ]
     }
   },
   "core-area-10": {
@@ -13620,12 +15072,12 @@
       "en": "Comparing two sails"
     },
     "prompt": {
-      "he": "לשני מפרשים משולשים צלעות באורך 6 ו־10 מ׳. במפרש הראשון הזווית הכלואה היא $50^\\circ$, ובשני $130^\\circ$. חשבו את סינוס הזווית הקהה ואת ההפרש בין השטחים.",
-      "en": "Two triangular sails each have sides of 6 and 10 m. The included angle is $50^\\circ$ in one and $130^\\circ$ in the other. Find the sine of the obtuse angle and the difference in area."
+      "he": "לשני מפרשים משולשים צלעות באורך 6 ו־10 מ׳. במפרש הראשון הזווית הכלואה היא $50^\\circ$, ובשני $130^\\circ$. חשבו את סינוס הזווית הקהה ואת ההפרש בין השטחים. למפרש שלישי אותם שני אורכי צלעות. בחרו את הזווית שתיתן שטח מרבי. בכמה מ״ר יכול שטחו לעלות על שטחו של כל מפרש מקורי?",
+      "en": "Two triangular sails each have sides of 6 and 10 m. The included angle is $50^\\circ$ in one and $130^\\circ$ in the other. Find the sine of the obtuse angle and the difference in area. A third sail keeps the same two side lengths. Choose the angle giving the greatest area. By how many square metres can it exceed either original sail?"
     },
     "worked": {
-      "he": "סינוס הזווית הקהה — לזוויות משלימות ל־180° אותו סינוס. $\\sin\\left(50^\\circ\\right)\\approx 0.766$. הפרש השטחים במ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $6\\cdot 10\\cdot (\\sin\\left(50^\\circ\\right)-\\sin\\left(130^\\circ\\right))/2=0$.",
-      "en": "Sine of the obtuse angle — Supplementary angles have equal sines. $\\sin\\left(50^\\circ\\right)\\approx 0.766$. Area difference in square metres — Triangle area is half the product of two sides and the sine of their included angle. $6\\cdot 10\\cdot (\\sin\\left(50^\\circ\\right)-\\sin\\left(130^\\circ\\right))/2=0$."
+      "he": "סינוס הזווית הקהה — לזוויות משלימות ל־180° אותו סינוס. $\\sin\\left(50^\\circ\\right)\\approx 0.766$. הפרש השטחים במ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $6\\cdot 10\\cdot (\\sin\\left(50^\\circ\\right)-\\sin\\left(130^\\circ\\right))/2=0$. השטח מרבי בזווית 90° וערכו 30. מחסרים ממנו את השטח המקורי, שהוא 30 כפול סינוס 50°. התוצאה בקירוב היא $7.019$.",
+      "en": "Sine of the obtuse angle — Supplementary angles have equal sines. $\\sin\\left(50^\\circ\\right)\\approx 0.766$. Area difference in square metres — Triangle area is half the product of two sides and the sine of their included angle. $6\\cdot 10\\cdot (\\sin\\left(50^\\circ\\right)-\\sin\\left(130^\\circ\\right))/2=0$. The maximum occurs at 90°, when the area is 30. Subtract the original area, which is 30 times sin(50°). The result is approximately $7.019$."
     },
     "steps": [
       {
@@ -13687,10 +15139,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "התוספת המרבית האפשרית לשטח מפרש אחד",
+          "en": "Largest possible increase in one sail’s area"
+        },
+        "value": "30*(1-sind(50))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "חסם לסינוס בנוסחת השטח",
+            "en": "Bound on sine in the area formula"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-area-10"
+    },
+    "followUp": {
+      "needs": [
+        "b",
+        "c",
+        "A"
+      ]
     }
   },
   "core-sines-10": {
@@ -13702,12 +15191,12 @@
       "en": "Can the rods form a triangle?"
     },
     "prompt": {
-      "he": "מתכננים משולש עם $A=30^\\circ$, $a=4$, $b=10$. חשבו איזה ערך נדרש עבור $\\sin B$, ובעזרת תחום הערכים של סינוס קבעו כמה משולשים מתאימים.",
-      "en": "A triangle is proposed with $A=30^\\circ$, $a=4$, $b=10$. Calculate the sine of $B$ required by the data. Use the range of sine to determine how many triangles are possible."
+      "he": "מתכננים משולש עם $A=30^\\circ$, $a=4$, $b=10$. חשבו איזה ערך נדרש עבור $\\sin B$, ובעזרת תחום הערכים של סינוס קבעו כמה משולשים מתאימים. השאירו את A ואת a קבועים ושנו את b. מצאו את b הגדול ביותר שעבורו קיים משולש ואת זווית B בגבול זה.",
+      "en": "A triangle is proposed with $A=30^\\circ$, $a=4$, $b=10$. Calculate the sine of $B$ required by the data. Use the range of sine to determine how many triangles are possible. Keep A and a fixed and allow b to change. Find the greatest b that permits a triangle and identify angle B at the boundary."
     },
     "worked": {
-      "he": "$\\sin B$ — משפט הסינוסים. $10\\cdot \\sin\\left(30^\\circ\\right)/4=1.25$. מספר המשולשים האפשריים — הסינוס והקוסינוס מקבלים ערכים בין מינוס אחת לאחת. $0$.",
-      "en": "$\\sin B$ — Sine rule. $10\\cdot \\sin\\left(30^\\circ\\right)/4=1.25$. Number of possible triangles — Sine and cosine take values from minus one to one. $0$."
+      "he": "$\\sin B$ — משפט הסינוסים. $10\\cdot \\sin\\left(30^\\circ\\right)/4=1.25$. מספר המשולשים האפשריים — הסינוס והקוסינוס מקבלים ערכים בין מינוס אחת לאחת. $0$. ממשפט הסינוסים מתקבל ש־sin B שווה ל־b sin A חלקי a. בגבול העליון הסינוס הוא 1, ולכן B ישרה ו־b שווה 8. התוצאה היא $8$.",
+      "en": "$\\sin B$ — Sine rule. $10\\cdot \\sin\\left(30^\\circ\\right)/4=1.25$. Number of possible triangles — Sine and cosine take values from minus one to one. $0$. The sine rule gives sin B = b sin A / a. At the upper bound sin B is one, so B is 90° and b is 8. The result is $8$."
     },
     "steps": [
       {
@@ -13769,10 +15258,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "האורך המרבי האפשרי של b",
+          "en": "Largest feasible length of b"
+        },
+        "value": "(4)/sind((30))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "תחום ערכי הסינוס",
+            "en": "Range of sine"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-sines-10"
+    },
+    "followUp": {
+      "needs": [
+        "A",
+        "a"
+      ]
     }
   },
   "core-circumradius-10": {
@@ -13784,12 +15309,12 @@
       "en": "Two triangles in the same circle"
     },
     "prompt": {
-      "he": "במשולש ראשון החסום במעגל, צלע באורך 6 נמצאת מול זווית $30^\\circ$. במשולש אחר החסום באותו מעגל צלע $b$ מול זווית $45^\\circ$. חשבו את קוטר המעגל ואת $b$.",
-      "en": "In an inscribed triangle, a side of length 6 faces $30^\\circ$. In a second triangle inscribed in the same circle, side $b$ faces $45^\\circ$. Find the common diameter and $b$."
+      "he": "במשולש ראשון החסום במעגל, צלע באורך 6 נמצאת מול זווית $30^\\circ$. במשולש אחר החסום באותו מעגל צלע $b$ מול זווית $45^\\circ$. חשבו את קוטר המעגל ואת $b$. מה מרחק המרכז המשותף מהמיתר b במשולש השני?",
+      "en": "In an inscribed triangle, a side of length 6 faces $30^\\circ$. In a second triangle inscribed in the same circle, side $b$ faces $45^\\circ$. Find the common diameter and $b$. How far is the common centre from chord b in the second triangle?"
     },
     "worked": {
-      "he": "קוטר — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $6/\\sin\\left(30^\\circ\\right)=12$. הצלע b — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $12\\cdot \\sin\\left(45^\\circ\\right)\\approx 8.4853$.",
-      "en": "Diameter — A side divided by the sine of its opposite angle equals the circumdiameter. $6/\\sin\\left(30^\\circ\\right)=12$. Side b — A side divided by the sine of its opposite angle equals the circumdiameter. $12\\cdot \\sin\\left(45^\\circ\\right)\\approx 8.4853$."
+      "he": "קוטר — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $6/\\sin\\left(30^\\circ\\right)=12$. הצלע b — היחס בין צלע לסינוס הזווית שמולה שווה לקוטר המעגל החוסם. $12\\cdot \\sin\\left(45^\\circ\\right)\\approx 8.4853$. מורידים אנך מהמרכז החוצה את b. היתר שווה למחצית הקוטר המשותף. התוצאה בקירוב היא $4.243$.",
+      "en": "Diameter — A side divided by the sine of its opposite angle equals the circumdiameter. $6/\\sin\\left(30^\\circ\\right)=12$. Side b — A side divided by the sine of its opposite angle equals the circumdiameter. $12\\cdot \\sin\\left(45^\\circ\\right)\\approx 8.4853$. Bisect b with the perpendicular from the centre. The hypotenuse is half the common diameter. The result is approximately $4.243$."
     },
     "steps": [
       {
@@ -13851,10 +15376,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק מהמרכז למיתר b",
+          "en": "Distance from the centre to chord b"
+        },
+        "value": "sqrt(((12)/2)^2-((6*sqrt(2))/2)^2)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "האנך מהמרכז למיתר ופיתגורס",
+            "en": "Perpendicular to a chord and Pythagoras"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circumradius-10"
+    },
+    "followUp": {
+      "needs": [
+        "d",
+        "b"
+      ]
     }
   },
   "core-cosines-10": {
@@ -13866,12 +15427,12 @@
       "en": "Reconstructing the angle between walking routes"
     },
     "prompt": {
-      "he": "שני מטיילים יצאו מאותה נקודה והלכו בקווים ישרים למרחקים 7 ו־9 ק״מ. המרחק בין נקודות הסיום הוא 8 ק״מ. מצאו את הזווית בין המסלולים ואת שטח המשולש שביניהם.",
-      "en": "Two hikers start at one point and walk 7 and 9 km along straight paths. Their endpoints are 8 km apart. Find the angle between the paths and the area of the triangle they bound."
+      "he": "שני מטיילים יצאו מאותה נקודה והלכו בקווים ישרים למרחקים 7 ו־9 ק״מ. המרחק בין נקודות הסיום הוא 8 ק״מ. מצאו את הזווית בין המסלולים ואת שטח המשולש שביניהם. מצאו את המרחק הקצר ביותר מנקודת המוצא לישר העובר בשתי נקודות הסיום.",
+      "en": "Two hikers start at one point and walk 7 and 9 km along straight paths. Their endpoints are 8 km apart. Find the angle between the paths and the area of the triangle they bound. Find the shortest distance from the starting point to the line through the hikers’ endpoints."
     },
     "worked": {
-      "he": "הזווית בין המסלולים במעלות — משפט הקוסינוסים. $\\arccos\\left((7^2+9^2-8^2)/(2\\cdot 7\\cdot 9)\\right)\\approx 58.4119$. שטח בקמ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $63\\cdot \\sqrt{1-(11/21)^2}/2\\approx 26.8328$.",
-      "en": "Angle between the paths in degrees — Cosine rule. $\\arccos\\left((7^2+9^2-8^2)/(2\\cdot 7\\cdot 9)\\right)\\approx 58.4119$. Area in square kilometres — Triangle area is half the product of two sides and the sine of their included angle. $63\\cdot \\sqrt{1-(11/21)^2}/2\\approx 26.8328$."
+      "he": "הזווית בין המסלולים במעלות — משפט הקוסינוסים. $\\arccos\\left((7^2+9^2-8^2)/(2\\cdot 7\\cdot 9)\\right)\\approx 58.4119$. שטח בקמ״ר — שטח משולש הוא מחצית מכפלת שתי צלעות בסינוס הזווית שביניהן. $63\\cdot \\sqrt{1-(11/21)^2}/2\\approx 26.8328$. בוחרים בקטע שאורכו 8 ק״מ כבסיס. פעמיים השטח חלקי 8 נותנים את המרחק המאונך. התוצאה בקירוב היא $6.708$.",
+      "en": "Angle between the paths in degrees — Cosine rule. $\\arccos\\left((7^2+9^2-8^2)/(2\\cdot 7\\cdot 9)\\right)\\approx 58.4119$. Area in square kilometres — Triangle area is half the product of two sides and the sine of their included angle. $63\\cdot \\sqrt{1-(11/21)^2}/2\\approx 26.8328$. Take the 8 km segment as base. Twice the area divided by 8 is the perpendicular distance. The result is approximately $6.708$."
     },
     "steps": [
       {
@@ -13933,10 +15494,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המרחק הקצר מנקודת המוצא לישר המחבר את הקצוות",
+          "en": "Shortest distance from the starting point to the line joining the endpoints"
+        },
+        "value": "2*(63*sqrt(1-(11/21)^2)/2)/(8)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "שטח לפי בסיס וגובה",
+            "en": "Triangle area from base and height"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-cosines-10"
+    },
+    "followUp": {
+      "needs": [
+        "a",
+        "area"
+      ]
     }
   },
   "core-circle-10": {
@@ -13948,12 +15545,12 @@
       "en": "Eleven twelfths of a turn"
     },
     "prompt": {
-      "he": "חוגה יוצאת מ־$(1,0)$ ומשלימה $11/12$ סיבוב נגד כיוון השעון במעגל היחידה. מצאו את זווית הסיבוב ברדיאנים ואת שיעור הגובה הסופי.",
-      "en": "A dial starts at $(1,0)$ on the unit circle and turns counterclockwise through $11/12$ of a revolution. Find its angle in radians and final vertical coordinate."
+      "he": "חוגה יוצאת מ־$(1,0)$ ומשלימה $11/12$ סיבוב נגד כיוון השעון במעגל היחידה. מצאו את זווית הסיבוב ברדיאנים ואת שיעור הגובה הסופי. בכמה רדיאנים נוספים יש לסובב את המחוג נגד כיוון השעון כדי שיגיע לראשונה מהמיקום הנוכחי לציר האופקי?",
+      "en": "A dial starts at $(1,0)$ on the unit circle and turns counterclockwise through $11/12$ of a revolution. Find its angle in radians and final vertical coordinate. How much further must the dial rotate counterclockwise to reach the horizontal axis for the first time after this position?"
     },
     "worked": {
-      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $(11/12)\\cdot 2\\cdot \\pi \\approx 5.7596$. $y$ — שיעור הגובה במעגל היחידה הוא הסינוס. $\\sin(11\\cdot \\pi /6)=-0.5$.",
-      "en": "Angle in radians — A half turn is π radians or 180°. $(11/12)\\cdot 2\\cdot \\pi \\approx 5.7596$. $y$ — The vertical unit-circle coordinate is sine. $\\sin(11\\cdot \\pi /6)=-0.5$."
+      "he": "זווית ברדיאנים — חצי סיבוב הוא π רדיאנים או 180°. $(11/12)\\cdot 2\\cdot \\pi \\approx 5.7596$. $y$ — שיעור הגובה במעגל היחידה הוא הסינוס. $\\sin(11\\cdot \\pi /6)=-0.5$. נקודת הסיום ברביע הרביעי. החצייה הבאה של הציר האופקי היא בסיום סיבוב שלם, ולכן מחסרים את הזווית הנוכחית מ־2π. התוצאה בקירוב היא $0.524$.",
+      "en": "Angle in radians — A half turn is π radians or 180°. $(11/12)\\cdot 2\\cdot \\pi \\approx 5.7596$. $y$ — The vertical unit-circle coordinate is sine. $\\sin(11\\cdot \\pi /6)=-0.5$. The endpoint is in quadrant IV. The next horizontal-axis crossing is at a full turn, so subtract the current angle from 2π. The result is approximately $0.524$."
     },
     "steps": [
       {
@@ -14015,10 +15612,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "הסיבוב הנוסף הקטן ביותר נגד כיוון השעון ברדיאנים",
+          "en": "Smallest further counterclockwise turn in radians"
+        },
+        "value": "2*pi-(11*pi/6)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "זוויות החיתוך עם הציר האופקי",
+            "en": "Horizontal-axis crossings"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-circle-10"
+    },
+    "followUp": {
+      "needs": [
+        "theta",
+        "point"
+      ]
     }
   },
   "core-identities-10": {
@@ -14030,12 +15663,12 @@
       "en": "Checking three ratios of one angle"
     },
     "prompt": {
-      "he": "תלמידה כתבה שעבור זווית חדה $\\sin A=3/5$, $\\cos A=4/5$, $\\tan A=4/3$. בדקו את סכום ריבועי שני היחסים הראשונים, ואז הזינו את הטנגנס המתאים להם.",
-      "en": "A student lists $\\sin A=3/5$, $\\cos A=4/5$, $\\tan A=4/3$ for one acute angle. Check the sum of squares of the first two ratios, then give the tangent consistent with them."
+      "he": "תלמידה כתבה שעבור זווית חדה $\\sin A=3/5$, $\\cos A=4/5$, $\\tan A=4/3$. בדקו את סכום ריבועי שני היחסים הראשונים, ואז הזינו את הטנגנס המתאים להם. ערך הטנגנס השגוי מתאים לזווית חדה אחרת באותו משולש ישר זווית. לאיזו זווית ומהו הטנגנס שלה?",
+      "en": "A student lists $\\sin A=3/5$, $\\cos A=4/5$, $\\tan A=4/3$ for one acute angle. Check the sum of squares of the first two ratios, then give the tangent consistent with them. The pupil’s incorrect tangent does belong to another acute angle in the same right triangle. Which angle, and what is its tangent?"
     },
     "worked": {
-      "he": "סכום הריבועים — סכום ריבועי הסינוס והקוסינוס הוא 1. $(3/5)^2+(4/5)^2=1$. $\\tan A$ — טנגנס הוא סינוס חלקי קוסינוס. $(3/5)/(4/5)=0.75$.",
-      "en": "Sum of the squares — Sine squared plus cosine squared equals one. $(3/5)^2+(4/5)^2=1$. $\\tan A$ — Tangent is sine divided by cosine. $(3/5)/(4/5)=0.75$."
+      "he": "סכום הריבועים — סכום ריבועי הסינוס והקוסינוס הוא 1. $(3/5)^2+(4/5)^2=1$. $\\tan A$ — טנגנס הוא סינוס חלקי קוסינוס. $(3/5)/(4/5)=0.75$. בזווית המשלימה ל־90° מתחלפים תפקידי הניצבים. הטנגנס הוא המספר ההופכי, 4/3. התוצאה בקירוב היא $1.333$.",
+      "en": "Sum of the squares — Sine squared plus cosine squared equals one. $(3/5)^2+(4/5)^2=1$. $\\tan A$ — Tangent is sine divided by cosine. $(3/5)/(4/5)=0.75$. At the complementary angle the opposite and adjacent legs change roles. Its tangent is the reciprocal, 4/3. The result is approximately $1.333$."
     },
     "steps": [
       {
@@ -14097,10 +15730,45 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "טנגנס הזווית המשלימה ל־90°",
+          "en": "Tangent of the complementary angle"
+        },
+        "value": "1/(3/4)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "טנגנסים של זוויות משלימות",
+            "en": "Tangents of complementary angles"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-identities-10"
+    },
+    "followUp": {
+      "needs": [
+        "tan"
+      ]
     }
   },
   "core-addition-10": {
@@ -14112,12 +15780,12 @@
       "en": "Doubling an angle with negative slope"
     },
     "prompt": {
-      "he": "הזווית $A$ ברביע השני ו־$\\sin A=4/5$. חשבו את $\\cos A$ לפי הרביע, ואז את $\\sin(2A)$.",
-      "en": "Angle $A$ is in quadrant II with $\\sin A=4/5$. Determine the cosine with its correct sign, then find $\\sin(2A)$."
+      "he": "הזווית $A$ ברביע השני ו־$\\sin A=4/5$. חשבו את $\\cos A$ לפי הרביע, ואז את $\\sin(2A)$. מקמו על מעגל היחידה את נקודת הקצה המתאימה לזווית הכפולה. מצאו את השיעור האופקי ואת הרביע.",
+      "en": "Angle $A$ is in quadrant II with $\\sin A=4/5$. Determine the cosine with its correct sign, then find $\\sin(2A)$. Locate the endpoint of the double turn on the unit circle. Find its horizontal coordinate and give its quadrant."
     },
     "worked": {
-      "he": "$\\cos A$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $-\\sqrt{1-(4/5)^2}=-0.6$. $\\sin(2A)$ — נוסחת הסינוס של זווית כפולה. $2\\cdot (4/5)\\cdot (-3/5)=-0.96$.",
-      "en": "$\\cos A$ — Sine squared plus cosine squared equals one. $-\\sqrt{1-(4/5)^2}=-0.6$. $\\sin(2A)$ — Double-angle formula for sine. $2\\cdot (4/5)\\cdot (-3/5)=-0.96$."
+      "he": "$\\cos A$ — סכום ריבועי הסינוס והקוסינוס הוא 1. $-\\sqrt{1-(4/5)^2}=-0.6$. $\\sin(2A)$ — נוסחת הסינוס של זווית כפולה. $2\\cdot (4/5)\\cdot (-3/5)=-0.96$. קוסינוס הזווית הכפולה הוא הפרש ריבועי הקוסינוס והסינוס, כלומר ‎−7/25. שני השיעורים שליליים ולכן הנקודה ברביע השלישי. התוצאה היא $-0.28$.",
+      "en": "$\\cos A$ — Sine squared plus cosine squared equals one. $-\\sqrt{1-(4/5)^2}=-0.6$. $\\sin(2A)$ — Double-angle formula for sine. $2\\cdot (4/5)\\cdot (-3/5)=-0.96$. The double-angle cosine is the difference of the squared cosine and sine. It is −7/25. Both coordinates are negative, so the endpoint lies in quadrant III. The result is $-0.28$."
     },
     "steps": [
       {
@@ -14179,10 +15847,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "השיעור האופקי לאחר הסיבוב הכפול",
+          "en": "Horizontal coordinate after the double turn"
+        },
+        "value": "(-3/5)^2-(4/5)^2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "נוסחת קוסינוס לזווית כפולה",
+            "en": "Double-angle cosine formula"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-addition-10"
+    },
+    "followUp": {
+      "needs": [
+        "s",
+        "c",
+        "twice"
+      ]
     }
   },
   "core-equations-10": {
@@ -14194,12 +15899,12 @@
       "en": "Zeros of a product over a half turn"
     },
     "prompt": {
-      "he": "פתרו $\\sin x (2 \\cos x-1)=0$ בתחום $0^\\circ≤x<180^\\circ$. תחילה מצאו את הפתרון שמתקבל מהסינוס, ואז הזינו את קבוצת כל הפתרונות.",
-      "en": "Solve $\\sin x (2 \\cos x-1)=0$ on $0^\\circ≤x<180^\\circ$. First give the root contributed by the sine factor. Then give the full solution set."
+      "he": "פתרו $\\sin x (2 \\cos x-1)=0$ בתחום $0^\\circ≤x<180^\\circ$. תחילה מצאו את הפתרון שמתקבל מהסינוס, ואז הזינו את קבוצת כל הפתרונות. השתמשו בשורשים כדי לקבוע באיזה תחום המכפלה שלילית. מה רוחב התחום במעלות?",
+      "en": "Solve $\\sin x (2 \\cos x-1)=0$ on $0^\\circ≤x<180^\\circ$. First give the root contributed by the sine factor. Then give the full solution set. Use the roots to determine where the product is negative in the specified domain. Give the width of this interval in degrees."
     },
     "worked": {
-      "he": "הפתרון של גורם הסינוס במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו סינוס. $0$. כל הפתרונות במעלות — מכפלה מתאפסת כאשר לפחות אחד הגורמים מתאפס. $(0,60)=(0,\\;60)$.",
-      "en": "Root of the sine factor in degrees — Reflection on the unit circle gives angles with the same sine. $0$. All solutions in degrees — A product is zero when at least one factor is zero. $(0,60)=(0,\\;60)$."
+      "he": "הפתרון של גורם הסינוס במעלות — שיקוף במעגל היחידה נותן את הזוויות בעלות אותו סינוס. $0$. כל הפתרונות במעלות — מכפלה מתאפסת כאשר לפחות אחד הגורמים מתאפס. $(0,60)=(0,\\;60)$. בתוך חצי הסיבוב הסינוס חיובי. גורם הקוסינוס שלילי אחרי 60°, ולכן התחום הפתוח הוא בין 60° ל־180° ורוחבו 120°. התוצאה היא $120$.",
+      "en": "Root of the sine factor in degrees — Reflection on the unit circle gives angles with the same sine. $0$. All solutions in degrees — A product is zero when at least one factor is zero. $(0,60)=(0,\\;60)$. Inside the half turn the sine is positive. The cosine factor is negative after 60°, so the interval is (60°,180°), of width 120°. The result is $120$."
     },
     "steps": [
       {
@@ -14261,10 +15966,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "רוחב התחום שבו המכפלה שלילית",
+          "en": "Angular width of the negative part"
+        },
+        "value": "120"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "סימן מכפלה בין אפסים",
+            "en": "Sign of a product between zeros"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-equations-10"
+    },
+    "followUp": {
+      "needs": [
+        "roots",
+        "eq",
+        "dom"
+      ]
     }
   },
   "core-period-10": {
@@ -14276,12 +16018,12 @@
       "en": "Two adjacent peaks"
     },
     "prompt": {
-      "he": "גל סינוס מגיע לשיאים עוקבים ב־$x=2$ וב־$x=8$. כתבו אותו בצורה $a \\sin(bx+c)+d$ עם $b>0$. מצאו את המחזור ואת $b$ (ברדיאנים).",
-      "en": "A sinusoid has consecutive peaks at $x=2$ and $x=8$. Write it as $a \\sin(bx+c)+d$ with $b>0$. Find the period and $b$ in radians."
+      "he": "גל סינוס מגיע לשיאים עוקבים ב־$x=2$ וב־$x=8$. כתבו אותו בצורה $a \\sin(bx+c)+d$ עם $b>0$. מצאו את המחזור ואת $b$ (ברדיאנים). טכנאית זקוקה לזמן העובר מ־x=0 עד לשפל הראשון שאחרי x=2. היכן נמצא השפל הזה?",
+      "en": "A sinusoid has consecutive peaks at $x=2$ and $x=8$. Write it as $a \\sin(bx+c)+d$ with $b>0$. Find the period and $b$ in radians. A technician needs the time from x=0 to the first trough after x=2. Where does that trough occur?"
     },
     "worked": {
-      "he": "אורך המחזור — המרחק האופקי בין שני שיאים עוקבים בגל סינוס הוא מחזור אחד. $8-2=6$. $b$ — המחזור של סינוס או קוסינוס הוא 2π חלקי הערך המוחלט של המקדם של המשתנה. $2\\cdot \\pi /6\\approx 1.0472$.",
-      "en": "Period length — Consecutive peaks of a sinusoid are one period apart. $8-2=6$. $b$ — The sine or cosine period is 2π divided by the absolute angular frequency. $2\\cdot \\pi /6\\approx 1.0472$."
+      "he": "אורך המחזור — המרחק האופקי בין שני שיאים עוקבים בגל סינוס הוא מחזור אחד. $8-2=6$. $b$ — המחזור של סינוס או קוסינוס הוא 2π חלקי הערך המוחלט של המקדם של המשתנה. $2\\cdot \\pi /6\\approx 1.0472$. השפל נמצא חצי מחזור אחרי השיא, ב־5. עוד רבע מחזור מוביל לחציית קו האמצע בעלייה ב־6.5. התוצאה היא $5$.",
+      "en": "Period length — Consecutive peaks of a sinusoid are one period apart. $8-2=6$. $b$ — The sine or cosine period is 2π divided by the absolute angular frequency. $2\\cdot \\pi /6\\approx 1.0472$. The trough is half a period after the peak, at 5. Another quarter period leads to the rising midline crossing at 6.5. The result is $5$."
     },
     "steps": [
       {
@@ -14343,10 +16085,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "מקום המינימום הראשון אחרי x=2",
+          "en": "First minimum after x=2"
+        },
+        "value": "2+(6)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "חצי מחזור משיא לשפל",
+            "en": "Half a period from peak to trough"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-period-10"
+    },
+    "followUp": {
+      "needs": [
+        "T",
+        "peaks"
+      ]
     }
   },
   "core-derivatives-10": {
@@ -14358,12 +16136,12 @@
       "en": "Which linear term makes the tangent horizontal?"
     },
     "prompt": {
-      "he": "נתונה $f(x)=3 \\sin(2x)+kx$ ברדיאנים. מצאו את שיפוע המשיק לרכיב הסינוס ב־$x=0$, ואז מצאו איזה $k$ ייתן לגרף כולו משיק אופקי שם.",
-      "en": "Let $f(x)=3 \\sin(2x)+kx$ in radians. Find the slope of the sine term at zero, then find the value of $k$ that makes the tangent to the full graph horizontal there."
+      "he": "נתונה $f(x)=3 \\sin(2x)+kx$ ברדיאנים. מצאו את שיפוע המשיק לרכיב הסינוס ב־$x=0$, ואז מצאו איזה $k$ ייתן לגרף כולו משיק אופקי שם. עבור הפרמטר שמצאתם, מצאו את המשיק האופקי הבא מימין לאפס וחשבו את גובהו.",
+      "en": "Let $f(x)=3 \\sin(2x)+kx$ in radians. Find the slope of the sine term at zero, then find the value of $k$ that makes the tangent to the full graph horizontal there. For the parameter you found, locate the next horizontal tangent strictly to the right of zero and calculate its height."
     },
     "worked": {
-      "he": "שיפוע רכיב הסינוס — נגזרת סינוס היא קוסינוס, עם כלל השרשרת. $3\\cdot 2\\cdot \\cos(0)=6$. $k$ — בנקודה עם משיק אופקי ערך הנגזרת הוא אפס. $-6$.",
-      "en": "Slope of the sine term — Differentiate sine using cosine and the chain rule. $3\\cdot 2\\cdot \\cos(0)=6$. $k$ — The derivative at a horizontal tangent is zero. $-6$."
+      "he": "שיפוע רכיב הסינוס — נגזרת סינוס היא קוסינוס, עם כלל השרשרת. $3\\cdot 2\\cdot \\cos(0)=6$. $k$ — בנקודה עם משיק אופקי ערך הנגזרת הוא אפס. $-6$. הנגזרת היא 6cos(2x)−6. האפס הבא הוא ב־x=π, שם הסינוס מתאפס והגובה הוא ‎−6π. התוצאה בקירוב היא $-18.85$.",
+      "en": "Slope of the sine term — Differentiate sine using cosine and the chain rule. $3\\cdot 2\\cdot \\cos(0)=6$. $k$ — The derivative at a horizontal tangent is zero. $-6$. The derivative is 6cos(2x)−6. Its next zero is at x=π, where the sine vanishes and the height is −6π. The result is approximately $-18.85$."
     },
     "steps": [
       {
@@ -14425,10 +16203,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "גובה בנקודת ההשקה האופקית הבאה מימין",
+          "en": "Height at the next horizontal tangent to the right"
+        },
+        "value": "(-6)*pi"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "תנאי למשיק אופקי והצבה",
+            "en": "Horizontal tangent and substitution"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-derivatives-10"
+    },
+    "followUp": {
+      "needs": [
+        "k",
+        "f"
+      ]
     }
   },
   "core-integration-10": {
@@ -14440,12 +16254,12 @@
       "en": "From velocity to displacement and distance"
     },
     "prompt": {
-      "he": "מהירות חלקיק היא $v(t)=\\sin t$ מ׳ לשנייה, מ־$t=0$ עד $t=2\\pi $. בחצי הראשון המהירות חיובית ובחצי השני שלילית. חשבו את ההעתק ואת המרחק הכולל.",
-      "en": "A particle has velocity $v(t)=\\sin t$ m/s from $t=0$ to $t=2\\pi $. Its velocity is positive in the first half and negative in the second. Find its displacement and total distance."
+      "he": "מהירות חלקיק היא $v(t)=\\sin t$ מ׳ לשנייה, מ־$t=0$ עד $t=2\\pi $. בחצי הראשון המהירות חיובית ובחצי השני שלילית. חשבו את ההעתק ואת המרחק הכולל. חשבו את המהירות הממוצעת לפי אורך הדרך בכל פרק הזמן והשוו למהירות הממוצעת המחושבת מההעתק.",
+      "en": "A particle has velocity $v(t)=\\sin t$ m/s from $t=0$ to $t=2\\pi $. Its velocity is positive in the first half and negative in the second. Find its displacement and total distance. Find the mean speed for the full time interval and compare it with the mean signed velocity."
     },
     "worked": {
-      "he": "העתק במטרים — ערך אינטגרל מסוים הוא הפרש ערכי פונקציה קדומה בקצוות. $-\\cos(2\\cdot \\pi )+\\cos(0)=0$. מרחק כולל במטרים — המרחק הכולל הוא סכום הערכים המוחלטים של ההעתקים בקטעים ללא שינוי כיוון. $2+2=4$.",
-      "en": "Displacement in metres — A definite integral is the difference of antiderivative values at the endpoints. $-\\cos(2\\cdot \\pi )+\\cos(0)=0$. Total distance in metres — Total distance adds the absolute displacements on intervals with no reversal. $2+2=4$."
+      "he": "העתק במטרים — ערך אינטגרל מסוים הוא הפרש ערכי פונקציה קדומה בקצוות. $-\\cos(2\\cdot \\pi )+\\cos(0)=0$. מרחק כולל במטרים — המרחק הכולל הוא סכום הערכים המוחלטים של ההעתקים בקטעים ללא שינוי כיוון. $2+2=4$. מחלקים את הדרך במשך התנועה ומקבלים 2/π מטר לשנייה. חלוקת ההעתק במשך התנועה נותנת אפס. התוצאה בקירוב היא $0.637$.",
+      "en": "Displacement in metres — A definite integral is the difference of antiderivative values at the endpoints. $-\\cos(2\\cdot \\pi )+\\cos(0)=0$. Total distance in metres — Total distance adds the absolute displacements on intervals with no reversal. $2+2=4$. Distance divided by duration gives 2/π metres per second. Displacement divided by duration is zero. The result is approximately $0.637$."
     },
     "steps": [
       {
@@ -14507,10 +16321,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "המהירות הממוצעת לפי אורך הדרך בסיבוב כולו",
+          "en": "Mean speed over the full trip"
+        },
+        "value": "(4)/(2*pi)"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "מהירות ממוצעת לפי אורך הדרך",
+            "en": "Mean speed from distance travelled"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-integration-10"
+    },
+    "followUp": {
+      "needs": [
+        "length",
+        "D"
+      ]
     }
   },
   "core-space-10": {
@@ -14522,12 +16372,12 @@
       "en": "Two cables from the top of a mast"
     },
     "prompt": {
-      "he": "שני כבלים מתוחים מראש תורן אנכי אל קרקע אופקית. כבל באורך 10 מ׳ יוצר זווית $30^\\circ$ עם מישור הקרקע. ההיטל של הכבל השני על הקרקע באורך 12 מ׳. חשבו את גובה התורן ואת אורך הכבל השני.",
-      "en": "Two taut cables run from the top of a vertical mast to level ground. A 10 m cable makes a $30^\\circ$ angle with the ground plane. The other cable has horizontal projection 12 m. Find the mast height and the second cable length."
+      "he": "שני כבלים מתוחים מראש תורן אנכי אל קרקע אופקית. כבל באורך 10 מ׳ יוצר זווית $30^\\circ$ עם מישור הקרקע. ההיטל של הכבל השני על הקרקע באורך 12 מ׳. חשבו את גובה התורן ואת אורך הכבל השני. איזה כבל יוצר זווית קטנה יותר עם הקרקע? מצאו את זווית הנטייה של הכבל השני ונמקו את ההשוואה.",
+      "en": "Two taut cables run from the top of a vertical mast to level ground. A 10 m cable makes a $30^\\circ$ angle with the ground plane. The other cable has horizontal projection 12 m. Find the mast height and the second cable length. Which cable makes the smaller angle with the ground? Find the inclination of the second and justify the comparison."
     },
     "worked": {
-      "he": "גובה התורן במטרים — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $10\\cdot \\sin\\left(30^\\circ\\right)=5$. אורך הכבל השני במטרים — משפט פיתגורס. $\\sqrt{5^2+12^2}=13$.",
-      "en": "Mast height in metres — Sine is the opposite leg divided by the hypotenuse. $10\\cdot \\sin\\left(30^\\circ\\right)=5$. Second cable length in metres — Pythagorean theorem. $\\sqrt{5^2+12^2}=13$."
+      "he": "גובה התורן במטרים — סינוס הוא היחס בין הניצב שמול הזווית ליתר. $10\\cdot \\sin\\left(30^\\circ\\right)=5$. אורך הכבל השני במטרים — משפט פיתגורס. $\\sqrt{5^2+12^2}=13$. טנגנס הזווית השנייה הוא 5/12, ולכן הזווית כ־22.62°, קטנה מ־30°. התוצאה בקירוב היא $22.62$.",
+      "en": "Mast height in metres — Sine is the opposite leg divided by the hypotenuse. $10\\cdot \\sin\\left(30^\\circ\\right)=5$. Second cable length in metres — Pythagorean theorem. $\\sqrt{5^2+12^2}=13$. The second angle has tangent 5/12 and is about 22.62°, smaller than 30°. The result is approximately $22.62$."
     },
     "steps": [
       {
@@ -14589,10 +16439,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "זווית הנטייה של הכבל השני במעלות",
+          "en": "Inclination of the second cable in degrees"
+        },
+        "value": "atand((5)/(12))"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "טנגנס במשולש ההיטל",
+            "en": "Tangent in the projection triangle"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-space-10"
+    },
+    "followUp": {
+      "needs": [
+        "h",
+        "projection"
+      ]
     }
   },
   "core-vectors-10": {
@@ -14604,12 +16490,12 @@
       "en": "Is the triangle right-angled at the origin?"
     },
     "prompt": {
-      "he": "משולש שקודקודיו $O=(0,0)$, $A=(2,3)$, $B=(-6,4)$. חשבו את המכפלה הסקלרית של הווקטורים מ־$O$ לשני הקודקודים האחרים, ואז את הזווית ב־$O$.",
-      "en": "A triangle has vertices $O=(0,0)$, $A=(2,3)$ and $B=(-6,4)$. Find the dot product of the two vectors from $O$ to the other vertices, then the angle at $O$."
+      "he": "משולש שקודקודיו $O=(0,0)$, $A=(2,3)$, $B=(-6,4)$. חשבו את המכפלה הסקלרית של הווקטורים מ־$O$ לשני הקודקודים האחרים, ואז את הזווית ב־$O$. מצאו את שטח OAB בעזרת הזווית שהתקבלה. הסבירו כיצד המכפלה הסקלרית מאפשרת לבחור בסיס וגובה המאונכים זה לזה.",
+      "en": "A triangle has vertices $O=(0,0)$, $A=(2,3)$ and $B=(-6,4)$. Find the dot product of the two vectors from $O$ to the other vertices, then the angle at $O$. Use your angle to find the area of OAB. Explain how the dot product lets you choose a base and its perpendicular height."
     },
     "worked": {
-      "he": "מכפלה סקלרית — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $2\\cdot (-6)+3\\cdot 4=0$. הזווית ב־O במעלות — מכפלה סקלרית שווה למכפלת אורכי הווקטורים בקוסינוס הזווית. $\\arccos\\left(0\\right)=90$.",
-      "en": "Dot product — A dot product is the sum of corresponding component products. $2\\cdot (-6)+3\\cdot 4=0$. Angle at O in degrees — Dot product equals the product of the vector lengths and the cosine of their angle. $\\arccos\\left(0\\right)=90$."
+      "he": "מכפלה סקלרית — המכפלה הסקלרית היא סכום מכפלות הרכיבים המתאימים. $2\\cdot (-6)+3\\cdot 4=0$. הזווית ב־O במעלות — מכפלה סקלרית שווה למכפלת אורכי הווקטורים בקוסינוס הזווית. $\\arccos\\left(0\\right)=90$. המכפלה הסקלרית מתאפסת ולכן OA ו־OB מאונכים. אורכיהם הם √13 ו־√52, ומחצית המכפלה היא 13. התוצאה היא $13$.",
+      "en": "Dot product — A dot product is the sum of corresponding component products. $2\\cdot (-6)+3\\cdot 4=0$. Angle at O in degrees — Dot product equals the product of the vector lengths and the cosine of their angle. $\\arccos\\left(0\\right)=90$. The zero dot product makes OA and OB perpendicular. Their lengths are √13 and √52, so half their product is 13. The result is $13$."
     },
     "steps": [
       {
@@ -14671,10 +16557,47 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש OAB",
+          "en": "Area of triangle OAB"
+        },
+        "value": "sqrt(13)*sqrt(52)/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "מכפלה סקלרית ושטח משולש",
+            "en": "Dot product and triangle area"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-vectors-10"
+    },
+    "followUp": {
+      "needs": [
+        "A",
+        "B",
+        "angle"
+      ]
     }
   },
   "core-polar-10": {
@@ -14686,12 +16609,12 @@
       "en": "Rotating a point by the imaginary unit"
     },
     "prompt": {
-      "he": "נתון $z=3+4i$. מצאו את הערך המוחלט של $z$ ואת החלק הממשי של $iz$ לאחר סיבוב ברבע סיבוב נגד כיוון השעון.",
-      "en": "Given $z=3+4i$, find its modulus and the real component of $iz$ after a quarter turn counterclockwise."
+      "he": "נתון $z=3+4i$. מצאו את הערך המוחלט של $z$ ואת החלק הממשי של $iz$ לאחר סיבוב ברבע סיבוב נגד כיוון השעון. חברו את הראשית לנקודות z ו־iz. מצאו את שטח המשולש והסבירו איזו תכונה של הכפל ב־i קובעת את הזווית הכלואה.",
+      "en": "Given $z=3+4i$, find its modulus and the real component of $iz$ after a quarter turn counterclockwise. Join the origin to z and iz. Find the area of this triangle and explain which property of multiplication by i determines the included angle."
     },
     "worked": {
-      "he": "ערך מוחלט — ערך מוחלט של מספר מרוכב הוא מרחקו מראשית הצירים. $\\sqrt{3^2+4^2}=5$. החלק הממשי לאחר הסיבוב — סיבוב של רבע סיבוב נגד כיוון השעון מעביר נקודה (x,y) לנקודה (‎−y,x). $-4$.",
-      "en": "Modulus — The modulus of a complex number is its distance from the origin. $\\sqrt{3^2+4^2}=5$. Real component after rotation — A counterclockwise quarter turn maps (x,y) to (−y,x). $-4$."
+      "he": "ערך מוחלט — ערך מוחלט של מספר מרוכב הוא מרחקו מראשית הצירים. $\\sqrt{3^2+4^2}=5$. החלק הממשי לאחר הסיבוב — סיבוב של רבע סיבוב נגד כיוון השעון מעביר נקודה (x,y) לנקודה (‎−y,x). $-4$. אורכי שני הרדיוסים שווים ל־5 והזווית ביניהם ישרה. מחצית מכפלתם היא 12.5. התוצאה היא $12.5$.",
+      "en": "Modulus — The modulus of a complex number is its distance from the origin. $\\sqrt{3^2+4^2}=5$. Real component after rotation — A counterclockwise quarter turn maps (x,y) to (−y,x). $-4$. The equal radii have length 5 and enclose 90°. Half their product is 12.5. The result is $12.5$."
     },
     "steps": [
       {
@@ -14753,10 +16676,46 @@
           }
         ],
         "correct": 1
+      },
+      {
+        "type": "rounded",
+        "ask": {
+          "he": "שטח המשולש עם ראשית הצירים",
+          "en": "Area of the triangle with the origin"
+        },
+        "value": "(5)^2/2"
+      },
+      {
+        "type": "choice",
+        "ask": {
+          "he": "נימוק",
+          "en": "Reason"
+        },
+        "options": [
+          {
+            "he": "ממוצע חשבוני",
+            "en": "Arithmetic mean"
+          },
+          {
+            "he": "הפרש בין שתי זוויות צמודות",
+            "en": "Difference of two adjacent angles"
+          },
+          {
+            "he": "כפל ביחידה המדומה כסיבוב",
+            "en": "Multiplication by i as rotation"
+          }
+        ],
+        "correct": 2
       }
     ],
     "figure": {
       "illustration": "core-polar-10"
+    },
+    "followUp": {
+      "needs": [
+        "r",
+        "image"
+      ]
     }
   }
 }

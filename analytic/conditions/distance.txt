@@ -47,5 +47,7 @@ return [ [.point (B)],
 -- extra-2
 let u ← exactRoot (d2 A B)
 let v ← exactRoot (d2 B C)
+let direct ← exactRoot (d2 A C)
 return [ [.length (d2 A C)],
-  [.num (u+v)] ]
+  [.num (u+v)],
+  [.num (100*(u+v-direct)/(u+v))] ]

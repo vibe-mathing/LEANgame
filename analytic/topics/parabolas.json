@@ -270,8 +270,8 @@
       "en": "A horizontal chord"
     },
     "given": {
-      "he": "נתונה הפרבולה x²=12y. הישר y=3 חותך אותה ב־A וב־B.",
-      "en": "The line y=3 intersects x²=12y at A and B."
+      "he": "נתונה הפרבולה x²=12y. הישר y=3 חותך אותה ב־A וב־B. מצאו את שטח המשולש שבסיסו המיתר וקדקודו השלישי הוא קדקוד הפרבולה. אם גובה הישר האופקי יגדל פי ארבעה, פי כמה יגדל השטח?",
+      "en": "The line y=3 intersects x²=12y at A and B. Find the area of the triangle with this chord as base and the parabola’s vertex as its third vertex. If the height of the horizontal line is quadrupled, by what factor does this area grow?"
     },
     "steps": [
       {
@@ -286,6 +286,22 @@
         "label": "AB",
         "reason": "distance",
         "answer": "12"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש המקורי",
+          "en": "Original triangle area"
+        },
+        "answer": "18",
+        "reason": "area"
+      },
+      {
+        "label": {
+          "he": "פי כמה גדל השטח",
+          "en": "Area multiplication factor"
+        },
+        "answer": "8",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -297,7 +313,8 @@
     },
     "calculation": [
       "y=3 ⇒ x²=36",
-      "AB=6−(−6)=12"
+      "AB=6−(−6)=12",
+      "S=12·3/2=18, S′=24·12/2=144"
     ]
   },
   {
@@ -442,8 +459,8 @@
       "en": "Two points at the same height"
     },
     "given": {
-      "he": "לפרבולה משוואה y=(x−2)²−3. נקודה A(5,6) נמצאת עליה.",
-      "en": "The parabola y=(x−2)²−3 contains A(5,6)."
+      "he": "לפרבולה משוואה y=(x−2)²−3. נקודה A(5,6) נמצאת עליה. חברו במיתר את שתי הנקודות שבאותו גובה. מצאו את שטח המשולש שבסיסו המיתר וקדקודו השלישי הוא קדקוד הפרבולה.",
+      "en": "The parabola y=(x−2)²−3 contains A(5,6). Draw the chord joining the two points of equal height. Find the area of the triangle with this chord as base and the vertex as its third point."
     },
     "steps": [
       {
@@ -461,6 +478,14 @@
         },
         "reason": "reflection",
         "answer": "(-1,6)"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "answer": "27",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -477,7 +502,8 @@
     "calculation": [
       "x=2",
       "x′=2·2−5=−1",
-      "y′=6"
+      "y′=6",
+      "V=(2,−3), S=6·9/2=27"
     ]
   }
 ]

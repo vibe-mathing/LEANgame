@@ -1,7 +1,7 @@
-import { analyticTopics } from '../../analytic/topics.js';
-import { practiceReasons } from './analytic-practice.js?v=analytic-workbook-1';
+import { analyticTopics } from '../../analytic/topics.js?v=subject-exams-1';
+import { practiceReasons } from './analytic-practice.js?v=subject-exams-1';
 import { graphCoefficients, leanInputs } from './analytic-answer.js?v=analytic-workbook-1';
-import { kernelVerdict, loadAnalyticFile, loadEngine } from './analytic-lean.js?v=analytic-path-1';
+import { kernelVerdict, loadAnalyticFile, loadEngine } from './analytic-lean.js?v=subject-exams-1';
 import { esc, L, mathSpan } from './i18n.js';
 
 export const reasons = {...practiceReasons,
@@ -83,7 +83,7 @@ export function problemError(q){
 }
 let bank;
 export function loadMixed(){
-  return bank ||= fetch(new URL('../../analytic/workbook.json',import.meta.url)).then(async r=>{
+  return bank ||= fetch(new URL('../../analytic/workbook.json?v=subject-exams-1',import.meta.url)).then(async r=>{
     if(!r.ok)throw Error('missing workbook');
     const list=await r.json();
     if(!Array.isArray(list)||list.some(q=>problemError(q)))throw Error('invalid workbook');

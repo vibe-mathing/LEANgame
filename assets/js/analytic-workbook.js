@@ -1,9 +1,23 @@
 import {esc,L} from './i18n.js';
-import {analyticTopics} from '../../analytic/topics.js';
-import {author,completed,href,loadMixed,localDraft,mixedTitle,problemError,progressKey,root,showText,word} from './analytic-mixed-model.js';
-import {mountMixedPlayer} from './analytic-mixed-player.js';
+import {analyticTopics} from '../../analytic/topics.js?v=subject-exams-1';
+import {author,completed,href,loadMixed,localDraft,mixedTitle,problemError,progressKey,root,showText,word} from './analytic-mixed-model.js?v=subject-exams-1';
+import {mountMixedPlayer} from './analytic-mixed-player.js?v=subject-exams-1';
+import {examExample} from './school-exam-examples.js';
 
 const units=n=>word(n+' יח״ל',n+' units');
+export const workbookDone=(entry,progress)=>completed(entry.q,progress(progressKey(entry.n)));
+export async function openStageExam(host,topic,unit,n,next,context){
+  const q=(await loadMixed())[n-1];
+  if(!q||q.units!==Number(unit))throw Error('Unknown stage problem');
+  if(!context.alive())return;
+  const key=progressKey(n);
+  mountMixedPlayer(host,q,{scope:key,current:()=>context.progress(key),persist:data=>context.save(key,data),
+    back:root+'/'+unit+'/'+topic.id,backLabel:L(topic.name),next:next||root+'/'+unit,
+    nextLabel:next?word('לשלב הבא','Next stage'):word('למסע השלבים','Stage map'),edit:author+'/'+n});
+  host.querySelector('.kicker').textContent=units(unit)+' · '+word('שאלה בסגנון הבגרות','Bagrut-style problem');
+  host.querySelector('.ag-actions').insertAdjacentHTML('beforeend',examExample('analytic',topic.id,unit));
+  document.title=L(q.title)+' · LEANgame';
+}
 export async function workbookEntries(unit){
   return (await loadMixed()).map((q,i)=>({q,n:i+1})).filter(e=>!unit||e.q.units===Number(unit));
 }
@@ -12,7 +26,7 @@ export function workbookList(entries,unit,progress){
   return '<ol class="ag-source-list">'+entries.map(({q,n})=>'<li value="'+n+'"><a href="'+href(unit,n)+'" class="'+(completed(q,progress(progressKey(n)))?'ag-done':'')+'">'+showText(q.title)+'</a> <small>'+units(q.units)+'</small></li>').join('')+'</ol>';
 }
 export async function openWorkbookEditor(host,parts,alive){
-  const [bank,{mountMixedEditor}]=await Promise.all([loadMixed(),import('./analytic-mixed-editor.js')]);
+  const [bank,{mountMixedEditor}]=await Promise.all([loadMixed(),import('./analytic-mixed-editor.js?v=subject-exams-1')]);
   const id=parts[3]==='local' && parts.length===5?parts[4]:null;
   const question=id?localDraft(id):parts.length===4?bank[Number(parts[3])-1]:null;
   if((parts.length>3 && !question)||parts.length>5)throw Error('Unknown workbook template');

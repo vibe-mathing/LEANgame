@@ -60,10 +60,16 @@ return [ [.eqn (conic K a2 b2)],
 let K := center g1
 let a ← exactRoot (axisX2 g1)
 let V := pt (K.1-a) K.2
+let b ← exactRoot (axisY2 g1)
+let U := pt K.1 (K.2+b)
 return [ [.point (V)],
-  [.eqn (tangent g1 V)] ]
+  [.eqn (tangent g1 V)],
+  [.point (meet (tangent g1 V) (tangent g1 U))],
+  [.num (area V U (meet (tangent g1 V) (tangent g1 U)))] ]
 
 -- extra-5
 let x := (meet g2 xAxis).1
+let len ← exactRoot (4*axisY2 g1*(1-sq x/axisX2 g1))
 return [ [.onBoth g1 g2, .onBoth g1 g2],
-  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))] ]
+  [.length (4*axisY2 g1*(1-sq x/axisX2 g1))],
+  [.num (len*(x-(center g1).1).abs/2)] ]

@@ -1,5 +1,65 @@
 [
   {
+    "id": "meeting-1",
+    "units": 3,
+    "title": {
+      "he": "תחנות משני צדי שביל",
+      "en": "Stops on either side of a path"
+    },
+    "given": {
+      "he": "שתי תחנות נמצאות ב־A(2,2) וב־B(8,2). מצאו את אמצע הקטע ביניהן. כתבו את משוואת הישר שכל נקודותיו במרחק שווה מהתחנות. היכן חוצה הישר את השביל האופקי y=6?",
+      "en": "Two stops are at A(2,2) and B(8,2). Find their midpoint and the line of points equally far from the stops. Where does that line meet the path y=6?"
+    },
+    "steps": [
+      {
+        "label": "M",
+        "reason": "midpoint",
+        "answer": "(5,2)"
+      },
+      {
+        "label": {
+          "he": "ישר הנקודות שוות המרחק",
+          "en": "Line of equidistant points"
+        },
+        "reason": "perpendicular",
+        "also": [
+          "locus"
+        ],
+        "answer": "x=5"
+      },
+      {
+        "label": {
+          "he": "נקודת המפגש",
+          "en": "Meeting point"
+        },
+        "reason": "intersection",
+        "answer": "(5,6)"
+      }
+    ],
+    "figure": {
+      "points": {
+        "A": [
+          2,
+          2
+        ],
+        "B": [
+          8,
+          2
+        ]
+      },
+      "curves": [
+        "y=6"
+      ],
+      "segments": [
+        "AB"
+      ]
+    },
+    "calculation": [
+      "M=((2+8)/2,2)=(5,2)",
+      "x=5, y=6"
+    ]
+  },
+  {
     "id": "3-19",
     "units": 3,
     "title": {
@@ -347,8 +407,8 @@
       "en": "Midpoints of moving segments"
     },
     "given": {
-      "he": "הנקודה A(2,4) קבועה. הנקודה B נעה על הישר y=2x. הנקודה M היא אמצע AB.",
-      "en": "A(2,4) is fixed. B moves along y=2x and M is the midpoint of AB."
+      "he": "הנקודה A(2,4) קבועה. הנקודה B נעה על הישר y=2x. הנקודה M היא אמצע AB. כעת B נע רק בקטע מהראשית עד (4,8). מצאו את שני קצות המקום הגאומטרי של האמצעים והסבירו מדוע כל נקודה ביניהם מתקבלת.",
+      "en": "A(2,4) is fixed. B moves along y=2x and M is the midpoint of AB. Now B is allowed only on the segment from the origin to (4,8). Give both endpoints of the resulting midpoint locus and explain why every point between them occurs."
     },
     "steps": [
       {
@@ -366,6 +426,14 @@
         },
         "reason": "midpoint",
         "answer": "(3,6)"
+      },
+      {
+        "label": {
+          "he": "קצות המקום הגאומטרי המוגבל",
+          "en": "Endpoints of the restricted locus"
+        },
+        "answer": "(1,2)&(3,6)",
+        "reason": "midpoint"
       }
     ],
     "figure": {
@@ -382,7 +450,8 @@
     "calculation": [
       "B=(t,2t)",
       "M=((2+t)/2,2+t)",
-      "y_M=2x_M"
+      "y_M=2x_M",
+      "M=(1+t/2,2+t), 0≤t≤4"
     ]
   },
   {
@@ -393,8 +462,8 @@
       "en": "Equidistant from parallel lines"
     },
     "given": {
-      "he": "נתונים הישרים x=−4 ו־x=6.",
-      "en": "The lines are x=−4 and x=6."
+      "he": "נתונים הישרים x=−4 ו־x=6. נקודת שירות צריכה להיות גם במרחק 5 יחידות מהראשית. כמה מקומות מקיימים את שתי הדרישות, ומהו ריבוע שיעור y בכל אחד מהם?",
+      "en": "The lines are x=−4 and x=6. A service point must also be five units from the origin. How many positions satisfy both requirements, and what are their squared y-coordinates?"
     },
     "steps": [
       {
@@ -412,6 +481,22 @@
         },
         "reason": "distance",
         "answer": "5"
+      },
+      {
+        "label": {
+          "he": "מספר הנקודות המשותפות",
+          "en": "Number of common points"
+        },
+        "answer": "2",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "ריבוע שיעור y",
+          "en": "Squared y-coordinate"
+        },
+        "answer": "24",
+        "reason": "intersection"
       }
     ],
     "figure": {
@@ -423,7 +508,8 @@
     },
     "calculation": [
       "|x+4|=|x−6| ⇒ x=1",
-      "1−(−4)=5"
+      "1−(−4)=5",
+      "x=1, y²=25−1=24, y=±√24"
     ]
   }
 ]

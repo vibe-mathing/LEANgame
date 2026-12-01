@@ -273,8 +273,8 @@
       "en": "Through the origin"
     },
     "given": {
-      "he": "ישר עובר דרך ראשית הצירים ודרך P(−6,4).",
-      "en": "A line passes through the origin and P(−6,4)."
+      "he": "ישר עובר דרך ראשית הצירים ודרך P(−6,4). ישר שני מקביל לראשון ועובר ב־(0,6). היכן הוא חוצה את ציר x? הראו כיצד השתמשתם בשיפוע הישר הראשון.",
+      "en": "A line passes through the origin and P(−6,4). A second line, parallel to the first, passes through (0,6). Where does this second line cross the x-axis? Show how you used the slope of the first line."
     },
     "steps": [
       {
@@ -292,6 +292,14 @@
         },
         "reason": "line",
         "answer": "y=-2x/3"
+      },
+      {
+        "label": {
+          "he": "נקודת החיתוך של הישר המקביל עם ציר x",
+          "en": "Intercept of the parallel line"
+        },
+        "answer": "(9,0)",
+        "reason": "parallel"
       }
     ],
     "figure": {
@@ -305,7 +313,8 @@
     },
     "calculation": [
       "m=4/(−6)=−2/3",
-      "y=−2x/3"
+      "y=−2x/3",
+      "y=−2x/3+6, x=9"
     ]
   },
   {
@@ -358,8 +367,8 @@
       "en": "One line in two forms"
     },
     "given": {
-      "he": "נתון 3(x−2)+2(y+1)=0. מצאו את שתי נקודות החיתוך עם הצירים.",
-      "en": "For 3(x−2)+2(y+1)=0 find both axis intercepts."
+      "he": "נתון 3(x−2)+2(y+1)=0. מצאו את שתי נקודות החיתוך עם הצירים. הישר והצירים תוחמים חלקה משולשת. מצאו את שטחה. בהגדלת המפה מכפילים את כל האורכים פי שניים. מה קורה לשטח בשרטוט?",
+      "en": "For 3(x−2)+2(y+1)=0 find both axis intercepts. The line and the axes bound a triangular plot. Find its area. A map enlargement doubles every length. What happens to the plotted area?"
     },
     "steps": [
       {
@@ -377,6 +386,22 @@
         },
         "reason": "intersection",
         "answer": "(4/3,0)&(0,2)"
+      },
+      {
+        "label": {
+          "he": "שטח החלקה לפני ההגדלה",
+          "en": "Original plot area"
+        },
+        "answer": "4/3",
+        "reason": "area"
+      },
+      {
+        "label": {
+          "he": "שטח החלקה בשרטוט המוגדל",
+          "en": "Area after enlargement"
+        },
+        "answer": "16/3",
+        "reason": "area"
       }
     ],
     "figure": {
@@ -388,7 +413,8 @@
     "calculation": [
       "3x+2y=4",
       "x=0 ⇒ y=2",
-      "y=0 ⇒ x=4/3"
+      "y=0 ⇒ x=4/3",
+      "S=4/3, S′=4S=16/3"
     ]
   },
   {

@@ -7,7 +7,7 @@ const bank=JSON.parse(readFileSync(new URL('../analytic/workbook.json',import.me
 assert.equal(bank.length,workbookCount);
 assert.deepEqual([...new Set(bank.flatMap(q=>q.topics))].sort(),analyticTopics.map(t=>t.id).sort());
 assert.ok(problemError(blankQuestion()));
-for(const level of [3,4,5])assert.equal(bank.filter(q=>q.units===level).length,10);
+for(const level of [3,4,5])assert.equal(bank.filter(q=>q.units===level).length,level===5?13:10);
 let rows=0;
 for(const [i,q] of bank.entries()){
   assert.equal(problemError(q),'','question '+(i+1));
