@@ -69,19 +69,15 @@ let pendingScroll = null;
 
 function renderChrome() {
   const route = currentRoute();
-  const analyticName = L(TOPICS.find(topic => topic.id === 'analytic').name);
   appInstall.innerHTML = appStrip(route.name === 'home');
   $('#topbar').innerHTML = `
     <a class="skip" href="#app">${t('nav.skip')}</a>
     <div class="wrap topbar-in">
       <a class="brand" href="#/" aria-label="LEANgame">${LOGO}<span class="wordmark"><b>LEAN</b>game</span><span class="brand-tag">${t('brand.tag')}</span></a>
+      <a class="subjects-link" href="#/hs" ${route.name === 'subjects' ? 'aria-current="page"' : ''}>${t('nav.allSubjects')}</a>
       <nav class="mainnav" aria-label="${t('nav.home')}">
         <a href="#/" ${route.name === 'home' ? 'aria-current="page"' : ''}>${t('nav.home')}</a>
-        <a href="#/hs/geometry" ${route.name === 'topic' || (route.name === 'problem' && !route.trig) ? 'aria-current="page"' : ''}>${t('nav.geometry')}</a>
-        <a href="${trigRoot}" ${route.name === 'trigonometry' || route.trig ? 'aria-current="page"' : ''}>${t('nav.trigonometry')}</a>
-        <a href="#/hs/analytic" ${route.name === 'analytic' && route.parts[0] === 'hs' ? 'aria-current="page"' : ''}>${analyticName}</a>
         <a href="#/bank" ${route.name === 'author' || route.name === 'tq' ? 'aria-current="page"' : ''}>${t('nav.bank')}</a>
-        <button type="button" class="navlink" data-scroll="topics">${t('nav.topics')}</button>
         <button type="button" class="navlink" data-scroll="how">${t('nav.how')}</button>
       </nav>
       <div class="tools">
@@ -100,9 +96,8 @@ function renderChrome() {
       </div>
       <div class="foot-col">
         <h4>${t('footer.game')}</h4>
+        <a href="#/hs">${t('nav.allSubjects')}</a>
         <a href="#/hs/geometry">${t('footer.map')}</a>
-        <a href="${trigRoot}">${t('nav.trigonometry')}</a>
-        <a href="#/hs/analytic">${analyticName}</a>
         <a href="#/hs/geometry/L01/1">${t('footer.first')}</a>
         <a href="#/hs/geometry" data-scroll="toolbox">${t('footer.toolbox')}</a>
         <a href="#/bank">${t('nav.bank')}</a>
@@ -155,6 +150,7 @@ function bankLink(route) {
 
 function currentRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (parts[0] === 'hs' && parts.length === 1) return { name: 'subjects' };
   if (['hs','author'].includes(parts[0]) && parts[1]==='analytic') return {name:'analytic',parts};
   if (parts[0] === 'hs' && parts[1] === 'trigonometry') return trigRoute(parts);
   if (parts[0] === 'hs' && parts[1] === 'geometry') {
@@ -184,6 +180,7 @@ function render() {
   const route = currentRoute();
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
+  else if (route.name === 'subjects') { app.innerHTML = schoolSubjects('h1'); document.title = t('nav.schoolSubjects') + ' · LEANgame'; }
   else if (route.name === 'curriculumPractice') {
     app.innerHTML = '';
     document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
@@ -412,6 +409,15 @@ function leanHTML(code) {
 
 // ---------------------------------------------------------------- home
 
+function schoolSubjects(heading) {
+  const subjects = TOPICS.filter(topic => topic.track === 'hs' && topic.status === 'open');
+  return `<nav class="wrap school-subjects" aria-labelledby="schoolSubjectsHeading">
+    <${heading} id="schoolSubjectsHeading">${t('nav.schoolSubjects')}</${heading}>
+    <ul>${subjects.map(topic => `<li><a href="#/hs/${topic.id}">${glyph(topic.glyph, 'topic')}<span>${esc(L(topic.name))}</span></a></li>`).join('')}</ul>
+    <a class="subjects-workbook" href="#/hs/practice">${L({he:'שאלות לפי יחידות לימוד',en:'Practice questions by study level'})} ${icon('arrow','dir')}</a>
+  </nav>`;
+}
+
 function viewHome() {
   const featured = TOPICS.find((x) => x.id === 'geometry');
   const topicCard = (tp) => {
@@ -433,6 +439,7 @@ function viewHome() {
   };
 
   return `
+  ${schoolSubjects('h2')}
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">

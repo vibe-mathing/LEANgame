@@ -5,6 +5,8 @@ const STR = {
   he: {
     'brand.tag': 'משחק הוכחות',
     'nav.home': 'ראשי',
+    'nav.allSubjects': 'כל הנושאים',
+    'nav.schoolSubjects': 'נושאי התיכון',
     'nav.geometry': 'גאומטריה',
     'nav.trigonometry': 'טריגונומטריה',
     'nav.topics': 'נושאים',
@@ -470,6 +472,8 @@ const STR = {
   en: {
     'brand.tag': 'The proof game',
     'nav.home': 'Home',
+    'nav.allSubjects': 'All subjects',
+    'nav.schoolSubjects': 'High school subjects',
     'nav.geometry': 'Geometry',
     'nav.trigonometry': 'Trigonometry',
     'nav.topics': 'Topics',
