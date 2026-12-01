@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { analyticTopics, analyticCount } from '../analytic/topics.js';
+import { analyticStages, analyticCount } from '../analytic/topics.js';
 import { topicReference } from '../analytic/reference.js';
 import { matchesAnswer, graphCoefficients } from '../assets/js/analytic-answer.js';
 import { checkedStep, practiceKey } from '../assets/js/analytic-practice.js';
@@ -8,9 +8,17 @@ import { coordinatePlot } from '../assets/js/analytic-practice-graph.js';
 
 const read = p => JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const same = (answer,value,label='') => matchesAnswer({answer,label},value);
+const mixed=read('../analytic/topics/mixed.json');
+assert.equal(analyticStages.at(-1).id,'mixed');
+assert.deepEqual(mixed.map(q=>q.id),Array.from({length:50},(_,i)=>'mix-'+(i+1)));
+for(const lang of ['he','en'])assert.equal(new Set(mixed.map(q=>q.title[lang])).size,50);
+for(const q of mixed){
+  assert.ok(q.steps.length>=2 && new Set(q.steps.map(s=>s.reason)).size>=2,q.id);
+  assert.ok(q.calculation?.length,q.id);
+}
 const keys = new Set(), sources = new Set();
 let rows=0, measurements=0;
-for (const t of analyticTopics) {
+for (const t of analyticStages) {
   for(const key of ['he','en','formula'])assert.ok(topicReference[t.id]?.[key],t.id+' '+key);
   const list=read('../analytic/topics/'+t.id+'.json');
   assert.equal(list.length+Number(t.id==='relations'),t.count);
@@ -54,7 +62,7 @@ for (const t of analyticTopics) {
     }
   }
 }
-assert.ok(analyticTopics.length>=12 && sources.size>=88 && measurements>0);
+assert.ok(analyticStages.length>=12 && sources.size>=88 && measurements>0);
 assert.equal(analyticCount,keys.size+1);
 for(const [expected, equivalent] of [
  ['(x-2)^2+(y+3)^2=25','2x²+2y²-8x+12y-24=0'],

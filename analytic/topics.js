@@ -96,5 +96,16 @@ export const analyticTopics = [
     "count": 10
   }
 ];
-export const analyticCount = analyticTopics.reduce((n, topic) => n + topic.count, 0);
+export const analyticStages = [
+  ...analyticTopics,
+  {
+    "id": "mixed",
+    "name": {
+      "he": "שאלות משולבות",
+      "en": "Mixed questions"
+    },
+    "count": 50
+  }
+];
+export const analyticCount = analyticStages.reduce((n, stage) => n + stage.count, 0);
 export const workbookCount = 30;

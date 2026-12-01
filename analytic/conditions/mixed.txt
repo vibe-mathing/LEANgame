@@ -1,0 +1,500 @@
+-- mix-1
+let m := mid A B
+let l := through C m
+return [
+  [.point (m)],
+  [.eqn (l)],
+  [.point (meet l yAxis)]
+]
+
+-- mix-2
+let m := mid A B
+let dist ← exactRoot (d2 A m)
+return [
+  [.point (m)],
+  [.length (d2 A m)],
+  [.num (2*dist*200)]
+]
+
+-- mix-3
+let l := through P Q
+let a := meet l xAxis
+let b := meet l yAxis
+return [
+  [.eqn (l)],
+  [.point (a), .point (b)],
+  [.num (area origin a b)]
+]
+
+-- mix-4
+let b := reflectPt g1 A
+return [
+  [.point (b)],
+  [.length (d2 A b)],
+  [.num (area A b C)]
+]
+
+-- mix-5
+let b := sectionPt A M 2
+let l := parallelAt g1 b
+return [
+  [.point (b)],
+  [.eqn (l)],
+  [.point (meet l xAxis)]
+]
+
+-- mix-6
+let m := mid A D
+let n := mid B C
+return [
+  [.point (m), .point (n)],
+  [.length (d2 m n)],
+  [.num (area A B C + area A C D)]
+]
+
+-- mix-7
+let p := meet g1 g2
+let dist ← exactRoot (d2 A p)
+return [
+  [.point (p)],
+  [.length (d2 A p)],
+  [.num (dist/2)]
+]
+
+-- mix-8
+let m := mid A C
+let d := sectionPt B m 2
+return [
+  [.point (m)],
+  [.point (d)],
+  [.num (2*area A B C)]
+]
+
+-- mix-9
+let m := mid A C
+let l := parallelAt (through A B) m
+return [
+  [.point (m)],
+  [.eqn (l)],
+  [.point (meet l (through B C))]
+]
+
+-- mix-10
+let d := sectionPt A B (1/3)
+return [
+  [.point (d)],
+  [.num (area A C d)],
+  [.num (area B C d)]
+]
+
+-- mix-11
+let m := mid A C
+let d := sectionPt B m 2
+return [
+  [.point (m)],
+  [.point (d)],
+  [.eqn (through B d)],
+  [.point (meet (through B d) yAxis)]
+]
+
+-- mix-12
+let l := through A B
+let p := meet l g1
+return [
+  [.num (slope A B)],
+  [.point (p)],
+  [.length (d2 A p)]
+]
+
+-- mix-13
+let m := mid A C
+let b := pt m.1 (m.2+(C.1-A.1)/2)
+return [
+  [.point (m)],
+  [.point (b)],
+  [.num (d2 A C/2)]
+]
+
+-- mix-14
+let m := mid B C
+let ab ← exactRoot (d2 A B)
+let ac ← exactRoot (d2 A C)
+return [
+  [.point (m)],
+  [.length (d2 A m)],
+  [.num (ab+ac)]
+]
+
+-- mix-15
+let ac ← exactRoot (d2 A C)
+let ab ← exactRoot (d2 A B)
+let bc ← exactRoot (d2 B C)
+return [
+  [.length (d2 A C)],
+  [.num ((ab+bc-ac)*100)],
+  [.num (ac*100*40)]
+]
+
+-- mix-16
+let k := mid A B
+let c := circle k (d2 k B)
+return [
+  [.point (k)],
+  [.eqn (c)],
+  [.eqn (tangent c B)]
+]
+
+-- mix-17
+let l := bisect A B
+let p := meet l g1
+return [
+  [.eqn (l)],
+  [.point (p)],
+  [.num (d2 p A)]
+]
+
+-- mix-18
+let l := through A B
+let h := foot l C
+return [
+  [.eqn (perpAt l C)],
+  [.point (h)],
+  [.num (area A B C)]
+]
+
+-- mix-19
+let t := foot g1 K
+return [
+  [.eqn (perpAt g1 K)],
+  [.point (t)],
+  [.eqn (circle K (d2 K t))]
+]
+
+-- mix-20
+let k := center g1
+let ch ← exactRoot (chordSq g1 g2)
+let h ← exactRoot (lineDist2 g2 k)
+return [
+  [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (chordSq g1 g2)],
+  [.num (ch*h/2)]
+]
+
+-- mix-21
+let l := sub g1 g2
+return [
+  [.eqn (l)],
+  [.onBoth g1 g2, .onBoth g1 g2],
+  [.length (chordSq g1 l)]
+]
+
+-- mix-22
+let h := foot g1 P
+let q := reflectPt g1 P
+return [
+  [.point (h)],
+  [.point (q)],
+  [.num (d2 P q)]
+]
+
+-- mix-23
+let u := bisect A B
+let v := bisect B C
+let k := meet u v
+return [
+  [.eqn (u), .eqn (v)],
+  [.point (k)],
+  [.eqn (circle k (d2 k A))]
+]
+
+-- mix-24
+let l := tangent g1 T
+let a := meet l xAxis
+let b := meet l yAxis
+return [
+  [.eqn (l)],
+  [.point (a), .point (b)],
+  [.num (area origin a b)]
+]
+
+-- mix-25
+let m := mid A C
+let b := meet (bisect A C) g1
+let d := sectionPt b m 2
+return [
+  [.point (b)],
+  [.point (d)],
+  [.num (2*area A b C)]
+]
+
+-- mix-26
+let a := meet g1 yAxis
+let b := meet g2 yAxis
+let l := horizontal (mid a b).2
+let k := meet l g3
+return [
+  [.eqn (l)],
+  [.point (k)],
+  [.eqn (circle k (lineDist2 g1 k))]
+]
+
+-- mix-27
+let m := mid B C
+let n := mid A C
+let g := meet (through A m) (through B n)
+return [
+  [.point (m), .point (n)],
+  [.point (g)],
+  [.num (area A B g)]
+]
+
+-- mix-28
+let k := meet (bisect A B) g1
+let c := circle k (d2 k A)
+return [
+  [.point (k)],
+  [.eqn (c)],
+  [.onBoth c xAxis, .onBoth c xAxis]
+]
+
+-- mix-29
+let h := foot g1 P
+let k := mid P h
+return [
+  [.point (h)],
+  [.point (k)],
+  [.eqn (circle k (d2 k P))]
+]
+
+-- mix-30
+let a := center g1
+let b := center g2
+let r ← exactRoot (radius2 g1)
+let s ← exactRoot (radius2 g2)
+let t := sectionPt a b (r/(r+s))
+return [
+  [.length (radius2 g1), .length (radius2 g2)],
+  [.point (t)],
+  [.eqn (tangent g1 t)]
+]
+
+-- mix-31
+let k := meet g1 (bisect origin A)
+let c := circle k (d2 k origin)
+return [
+  [.point (k)],
+  [.eqn (c)],
+  [.eqn (tangent c origin)]
+]
+
+-- mix-32
+let s := reflectPt xAxis T
+return [
+  [.eqn (tangent g1 T)],
+  [.point (s)],
+  [.num (area P T s)]
+]
+
+-- mix-33
+let k := center g1
+let t := foot g2 k
+let s := sectionPt t k 2
+return [
+  [.point (t)],
+  [.point (s)],
+  [.eqn (parallelAt g2 s)]
+]
+
+-- mix-34
+let h := foot g1 F
+let c := focalParabola F h.2
+let l := parallelAt g1 F
+return [
+  [.point (mid F h)],
+  [.eqn (c)],
+  [.onBoth c l, .onBoth c l],
+  [.num (2*(F.2-h.2))]
+]
+
+-- mix-35
+let k := mid A B
+let a := d2 k A
+let b := d2 k D
+let c ← exactRoot (a-b)
+return [
+  [.eqn (conic k a b)],
+  [.point (pt (k.1-c) k.2), .point (pt (k.1+c) k.2)],
+  [.eqn (circle k (a-b))]
+]
+
+-- mix-36
+let k := center g1
+let m ← exactRoot (-(axisY2 g1)/(axisX2 g1))
+let u := normal m (-1) k
+let v := normal m 1 k
+let a := meet u g2
+let b := meet v g2
+return [
+  [.eqn (u), .eqn (v)],
+  [.point (a), .point (b)],
+  [.num (area k a b)]
+]
+
+-- mix-37
+let l := horizontal (-(g2.y-g1.y)/g2.yy)
+let h := (meet l yAxis).2
+let w ← exactRoot (-g1.y*h/g1.xx)
+return [
+  [.eqn (l)],
+  [.onBoth g1 l, .onBoth g1 l],
+  [.num (area origin (pt (-w) h) (pt w h))]
+]
+
+-- mix-38
+let s := reflectPt yAxis T
+let u := tangent g1 T
+let v := tangent g1 s
+let p := meet u v
+return [
+  [.eqn (u), .eqn (v)],
+  [.point (p)],
+  [.num (area p s T)]
+]
+
+-- mix-39
+let k := mid F G
+let a := d2 k V
+let b := d2 k G-a
+let m ← exactRoot (b/a)
+let l := normal m (-1) k
+return [
+  [.eqn (conic k a (-b))],
+  [.eqn (l)],
+  [.point (foot l G)]
+]
+
+-- mix-40
+let f := pt (-g1.x/(4*g1.yy)) 0
+let l := tangent g1 T
+return [
+  [.point (f)],
+  [.eqn (l)],
+  [.point (reflectPt l f)]
+]
+
+-- mix-41
+let c := sub (times 4 (circle A 0)) (circle B 0)
+let k := center c
+let l := vertical k.1
+let r ← exactRoot (radius2 c)
+return [
+  [.eqn (c)],
+  [.onBoth c l, .onBoth c l],
+  [.num (r*(A.1-k.1).abs)]
+]
+
+-- mix-42
+let l := sub (bisect A B) (cn 12)
+let k := center g1
+let c := k.1
+let s ← exactRoot (radius2 g1/(1+sq (lineSlope l)))
+let u := meet l (vertical (c-s))
+let v := meet l (vertical (c+s))
+return [
+  [.eqn (l)],
+  [.onBoth g1 l, .onBoth g1 l],
+  [.num (area origin u v)]
+]
+
+-- mix-43
+let s := lineSlope g2
+let t := (meet g2 yAxis).2
+let xm := -t/(2*s)
+let m := meet g2 (vertical xm)
+return [
+  [.onBoth g1 g2, .onBoth g1 g2],
+  [.point (m)],
+  [.eqn (perpAt g2 m)]
+]
+
+-- mix-44
+let k := center g1
+let c ← exactRoot (axisY2 g1-axisX2 g1)
+let f := pt k.1 (k.2+c)
+let g := pt k.1 (k.2-c)
+let o := meet (bisect f g) (bisect f P)
+return [
+  [.point (f), .point (g)],
+  [.point (o)],
+  [.eqn (circle o (d2 o P))]
+]
+
+-- mix-45
+let p := sq (P.1-V.1)/(4*(P.2-V.2))
+let f := pt V.1 (V.2+p)
+return [
+  [.eqn (parabY V p)],
+  [.point (f)],
+  [.eqn (circle P (d2 P f))]
+]
+
+-- mix-46
+let k := center g1
+let m ← exactRoot (-(axisY2 g1)/(axisX2 g1))
+let a := meet g2 (normal m (-1) k)
+let b := meet g2 (normal m 1 k)
+return [
+  [.point (a), .point (b)],
+  [.point (mid a b)],
+  [.num (area origin a b)]
+]
+
+-- mix-47
+let h := foot g1 F
+let v := mid h F
+let p := F.1-v.1
+let c := parabX v p
+let b := meet g2 (vertical (v.1+4*p/sq (lineSlope g2)))
+return [
+  [.eqn (c)],
+  [.point (b)],
+  [.eqn (tangent c b)]
+]
+
+-- mix-48
+let k := mid A (center g1)
+let c := conic k (axisX2 g1/4) (axisY2 g1/4)
+let m := foot xAxis k
+return [
+  [.point (k)],
+  [.eqn (c)],
+  [.point (m)],
+  [.point (sectionPt A m 2)]
+]
+
+-- mix-49
+let a := axisX2 g1
+let b := axisY2 g1
+let m ← exactRoot ((sq P.2-b)/a)
+let u := normal m (-1) P
+let v := normal m 1 P
+let l := horizontal (b/P.2)
+let s := meet u l
+let t := meet v l
+return [
+  [.eqn (u), .eqn (v)],
+  [.point (s), .point (t)],
+  [.length (d2 s t)]
+]
+
+-- mix-50
+let u := tangent g1 A
+let v := tangent g1 B
+let t := meet u v
+let k := meet (bisect A B) (bisect A t)
+return [
+  [.eqn (u), .eqn (v)],
+  [.point (t)],
+  [.point (k)],
+  [.eqn (circle k (d2 k A))]
+]

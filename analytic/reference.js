@@ -11,6 +11,11 @@ export const curriculumSources=[
 
 // Each entry pairs the notation used in practice with its geometric conditions.
 export const topicReference = {
+  mixed: {
+    formula:'M = ((x₁ + x₂)/2, (y₁ + y₂)/2),   (x − h)² + (y − k)² = r²',
+    he:'למשל, אם נתונים קצות קוטר, נוסחת האמצע נותנת את מרכז המעגל. המרחק מהמרכז לאחד הקצוות נותן את הרדיוס, ובעזרתו אפשר לכתוב את משוואת המעגל.',
+    en:'For example, given the endpoints of a diameter, use the midpoint formula to find the centre. The distance from the centre to either endpoint gives the radius for the circle equation.'
+  },
   segments: {
     formula:'M = ((x₁ + x₂)/2, (y₁ + y₂)/2)',
     he:'כדי למצוא את אמצע הקטע, מחשבים בנפרד את הממוצע של שיעורי ה־x ושל שיעורי ה־y של קצותיו.',

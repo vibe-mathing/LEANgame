@@ -1,0 +1,3112 @@
+[
+  {
+    "id": "mix-1",
+    "units": 3,
+    "title": {
+      "he": "התיכון שפוגש את ציר y",
+      "en": "Where the median meets the y-axis"
+    },
+    "given": {
+      "he": "במשולש שקודקודיו A(2, 1), B(8, 5), C(3, 7), הנקודה M היא אמצע AB. המשיכו את התיכון CM עד ציר y וסמנו את נקודת המפגש ב־T.",
+      "en": "In the triangle with vertices A(2, 1), B(8, 5), C(3, 7), let M be the midpoint of AB. Extend the median CM to meet the y-axis at T."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          2,
+          1
+        ],
+        "B": [
+          8,
+          5
+        ],
+        "C": [
+          3,
+          7
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(5,3)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת התיכון CM",
+          "en": "Equation of median CM"
+        },
+        "answer": "y=-2x+13",
+        "reason": "line"
+      },
+      {
+        "label": "T",
+        "answer": "(0,13)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      }
+    ],
+    "calculation": [
+      "M=((2+8)/2,(1+5)/2)",
+      "m_CM=(3−7)/(5−3)=−2",
+      "x=0 ⇒ y=13"
+    ]
+  },
+  {
+    "id": "mix-2",
+    "units": 3,
+    "title": {
+      "he": "מסלול הלוך וחזור",
+      "en": "An out-and-back route"
+    },
+    "given": {
+      "he": "שביל ישר מחבר את A(-5, -2) ואת B(7, 3). נקודת המים M נמצאת באמצע השביל. מטייל יצא מ־A, הגיע ל־M וחזר ל־A. כל יחידה במפה מייצגת 200 מטרים.",
+      "en": "A straight trail joins A(-5, -2) and B(7, 3). The water stop M is halfway along it. A hiker walked from A to M and back to A. Each map unit represents 200 metres."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -5,
+          -2
+        ],
+        "B": [
+          7,
+          3
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(1,1/2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "AM",
+        "answer": "13/2",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "אורך המסלול כולו במטרים",
+          "en": "Total walk in metres"
+        },
+        "answer": "2600",
+        "reason": "scale"
+      }
+    ],
+    "calculation": [
+      "AB=√(12²+5²)=13",
+      "AM=13/2",
+      "2·(13/2)·200=2600"
+    ]
+  },
+  {
+    "id": "mix-3",
+    "units": 3,
+    "title": {
+      "he": "שני חיתוכים ושטח אחד",
+      "en": "Two intercepts and an area"
+    },
+    "given": {
+      "he": "הישר העובר דרך P(2, 4) ו־Q(4, 2) חותך את ציר x בנקודה A ואת ציר y בנקודה B. ראשית הצירים היא O.",
+      "en": "The line through P(2, 4) and Q(4, 2) meets the x-axis at A and the y-axis at B. Let O be the origin."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          2,
+          4
+        ],
+        "Q": [
+          4,
+          2
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "P",
+          "Q"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת PQ",
+          "en": "Equation of PQ"
+        },
+        "answer": "x+y=6",
+        "reason": "line"
+      },
+      {
+        "label": {
+          "he": "הנקודות A ו־B",
+          "en": "Points A and B"
+        },
+        "answer": "(6,0)&(0,6)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש OAB",
+          "en": "Area of OAB"
+        },
+        "answer": "18",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "m=(2−4)/(4−2)=−1",
+      "x+y=6",
+      "S=6·6/2=18"
+    ]
+  },
+  {
+    "id": "mix-4",
+    "units": 3,
+    "title": {
+      "he": "קודקוד מעבר לנהר",
+      "en": "A vertex across the river"
+    },
+    "given": {
+      "he": "על המפה הנהר הוא ציר x. הנקודה B היא השיקוף של A(2, 3) ביחס לנהר. הנקודה C(8, 0) נמצאת על הגדה. מצאו את ממדי המשולש ABC.",
+      "en": "On a map the river is the x-axis. B is the reflection of A(2, 3) across the river. The point C(8, 0) lies on the bank. Find the measurements of triangle ABC."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          2,
+          3
+        ],
+        "C": [
+          8,
+          0
+        ]
+      },
+      "curves": [
+        "y=0"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "B",
+        "answer": "(2,-3)",
+        "reason": "reflection"
+      },
+      {
+        "label": "AB",
+        "answer": "6",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש ABC",
+          "en": "Area of ABC"
+        },
+        "answer": "18",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "B=(2,−3)",
+      "AB=3−(−3)=6",
+      "S=6·(8−2)/2=18"
+    ]
+  },
+  {
+    "id": "mix-5",
+    "units": 3,
+    "title": {
+      "he": "מהאמצע לקצה החסר",
+      "en": "From the midpoint to the missing end"
+    },
+    "given": {
+      "he": "הנקודה M(1, 1) היא אמצע הקטע AB, ונתון A(-3, 4). דרך B מעבירים ישר המקביל לישר y=2x+5.",
+      "en": "The point M(1, 1) is the midpoint of AB and A(-3, 4) is given. Draw the line through B parallel to y=2x+5."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -3,
+          4
+        ],
+        "M": [
+          1,
+          1
+        ]
+      },
+      "curves": [
+        "y=2x+5"
+      ],
+      "segments": [
+        [
+          "A",
+          "M"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "B",
+        "answer": "(5,-2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת המקביל דרך B",
+          "en": "Equation of the parallel through B"
+        },
+        "answer": "y=2x-12",
+        "reason": "parallel",
+        "also": [
+          "line"
+        ]
+      },
+      {
+        "label": {
+          "he": "חיתוך המקביל עם ציר x",
+          "en": "Its x-intercept as a point"
+        },
+        "answer": "(6,0)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      }
+    ],
+    "calculation": [
+      "B=2M−A=(5,−2)",
+      "y+2=2(x−5)",
+      "y=0 ⇒ x=6"
+    ]
+  },
+  {
+    "id": "mix-6",
+    "units": 3,
+    "title": {
+      "he": "רוחב חלקה טרפזית",
+      "en": "The width of a trapezoidal plot"
+    },
+    "given": {
+      "he": "קודקודי החלקה לפי הסדר הם A(-2, 1), B(8, 1), C(5, 5), D(1, 5). הבסיסים AB ו־DC אופקיים. מצאו את אמצעי השוקיים AD ו־BC ואת שטח החלקה בעזרת הקטע המחבר אותם.",
+      "en": "A plot has consecutive vertices A(-2, 1), B(8, 1), C(5, 5), D(1, 5). Its bases AB and DC are horizontal. Find the midpoints of legs AD and BC, then use their connecting segment to find the area."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          8,
+          1
+        ],
+        "C": [
+          5,
+          5
+        ],
+        "D": [
+          1,
+          5
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצעי השוקיים",
+          "en": "Midpoints of the legs"
+        },
+        "answer": "(-1/2,3)&(13/2,3)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "אורך קטע האמצעים",
+          "en": "Length of the midsegment"
+        },
+        "answer": "7",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "שטח הטרפז",
+          "en": "Area of the trapezoid"
+        },
+        "answer": "28",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "M=(−1/2,3), N=(13/2,3)",
+      "MN=7",
+      "S=7·(5−1)=28"
+    ]
+  },
+  {
+    "id": "mix-7",
+    "units": 3,
+    "title": {
+      "he": "נקודת המפגש בין שבילים",
+      "en": "Where two paths meet"
+    },
+    "given": {
+      "he": "שני שבילים עוברים לאורך הישרים y=x+2 ו־y=-x+6. הם נפגשים בנקודה P. תחנת העזרה A(-1, 0) מחוברת ל־P בשביל ישר. כל יחידת אורך היא חצי קילומטר.",
+      "en": "Two paths follow y=x+2 and y=-x+6 and meet at P. A straight path connects P to the aid station A(-1, 0). Each unit is half a kilometre."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -1,
+          0
+        ]
+      },
+      "curves": [
+        "y=x+2",
+        "y=-x+6"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "P",
+        "answer": "(2,4)",
+        "reason": "intersection"
+      },
+      {
+        "label": "AP",
+        "answer": "5",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "אורך השביל הישר בקילומטרים",
+          "en": "Length of the straight path in kilometres"
+        },
+        "answer": "5/2",
+        "reason": "scale"
+      }
+    ],
+    "calculation": [
+      "x+2=−x+6 ⇒ P=(2,4)",
+      "AP=√(3²+4²)=5",
+      "0.5·5=2.5"
+    ]
+  },
+  {
+    "id": "mix-8",
+    "units": 3,
+    "title": {
+      "he": "גדר מלבנית נטויה",
+      "en": "A tilted rectangular fence"
+    },
+    "given": {
+      "he": "שלושה קודקודים עוקבים של מלבן הם A(0, 0), B(3, 4), C(-5, 10). האלכסונים חוצים זה את זה בנקודה M. השלימו את הקודקוד D וחשבו את שטח המלבן.",
+      "en": "Three consecutive vertices of a rectangle are A(0, 0), B(3, 4), C(-5, 10). Its diagonals bisect each other at M. Recover D and find the area."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          3,
+          4
+        ],
+        "C": [
+          -5,
+          10
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(-5/2,5)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "D",
+        "answer": "(-8,6)",
+        "reason": "midpoint",
+        "also": [
+          "reflection"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המלבן",
+          "en": "Area of the rectangle"
+        },
+        "answer": "50",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "D=2M−B=(−8,6)",
+      "AB=5, BC=10",
+      "S=5·10=50"
+    ]
+  },
+  {
+    "id": "mix-9",
+    "units": 3,
+    "title": {
+      "he": "הדרך המקבילה לבסיס",
+      "en": "A road parallel to the base"
+    },
+    "given": {
+      "he": "במשולש A(0, 1), B(6, 4), C(2, 9), מסמנים ב־M את אמצע AC. הישר דרך M המקביל ל־AB פוגש את BC בנקודה N.",
+      "en": "In the triangle with vertices A(0, 1), B(6, 4), C(2, 9), M is the midpoint of AC. The line through M parallel to AB meets BC at N."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          1
+        ],
+        "B": [
+          6,
+          4
+        ],
+        "C": [
+          2,
+          9
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(1,5)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת MN",
+          "en": "Equation of MN"
+        },
+        "answer": "y=x/2+9/2",
+        "reason": "parallel",
+        "also": [
+          "line"
+        ]
+      },
+      {
+        "label": "N",
+        "answer": "(4,13/2)",
+        "reason": "intersection",
+        "also": [
+          "midpoint"
+        ]
+      }
+    ],
+    "calculation": [
+      "M=(1,5)",
+      "m_AB=1/2",
+      "N=((6+2)/2,(4+9)/2)"
+    ]
+  },
+  {
+    "id": "mix-10",
+    "units": 3,
+    "title": {
+      "he": "שני מגרשים באותו משולש",
+      "en": "Two plots in one triangle"
+    },
+    "given": {
+      "he": "במשולש A(-3, 2), B(9, 2), C(3, 8) הנקודה D מחלקת את AB ביחס AD:DB=1:2. דרך D מעבירים את הגבול CD בין שני מגרשים.",
+      "en": "In the triangle with vertices A(-3, 2), B(9, 2), C(3, 8), D divides AB in the ratio AD:DB=1:2. The boundary CD splits the land into two plots."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -3,
+          2
+        ],
+        "B": [
+          9,
+          2
+        ],
+        "C": [
+          3,
+          8
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "D",
+        "answer": "(1,2)",
+        "reason": "section"
+      },
+      {
+        "label": {
+          "he": "שטח המגרש ACD",
+          "en": "Area of plot ACD"
+        },
+        "answer": "12",
+        "reason": "area"
+      },
+      {
+        "label": {
+          "he": "שטח המגרש BCD",
+          "en": "Area of plot BCD"
+        },
+        "answer": "24",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "AD=12/3=4, DB=8",
+      "h=8−2=6",
+      "S_ACD=4·6/2, S_BCD=8·6/2"
+    ]
+  },
+  {
+    "id": "mix-11",
+    "units": 3,
+    "title": {
+      "he": "אלכסון המקבילית חוצה כביש",
+      "en": "A diagonal crosses a road"
+    },
+    "given": {
+      "he": "נתונים שלושה קודקודים עוקבים של מקבילית, A(-3, 1), B(1, 2), C(6, 7). מצאו את D בעזרת אמצע האלכסון AC. כביש עובר לאורך ציר y. היכן הישר BD חוצה אותו?",
+      "en": "Three consecutive vertices of a parallelogram are A(-3, 1), B(1, 2), C(6, 7). Use the midpoint of AC to recover D. A road follows the y-axis. Where does line BD cross it?"
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -3,
+          1
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "C": [
+          6,
+          7
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצע AC",
+          "en": "Midpoint of AC"
+        },
+        "answer": "(3/2,4)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "D",
+        "answer": "(2,6)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת הישר BD",
+          "en": "Equation of BD"
+        },
+        "answer": "y=4x-2",
+        "reason": "line"
+      },
+      {
+        "label": {
+          "he": "נקודת המפגש עם הכביש",
+          "en": "Intersection with the road"
+        },
+        "answer": "(0,-2)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      }
+    ],
+    "calculation": [
+      "M=(3/2,4)",
+      "D=2M−B=(2,6)",
+      "y−2=4(x−1)"
+    ]
+  },
+  {
+    "id": "mix-12",
+    "units": 3,
+    "title": {
+      "he": "מדרגות על צלע גבעה",
+      "en": "Steps on a hillside"
+    },
+    "given": {
+      "he": "גרם מדרגות ישר מתחיל ב־A(-2, 1) ומסתיים ב־B(10, 10). במבט מהצד הוא חוצה את קו הגובה y=4 בנקודה P. יחידות שני הצירים זהות.",
+      "en": "A straight staircase starts at A(-2, 1) and ends at B(10, 10). In side view it meets the level line y=4 at P. The axes have the same scale."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          10,
+          10
+        ]
+      },
+      "curves": [
+        "y=4"
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שיפוע המדרגות",
+          "en": "Slope of the staircase"
+        },
+        "answer": "3/4",
+        "reason": "slope"
+      },
+      {
+        "label": "P",
+        "answer": "(2,4)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": "AP",
+        "answer": "5",
+        "reason": "distance"
+      }
+    ],
+    "calculation": [
+      "m=9/12=3/4",
+      "4−1=(3/4)(x+2) ⇒ x=2",
+      "AP=√(4²+3²)=5"
+    ]
+  },
+  {
+    "id": "mix-13",
+    "units": 3,
+    "title": {
+      "he": "ריבוע שאלכסוניו מקבילים לצירים",
+      "en": "A square with axis-parallel diagonals"
+    },
+    "given": {
+      "he": "הנקודות A(-5, 2) ו־C(3, 2) הן קצות האלכסון האופקי של ריבוע. M הוא מרכז הריבוע ו־B הוא הקודקוד שמעל M. מצאו גם את שטח הריבוע.",
+      "en": "The points A(-5, 2) and C(3, 2) are the ends of the horizontal diagonal of a square. M is its centre and B is the vertex above M. Find the area as well."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -5,
+          2
+        ],
+        "C": [
+          3,
+          2
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(-1,2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "B",
+        "answer": "(-1,6)",
+        "reason": "perpendicular",
+        "also": [
+          "distance"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח הריבוע",
+          "en": "Area of the square"
+        },
+        "answer": "32",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "M=(−1,2)",
+      "MB=AC/2=4",
+      "S=AC²/2=32"
+    ]
+  },
+  {
+    "id": "mix-14",
+    "units": 3,
+    "title": {
+      "he": "הקפת האגם המשולש",
+      "en": "Around a triangular lake"
+    },
+    "given": {
+      "he": "שלושת קודקודי אגם הם A(1, 1), B(1, 7), C(9, 1). סירה חוצה אותו מ־A אל אמצע היתר BC בנקודה M. חשבו גם את אורך הדרך לאורך החוף מ־B ל־C דרך A.",
+      "en": "A lake has vertices A(1, 1), B(1, 7), C(9, 1). A boat crosses from A to M, the midpoint of hypotenuse BC. Also find the shoreline distance from B to C via A."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          7
+        ],
+        "C": [
+          9,
+          1
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "M",
+        "answer": "(5,4)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "AM",
+        "answer": "5",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "אורך דרך החוף BA ועוד AC",
+          "en": "Shoreline distance BA plus AC"
+        },
+        "answer": "14",
+        "reason": "distance"
+      }
+    ],
+    "calculation": [
+      "M=(5,4)",
+      "AM=√(4²+3²)=5",
+      "BA+AC=6+8=14"
+    ]
+  },
+  {
+    "id": "mix-15",
+    "units": 3,
+    "title": {
+      "he": "מחיר סלילת הקיצור",
+      "en": "The cost of a shortcut"
+    },
+    "given": {
+      "he": "הרחובות מ־A(-4, 2) ל־B(4, 2) ומ־B ל־C(4, 8) מאונכים. מתוכנן קיצור ישר AC. כל יחידת מפה היא 100 מטרים, ועלות הסלילה היא 40 ש״ח למטר.",
+      "en": "The streets from A(-4, 2) to B(4, 2) and from B to C(4, 8) meet at right angles. A straight shortcut AC is planned. One map unit is 100 metres and paving costs 40 shekels per metre."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -4,
+          2
+        ],
+        "B": [
+          4,
+          2
+        ],
+        "C": [
+          4,
+          8
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "AC",
+        "answer": "10",
+        "reason": "distance"
+      },
+      {
+        "label": {
+          "he": "החיסכון במרחק במטרים",
+          "en": "Distance saved in metres"
+        },
+        "answer": "400",
+        "reason": "scale"
+      },
+      {
+        "label": {
+          "he": "עלות סלילת AC בש״ח",
+          "en": "Cost of paving AC in shekels"
+        },
+        "answer": "40000",
+        "reason": "scale"
+      }
+    ],
+    "calculation": [
+      "AC=√(8²+6²)=10",
+      "(8+6−10)·100=400",
+      "10·100·40=40000"
+    ]
+  },
+  {
+    "id": "mix-16",
+    "units": 4,
+    "title": {
+      "he": "מהקוטר אל המשיק",
+      "en": "From a diameter to a tangent"
+    },
+    "given": {
+      "he": "לקוטר של מעגל הקצוות A(-4, -1) ו־B(2, 7). מצאו את המרכז K ואת משוואת המעגל, ואז את המשיק בקצה B.",
+      "en": "A circle has diameter endpoints A(-4, -1) and B(2, 7). Find its centre K, its equation and the tangent at B."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -4,
+          -1
+        ],
+        "B": [
+          2,
+          7
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "K",
+        "answer": "(-1,3)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x+1)^2+(y-3)^2=25",
+        "reason": "circle"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק ב־B",
+          "en": "Tangent at B"
+        },
+        "answer": "3x+4y=34",
+        "reason": "tangent",
+        "also": [
+          "perpendicular"
+        ]
+      }
+    ],
+    "calculation": [
+      "K=(−1,3)",
+      "r²=3²+4²=25",
+      "3(x−2)+4(y−7)=0"
+    ]
+  },
+  {
+    "id": "mix-17",
+    "units": 4,
+    "title": {
+      "he": "אנטנה במרחק שווה",
+      "en": "An equidistant antenna"
+    },
+    "given": {
+      "he": "אנטנה P תוצב על הישר y=x-1, במרחק שווה מ־A(0, 2) ומ־B(6, 4). מצאו את המקום הגאומטרי של הנקודות שוות־המרחק, את P ואת ריבוע טווח השידור PA.",
+      "en": "An antenna P must lie on y=x-1 at equal distances from A(0, 2) and B(6, 4). Find the equidistant locus, the antenna position and the squared range PA²."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          2
+        ],
+        "B": [
+          6,
+          4
+        ]
+      },
+      "curves": [
+        "y=x-1"
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום הגאומטרי",
+          "en": "Locus equation"
+        },
+        "answer": "3x+y=12",
+        "reason": "locus",
+        "also": [
+          "perpendicular"
+        ]
+      },
+      {
+        "label": "P",
+        "answer": "(13/4,9/4)",
+        "reason": "intersection"
+      },
+      {
+        "label": "PA²",
+        "answer": "85/8",
+        "reason": "distance"
+      }
+    ],
+    "calculation": [
+      "M=(3,3), m_AB=1/3",
+      "3x+y=12, y=x−1",
+      "PA²=(13/4)²+(1/4)²=85/8"
+    ]
+  },
+  {
+    "id": "mix-18",
+    "units": 4,
+    "title": {
+      "he": "גובה מחוץ למשולש",
+      "en": "An altitude outside the triangle"
+    },
+    "given": {
+      "he": "במשולש A(0, 1), B(4, 3), C(5, 6) מורידים מ־C אנך לישר AB. סמנו את רגל הגובה ב־H וחשבו את שטח המשולש.",
+      "en": "In triangle A(0, 1), B(4, 3), C(5, 6), drop the perpendicular from C to line AB. Call its foot H and find the triangle area."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          1
+        ],
+        "B": [
+          4,
+          3
+        ],
+        "C": [
+          5,
+          6
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הגובה CH",
+          "en": "Equation of altitude CH"
+        },
+        "answer": "y=-2x+16",
+        "reason": "perpendicular",
+        "also": [
+          "line"
+        ]
+      },
+      {
+        "label": "H",
+        "answer": "(6,4)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש ABC",
+          "en": "Area of ABC"
+        },
+        "answer": "5",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "m_AB=1/2, m_CH=−2",
+      "x/2+1=−2x+16 ⇒ H=(6,4)",
+      "S=|4·5−2·5|/2=5"
+    ]
+  },
+  {
+    "id": "mix-19",
+    "units": 4,
+    "title": {
+      "he": "מעגל המשיק לדרך ישרה",
+      "en": "A circle tangent to a road"
+    },
+    "given": {
+      "he": "מרכז מעגל הוא K(1, 1). הוא משיק לדרך 3x+4y=32 בנקודה T. מצאו את T והשתמשו בה כדי לבנות את משוואת המעגל.",
+      "en": "A circle with centre K(1, 1) touches the road 3x+4y=32 at T. Locate T and use it to construct the circle equation."
+    },
+    "figure": {
+      "points": {
+        "K": [
+          1,
+          1
+        ]
+      },
+      "curves": [
+        "3x+4y=32"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת KT",
+          "en": "Equation of KT"
+        },
+        "answer": "4x-3y=1",
+        "reason": "perpendicular",
+        "also": [
+          "line"
+        ]
+      },
+      {
+        "label": "T",
+        "answer": "(4,5)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-1)^2+(y-1)^2=25",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "4x−3y=1, 3x+4y=32 ⇒ T=(4,5)",
+      "KT²=3²+4²=25"
+    ]
+  },
+  {
+    "id": "mix-20",
+    "units": 4,
+    "title": {
+      "he": "המיתר ושטח המשולש המרכזי",
+      "en": "A chord and its central triangle"
+    },
+    "given": {
+      "he": "הישר y=1 חותך את המעגל (x-1)²+(y+2)²=25 בנקודות A ו־B. המרכז הוא K. מצאו את קצות המיתר ואת שטח המשולש KAB.",
+      "en": "Line y=1 meets circle (x-1)²+(y+2)²=25 at A and B. Let K be the centre. Find the chord endpoints and the area of KAB."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "(x-1)^2+(y+2)^2=25",
+        "y=1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "answer": "(-3,1)&(5,1)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "answer": "8",
+        "reason": "distance",
+        "also": [
+          "chord"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש KAB",
+          "en": "Area of KAB"
+        },
+        "answer": "12",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "(x−1)²=25−9=16",
+      "AB=5−(−3)=8",
+      "S=8·3/2=12"
+    ]
+  },
+  {
+    "id": "mix-21",
+    "units": 4,
+    "title": {
+      "he": "שני מעגלים ומיתר משותף",
+      "en": "A chord shared by two circles"
+    },
+    "given": {
+      "he": "המעגלים x²+y²=25 ו־(x-6)²+y²=25 נפגשים בשתי נקודות. מצאו את הישר שעליו נמצא המיתר המשותף, את קצות המיתר ואת אורכו.",
+      "en": "The circles x²+y²=25 and (x-6)²+y²=25 meet at two points. Find the line containing the common chord, its endpoints and its length."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=25",
+        "(x-6)^2+y^2=25"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "ישר המיתר המשותף",
+          "en": "Common chord line"
+        },
+        "answer": "x=3",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "נקודות המפגש",
+          "en": "Intersection points"
+        },
+        "answer": "(3,4)&(3,-4)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "answer": "8",
+        "reason": "distance",
+        "also": [
+          "chord"
+        ]
+      }
+    ],
+    "calculation": [
+      "x²−(x−6)²=0 ⇒ x=3",
+      "y²=25−9=16",
+      "4−(−4)=8"
+    ]
+  },
+  {
+    "id": "mix-22",
+    "units": 4,
+    "title": {
+      "he": "מראה אלכסונית",
+      "en": "A diagonal mirror"
+    },
+    "given": {
+      "he": "מראה מונחת על הישר y=x+2. הנקודה P(5, 1) משתקפת לנקודה Q. רגל האנך מ־P למראה היא H.",
+      "en": "A mirror lies on y=x+2. The reflection of P(5, 1) is Q. Let H be the foot of the perpendicular from P to the mirror."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          5,
+          1
+        ]
+      },
+      "curves": [
+        "y=x+2"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "H",
+        "answer": "(2,4)",
+        "reason": "intersection",
+        "also": [
+          "perpendicular"
+        ]
+      },
+      {
+        "label": "Q",
+        "answer": "(-1,7)",
+        "reason": "reflection",
+        "also": [
+          "midpoint"
+        ]
+      },
+      {
+        "label": "PQ²",
+        "answer": "72",
+        "reason": "distance"
+      }
+    ],
+    "calculation": [
+      "y=−x+6, y=x+2 ⇒ H=(2,4)",
+      "Q=2H−P=(−1,7)",
+      "PQ²=6²+6²"
+    ]
+  },
+  {
+    "id": "mix-23",
+    "units": 4,
+    "title": {
+      "he": "מרכז המעגל החוסם",
+      "en": "Locating the circumcentre"
+    },
+    "given": {
+      "he": "המעגל עובר בקודקודי המשולש A(-2, 1), B(4, 1), C(4, 9). מצאו את האנכים האמצעיים לשתי הצלעות הראשונות, ואת המעגל החוסם.",
+      "en": "A circle passes through the vertices A(-2, 1), B(4, 1), C(4, 9). Find the perpendicular bisectors of AB and BC, then the circumcircle."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          4,
+          1
+        ],
+        "C": [
+          4,
+          9
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "האנכים האמצעיים ל־AB ול־BC",
+          "en": "Perpendicular bisectors of AB and BC"
+        },
+        "answer": "x=1&y=5",
+        "reason": "perpendicular",
+        "also": [
+          "locus"
+        ]
+      },
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circumcentre"
+        },
+        "answer": "(1,5)",
+        "reason": "intersection",
+        "also": [
+          "midpoint"
+        ]
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circumcircle equation"
+        },
+        "answer": "(x-1)^2+(y-5)^2=25",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "x=(−2+4)/2=1",
+      "y=(1+9)/2=5",
+      "r²=(1+2)²+(5−1)²=25"
+    ]
+  },
+  {
+    "id": "mix-24",
+    "units": 4,
+    "title": {
+      "he": "משיק שמקצה משולש על הצירים",
+      "en": "A tangent cuts off a triangle"
+    },
+    "given": {
+      "he": "המשיק למעגל x²+y²=25 בנקודה T(4, 3) חותך את ציר x בנקודה A ואת ציר y בנקודה B. מצאו את שטח המשולש OAB, כאשר O ראשית הצירים.",
+      "en": "The tangent to x²+y²=25 at T(4, 3) meets the x-axis at A and the y-axis at B. Find the area of OAB, where O is the origin."
+    },
+    "figure": {
+      "points": {
+        "T": [
+          4,
+          3
+        ]
+      },
+      "curves": [
+        "x^2+y^2=25"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המשיק",
+          "en": "Tangent equation"
+        },
+        "answer": "4x+3y=25",
+        "reason": "tangent",
+        "also": [
+          "perpendicular"
+        ]
+      },
+      {
+        "label": {
+          "he": "חיתוכי המשיק עם הצירים",
+          "en": "Tangent intercepts"
+        },
+        "answer": "(25/4,0)&(0,25/3)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש OAB",
+          "en": "Area of OAB"
+        },
+        "answer": "625/24",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "4(x−4)+3(y−3)=0",
+      "OA=25/4, OB=25/3",
+      "S=(25/4)(25/3)/2"
+    ]
+  },
+  {
+    "id": "mix-25",
+    "units": 4,
+    "title": {
+      "he": "הקודקוד החסר של מעוין",
+      "en": "A missing rhombus vertex"
+    },
+    "given": {
+      "he": "הנקודות A(-2, 0) ו־C(6, 4) הן קודקודים נגדיים של מעוין. הקודקוד B נמצא על הישר y=6. מצאו את B, את הקודקוד הנגדי D ואת שטח המעוין.",
+      "en": "The points A(-2, 0) and C(6, 4) are opposite vertices of a rhombus. Vertex B lies on y=6. Find B, opposite vertex D and the rhombus area."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          0
+        ],
+        "C": [
+          6,
+          4
+        ]
+      },
+      "curves": [
+        "y=6"
+      ],
+      "segments": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "B",
+        "answer": "(0,6)",
+        "reason": "intersection"
+      },
+      {
+        "label": "D",
+        "answer": "(4,-2)",
+        "reason": "midpoint",
+        "also": [
+          "reflection"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המעוין",
+          "en": "Area of the rhombus"
+        },
+        "answer": "40",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "M=(2,2), BD: y=−2x+6",
+      "B=(0,6), D=2M−B",
+      "S=2·|2·4−6·8|/2=40"
+    ]
+  },
+  {
+    "id": "mix-26",
+    "units": 4,
+    "title": {
+      "he": "מעגל מוכל בין שני כבישים",
+      "en": "A circle between parallel roads"
+    },
+    "given": {
+      "he": "מעגל משיק לשני הכבישים האופקיים y=-2 ו־y=6. מרכזו K נמצא על y=2x-4. מצאו את מקום המרכזים האפשריים בין הכבישים, את K ואת המעגל.",
+      "en": "A circle is tangent to both horizontal roads y=-2 and y=6. Its centre K lies on y=2x-4. Find the locus of possible centres between the roads, then K and the circle."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "y=-2",
+        "y=6",
+        "y=2x-4"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת מקום המרכזים",
+          "en": "Centre locus equation"
+        },
+        "answer": "y=2",
+        "reason": "locus",
+        "also": [
+          "midpoint"
+        ]
+      },
+      {
+        "label": "K",
+        "answer": "(3,2)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-3)^2+(y-2)^2=16",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "y_K=(−2+6)/2=2",
+      "2=2x−4 ⇒ x=3",
+      "r=2−(−2)=4"
+    ]
+  },
+  {
+    "id": "mix-27",
+    "units": 4,
+    "title": {
+      "he": "שני תיכונים ומפגש אחד",
+      "en": "Where two medians meet"
+    },
+    "given": {
+      "he": "במשולש A(-3, 0), B(6, 0), C(3, 9) סמנו את אמצע BC ב־M ואת אמצע AC ב־N. מצאו את מפגש התיכונים G ואת שטח ABG.",
+      "en": "In triangle A(-3, 0), B(6, 0), C(3, 9), label the midpoints of BC and AC as M and N. Find the intersection G of the medians and the area of ABG."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -3,
+          0
+        ],
+        "B": [
+          6,
+          0
+        ],
+        "C": [
+          3,
+          9
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "אמצעי הצלעות M ו־N",
+          "en": "Midpoints M and N"
+        },
+        "answer": "(9/2,9/2)&(0,9/2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": "G",
+        "answer": "(2,3)",
+        "reason": "intersection",
+        "also": [
+          "section"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש ABG",
+          "en": "Area of ABG"
+        },
+        "answer": "27/2",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "AM: y=3(x+3)/5",
+      "BN: y=−3(x−6)/4",
+      "G=(2,3), S=9·3/2"
+    ]
+  },
+  {
+    "id": "mix-28",
+    "units": 4,
+    "title": {
+      "he": "מן המיתר אל מרכז לא ידוע",
+      "en": "From a chord to an unknown centre"
+    },
+    "given": {
+      "he": "הנקודות A(-2, 4), B(4, 4) הן קצות מיתר במעגל שמרכזו K על הישר y=0. מצאו את מרכז המעגל ואת נקודות החיתוך שלו עם ציר x.",
+      "en": "The points A(-2, 4), B(4, 4) are the endpoints of a chord of a circle whose centre K lies on y=0. Find the centre and the intersections of the circle with the x-axis."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          4
+        ],
+        "B": [
+          4,
+          4
+        ]
+      },
+      "curves": [
+        "y=0"
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": "K",
+        "answer": "(1,0)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-1)^2+y^2=25",
+        "reason": "circle"
+      },
+      {
+        "label": {
+          "he": "נקודות החיתוך עם ציר x",
+          "en": "Intersections with the x-axis"
+        },
+        "answer": "(-4,0)&(6,0)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      }
+    ],
+    "calculation": [
+      "x_K=(−2+4)/2=1",
+      "r²=3²+4²=25",
+      "y=0 ⇒ x=1±5"
+    ]
+  },
+  {
+    "id": "mix-29",
+    "units": 4,
+    "title": {
+      "he": "מעגל בקצה גובה",
+      "en": "A circle at the foot of an altitude"
+    },
+    "given": {
+      "he": "הנקודה P(1, 7) נמצאת מחוץ לישר y=x. הנקודה H היא הקרובה ביותר ל־P על הישר. בונים מעגל שקוטרו PH.",
+      "en": "Point P(1, 7) lies off y=x. H is the point on the line nearest P. Construct the circle with diameter PH."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          1,
+          7
+        ]
+      },
+      "curves": [
+        "y=x"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "H",
+        "answer": "(4,4)",
+        "reason": "perpendicular",
+        "also": [
+          "intersection"
+        ]
+      },
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circle centre"
+        },
+        "answer": "(5/2,11/2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-5/2)^2+(y-11/2)^2=9/2",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "y=−x+8, y=x ⇒ H=(4,4)",
+      "K=(5/2,11/2)",
+      "r²=PH²/4=18/4"
+    ]
+  },
+  {
+    "id": "mix-30",
+    "units": 4,
+    "title": {
+      "he": "מסילה הנוגעת בשני מעגלים",
+      "en": "A track tangent to two circles"
+    },
+    "given": {
+      "he": "שני מעגלים, x²+y²=25 ו־(x-9)²+(y-12)²=100, משיקים זה לזה מבחוץ. מצאו את נקודת ההשקה T שעל קטע המרכזים ואת הישר המשיק לשני המעגלים ב־T.",
+      "en": "The circles x²+y²=25 and (x-9)²+(y-12)²=100 touch externally. Find their contact point T on the segment between the centres and the common tangent there."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2+y^2=25",
+        "(x-9)^2+(y-12)^2=100"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני הרדיוסים",
+          "en": "The two radii"
+        },
+        "answer": "5&10",
+        "reason": "circle"
+      },
+      {
+        "label": "T",
+        "answer": "(3,4)",
+        "reason": "section"
+      },
+      {
+        "label": {
+          "he": "המשיק המשותף",
+          "en": "Common tangent"
+        },
+        "answer": "3x+4y=25",
+        "reason": "tangent",
+        "also": [
+          "perpendicular"
+        ]
+      }
+    ],
+    "calculation": [
+      "r₁:r₂=5:10=1:2",
+      "T=(9/3,12/3)=(3,4)",
+      "3(x−3)+4(y−4)=0"
+    ]
+  },
+  {
+    "id": "mix-31",
+    "units": 4,
+    "title": {
+      "he": "המעגל העובר בראשית",
+      "en": "A circle through the origin"
+    },
+    "given": {
+      "he": "מעגל עובר בראשית הצירים O ובנקודה A(4, 0). מרכזו K על הישר y=x+1. מצאו את K, את המעגל ואת המשיק לו בראשית.",
+      "en": "A circle passes through the origin O and A(4, 0). Its centre K lies on y=x+1. Find K, the circle and its tangent at the origin."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          4,
+          0
+        ]
+      },
+      "curves": [
+        "y=x+1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "K",
+        "answer": "(2,3)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-2)^2+(y-3)^2=13",
+        "reason": "circle"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק בראשית",
+          "en": "Tangent at the origin"
+        },
+        "answer": "2x+3y=0",
+        "reason": "tangent",
+        "also": [
+          "perpendicular"
+        ]
+      }
+    ],
+    "calculation": [
+      "x_K=2, y_K=2+1=3",
+      "r²=2²+3²=13",
+      "2x+3y=0"
+    ]
+  },
+  {
+    "id": "mix-32",
+    "units": 4,
+    "title": {
+      "he": "שני משיקים מאותה נקודה",
+      "en": "Two tangents from one point"
+    },
+    "given": {
+      "he": "מהנקודה P(5, 0) יוצאים שני משיקים למעגל x²+y²=5. אחת מנקודות ההשקה היא T(1, 2). מצאו את המשיק PT, את נקודת ההשקה השנייה S בעזרת סימטריה ביחס לציר x ואת שטח PTS.",
+      "en": "Two tangents from P(5, 0) touch x²+y²=5. One contact point is T(1, 2). Find tangent PT, use symmetry across the x-axis to find the other contact point S, and find the area of PTS."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          5,
+          0
+        ],
+        "T": [
+          1,
+          2
+        ]
+      },
+      "curves": [
+        "x^2+y^2=5"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המשיק PT",
+          "en": "Equation of tangent PT"
+        },
+        "answer": "x+2y=5",
+        "reason": "tangent",
+        "also": [
+          "line"
+        ]
+      },
+      {
+        "label": "S",
+        "answer": "(1,-2)",
+        "reason": "reflection"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש PTS",
+          "en": "Area of PTS"
+        },
+        "answer": "8",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "x+2y=5",
+      "S=(1,−2)",
+      "ST=4, h=5−1=4",
+      "S_PTS=4·4/2=8"
+    ]
+  },
+  {
+    "id": "mix-33",
+    "units": 4,
+    "title": {
+      "he": "מיתר בין משיקים מקבילים",
+      "en": "A chord between parallel tangents"
+    },
+    "given": {
+      "he": "הישר 3x+4y=30 משיק למעגל (x+1)²+(y-2)²=25. דרך נקודת ההשקה הנגדית מעבירים משיק מקביל. מצאו את שתי נקודות ההשקה ואת המשיק השני.",
+      "en": "Line 3x+4y=30 is tangent to circle (x+1)²+(y-2)²=25. Draw the parallel tangent at the diametrically opposite point. Find the two points of tangency and the second tangent."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "(x+1)^2+(y-2)^2=25",
+        "3x+4y=30"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "נקודת ההשקה בישר הנתון",
+          "en": "Contact point on the given line"
+        },
+        "answer": "(2,6)",
+        "reason": "perpendicular",
+        "also": [
+          "intersection"
+        ]
+      },
+      {
+        "label": {
+          "he": "נקודת ההשקה הנגדית",
+          "en": "Opposite contact point"
+        },
+        "answer": "(-4,-2)",
+        "reason": "midpoint",
+        "also": [
+          "reflection"
+        ]
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק השני",
+          "en": "Second tangent equation"
+        },
+        "answer": "3x+4y=-20",
+        "reason": "parallel",
+        "also": [
+          "tangent"
+        ]
+      }
+    ],
+    "calculation": [
+      "K=(−1,2), T=K+(3,4)",
+      "S=K−(3,4)=(−4,−2)",
+      "3·(−4)+4·(−2)=−20"
+    ]
+  },
+  {
+    "id": "mix-34",
+    "units": 5,
+    "title": {
+      "he": "מיתר העובר במוקד הפרבולה",
+      "en": "A chord through the focus of a parabola"
+    },
+    "given": {
+      "he": "מוקד פרבולה הוא F(-1, 3) והמדריך שלה הוא y=-1. מעבירים דרך F ישר מקביל למדריך. מצאו את הפרבולה ואת המיתר שעל הישר הזה.",
+      "en": "A parabola has focus F(-1, 3) and directrix y=-1. Draw the line through F parallel to the directrix. Find the parabola and the chord on this line."
+    },
+    "figure": {
+      "points": {
+        "F": [
+          -1,
+          3
+        ]
+      },
+      "curves": [
+        "y=-1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קודקוד הפרבולה",
+          "en": "Parabola vertex"
+        },
+        "answer": "(-1,1)",
+        "reason": "midpoint",
+        "also": [
+          "focus"
+        ]
+      },
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "answer": "(x+1)^2=8(y-1)",
+        "reason": "focus",
+        "also": [
+          "conic",
+          "locus"
+        ]
+      },
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "answer": "(-5,3)&(3,3)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "אורך המיתר",
+          "en": "Chord length"
+        },
+        "answer": "8",
+        "reason": "distance"
+      }
+    ],
+    "calculation": [
+      "V=(−1,1), p=2",
+      "y=3 ⇒ (x+1)²=16",
+      "3−(−5)=8"
+    ]
+  },
+  {
+    "id": "mix-35",
+    "units": 5,
+    "title": {
+      "he": "מעגל שקוטרו בין מוקדי אליפסה",
+      "en": "A circle on the focal segment"
+    },
+    "given": {
+      "he": "קצות הציר הראשי של אליפסה הם A(-4, 1) ו־B(6, 1), וקצה הציר הקטן הוא D(1, 4). מצאו את האליפסה ואת המעגל שקצות קוטרו הם מוקדיה.",
+      "en": "The major axis of an ellipse has endpoints A(-4, 1) and B(6, 1), and D(1, 4) is an endpoint of the minor axis. Find the ellipse and the circle whose diameter joins its foci."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -4,
+          1
+        ],
+        "B": [
+          6,
+          1
+        ],
+        "D": [
+          1,
+          4
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת האליפסה",
+          "en": "Ellipse equation"
+        },
+        "answer": "(x-1)^2/25+(y-1)^2/9=1",
+        "reason": "conic"
+      },
+      {
+        "label": {
+          "he": "מוקדי האליפסה",
+          "en": "Foci"
+        },
+        "answer": "(-3,1)&(5,1)",
+        "reason": "focus"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-1)^2+(y-1)^2=16",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "K=(1,1), a=5, b=3",
+      "c²=25−9=16",
+      "r=c=4"
+    ]
+  },
+  {
+    "id": "mix-36",
+    "units": 5,
+    "title": {
+      "he": "משולש בין האסימפטוטות",
+      "en": "A triangle between asymptotes"
+    },
+    "given": {
+      "he": "הישר x=8 חותך את שתי האסימפטוטות של ההיפרבולה x²/16-y²/9=1. מצאו את שטח המשולש שקודקודיו הם שתי נקודות החיתוך ומרכז ההיפרבולה.",
+      "en": "Line x=8 meets both asymptotes of the hyperbola x²/16-y²/9=1. Find the area of the triangle formed by these intersections and the hyperbola centre."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/16-y^2/9=1",
+        "x=8"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואות האסימפטוטות",
+          "en": "Asymptote equations"
+        },
+        "answer": "y=3x/4&y=-3x/4",
+        "reason": "asymptote"
+      },
+      {
+        "label": {
+          "he": "נקודות החיתוך",
+          "en": "Intersection points"
+        },
+        "answer": "(8,6)&(8,-6)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש",
+          "en": "Triangle area"
+        },
+        "answer": "48",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "m=±3/4",
+      "x=8 ⇒ y=±6",
+      "S=12·8/2=48"
+    ]
+  },
+  {
+    "id": "mix-37",
+    "units": 5,
+    "title": {
+      "he": "שלוש נקודות משותפות",
+      "en": "Three common points"
+    },
+    "given": {
+      "he": "הפרבולה x²=4y והמעגל x²+(y-4)²=16 עוברים בראשית O ונפגשים בשתי נקודות נוספות A ו־B. מצאו את הישר AB, את A ו־B ואת שטח OAB.",
+      "en": "The parabola x²=4y and circle x²+(y-4)²=16 pass through the origin O and meet again at A and B. Find line AB, its endpoints and the area of OAB."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2=4y",
+        "x^2+(y-4)^2=16"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת AB",
+          "en": "Equation of AB"
+        },
+        "answer": "y=4",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "הנקודות A ו־B",
+          "en": "Points A and B"
+        },
+        "answer": "(-4,4)&(4,4)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש OAB",
+          "en": "Area of OAB"
+        },
+        "answer": "16",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "x²=4y ⇒ 4y+(y−4)²=16",
+      "y(y−4)=0, y≠0 ⇒ y=4",
+      "x=±4, S=8·4/2"
+    ]
+  },
+  {
+    "id": "mix-38",
+    "units": 5,
+    "title": {
+      "he": "שני משיקים לאליפסה",
+      "en": "Symmetric tangents to an ellipse"
+    },
+    "given": {
+      "he": "על האליפסה x²/25+y²/9=1 נתונה T(4, 1.8). הנקודה S היא שיקוף T ביחס לציר y. המשיקים ב־T וב־S נפגשים ב־P. חשבו את שטח המשולש PST.",
+      "en": "Point T(4, 1.8) lies on ellipse x²/25+y²/9=1. Let S be its reflection across the y-axis. The tangents at T and S meet at P. Find the area of PST."
+    },
+    "figure": {
+      "points": {
+        "T": [
+          4,
+          1.8
+        ]
+      },
+      "curves": [
+        "x^2/25+y^2/9=1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואות שני המשיקים",
+          "en": "The two tangent equations"
+        },
+        "answer": "4x+5y=25&-4x+5y=25",
+        "reason": "tangent"
+      },
+      {
+        "label": "P",
+        "answer": "(0,5)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש PST",
+          "en": "Area of PST"
+        },
+        "answer": "64/5",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "S=(−4,9/5)",
+      "±4x+5y=25 ⇒ P=(0,5)",
+      "S_PST=8(5−9/5)/2=64/5"
+    ]
+  },
+  {
+    "id": "mix-39",
+    "units": 5,
+    "title": {
+      "he": "היטל מוקד על אסימפטוטה",
+      "en": "Projecting a focus onto an asymptote"
+    },
+    "given": {
+      "he": "מוקדי היפרבולה הם F(-5, 0) ו־G(5, 0), ואחד מקודקודיה הוא V(3, 0). הקרינו את המוקד הימני G על האסימפטוטה ששיפועה חיובי.",
+      "en": "A hyperbola has foci F(-5, 0) and G(5, 0) and vertex V(3, 0). Project its right focus G onto the asymptote with positive slope."
+    },
+    "figure": {
+      "points": {
+        "F": [
+          -5,
+          0
+        ],
+        "G": [
+          5,
+          0
+        ],
+        "V": [
+          3,
+          0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "F",
+          "G"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת ההיפרבולה",
+          "en": "Hyperbola equation"
+        },
+        "answer": "x^2/9-y^2/16=1",
+        "reason": "conic",
+        "also": [
+          "focus"
+        ]
+      },
+      {
+        "label": {
+          "he": "האסימפטוטה ששיפועה חיובי",
+          "en": "Positive-slope asymptote"
+        },
+        "answer": "y=4x/3",
+        "reason": "asymptote"
+      },
+      {
+        "label": {
+          "he": "ההיטל של G על האסימפטוטה",
+          "en": "Foot of the perpendicular from G"
+        },
+        "answer": "(9/5,12/5)",
+        "reason": "perpendicular",
+        "also": [
+          "intersection"
+        ]
+      }
+    ],
+    "calculation": [
+      "b²=c²−a²=25−9=16",
+      "y=4x/3, y=−3(x−5)/4",
+      "x=9/5, y=12/5"
+    ]
+  },
+  {
+    "id": "mix-40",
+    "units": 5,
+    "title": {
+      "he": "שיקוף המוקד ביחס למשיק",
+      "en": "Reflecting the focus onto the directrix"
+    },
+    "given": {
+      "he": "נתונה הפרבולה y²=8x והנקודה T(2, 4) שעליה. מצאו את המוקד F ואת המשיק ב־T. היכן נמצא שיקופו של F ביחס למשיק?",
+      "en": "Given the parabola y²=8x and the point T(2, 4) on it, find the focus F and the tangent at T. Where does reflecting F across this tangent take it?"
+    },
+    "figure": {
+      "points": {
+        "T": [
+          2,
+          4
+        ]
+      },
+      "curves": [
+        "y^2=8x"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": "F",
+        "answer": "(2,0)",
+        "reason": "focus"
+      },
+      {
+        "label": {
+          "he": "המשיק ב־T",
+          "en": "Tangent at T"
+        },
+        "answer": "y=x+2",
+        "reason": "tangent"
+      },
+      {
+        "label": {
+          "he": "שיקוף המוקד",
+          "en": "Reflected focus"
+        },
+        "answer": "(-2,4)",
+        "reason": "reflection"
+      }
+    ],
+    "calculation": [
+      "4p=8 ⇒ F=(2,0)",
+      "4y=4(x+2)",
+      "H=(0,2), F′=2H−F=(−2,4)"
+    ]
+  },
+  {
+    "id": "mix-41",
+    "units": 5,
+    "title": {
+      "he": "מעגל של יחס מרחקים",
+      "en": "A circle defined by a distance ratio"
+    },
+    "given": {
+      "he": "נקודה נעה P מקיימת PB=2PA ביחס ל־A(0, 0) ול־B(6, 0). ישר אנכי דרך מרכז המקום הגאומטרי חותך אותו ב־U וב־V. מצאו את המקום ואת שטח AUV.",
+      "en": "A moving point P satisfies PB=2PA relative to A(0, 0) and B(6, 0). The vertical line through the centre of this locus meets it at U and V. Find the locus and the area of AUV."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          6,
+          0
+        ]
+      },
+      "curves": [],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום",
+          "en": "Locus equation"
+        },
+        "answer": "(x+2)^2+y^2=16",
+        "reason": "locus"
+      },
+      {
+        "label": {
+          "he": "U ו־V",
+          "en": "U and V"
+        },
+        "answer": "(-2,4)&(-2,-4)",
+        "reason": "intersection",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "שטח המשולש AUV",
+          "en": "Area of AUV"
+        },
+        "answer": "8",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "4(x²+y²)=(x−6)²+y²",
+      "(x+2)²+y²=16",
+      "S_AUV=8·2/2=8"
+    ]
+  },
+  {
+    "id": "mix-42",
+    "units": 5,
+    "title": {
+      "he": "הפרש ריבועי מרחקים",
+      "en": "A difference of squared distances"
+    },
+    "given": {
+      "he": "הנקודות A(0, 0) ו־B(4, 2) קבועות. מצאו את מקום הנקודות P המקיימות PA²−PB²=12. הוא חותך את המעגל (x-2)²+(y-4)²=5 בנקודות U ו־V. מה שטח המשולש OUV כאשר O ראשית הצירים?",
+      "en": "The points A(0, 0) and B(4, 2) are fixed. Find the locus PA²−PB²=12. It meets circle (x-2)²+(y-4)²=5 at U and V. Find the area of OUV, where O is the origin."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          4,
+          2
+        ]
+      },
+      "curves": [
+        "(x-2)^2+(y-4)^2=5"
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת המקום",
+          "en": "Locus equation"
+        },
+        "answer": "2x+y=8",
+        "reason": "locus"
+      },
+      {
+        "label": {
+          "he": "U ו־V",
+          "en": "U and V"
+        },
+        "answer": "(1,6)&(3,2)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש OUV",
+          "en": "Area of OUV"
+        },
+        "answer": "8",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "x²+y²−(x−4)²−(y−2)²=12 ⇒ 2x+y=8",
+      "5(x−2)²=5",
+      "S=|1·2−3·6|/2=8"
+    ]
+  },
+  {
+    "id": "mix-43",
+    "units": 5,
+    "title": {
+      "he": "מיתר בהיפרבולה ישרת־זווית",
+      "en": "A chord of a rectangular hyperbola"
+    },
+    "given": {
+      "he": "הישר y=x+1 חותך את ההיפרבולה xy=12 בנקודות A ו־B. מצאו את קצות המיתר, את אמצעו ואת משוואת האנך האמצעי שלו.",
+      "en": "Line y=x+1 cuts the hyperbola xy=12 at A and B. Find the chord endpoints, their midpoint and the perpendicular bisector of the chord."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "xy=12",
+        "y=x+1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "קצות המיתר",
+          "en": "Chord endpoints"
+        },
+        "answer": "(3,4)&(-4,-3)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "אמצע המיתר",
+          "en": "Chord midpoint"
+        },
+        "answer": "(-1/2,1/2)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת האנך האמצעי",
+          "en": "Perpendicular bisector"
+        },
+        "answer": "y=-x",
+        "reason": "perpendicular",
+        "also": [
+          "locus"
+        ]
+      }
+    ],
+    "calculation": [
+      "x(x+1)=12 ⇒ (x−3)(x+4)=0",
+      "M=(−1/2,1/2)",
+      "y−1/2=−(x+1/2)"
+    ]
+  },
+  {
+    "id": "mix-44",
+    "units": 5,
+    "title": {
+      "he": "מעגל דרך שני מוקדים וקודקוד",
+      "en": "A circle through two foci and a vertex"
+    },
+    "given": {
+      "he": "על האליפסה (x+2)²/9+(y-1)²/25=1 נתון הקודקוד הימני P(1, 1). בנו את המעגל העובר ב־P ובשני מוקדי האליפסה.",
+      "en": "The rightmost vertex of ellipse (x+2)²/9+(y-1)²/25=1 is P(1, 1). Construct the circle through P and the two foci of the ellipse."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          1,
+          1
+        ]
+      },
+      "curves": [
+        "(x+2)^2/9+(y-1)^2/25=1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "שני המוקדים",
+          "en": "Foci"
+        },
+        "answer": "(-2,5)&(-2,-3)",
+        "reason": "focus"
+      },
+      {
+        "label": {
+          "he": "מרכז המעגל",
+          "en": "Circle centre"
+        },
+        "answer": "(-19/6,1)",
+        "reason": "intersection",
+        "also": [
+          "locus"
+        ]
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x+19/6)^2+(y-1)^2=625/36",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "c²=25−9=16",
+      "K=(h,1): (h+2)²+16=(h−1)²",
+      "h=−19/6, r=25/6"
+    ]
+  },
+  {
+    "id": "mix-45",
+    "units": 5,
+    "title": {
+      "he": "מעגל שמרכזו על פרבולה",
+      "en": "A circle centred on a parabola"
+    },
+    "given": {
+      "he": "לפרבולה שקודקודה V(1, -2) ציר סימטריה אנכי, והיא עוברת ב־P(5, 2). מעגל שמרכזו P עובר דרך מוקד הפרבולה. מצאו את הפרבולה, את המוקד ואת המעגל.",
+      "en": "A parabola with vertex V(1, -2) and a vertical axis passes through P(5, 2). A circle centred at P passes through the focus. Find the parabola, its focus and the circle."
+    },
+    "figure": {
+      "points": {
+        "V": [
+          1,
+          -2
+        ],
+        "P": [
+          5,
+          2
+        ]
+      },
+      "curves": [],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "answer": "(x-1)^2=4(y+2)",
+        "reason": "conic",
+        "also": [
+          "substitute"
+        ]
+      },
+      {
+        "label": {
+          "he": "מוקד הפרבולה",
+          "en": "Focus"
+        },
+        "answer": "(1,-1)",
+        "reason": "focus"
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circle equation"
+        },
+        "answer": "(x-5)^2+(y-2)^2=25",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "16=4p·4 ⇒ p=1",
+      "F=(1,−1)",
+      "PF²=4²+3²=25"
+    ]
+  },
+  {
+    "id": "mix-46",
+    "units": 5,
+    "title": {
+      "he": "קטע משיק בין אסימפטוטות",
+      "en": "A tangent segment between asymptotes"
+    },
+    "given": {
+      "he": "הישר 5x-3y=9 משיק להיפרבולה x²/9-y²/16=1. הוא חותך את האסימפטוטות שלה ב־A וב־B. מצאו את A ו־B, את אמצע AB ואת שטח OAB, כאשר O ראשית הצירים.",
+      "en": "Line 5x-3y=9 is tangent to the hyperbola x²/9-y²/16=1. It meets the asymptotes at A and B. Find A and B, the midpoint of AB and the area of OAB, where O is the origin."
+    },
+    "figure": {
+      "points": {},
+      "curves": [
+        "x^2/9-y^2/16=1",
+        "5x-3y=9"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "A ו־B",
+          "en": "A and B"
+        },
+        "answer": "(9,12)&(1,-4/3)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "אמצע AB",
+          "en": "Midpoint of AB"
+        },
+        "answer": "(5,16/3)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "שטח המשולש OAB",
+          "en": "Area of OAB"
+        },
+        "answer": "12",
+        "reason": "area"
+      }
+    ],
+    "calculation": [
+      "y=±4x/3 ⇒ 5x∓4x=9",
+      "M=((9+1)/2,(12−4/3)/2)",
+      "S=|−12−12|/2"
+    ]
+  },
+  {
+    "id": "mix-47",
+    "units": 5,
+    "title": {
+      "he": "חותך דרך קודקוד ומשיק בקצהו",
+      "en": "A secant through the vertex"
+    },
+    "given": {
+      "he": "מוקד פרבולה הוא F(3, -1) והמדריך שלה הוא x=-1. הישר y=2x-3 עובר בקודקוד הפרבולה ופוגש אותה שוב ב־B. מצאו את B ואת המשיק לפרבולה שם.",
+      "en": "A parabola has focus F(3, -1) and directrix x=-1. The line y=2x-3 passes through its vertex and meets it again at B. Find B and the tangent there."
+    },
+    "figure": {
+      "points": {
+        "F": [
+          3,
+          -1
+        ]
+      },
+      "curves": [
+        "x=-1",
+        "y=2x-3"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואת הפרבולה",
+          "en": "Parabola equation"
+        },
+        "answer": "(y+1)^2=8(x-1)",
+        "reason": "focus",
+        "also": [
+          "conic",
+          "locus"
+        ]
+      },
+      {
+        "label": "B",
+        "answer": "(3,3)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "משוואת המשיק ב־B",
+          "en": "Tangent at B"
+        },
+        "answer": "y=x",
+        "reason": "tangent"
+      }
+    ],
+    "calculation": [
+      "V=(1,−1), p=2",
+      "4(x−1)²=8(x−1) ⇒ x=1,3",
+      "B=(3,3), 4(y+1)=4(x+1)"
+    ]
+  },
+  {
+    "id": "mix-48",
+    "units": 5,
+    "title": {
+      "he": "המסלול של אמצע קטע שקצהו נע",
+      "en": "The path of moving midpoints"
+    },
+    "given": {
+      "he": "נקודה P נעה על האליפסה (x-2)²/16+(y+1)²/4=1. הנקודה A(-2, 3) קבועה, ו־M היא אמצע AP. מצאו את המקום הגאומטרי של M. כאשר M נמצאת על ציר x, היכן נמצאת P?",
+      "en": "Point P moves along ellipse (x-2)²/16+(y+1)²/4=1. Point A(-2, 3) is fixed and M is the midpoint of AP. Find the locus of M. When M lies on the x-axis, where is P?"
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          3
+        ]
+      },
+      "curves": [
+        "(x-2)^2/16+(y+1)^2/4=1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "מרכז המקום של M",
+          "en": "Centre of the midpoint locus"
+        },
+        "answer": "(0,1)",
+        "reason": "midpoint"
+      },
+      {
+        "label": {
+          "he": "משוואת המקום של M",
+          "en": "Midpoint locus equation"
+        },
+        "answer": "x^2/4+(y-1)^2=1",
+        "reason": "locus",
+        "also": [
+          "conic"
+        ]
+      },
+      {
+        "label": {
+          "he": "נקודת המגע של המקום עם ציר x",
+          "en": "Contact of the locus with the x-axis"
+        },
+        "answer": "(0,0)",
+        "reason": "intersection",
+        "also": [
+          "tangent"
+        ]
+      },
+      {
+        "label": "P",
+        "answer": "(2,-3)",
+        "reason": "midpoint"
+      }
+    ],
+    "calculation": [
+      "P=2M−A=(2x+2,2y−3)",
+      "(2x)²/16+(2y−2)²/4=1",
+      "M=(0,0) ⇒ P=−A=(2,−3)"
+    ]
+  },
+  {
+    "id": "mix-49",
+    "units": 5,
+    "title": {
+      "he": "מיתר המגע של אליפסה",
+      "en": "The contact chord of an ellipse"
+    },
+    "given": {
+      "he": "מהנקודה P(0, 5) מעבירים שני משיקים לאליפסה x²/9+y²/16=1. מצאו את משוואותיהם, את שתי נקודות ההשקה ואת אורך המיתר שביניהן.",
+      "en": "Draw the two tangents from P(0, 5) to ellipse x²/9+y²/16=1. Find their equations, the points of tangency and the length of the chord joining them."
+    },
+    "figure": {
+      "points": {
+        "P": [
+          0,
+          5
+        ]
+      },
+      "curves": [
+        "x^2/9+y^2/16=1"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "משוואות המשיקים",
+          "en": "Tangent equations"
+        },
+        "answer": "y=x+5&y=-x+5",
+        "reason": "tangent"
+      },
+      {
+        "label": {
+          "he": "נקודות ההשקה",
+          "en": "Contact points"
+        },
+        "answer": "(-9/5,16/5)&(9/5,16/5)",
+        "reason": "intersection",
+        "also": [
+          "tangent"
+        ]
+      },
+      {
+        "label": {
+          "he": "אורך מיתר המגע",
+          "en": "Contact chord length"
+        },
+        "answer": "18/5",
+        "reason": "distance",
+        "also": [
+          "chord"
+        ]
+      }
+    ],
+    "calculation": [
+      "y=mx+5 ⇒ (16+9m²)x²+90mx+81=0",
+      "Δ=0 ⇒ m²=1",
+      "y=16/5, x=±9/5",
+      "2·9/5=18/5"
+    ]
+  },
+  {
+    "id": "mix-50",
+    "units": 5,
+    "title": {
+      "he": "מפרבולה לשני משיקים ולמעגל חוסם",
+      "en": "From a parabola to tangents and a circumcircle"
+    },
+    "given": {
+      "he": "המשיקים לפרבולה x²=4y בנקודות A(-2, 1) ו־B(4, 4) נפגשים ב־T. מצאו את המשיקים ואת T, ואז בנו את המעגל העובר בשלוש הנקודות A, B ו־T.",
+      "en": "Tangents to parabola x²=4y at A(-2, 1) and B(4, 4) meet at T. Find both tangents and T, then construct the circle through A, B and T."
+    },
+    "figure": {
+      "points": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          4,
+          4
+        ]
+      },
+      "curves": [
+        "x^2=4y"
+      ],
+      "segments": []
+    },
+    "steps": [
+      {
+        "label": {
+          "he": "המשיקים ב־A וב־B",
+          "en": "Tangents at A and B"
+        },
+        "answer": "y=-x-1&y=2x-4",
+        "reason": "tangent"
+      },
+      {
+        "label": "T",
+        "answer": "(1,-2)",
+        "reason": "intersection"
+      },
+      {
+        "label": {
+          "he": "מרכז המעגל החוסם",
+          "en": "Circumcentre"
+        },
+        "answer": "(3/2,3/2)",
+        "reason": "intersection",
+        "also": [
+          "locus"
+        ]
+      },
+      {
+        "label": {
+          "he": "משוואת המעגל",
+          "en": "Circumcircle equation"
+        },
+        "answer": "(x-3/2)^2+(y-3/2)^2=25/2",
+        "reason": "circle"
+      }
+    ],
+    "calculation": [
+      "−x−1=2x−4 ⇒ T=(1,−2)",
+      "KA=KT ⇒ y=x",
+      "KA=KB ⇒ y=−2x+9/2",
+      "K=(3/2,3/2), r²=25/2"
+    ]
+  }
+]

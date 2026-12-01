@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {analyticTopics} from '../analytic/topics.js';
+import {analyticStages} from '../analytic/topics.js';
 import {leanInputs} from '../assets/js/analytic-answer.js';
 import {proofBody,kernelVerdict,proofStamp,certified} from '../assets/js/analytic-lean.js';
 
 const read=name=>readFileSync(new URL('../analytic/'+name,import.meta.url),'utf8');
 let exercises=0,rows=0;
-for(const topic of analyticTopics){
+for(const topic of analyticStages){
   const qs=JSON.parse(read('topics/'+topic.id+'.json'));
   const definitions=read('conditions/'+topic.id+'.txt');
   assert.deepEqual(definitions.match(/^-- .+$/gm).map(s=>s.slice(3).trim()),qs.map(q=>q.id));

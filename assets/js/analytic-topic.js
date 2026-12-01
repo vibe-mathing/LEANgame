@@ -4,7 +4,7 @@ import { word,mountPlayer } from './analytic-player.js?v=analytic-path-1';
 import { bisectorCertified } from './analytic-bisector-lean.js';
 import { problemError } from './analytic-model.js';
 import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js?v=analytic-workbook-1';
-import { analyticTopics } from '../../analytic/topics.js';
+import { analyticStages } from '../../analytic/topics.js?v=analytic-stages-1';
 import { author as workbookEditor, mixedTitle } from './analytic-mixed-model.js';
 import { openWorkbook, openWorkbookEditor, workbookEntries, workbookLink, workbookList } from './analytic-workbook.js';
 import { curriculumSources, topicReference } from '../../analytic/reference.js';
@@ -112,7 +112,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       parts = ['hs', 'analytic', record.topic, record.exercise || '1'];
     }
     if(parts.length===2) {
-      const [mixed,groups]=await Promise.all([workbookEntries(unit),Promise.all(analyticTopics.map(async t=>({topic:t,list:selected(t,await questions(t))})))]);
+      const [mixed,groups]=await Promise.all([workbookEntries(unit),Promise.all(analyticStages.map(async t=>({topic:t,list:selected(t,await questions(t))})))]);
       for(const g of groups)g.mixed=mixed.filter(({q})=>q.topics.includes(g.topic.id));
       if(!alive())return;
       host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/">${word('תיכון','High school')}</a></nav>
@@ -135,7 +135,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
     if(parts.length===4 && (local || (parts[2]==='bisector' && parts[3]==='1'))) {
       const q=local?loadLocal(parts[3]):await loadBuiltin();
       if(!q)throw Error('missing draft');
-      const t=analyticTopics.find(t=>t.id==='relations');
+      const t=analyticStages.find(t=>t.id==='relations');
       const group=local?[]:selected(t,await questions(t));
       if(unit && !group.includes(pilot))throw Error('unknown question for study level');
       if(!alive())return;
@@ -146,7 +146,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
       document.title=L(q.title)+' · LEANgame';
       return;
     }
-    const t=analyticTopics.find(t=>t.id===parts[2]);
+    const t=analyticStages.find(t=>t.id===parts[2]);
     if(!t)throw Error('unknown topic');
     const all=await questions(t),list=selected(t,all);
     if(!alive())return;
