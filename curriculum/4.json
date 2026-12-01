@@ -3670,6 +3670,10 @@
           "he": "`d=(27−11)/4=4, a₁=11−8=3`",
           "en": "`d=(27−11)/4=4, a₁=11−8=3`"
         },
+          "writtenReason": {
+            "he": "מהאיבר השלישי עד השביעי יש ארבע קפיצות שוות. העלייה הכוללת היא 16, ולכן בכל קפיצה מוסיפים 4. כדי לחזור מהאיבר השלישי לראשון מחסרים פעמיים 4 ומקבלים 3.",
+            "en": "There are four equal steps from the third term to the seventh. The total increase is 16, so each step adds 4. Stepping back twice from 11 gives a first term of 3."
+          },
         "proof": [
           {
             "label": "d",
@@ -3701,6 +3705,10 @@
           "he": "`a₂₀=52, S₂₀=20(14+52)/2=660`",
           "en": "`a₂₀=52, S₂₀=20(14+52)/2=660`"
         },
+          "writtenReason": {
+            "he": "עד השורה העשרים יש 19 תוספות של שני מושבים, ולכן בשורה האחרונה יש 52 מושבים. מצמידים את השורה הראשונה לאחרונה, את השנייה ללפני־אחרונה וכן הלאה. בכל אחד מעשרת הזוגות יש 66 מושבים, ובסך הכול 660.",
+            "en": "Row 20 comes after 19 increases of two seats, so it has 52 seats. Pair the first row with the last, the second with the next-to-last, and so on. Each of the ten pairs has 66 seats, for a total of 660."
+          },
         "proof": [
           {
             "label": "a₂₀",
@@ -3732,6 +3740,10 @@
           "he": "`q³=27 ⇒ q=3, a₁=2`",
           "en": "`q³=27 ⇒ q=3, a₁=2`"
         },
+          "writtenReason": {
+            "he": "מהאיבר השני לחמישי כופלים במנה שלוש פעמים. היחס בין האיברים הוא 27, ולכן המנה היא 3. כדי למצוא את האיבר הראשון מחלקים את האיבר השני, 6, במנה ומקבלים 2.",
+            "en": "The ratio is applied three times between terms two and five. The fifth term is 27 times the second, so the common ratio is 3. Dividing the second term, 6, by 3 gives the first term, 2."
+          },
         "proof": [
           {
             "label": "q",
@@ -3756,13 +3768,17 @@
       },
       {
         "prompt": {
-          "he": "בסדרה `96,48,24,…` מצאו את סכום ששת האיברים הראשונים.",
-          "en": "Find the first-six-term sum of `96,48,24,…`."
+            "he": "בסדרה ההנדסית `96,48,24,…` מצאו את סכום ששת האיברים הראשונים.",
+            "en": "Find the sum of the first six terms of the geometric sequence `96,48,24,…`."
         },
         "solution": {
           "he": "`S₆=96(1−2⁻⁶)/(1−1/2)=189`",
           "en": "`S₆=96(1−2⁻⁶)/(1−1/2)=189`"
         },
+          "writtenReason": {
+            "he": "כל איבר הוא חצי מקודמו. ששת האיברים הראשונים הם `96, 48, 24, 12, 6, 3`. חיבורם נותן 189.",
+            "en": "Each term is half the preceding one. The first six terms are `96, 48, 24, 12, 6, 3`, whose sum is 189."
+          },
         "proof": [
           {
             "label": "q",
@@ -3794,6 +3810,10 @@
           "he": "`a₁=18(1+1/3)=24`",
           "en": "`a₁=18(1+1/3)=24`"
         },
+          "writtenReason": {
+            "he": "הסכום שמתחיל באיבר השני שווה למנה כפול סכום הסדרה כולה, כי כל האיברים הוכפלו באותה מנה. לכן סכום הזנב הוא `−18/3 = −6`. כדי שהסכום הכולל יהיה 18, האיבר הראשון צריך להיות 24.",
+            "en": "The sum starting at the second term equals the common ratio times the entire sum, since every term is scaled by that ratio. The tail therefore sums to `−18/3 = −6`. The first term must be 24 to give a total of 18."
+          },
         "proof": [
           {
             "label": "a₁",
@@ -3814,6 +3834,10 @@
           "he": "האמצעי הוא ממוצע תשעת האיברים, `a₅=81/9=9`.",
           "en": "The middle term equals the nine-term average, `a₅=81/9=9`."
         },
+          "writtenReason": {
+            "he": "האיברים הראשון והתשיעי רחוקים באותה מידה מהאיבר החמישי, ולכן הממוצע שלהם שווה לו. כך גם בכל זוג איברים שסימטרי סביבו. מכאן שהאיבר החמישי הוא ממוצע כל תשעת האיברים, כלומר `81/9 = 9`.",
+            "en": "The first and ninth terms are equally far from the fifth, so their average equals the fifth term. The same holds for every pair equally spaced about it. The fifth term is therefore the average of all nine terms, `81/9 = 9`."
+          },
         "proof": [
           {
             "label": {
@@ -3837,6 +3861,10 @@
           "he": "`2,5,11,23; 5/2≠11/5` ולכן הסדרה אינה הנדסית.",
           "en": "`2,5,11,23; 5/2≠11/5`, so it is not geometric."
         },
+          "writtenReason": {
+            "he": "מתחילים ב־2, ובכל צעד כופלים את האיבר הקודם ב־2 ומוסיפים 1. כך מתקבלים `2, 5, 11, 23`. היחס `5/2` שונה מהיחס `11/5`, ולכן אין מנה קבועה.",
+            "en": "Start at 2, then double the preceding term and add 1 at each step. This gives `2, 5, 11, 23`. The ratios `5/2` and `11/5` differ, so the sequence has no common ratio."
+          },
         "proof": [
           {
             "label": {
@@ -3878,13 +3906,17 @@
       },
       {
         "prompt": {
-          "he": "כמה איברים ראשונים בסדרה `5,8,11,…` מסתכמים ב־185?",
-          "en": "How many initial terms of `5,8,11,…` sum to 185?"
+            "he": "כמה איברים ראשונים בסדרה החשבונית `5,8,11,…` מסתכמים ב־185?",
+            "en": "How many initial terms of the arithmetic sequence `5,8,11,…` sum to 185?"
         },
         "solution": {
           "he": "`n(3n+7)/2=185 ⇒ n=10`",
           "en": "`n(3n+7)/2=185 ⇒ n=10`"
         },
+          "writtenReason": {
+            "he": "האיבר העשירי הוא 32, כי יש תשע קפיצות של 3 מהאיבר הראשון. סכום עשרת האיברים הוא עשר פעמים ממוצע הקצוות, `10·(5+32)/2 = 185`. כל האיברים חיוביים, ולכן הסכום עולה בכל צעד וזהו מספר האיברים היחיד שמתאים.",
+            "en": "The tenth term is 32, nine steps of 3 beyond the first term. The first ten terms sum to ten times their endpoint average, `10·(5+32)/2 = 185`. All terms are positive, so the partial sums strictly increase and this count is unique."
+          },
         "proof": [
           {
             "label": {
@@ -3917,6 +3949,10 @@
           "he": "`x²=(x−4)(x+6) ⇒ x=12; 8,12,18`",
           "en": "`x²=(x−4)(x+6) ⇒ x=12; 8,12,18`"
         },
+          "writtenReason": {
+            "he": "לאחר השינוי האיבר האחרון הוא `x+6`. בשלושה איברים הנדסיים עוקבים ריבוע האמצעי שווה למכפלת הקיצוניים, ולכן `x²=(x−4)(x+6)`. פתיחת הסוגריים נותנת `2x=24`. עבור `x=12` מתקבלים `8, 12, 18`, והמנה אכן קבועה.",
+            "en": "After the change the last term is `x+6`. For three consecutive geometric terms the square of the middle term equals the product of the outer terms, so `x²=(x−4)(x+6)`. Expanding gives `2x=24`. At `x=12` the terms are `8, 12, 18` and both ratios agree."
+          },
         "proof": [
           {
             "label": {
@@ -3954,6 +3990,10 @@
           "he": "`S₇=7·260/2=910, S₈=8·270/2=1080 ⇒ n=8`",
           "en": "`S₇=7·260/2=910, S₈=8·270/2=1080 ⇒ n=8`"
         },
+          "writtenReason": {
+            "he": "בתום שבעה שבועות הצטברו 910 ש״ח. ההפקדה השמינית היא 170 ש״ח ומעלה את הסכום ל־1,080 ש״ח. מאחר שכל ההפקדות חיוביות, בשום שבוע קודם לא נחצה הסף, ולכן שבוע 8 הוא הראשון שמתאים.",
+            "en": "The first seven deposits total 910 shekels. The eighth deposit is 170, bringing the total to 1,080. Because all deposits are positive, no earlier week could have reached the threshold. Week 8 is the first that does."
+          },
         "proof": [
           {
             "label": "S₇, S₈",
@@ -4007,6 +4047,10 @@
           "he": "`AB=(3,4,0), |AB|=5`",
           "en": "`AB=(3,4,0), |AB|=5`"
         },
+          "writtenReason": {
+            "he": "כדי לעבור מנקודת המוצא לנקודת הסיום מוסיפים 3 לשיעור הראשון ו־4 לשני. השיעור השלישי נשאר קבוע. לכן וקטור ההעתק הוא `(3,4,0)`, ואורכו 5 לפי משפט פיתגורס.",
+            "en": "Moving from the start point to the end point increases the first coordinate by 3 and the second by 4, with no change in the third. The displacement is `(3,4,0)`, whose length is 5 by Pythagoras."
+          },
         "proof": [
           {
             "label": {
@@ -4046,6 +4090,10 @@
           "he": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`",
           "en": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`"
         },
+          "writtenReason": {
+            "he": "תחילה כופלים כל רכיב של `u` ב־2 ומקבלים `(2,4,−2)`. אחר כך מחסרים מכל רכיב את הרכיב המתאים של `v`. בפרט, ברכיב השלישי מתקבל `−2−2=−4`, ולכן הווקטור הוא `(−1,4,−4)`.",
+            "en": "Double each component of `u` to get `(2,4,−2)`. Subtract the matching component of `v` in each position. In particular the third component is `−2−2=−4`, giving `(−1,4,−4)`."
+          },
         "proof": [
           {
             "label": {
@@ -4071,6 +4119,10 @@
           "he": "`2+3k−5=0 ⇒ k=1`",
           "en": "`2+3k−5=0 ⇒ k=1`"
         },
+          "writtenReason": {
+            "he": "שני הווקטורים הנתונים ניצבים אם ורק אם המכפלה הסקלרית שלהם היא אפס. המכפלה היא סכום מכפלות הרכיבים המתאימים, כלומר `2+3k−5`. השוואה לאפס נותנת `k=1`.",
+            "en": "The given vectors are perpendicular exactly when their dot product vanishes. Multiplying matching components and adding gives `2+3k−5`. Setting this to zero gives `k=1`."
+          },
         "proof": [
           {
             "label": {
@@ -4103,6 +4155,10 @@
           "he": "`cos θ=1/(√2·√2)=1/2 ⇒ θ=60°`",
           "en": "`cos θ=1/(√2·√2)=1/2 ⇒ θ=60°`"
         },
+          "writtenReason": {
+            "he": "המכפלה הסקלרית היא 1 כי רק ברכיב האמצעי מתקבלת מכפלה שאינה אפס. אורך כל וקטור הוא `√2`. לכן קוסינוס הזווית הוא `1/2`, והזווית בין הווקטורים היא `60°`.",
+            "en": "The dot product is 1 because only the middle components give a nonzero product. Both vectors have length `√2`, so the cosine of their angle is `1/2`. The angle between them is `60°`."
+          },
         "proof": [
           {
             "label": "cos θ",
@@ -4134,6 +4190,10 @@
           "he": "`P=(1,3,4), OP=√26`",
           "en": "`P=(1,3,4), OP=√26`"
         },
+          "writtenReason": {
+            "he": "באמצע הקטע כל שיעור הוא ממוצע השיעורים המתאימים של הקצוות. כך מתקבלת `P=(1,3,4)`. המרחק מהראשית הוא אורך הווקטור המגיע ל־P, כלומר `√(1²+3²+4²)=√26`.",
+            "en": "At the midpoint each coordinate is the average of the corresponding endpoints, giving `P=(1,3,4)`. Its distance from the origin is the length of this position vector, `√(1²+3²+4²)=√26`."
+          },
         "proof": [
           {
             "label": "P(x,y,z)",
@@ -4170,6 +4230,10 @@
           "he": "`d=√(3²+4²+12²)=13 cm, sin θ=12/13`",
           "en": "`d=√(3²+4²+12²)=13 cm, sin θ=12/13`"
         },
+          "writtenReason": {
+            "he": "ההיטל של אלכסון הגוף על הבסיס הוא אלכסון המלבן, שאורכו 5 ס״מ. ההיטל והגובה 12 ס״מ הם ניצבים במשולש שהיתר שלו הוא אלכסון הגוף, ולכן אורכו 13 ס״מ. מול הזווית שבין האלכסון להיטל נמצא הגובה, ומכאן `sin θ=12/13`.",
+            "en": "The space diagonal projects onto the 5 cm diagonal of the rectangular base. This projection and the 12 cm height are the legs of a right triangle, so its hypotenuse, the space diagonal, is 13 cm. The height is opposite the angle between the diagonal and its projection, giving `sin θ=12/13`."
+          },
         "proof": [
           {
             "label": {
@@ -4204,6 +4268,10 @@
           "he": "`s=√(4²+3²)=5 cm, A=4·6·5/2=60 cm²`",
           "en": "`s=√(4²+3²)=5 cm, A=4·6·5/2=60 cm²`"
         },
+          "writtenReason": {
+            "he": "גובה הפירמידה יורד למרכז הריבוע. המרחק מהמרכז לאמצע צלע הוא 3 ס״מ. הוא יוצר עם גובה הפירמידה משולש ישר־זווית, שהיתר שלו הוא גובה הפאה, 5 ס״מ. במעטפת ארבע פאות משולשות, כל אחת בשטח 15 סמ״ר, וביחד 60 סמ״ר.",
+            "en": "The pyramid altitude ends at the centre of the square, 3 cm from the midpoint of a side. This segment and the pyramid altitude form the legs of a right triangle, whose hypotenuse is the 5 cm face altitude. The four triangular faces each have area 15 cm², giving 60 cm² of lateral area."
+          },
         "proof": [
           {
             "label": {
@@ -4241,6 +4309,10 @@
           "he": "`V=5·8·sin(30°)·7=140`",
           "en": "`V=5·8·sin(30°)·7=140`"
         },
+          "writtenReason": {
+            "he": "אם בוחרים בצלע שאורכה 5 כבסיס המקבילית, הגובה אליה הוא `8·sin(30°)=4`. לכן שטח בסיס המנסרה הוא 20 יחידות שטח. כופלים בגובה המנסרה, 7, ומקבלים נפח של 140 יחידות מעוקבות.",
+            "en": "Take the side of length 5 as the base of the parallelogram. Its perpendicular height is `8·sin(30°)=4`, giving base area 20. Multiplying by the prism height, 7, gives a volume of 140 cubic units."
+          },
         "proof": [
           {
             "label": {
@@ -4278,6 +4350,10 @@
           "he": "`w·(au+bv)=a(w·u)+b(w·v)=0`, ולכן הזווית 90°.",
           "en": "`w·(au+bv)=a(w·u)+b(w·v)=0`, so the angle is 90°."
         },
+          "writtenReason": {
+            "he": "כל וקטור כיוון של ישר במישור הוא צירוף ליניארי `au+bv`. מכפלתו ב־`w` היא `a(w·u)+b(w·v)`. שתי המכפלות שבסוגריים מתאפסות לפי הנתון, ולכן `w` ניצב לכל כיוון במישור והזווית היא `90°`.",
+            "en": "Every direction vector of a line in the plane is a linear combination `au+bv`. Its dot product with `w` is `a(w·u)+b(w·v)`. Both dot products in parentheses vanish by hypothesis, so `w` is perpendicular to every such direction and the angle is `90°`."
+          },
         "proof": [
           {
             "label": "w·(au+bv)",
@@ -4312,6 +4388,10 @@
           "he": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`",
           "en": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`"
         },
+          "writtenReason": {
+            "he": "בפיתוח ריבוע אורך הסכום מופיעים ריבועי האורכים, שסכומם 25, ועוד פעמיים המכפלה הסקלרית. ההפרש בין 37 ל־25 הוא 12, ולכן המכפלה היא 6. בריבוע אורך ההפרש מחסרים את אותו איבר כפול ומקבלים `25−12=13`. האורך הוא `√13`.",
+            "en": "The squared length of the sum contains the two squared lengths, totalling 25, plus twice the dot product. The gap from 25 to 37 is 12, so the dot product is 6. In the squared length of the difference this same double product is subtracted, giving `25−12=13`. The length is `√13`."
+          },
         "proof": [
           {
             "label": "u·v",

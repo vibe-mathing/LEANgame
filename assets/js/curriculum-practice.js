@@ -1,7 +1,8 @@
 import { esc, L, t } from './i18n.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
-import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=self-check-1';
-import { mountSelfCheck } from './curriculum-self-check.js';
+import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=written-1';
+import { mountSelfCheck } from './curriculum-self-check.js?v=written-1';
+import { bindComparison, writtenReview } from './curriculum-written.js';
 import { completed, progressKey } from './curriculum-credit.js';
 import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
 
@@ -37,7 +38,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=curriculum-rows-1', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=written-1', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -59,8 +60,13 @@ function groupPage(meta, group, subject, progress) {
   document.title = title + ' · LEANgame';
   return `<section class="wrap wb-page">${breadcrumbs(groupCrumbs(meta,subject))}<h1>${esc(title)}</h1>
     <p class="wb-meta">${units(meta.unit)} · ${word('כיתה ', 'Grade ') + esc(L(meta.grade))} · ${word('שאלון ', 'Paper ') + esc(meta.paper)}</p>
-    <ol class="wb-questions">${group.questions.map((q, i) =>
-      `<li><a href="${questionHref(meta, i+1,subject)}">${completed(progressKey(meta.id,i+1),q.proof,progress(progressKey(meta.id,i+1)))?`<span class="wb-complete" aria-label="${word('הושלם','Completed')}">✓</span> `:''}${renderText(L(q.prompt))}</a></li>`).join('')}</ol>
+    <ol class="wb-questions">${group.questions.map((q, i) => {
+      const key = progressKey(meta.id, i+1);
+      const verified = completed(key, q.proof, progress(key));
+      const reviewed = q.writtenReason && writtenReview(selfCheckDraftKey(meta, i+1)).complete;
+      const mark = verified ? word('✓ אומת ב־Lean', '✓ Lean verified') : reviewed ? word('הושלם בהשוואה עצמית', 'Self-reviewed') : '';
+      return `<li><a href="${questionHref(meta, i+1,subject)}">${renderText(L(q.prompt))}${mark ? ` <small class="wb-complete">(${mark})</small>` : ''}</a></li>`;
+    }).join('')}</ol>
     ${references(group)}</section>`;
 }
 
@@ -77,12 +83,23 @@ function questionPage(host, meta, group, n, subject, context) {
     <p class="wb-prompt">${renderText(L(q.prompt))}</p>
     ${q.diagram ? `<img class="wb-graph" src="${new URL('../../curriculum/tank-volume.svg', import.meta.url)}" alt="${esc(L(q.diagram))}" width="540" height="270">` : ''}
     ${meta.id === '4-normal' ? zTable() : ''}
-    <details class="lean-peek wb-quick-check"><summary>${word('בדיקה עצמית של התשובה','Quick answer check')}</summary>
+    ${q.writtenReason ? `<section class="wb-self-check" aria-label="${word('תשובה סופית','Final answer')}"></section>
+    <section class="wb-written">
+      <label class="wb-label" for="wbReason">${word('הנימוק שלי','My reasoning')}</label>
+      <p id="wbReasonHelp">${word('הסבירו במילים שלכם איך הגעתם לתשובה. אחר כך פתחו את הנימוק לדוגמה והשוו בעצמכם.', 'Explain in your own words how you reached your answer. Then open the example and compare it with yours.')}</p>
+      <textarea id="wbReason" rows="4" dir="auto" aria-describedby="wbReasonHelp"></textarea>
+      <details class="lean-peek wb-solution wb-comparison"><summary>${word('הצגת נימוק לדוגמה להשוואה', 'Show example reasoning to compare')}</summary>
+        <p>${renderText(L(q.writtenReason))}</p>
+        <button type="button" class="btn btn-ghost">${word('השוויתי את הנימוקים', 'I compared the explanations')}</button></details>
+      <p class="wb-verdict" role="status" aria-live="polite"></p>
+    </section>
+    <details class="lean-peek wb-optional-proof"><summary>${word('תרגול נוסף · טבלת הוכחה ב־Lean', 'Optional practice · Lean proof table')}</summary><div id="wbProof"></div></details>` :
+    `<details class="lean-peek wb-quick-check"><summary>${word('בדיקה עצמית של התשובה','Quick answer check')}</summary>
       <section class="wb-self-check" aria-label="${word('בדיקה עצמית','Self-check')}"></section>
     </details>
-    <div id="wbProof"></div>
+    <div id="wbProof"></div>`}
     <details class="lean-peek wb-scratch"><summary>${word('טיוטה חופשית','Scratch work')}</summary><label class="wb-label" for="wbDraft">${word('החישובים שלי','My working')}</label><textarea id="wbDraft" rows="4" dir="auto"></textarea></details>
-    <details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>
+    ${q.writtenReason ? '' : `<details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>`}
     </article>
     <nav class="wb-pager" aria-label="${word('מעבר בין שאלות','Question navigation')}">
     ${n > 1 ? link(questionHref(meta,n-1,subject),word('השאלה הקודמת','Previous question')) : ''}
@@ -95,8 +112,11 @@ function questionPage(host, meta, group, n, subject, context) {
   const key = draftKey(meta, n);
   const quickCheck = host.querySelector('.wb-quick-check');
   const answerKey = selfCheckDraftKey(meta, n);
-  try { quickCheck.open = !!localStorage.getItem(answerKey); } catch { /* Drafts are optional. */ }
-  mountSelfCheck(quickCheck.querySelector('.wb-self-check'), meta.id, n, answerKey);
+  if (quickCheck) {
+    try { quickCheck.open = !!localStorage.getItem(answerKey); } catch { /* Drafts are optional. */ }
+  }
+  const onFinalAnswer = q.writtenReason ? bindComparison(host.querySelector('.wb-written'), answerKey) : undefined;
+  mountSelfCheck(host.querySelector('.wb-self-check'), meta.id, n, answerKey, onFinalAnswer);
   try { field.value = localStorage.getItem(key) || ''; } catch { /* Storage may be unavailable. */ }
   field.closest('details').open=!!field.value;
   field.oninput = () => {

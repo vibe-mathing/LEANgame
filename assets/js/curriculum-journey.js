@@ -3,6 +3,7 @@ import { glyph } from './icons.js';
 import { TOPICS } from './data.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { journeyCompleted, progressKey } from './curriculum-credit.js';
+import { writtenReview } from './curriculum-written.js';
 
 const word = (he, en) => L({he, en});
 const level = n => t('cur.units', {n});
@@ -27,17 +28,19 @@ function stageCard(group, index, subject, records) {
   let firstDraft = 0, firstOpen = 0, finished = 0;
   const pips = Array.from({length: group.count}, (_, i) => {
     const n = i + 1;
-    const key=progressKey(group.id,n), record=records[key], done=journeyCompleted(key,record);
+    const key=progressKey(group.id,n), record=records[key], verified=journeyCompleted(key,record);
+    const review=writtenReview(selfCheckDraftKey(group,n));
+    const done=verified || review.complete;
     let draft=Array.isArray(record?.entries) && record.entries.some(e=>e?.reason || (Array.isArray(e?.values)&&e.values.some(v=>typeof v==='string'&&v.trim())));
     try {
-      draft ||= Boolean(localStorage.getItem(draftKey(group, n))?.trim() || localStorage.getItem(selfCheckDraftKey(group, n)));
+      draft ||= Boolean(review.text.trim() || localStorage.getItem(draftKey(group, n))?.trim() || localStorage.getItem(selfCheckDraftKey(group, n)));
     } catch { /* Drafts are optional. */ }
     if(done) finished++;
     else {
       if(!firstOpen) firstOpen=n;
       if(draft && !firstDraft) firstDraft=n;
     }
-    const label = word('שאלה ' + n, 'Question ' + n) + ' · ' + name + (done ? word(' · הושלמה',' · complete') : draft ? word(' · יש טיוטה', ' · saved draft') : '');
+    const label = word('שאלה ' + n, 'Question ' + n) + ' · ' + name + (verified ? word(' · אומתה ב־Lean',' · Lean verified') : review.complete ? word(' · הושלמה בהשוואה עצמית',' · self-reviewed') : draft ? word(' · יש טיוטה', ' · saved draft') : '');
     return `<a class="pip${done?' done':draft?' has-draft':''}" href="${questionHref(group,n,subject)}" title="${esc(label)}" aria-label="${esc(label)}">${n}</a>`;
   }).join('');
   const count = word(`הושלמו ${finished} מתוך ${group.count}`,`${finished} of ${group.count} complete`);

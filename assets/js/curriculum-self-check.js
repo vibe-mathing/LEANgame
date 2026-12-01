@@ -7,7 +7,7 @@ let catalogue;
 
 function loadCatalogue() {
   if (!catalogue) {
-    catalogue = fetch(new URL('../../curriculum/self-check.json', import.meta.url))
+    catalogue = fetch(new URL('../../curriculum/self-check.json?v=written-1', import.meta.url))
       .then((response) => {
         if (!response.ok) throw Error('Self-check catalogue unavailable');
         return response.json();
@@ -174,14 +174,14 @@ function feedback(flag, custom) {
   return localized(requirements[custom]);
 }
 
-function showQuestion(slot, rule, key) {
+function showQuestion(slot, rule, key, onFinalAnswer) {
   const hasFields = rule.fields.length > 0;
-  const review = rule.review
+  const review = !onFinalAnswer && rule.review
     ? `<div class="wb-review"><h3>${word('בדקו את דרך הפתרון', 'Review your reasoning')}</h3><p>${esc(localized(rule.review))}</p></div>`
     : '';
   slot.innerHTML =
     (hasFields
-      ? `<form class="wb-check-form"><fieldset><legend>${word('בדיקה עצמית בדפדפן', 'Browser self-check')}</legend>
+      ? `<form class="wb-check-form"><fieldset><legend>${onFinalAnswer ? word('תשובה סופית', 'Final answer') : word('בדיקה עצמית בדפדפן', 'Browser self-check')}</legend>
     ${rule.fields.map(renderField).join('')}</fieldset>
     <button class="btn btn-primary" type="submit">${word('בדקו את התשובה', 'Check answer')}</button>
     <p class="wb-verdict" role="status" aria-live="polite"></p></form>`
@@ -200,6 +200,7 @@ function showQuestion(slot, rule, key) {
     const field = event.target.closest('[data-answer]');
     if (!field) return;
     saveField(key, Number(field.dataset.answer), field.value);
+    onFinalAnswer?.(null);
     verdict.textContent = '';
     fields.forEach((item, i) => {
       item.removeAttribute('aria-invalid');
@@ -209,17 +210,17 @@ function showQuestion(slot, rule, key) {
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const { flags, success } = assess(
-      rule,
-      fields.map((field) => field.value),
-    );
+    const values = fields.map((field) => field.value);
+    const { flags, success } = assess(rule, values);
+    onFinalAnswer?.(success ? values : null);
     flags.forEach((flag, i) => {
       messages[i].textContent = feedback(flag, rule.custom);
       messages[i].dataset.state = flag;
       fields[i].setAttribute('aria-invalid', String(flag !== 'ok' && flag !== 'pending'));
     });
     verdict.textContent = success
-      ? rule.review
+      ? onFinalAnswer ? word('התשובה הסופית נכונה. השוו את הנימוק שלכם לנימוק לדוגמה.', 'The final answer is correct. Compare your reasoning with the example.')
+        : rule.review
         ? word(
             'החלק שנבדק נכון. המשיכו לבדיקת דרך הפתרון.',
             'The checked part is correct. Review your reasoning below.',
@@ -230,14 +231,14 @@ function showQuestion(slot, rule, key) {
   });
 }
 
-export async function mountSelfCheck(slot, groupId, n, key) {
+export async function mountSelfCheck(slot, groupId, n, key, onFinalAnswer) {
   slot.setAttribute('aria-busy', 'true');
   slot.textContent = word('טוען בדיקה עצמית…', 'Loading self-check…');
   try {
     const rules = await loadCatalogue();
     if (!slot.isConnected) return;
     const rule = rules[groupId]?.[n - 1];
-    if (rule) showQuestion(slot, rule, key);
+    if (rule) showQuestion(slot, rule, key, onFinalAnswer);
     else
       slot.textContent = word(
         'כתבו את הדרך שלכם והשוו אותה לפתרון המוסבר.',
@@ -247,7 +248,7 @@ export async function mountSelfCheck(slot, groupId, n, key) {
     if (!slot.isConnected) return;
     slot.innerHTML = `<p role="status">${word('טעינת הבדיקה העצמית נכשלה. הטיוטה והפתרון זמינים למטה.', 'The self-check could not load. Your draft and the worked solution are available below.')}</p>
       <button type="button" class="btn btn-ghost">${word('נסו שוב', 'Try again')}</button>`;
-    slot.querySelector('button').onclick = () => mountSelfCheck(slot, groupId, n, key);
+    slot.querySelector('button').onclick = () => mountSelfCheck(slot, groupId, n, key, onFinalAnswer);
   } finally {
     slot.removeAttribute('aria-busy');
   }

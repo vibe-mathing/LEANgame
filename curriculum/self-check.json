@@ -265,7 +265,7 @@
   ],
   "4-sequences": [
     {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"3"}]},
-    {"fields":[{"label":["n","n"],"type":"num","answer":"660"}]},
+    {"fields":[{"label":["מספר המושבים הכולל","Total number of seats"],"type":"num","answer":"660"}]},
     {"fields":[{"label":["q","q"],"type":"num","answer":"3"},{"label":["a₁","a₁"],"type":"num","answer":"2"}]},
     {"fields":[{"label":["S₆","S₆"],"type":"num","answer":"189"}]},
     {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"24"}]},
