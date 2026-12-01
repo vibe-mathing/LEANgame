@@ -9,7 +9,12 @@ const curriculumIds = new Set(stages.flatMap(stage => stage.items.map(item => it
 const drawingIds = new Set([...curriculumIds, ...topics.flatMap(topic => topic.items.map(item => item.id))]);
 export const practiceCount = mixedPracticeCount + curriculumIds.size;
 export const isCurriculum = id => curriculumIds.has(id);
-export const stageList = level => stages.filter(s => !level || s.sources.some(ref => Number(ref[0]) === level));
+export function stageList(level) {
+  if (!level) return stages;
+  const grade = stage => Math.min(...stage.sources.filter(ref => Number(ref[0]) === level)
+    .map(ref => ({x:10,xi:11,xii:12})[ref.slice(1).split(':')[0]]));
+  return stages.filter(stage => Number.isFinite(grade(stage))).sort((a,b) => grade(a) - grade(b));
+}
 export const practiceHref = (id, level) => '#/hs/trigonometry/' + (level || 'all') + '/practice/' + encodeURIComponent(id);
 export const editorHref = id => '#/author/trigonometry' + (id ? '/' + encodeURIComponent(id) : '');
 export const readValues = step => String(step.value || '').split(';').map(v => v.trim());

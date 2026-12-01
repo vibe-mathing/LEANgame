@@ -5,6 +5,7 @@ import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, 
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-stages-1';
 import { practiceTopics } from '../../curriculum/catalog.js';
+import { geometryStages, geometryQuestions, geometryMap, geometryHref } from './geometry-journey.js';
 import { unitJourneys } from './curriculum-journey.js?v=curriculum-review-2';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
@@ -160,9 +161,13 @@ function currentRoute() {
       const stage = parts[2].toUpperCase();
       const n = parseInt(parts[3], 10);
       const p = (PROBLEMS[stage] || []).find((x) => x.n === n);
-      if (p) return { name: 'problem', stage, n, problem: p };
+      if (p) {
+        const unit = LEVELS.includes(+parts[4]) ? +parts[4] : null;
+        if (unit && !geometryQuestions(stage,unit).includes(p)) return {name:'topic',unit};
+        return { name: 'problem', stage, n, problem: p, unit };
+      }
     }
-    return { name: 'topic' };
+    return { name: 'topic', unit: LEVELS.includes(+parts[2]) ? +parts[2] : null };
   }
   if (parts[0] === 'hs' && (parts[1] === 'practice' || practiceTopics.some(group => group.subject === parts[1]))) {
     return { name: 'curriculumPractice', parts };
@@ -197,7 +202,7 @@ function render() {
       return () => { active = false; };
     };
   }
-  else if (route.name === 'topic') { app.innerHTML = viewTopic(); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
+  else if (route.name === 'topic') { app.innerHTML = viewTopic(route.unit); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
   else if (route.name === 'analytic') {
     app.innerHTML='';
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
@@ -367,10 +372,10 @@ function reasonCurriculum(id) {
   return `<div class="rc-cur">${levelChips(c.lv)}${notes.join('')}</div>`;
 }
 // Where a stage is taught, level by level.
-function stageWhere(stageId) {
+function stageWhere(stageId, unit) {
   const w = STAGE_CURRICULUM[stageId];
   if (!w) return '';
-  const parts = LEVELS.filter((n) => w[n]).map((n) => `<li><b>${t('cur.units', { n })}</b> ${w[n] === 'ms' ? t('cur.msShort') : esc(L(w[n]))}</li>`);
+  const parts = LEVELS.filter((n) => w[n] && (!unit || n === unit)).map((n) => `<li><b>${t('cur.units', { n })}</b> ${w[n] === 'ms' ? t('cur.msShort') : esc(L(w[n]))}</li>`);
   return `<div class="stage-where"><span class="unlocks-label">${t('cur.where')}</span><ul>${parts.join('')}</ul></div>`;
 }
 // The level a reader sees the toolbox for: their track, or what they picked (this tab only).
@@ -676,12 +681,12 @@ function runHeroDemo(root) {
 
 // ---------------------------------------------------------------- topic
 
-function stageCard(s, idx, probs, saved) {
+function stageCard(s, idx, probs, saved, unit) {
   const done = p => earned(pkey(s.id,p.n),saved[pkey(s.id,p.n)]);
   const open = s.status === 'open' && probs.length;
   const nSolved = probs.filter(done).length;
   const firstOpen = probs.find(p => !done(p)) || probs[0];
-  const reasons = reasonsOfStage(s.id);
+  const reasons = reasonsOfStage(s.id).filter(([id]) => !unit || (inLevel(id, String(unit)) && !curriculumOf(id)?.out?.includes(unit)));
   const cta = !open ? '' : nSolved === 0 ? t('tp.start') : nSolved < probs.length ? t('tp.continue') : t('tp.review');
   return `<li class="stage ${open ? 'is-open' : 'is-soon'}${open && nSolved === probs.length ? ' is-done' : ''}" style="--i:${idx}">
       <div class="stage-node" aria-hidden="true"><span>${String(idx + 1).padStart(2, '0')}</span></div>
@@ -690,24 +695,26 @@ function stageCard(s, idx, probs, saved) {
         <div class="stage-body">
           <div class="stage-top"><span class="stage-label">${t('tp.stage', { n: idx + 1 })}</span><span class="badge b-${open ? 'open' : 'soon'}">${open ? t('status.open') : t('status.soon')}</span></div>
           <h3>${L(s.name)}</h3>
-          <p class="stage-blurb">${s.href ? `<a href="${s.href}">${rich(L(s.blurb))}</a>` : rich(L(s.blurb))}</p>
-          ${stageWhere(s.id)}
+          <p class="stage-blurb">${unit ? probs.slice(0,3).map(p => esc(L(p.title))).join(' · ') : s.href ? `<a href="${s.href}">${rich(L(s.blurb))}</a>` : rich(L(s.blurb))}</p>
+          ${stageWhere(s.id, unit)}
           ${reasons.length ? `<div class="unlocks"><span class="unlocks-label">${t('tp.unlocks')}</span>${reasons.map(([id]) => `<span class="chip">${reasonLabel(id)}</span>`).join('')}</div>` : ''}
           ${toolsAfter(s.id).length ? `<div class="unlocks"><span class="unlocks-label">${t('tool.onFinish')}</span>${toolsAfter(s.id).map((id) => `<span class="chip chip-tool" title="${esc(t('tool.' + id + '.title') + ' ' + toolLockText(id))}">${icon(toolOpen(id, isSolved) ? TOOLS[id].icon : 'lock')}${esc(t('tool.' + id))}</span>`).join('')}</div>` : ''}
           ${open ? `<div class="stage-foot">
             <div class="pips" aria-label="${probs.length === 1 ? t('tp.problem1') : t('tp.problems', { n: probs.length })}">
-              ${probs.map((p) => `<a class="pip${done(p) ? ' done' : ''}" href="#/hs/geometry/${s.id}/${p.n}" aria-label="${p.n}. ${esc(L(p.title))}" title="${esc(L(p.title))}${done(p) ? ' · ' + t('tp.solved') : ''}">${done(p) ? icon('check') : p.n}</a>`).join('')}
+              ${probs.map((p) => `<a class="pip${done(p) ? ' done' : ''}" href="${geometryHref(s.id,p.n,unit)}" aria-label="${p.n}. ${esc(L(p.title))}" title="${esc(L(p.title))}${done(p) ? ' · ' + t('tp.solved') : ''}">${done(p) ? icon('check') : p.n}</a>`).join('')}
             </div>
-            <a class="btn btn-small btn-primary" href="#/hs/geometry/${s.id}/${firstOpen.n}">${cta} ${icon('arrow', 'dir')}</a>
+            <a class="btn btn-small btn-primary" href="${geometryHref(s.id,firstOpen.n,unit)}">${cta} ${icon('arrow', 'dir')}</a>
           </div>` : `<div class="stage-foot muted">${icon('lock')} ${t('status.soon')}</div>`}
         </div>
       </article>
     </li>`;
 }
 
-function viewTopic() {
+function viewTopic(unit) {
   lastToolSig = toolSig();
-  const all = problemList(), saved = progress();
+  const stages = geometryStages(unit);
+  const all = stages.flatMap(s => geometryQuestions(s.id,unit).map(p => ({stage:s.id,n:p.n})));
+  const saved = progress();
   const solved = all.filter(x => earned(pkey(x.stage,x.n),saved[pkey(x.stage,x.n)])).length;
   const pct = all.length ? solved / all.length : 0;
   const R = 34;
@@ -722,7 +729,8 @@ function viewTopic() {
         <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span><span>${L({ he: 'תיכון', en: 'High school' })}</span></nav>
         <h1 class="display">${t('nav.geometry')}</h1>
         <p class="lead">${t('tp.lead')}</p>
-          <a class="btn btn-ghost" href="#/hs/practice/geometry">${L({he:'תרגול נוסף בגאומטריה לפי יחידות לימוד',en:'More geometry practice by study level'})}</a>
+        <nav class="tabs" aria-label="${t('cur.filter')}">${[null,...LEVELS].map(n => `<a class="tab" href="${geometryMap(n)}" aria-current="${n === unit ? 'page' : 'false'}">${n ? t('cur.units',{n}) : t('cur.allLevels')}</a>`).join('')}</nav>
+          <a class="btn btn-ghost" href="#/hs/practice/geometry${unit ? '/'+unit : ''}">${L({he:'תרגול נוסף בגאומטריה לפי יחידות לימוד',en:'More geometry practice by study level'})}</a>
       </div>
       <div class="progress-card paper">
         <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
@@ -739,16 +747,16 @@ function viewTopic() {
     <div class="wrap">
       <div class="section-head compact">
         <h2 class="h2">${t('tp.journey')}</h2>
-        <p class="note">${icon('info')} ${t('tp.order')}</p>
+        <p class="note">${icon('info')} ${unit ? esc(L(EXAM[unit].journey)) : t('tp.order')}</p>
       </div>
-      <ol class="journey">${STAGES.map((s, i) => stageCard(s, i, PROBLEMS[s.id] || [], saved)).join('')}
-        <li id="mixedStage"><a href="${MIXED_STAGE.href}">${L(MIXED_STAGE.name)}</a></li>
+      <ol class="journey">${stages.map((s, i) => stageCard(s, i, geometryQuestions(s.id,unit), saved, unit)).join('')}
+        ${unit ? '' : `<li id="mixedStage"><a href="${MIXED_STAGE.href}">${L(MIXED_STAGE.name)}</a></li>`}
       </ol>
     </div>
   </section>
   <section class="section"><div class="wrap">
       <h2 class="h2 wb-journey-heading">${L({he:'שלבי תרגול לפי יחידות לימוד',en:'Practice stages by study level'})}</h2>
-      ${unitJourneys(practiceTopics.filter(group => group.subject === 'geometry'), null, 'geometry')}
+      ${unitJourneys(practiceTopics.filter(group => group.subject === 'geometry'), unit, 'geometry')}
   </div></section>
 
   <section class="section" id="bagrut">
@@ -756,7 +764,7 @@ function viewTopic() {
       <h2 class="h2">${t('cur.examTitle')}</h2>
       <p class="section-lead">${t('cur.examLead')}</p>
       <div class="exam-grid">
-        ${LEVELS.map((n) => `
+        ${(unit ? [unit] : LEVELS).map((n) => `
           <article class="exam-card paper">
             <h3>${t('cur.units', { n })}</h3>
             <p><b>${t('cur.papers')}</b> ${esc(L(EXAM[n].papers))}</p>
@@ -764,7 +772,7 @@ function viewTopic() {
             <p class="exam-out"><b>${t('cur.notIn')}</b> ${esc(L(EXAM[n].out))}</p>
           </article>`).join('')}
       </div>
-      <p class="note exam-rules">${icon('info')} <span>${t('cur.rules')} <a href="${MINISTRY.page}" target="_blank" rel="noopener">${t('cur.srcPage')} ↗</a> · <a href="${MINISTRY.notTaught}" target="_blank" rel="noopener">${t('cur.srcOut')} ↗</a> · <a href="${MINISTRY.grading}" target="_blank" rel="noopener">${t('cur.srcGrading')} ↗</a></span></p>
+      <p class="note exam-rules">${icon('info')} <span>${t('cur.rules')} <a href="${MINISTRY.page}" target="_blank" rel="noopener">${t('cur.srcPage')} ↗</a> · <a href="${MINISTRY.examRules}" target="_blank" rel="noopener">${L({he:'חוקי המענה לתשפ״ז',en:'2026–27 answer rules'})} ↗</a> · <a href="${MINISTRY.notTaught}" target="_blank" rel="noopener">${t('cur.srcOut')} ↗</a> · <a href="${MINISTRY.grading}" target="_blank" rel="noopener">${t('cur.srcGrading')} ↗</a></span></p>
     </div>
   </section>
 
@@ -823,11 +831,11 @@ function bindTopic(root) {
 
 // ---------------------------------------------------------------- problem
 
-function viewProblem({ stage, n, problem: p, bank, trig, level }) {
-  const list = bank ? [p] : trig ? trigList(level) : PROBLEMS[stage];
+function viewProblem({ stage, n, problem: p, bank, trig, level, unit }) {
+  const list = bank ? [p] : trig ? trigList(level) : geometryQuestions(stage,unit);
   const index = list.indexOf(p);
-  const href = q => trig ? trigHref(level, q) : `#/hs/geometry/${stage}/${q.n}`;
-  const sNum = stageNumber(stage);
+  const href = q => trig ? trigHref(level, q) : geometryHref(stage,q.n,unit);
+  const sNum = unit ? geometryStages(unit).findIndex(s => s.id === stage) + 1 : stageNumber(stage);
   const st = STAGES.find((s) => s.id === stage);
   const prev = list[index - 1];
   const next = list[index + 1];
@@ -841,11 +849,11 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
   <div class="pp">
     <div class="wrap">
       <div class="pp-bar">
-        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : trig ? `<a href="${mixedHref(level)}">${L({he:'שאלות משולבות',en:'Mixed questions'})}</a>` : `<a href="#/hs/geometry">${t('nav.geometry')}</a>`}<span>/</span><span>${trig ? L(p.title) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</span></nav>
+        <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span>${bank ? `<a href="${esc(bank.backHref)}">${esc(bank.backLabel)}</a>` : trig ? `<a href="${mixedHref(level)}">${L({he:'שאלות משולבות',en:'Mixed questions'})}</a>` : `<a href="${geometryMap(unit)}">${t('nav.geometry')}${unit ? ' · '+t('cur.units',{n:unit}) : ''}</a>`}<span>/</span><span>${trig ? L(p.title) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</span></nav>
         ${bank ? `<span class="badge">${esc(bank.badge)}</span>` : ''}
         <div class="pager"${bank ? ' hidden' : ''}>
           ${prev ? `<a class="pager-btn" href="${href(prev)}" aria-label="${t('pp.prev')}">${icon('chevron', 'dir back')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
-          <span>${t('pp.problemOf', { n: trig ? index + 1 : n, m: list.length })}</span>
+          <span>${t('pp.problemOf', { n: trig || unit ? index + 1 : n, m: list.length })}</span>
           ${next ? `<a class="pager-btn" href="${href(next)}" aria-label="${t('pp.next')}">${icon('chevron', 'dir')}</a>` : '<span class="pager-btn" aria-hidden="true"></span>'}
         </div>
         <span class="proto-badge" id="protoBadge">${icon('info')} ${t('pp.proto')}</span>
@@ -856,6 +864,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
           <header class="pp-head">
             <p class="kicker">${trig ? t('nav.trigonometry') + ' · ' + t('cur.units', { n: p.units.join(' · ') }) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</p>
             <h1>${L(p.title)}</h1>
+            ${unit ? `<details class="lean-peek"><summary>${L({he:'איך לכתוב את הפתרון בבחינה',en:'Writing up your exam solution'})}</summary><p>${unit === 3 ? L({he:'הציגו את ההצבה, החישוב והיחידות. אם השתמשתם בדמיון, ציינו אילו זוויות שוות ומדוע.',en:'Show your substitution, calculation and units. If you used similarity, identify the equal angles and explain why they are equal.'}) : L({he:'ציינו את המשפט ואת הנתונים שמקיימים את תנאיו. שרטטו כל בניית עזר והראו כיצד החישוב נובע מן ההוכחה.',en:'Name the theorem and the givens that satisfy its conditions. Draw any auxiliary construction and show how your calculation follows from the proof.'})} <a href="${MINISTRY.grading}">${t('cur.srcGrading')}</a></p></details>` : ''}
             ${expressionGoal ? '' : '<p class="intro">'+rich(L(p.intro))+'</p>'}
           </header>
           <div class="diagram-card paper" id="diagram">
@@ -990,7 +999,7 @@ function exactReason(query, allowed) {
     && [REASONS[id].short.he, REASONS[id].short.en, REASONS[id].name.he, REASONS[id].name.en, ...(REASON_ALIASES[id] || [])].some((nm) => squash(nm) === q));
 }
 
-function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
+function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   // A theorem the student proves in its own problem stays out of their toolbox until then (tools.js).
   // Admins and teachers (fullAccess) get every reason of every stage, not only this stage's.
   if (bank?.bagrut) p.examMode = true;
@@ -1432,12 +1441,12 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     $('#composer', root).classList.toggle('is-dim', solved);
     if (!solved) { box.innerHTML = ''; wasSolved = false; return; }
     if (!wasSolved) { toolNews = toolsOpenedNow(); theoremNews = !!p.proves && !solvedHere() && !fullAccess(); syncTools(); }
-    const all = problemList();
+    const all = unit ? geometryStages(unit).flatMap(s => geometryQuestions(s.id,unit).map(q => ({stage:s.id,n:q.n}))) : problemList();
     const idx = all.findIndex((x) => x.stage === stage && x.n === n);
     const scoped = trig ? trigList(level) : [];
     const nextTrig = trig && scoped[scoped.indexOf(p) + 1];
-    const nxt = bank || trig ? null : all[idx + 1] || (idx === all.length - 1 ? {stage: MIXED_STAGE.id, n: 1} : null);
-    const nextHref = bank?.nextHref || (nextTrig ? trigHref(level, nextTrig) : nxt ? `#/hs/geometry/${nxt.stage}/${nxt.n}` : '');
+    const nxt = bank || trig ? null : all[idx + 1] || (!unit && idx === all.length - 1 ? {stage: MIXED_STAGE.id, n: 1} : null);
+    const nextHref = bank?.nextHref || (nextTrig ? trigHref(level, nextTrig) : nxt ? geometryHref(nxt.stage,nxt.n,unit) : '');
     box.innerHTML = `
       <div class="stamp${wasSolved ? ' on still' : ''}"><span>${t('pp.solved.stamp')}</span></div>
       <div class="solved-copy">
@@ -1448,7 +1457,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
         ${toolNews.map((id) => `<p class="tool-news">${icon(TOOLS[id].icon)}<span><b>${t('tool.new', { name: t('tool.' + id) })}</b> ${t('tool.' + id + '.new')}</span></p>`).join('')}
         <div class="cta-row">
           ${nextHref ? `<a class="btn btn-primary" href="${esc(nextHref)}">${t('pp.solved.next')} ${icon('arrow', 'dir')}</a>` : ''}
-          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? mixedHref(level) : '#/hs/geometry'}">${icon('map')} ${trig ? L({he:'שאלות משולבות',en:'Mixed questions'}) : t('pp.solved.map')}</a>`}
+          ${bank ? `<a class="btn btn-ghost" href="${esc(bank.backHref)}">${icon('map')} ${esc(bank.backLabel)}</a>` : `<a class="btn btn-ghost" href="${trig ? mixedHref(level) : geometryMap(unit)}">${icon('map')} ${trig ? L({he:'שאלות משולבות',en:'Mixed questions'}) : t('pp.solved.map')}</a>`}
         </div>
         <details class="lean-peek">
           <summary>${icon('code')} ${t('pp.solved.code')}</summary>

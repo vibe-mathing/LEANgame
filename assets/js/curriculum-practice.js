@@ -1,4 +1,5 @@
 import { esc, L, t } from './i18n.js';
+import { warmup, writtenGuidance } from './study-plan.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-review-2';
 import { mountSelfCheck } from './curriculum-self-check.js?v=curriculum-review-2';
@@ -80,9 +81,11 @@ function questionPage(host, meta, group, n, subject, context) {
   host.innerHTML = `<section class="wrap wb-page">${breadcrumbs(crumbs)}
     <article class="paper wb-sheet"><header><p class="wb-meta">${esc(L(meta.name))} · ${units(meta.unit)}</p><h1>${heading}</h1></header>
     ${group.note ? `<p class="wb-note">${renderText(L(group.note))}</p>` : ''}
+    ${warmup(meta.id,n)}
     <p class="wb-prompt">${renderText(L(q.prompt))}</p>
     ${q.diagram ? `<img class="wb-graph" src="${new URL('../../curriculum/tank-volume.svg', import.meta.url)}" alt="${esc(L(q.diagram))}" width="540" height="270">` : ''}
     ${meta.id === '4-normal' ? zTable() : ''}
+    ${writtenGuidance(meta.id)}
     ${q.writtenReason ? `<section class="wb-self-check" aria-label="${word('תשובה סופית','Final answer')}"></section>
     <section class="wb-written">
       <label class="wb-label" for="wbReason">${word('הנימוק שלי','My reasoning')}</label>

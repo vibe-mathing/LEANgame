@@ -31,8 +31,8 @@ assert.deepEqual(entries.map(q=>q.id).sort(),Object.keys(bank).sort());
 assert.deepEqual(Object.keys(expected).map(k=>'core-'+k),ids);
 assert.equal(practiceCount,mixedPracticeCount+entries.length);
 assert.deepEqual(stageList(3).map(s=>s.id),ids.slice(0,3));
-assert.deepEqual(stageList(4).map(s=>s.id),['ratios','plane-measures','sight','slope','area','sines','circumradius','identities','vectors'].map(k=>'core-'+k));
-assert.deepEqual(stageList(5).map(s=>s.id),ids);
+assert.deepEqual(stageList(4).map(s=>s.id),['ratios','plane-measures','sight','slope','area','identities','sines','circumradius','vectors'].map(k=>'core-'+k));
+assert.deepEqual(stageList(5).map(s=>s.id),['ratios','plane-measures','sight','slope','area','sines','circumradius','cosines','circle','identities','equations','period','addition','derivatives','integration','space','vectors','polar'].map(k=>'core-'+k));
 assert(trigRoute(['hs','trigonometry','all','mixed']).mixed);
 assert(trigRoute(['hs','trigonometry','4','topic','right-triangles']).mixed);
 for(const {id:stageId,sources,items} of stages) {

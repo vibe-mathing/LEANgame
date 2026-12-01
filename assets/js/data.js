@@ -53,7 +53,7 @@ export const TOPICS = [
   {
     id: 'sequences', track: 'hs', status: 'open', glyph: 'sequences',
     name: { he: 'סדרות ואינדוקציה', en: 'Sequences and induction' },
-    blurb: { he: 'סדרות חשבוניות והנדסיות ב-4 וב-5 יח"ל. אינדוקציה מתמטית ב-5 יח"ל.', en: 'Arithmetic and geometric sequences at 4 and 5 units. Mathematical induction at 5 units.' },
+    blurb: { he: 'סדרות חשבוניות והנדסיות ב־4 יח״ל. ב־5 יח״ל מתרגלים סדרות ואינדוקציה. סדרה חשבונית הוחרגה משאלון 035571 בתשפ״ז.', en: 'Arithmetic and geometric sequences at 4 units. At 5 units practise sequences and induction. Arithmetic sequences are excluded from paper 035571 in 2026–27.' },
   },
   {
     id: 'calculus', track: 'hs', status: 'open', glyph: 'calculus',

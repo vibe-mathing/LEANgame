@@ -148,18 +148,21 @@ export const STAGE_CURRICULUM = {
 // ---------------------------------------------------------------- the geometry Bagrut, תשפ"ז
 export const EXAM = {
   3: {
-    papers: G('035172 (כיתה י\'), 035371 (כיתה י"א, כולל חומר י\'), 035372 (כיתה י"ב)', '035172 (grade 10), 035371 (grade 11, with grade 10 material), 035372 (grade 12)'),
+    journey: G('בי׳ מתרגלים מדידה, שטחים ופיתגורס. בי״א מחברים זוויות, דמיון לפי שתי זוויות ויחסים במשולש ישר־זווית. נמקו בקצרה והחזירו את התוצאה להקשר השאלה.', 'In grade 10 practise measurement, areas and Pythagoras. In grade 11 connect angles, AA similarity and right-triangle ratios. Give a short reason and interpret your result in context.'),
+    papers: G('035173 הערכה בית־ספרית בי׳ או 035172 כחלופה חיצונית. אחריהם 035371 בי״א ו־035372 בי״ב.', 'Grade 10 uses school assessment 035173 or its external alternative 035172, followed by 035371 in grade 11 and 035372 in grade 12.'),
     geometry: G('אין הוכחות פורמליות: מחשבים, ומנמקים במשפט קצר. בדמיון כותבים אילו זוויות שוות ולמה.', 'No formal proofs: compute, and justify in a short sentence. For similarity, say which angles are equal and why.'),
     out: G('ריצופים, וטריגונומטריה במצולעים משוכללים עם יותר מ-4 צלעות (371).', 'Tilings, and trigonometry in regular polygons with more than 4 sides (371).'),
   },
   4: {
     papers: G('035471 (סוף י"א, חומר י\' וי"א), 035472 (כיתה י"ב)', '035471 (end of grade 11, grades 10–11), 035472 (grade 12)'),
-    geometry: G('פרק "גאומטריה משולבת": שאלה אחת מתוך שתיים, ולפחות שאלת גאומטריה אחת חובה. כל שאלה משלבת שניים מתוך גאומטריה, גאומטריה אנליטית וטריגונומטריה, ובלי פרמטרים.', 'A "combined geometry" chapter: one of two questions, and at least one geometry question is compulsory. Each question combines two of plane geometry, analytic geometry and trigonometry, with no parameters.'),
+    journey: G('אחרי חזרה על חומר חטיבת הביניים לומדים טריגונומטריה במשולש ישר־זווית בי׳. בי״א משלבים גאומטריה, קואורדינטות וטריגונומטריה בשאלות הוכחה וחישוב.', 'After reviewing middle-school geometry, develop right-triangle trigonometry in grade 10. In grade 11 combine geometry, coordinates and trigonometry in proof and calculation problems.'),
+    geometry: G('ב־035471 במענה רגיל בוחרים חמש שאלות ולפחות אחת מכל פרק. במענה מותאם שאושר בוחרים ארבע, ולפחות אחת מפרק ג׳. בפרק הגאומטריה משולבים שניים מבין גאומטריה במישור, אנליטית וטריגונומטריה. בתשפ״ז אין בו פרמטרים.', 'On 035471 choose five questions including at least one per chapter. In the approved adapted format choose four including at least one from chapter III. Geometry questions combine two of plane geometry, coordinate geometry and trigonometry, without parameters in 2026–27.'),
     out: G('משפט חוצה הזווית וההפוך לו, מפגש חוצי הזוויות, שני משיקים למעגל, משולש החוסם מעגל (471).', 'The angle bisector theorem and its converse, the meeting point of the angle bisectors, two tangents to a circle, a triangle circumscribing a circle (471).'),
   },
   5: {
     papers: G('035571 (סוף י"א, חומר י\' וי"א), 035572 (כיתה י"ב)', '035571 (end of grade 11, grades 10–11), 035572 (grade 12)'),
-    geometry: G('פרק שאלות קצרות חובה (3 מתוך 4), ופרק "גאומטריה וטריגונומטריה במישור": שאלה אחת מתוך שתיים, ולפחות אחת חובה.', 'A compulsory short-questions chapter (3 of 4), and a "geometry and plane trigonometry" chapter: one of two questions, at least one compulsory.'),
+    journey: G('אחרי חזרה על משפטי חטיבת הביניים בונים הוכחות בעזרת קטע אמצעים, דמיון ומעגלים ומצרפים חישוב טריגונומטרי. ציינו איזה נתון מאפשר להפעיל כל משפט.', 'After reviewing middle-school theorems, build proofs with midsegments, similarity and circles, then combine them with trigonometric calculations. State the premise that allows each theorem.'),
+    geometry: G('ב־035571 במענה רגיל בוחרים חמש שאלות, לפחות אחת מפרק א׳ או ב׳, אחת מג׳ ואחת מד׳. במענה מותאם שאושר בוחרים ארבע ולפחות אחת מד׳. בשני המסלולים, אם בוחרים בפרק א׳ עונים על שניים מארבעת הסעיפים.', 'On 035571 choose five questions including at least one from I or II, one from III and one from IV. In the approved adapted format choose four including at least one from IV. In either format, if you choose chapter I, answer two of its four short parts.'),
     out: G('מרובע החוסם מעגל. היחס בין היקפים, תיכונים, חוצי זוויות ורדיוסים במשולשים דומים. היחס בין גבהים ובין שטחים כן נבחן (571).', 'A quadrilateral circumscribing a circle. The ratio of perimeters, medians, bisectors and radii of similar triangles; the ratio of heights and of areas is still examined (571).'),
   },
 };

@@ -1,4 +1,5 @@
 import { esc, L, t } from './i18n.js';
+import { studyPlan } from './study-plan.js';
 import { glyph } from './icons.js';
 import { TOPICS } from './data.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
@@ -66,6 +67,7 @@ function unitJourneys(topics, unit, subject) {
     if (!groups.length) return '';
     const count = groups.reduce((sum,group) => sum + group.count, 0);
     return `<section class="wb-level"><p class="wb-track-title">${level(n)} <small>${t('tp.problems',{n:count})}</small></p>
+      ${subject ? '' : studyPlan(n)}
       <ol class="journey in wb-journey" aria-label="${esc(t('tp.journey') + ' · ' + level(n))}">${groups.map((group,index) => stageCard(group,index,subject,records)).join('')}</ol></section>`;
   }).join('');
 }
