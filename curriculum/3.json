@@ -2353,24 +2353,31 @@
         "proof": [
           {
             "label": {
-              "he": "למדגם 2,2,2 הוסיפו 10. מה הממוצע החדש?",
-              "en": "Add 10 to the sample 2,2,2. Find the new mean."
+              "he": "בחרו שלושה נתונים, ובשדה הרביעי ערך להוספה הגדול מהממוצע שלהם",
+              "en": "Choose three data values and, in the fourth field, an additional value above their mean"
             },
             "reason": "practice-mean",
-            "kind": "numbers",
+            "kind": "sample",
             "targets": [
-              "(2+2+2+10)/4"
+              "2",
+              "2",
+              "2",
+              "10"
             ]
           },
           {
             "label": {
-              "he": "החציון החדש בדוגמה הנגדית",
-              "en": "New median in this counterexample"
+              "he": "הזינו את החציון לפני ההוספה ואחריה והראו שהחציון לא גדל",
+              "en": "Enter the medians before and after adding the value to show that the median did not increase"
             },
             "reason": "practice-orderedData",
-            "kind": "numbers",
+            "kind": "medians",
             "targets": [
+              "2",
               "2"
+            ],
+            "from": [
+              1
             ]
           }
         ]

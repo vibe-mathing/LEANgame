@@ -88,7 +88,7 @@ function formula(row,input,variables){
 }
 const list=xs=>'['+xs.join(', ')+']';
 const reasons=Object.keys(practiceReasons);
-function claim(row,values){
+function claim(row,values,entries){
   if(!Array.isArray(values)||values.length!==(row.targets?.length||1)||values.some(s=>typeof s!=='string'||!s.trim()||s.length>180))return 'false';
   if(row.kind==='choice'){
     const v=values[0];
@@ -102,7 +102,14 @@ function claim(row,values){
     try{input=formula(row,values[0],variables);}catch{return 'false';}
     return `CurriculumRows.expression ${target} ${input} ${row.kind==='equation'}`;
   }
-  const targets=row.targets.map(expr),inputs=values.map(expr);
+  const inputs=values.map(expr);
+  if(row.kind==='sample')return 'CurriculumRows.aboveMean '+list(inputs);
+  if(row.kind==='medians'){
+    const sample=entries[row.from[0]-1].values;
+    if(!Array.isArray(sample)||sample.length!==4)return 'false';
+    return 'CurriculumRows.medianWitness '+list(sample.map(expr))+' '+list(inputs);
+  }
+  const targets=row.targets.map(expr);
   const places=values.map(s=>row.exact?0:Math.min(25,/^[+−-]?\d*[.,](\d+)$/.exec(s.trim())?.[1].length||0));
   if(row.kind==='set')return 'CurriculumRows.unordered '+list(targets)+' '+list(inputs.map((v,i)=>'('+v+', '+places[i]+')'));
   if(row.kind!=='numbers')throw Error('unknown claim type');
@@ -120,7 +127,7 @@ export function jobFor(rows,entries) {
       if(!Number.isInteger(n)||n<1||n>i)throw Error('invalid supporting row');
       return 'row'+n;
     });
-    return [...premises,reason,'('+claim(row,entry.values)+')'].join(' && ');
+    return [...premises,reason,'('+claim(row,entry.values,entries)+')'].join(' && ');
   });
   const names=terms.map((_,i)=>'row'+(i+1));
   const lines=terms.map((term,i)=>'  let '+names[i]+' := '+term);

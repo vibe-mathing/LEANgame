@@ -3880,6 +3880,29 @@
             "targets": [
               "1"
             ]
+          },
+          {
+            "label": {
+              "he": "מדוע כל נקודה שהתקבלה שוות מרחק מן הנקודות הנתונות?",
+              "en": "Why is every point obtained equidistant from A and B?"
+            },
+            "reason": "practice-distance",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לכל y ריבועי המרחקים הם 16+(y−2)²",
+                "en": "For every y both squared distances are 16+(y−2)²"
+              },
+              {
+                "he": "רק כאשר y=2 המרחקים שווים",
+                "en": "The distances are equal only when y=2"
+              }
+            ],
+            "correct": 0
           }
         ]
       },
@@ -4069,6 +4092,29 @@
               }
             ],
             "correct": 1
+          },
+          {
+            "label": {
+              "he": "כיצד מתקבלת זווית ישרה בכל נקודה מותרת על המעגל?",
+              "en": "Why is the angle right at every eligible circle point?"
+            },
+            "reason": "practice-circumcircle",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "שני המרחקים אל הקצוות שווים תמיד",
+                "en": "Both distances to the endpoints are always equal"
+              },
+              {
+                "he": "הזווית ההיקפית נשענת על הקוטר AB",
+                "en": "The inscribed angle subtends diameter AB"
+              }
+            ],
+            "correct": 1
           }
         ]
       },
@@ -4112,6 +4158,28 @@
               }
             ],
             "correct": 1
+          },
+          {
+            "label": {
+              "he": "מדוע שני הישרים מקיימים את תנאי המרחקים לכל x?",
+              "en": "Why do both lines satisfy the distance condition for every x?"
+            },
+            "reason": "practice-absolute",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "בשניהם y שווה לפעמיים x",
+                "en": "On both lines y equals twice x"
+              },
+              {
+                "he": "בשניהם הערך המוחלט של y שווה לפעמיים הערך המוחלט של x",
+                "en": "On both lines the absolute value of y is twice the absolute value of x"
+              }
+            ],
+            "correct": 1
           }
         ]
       },
@@ -4145,6 +4213,29 @@
             ],
             "kind": "equation",
             "target": "x^2/25+y^2/16=1"
+          },
+          {
+            "label": {
+              "he": "איזה תנאי מרחקים מקיימת כל נקודה באליפסה שמצאתם?",
+              "en": "Which distance condition holds for every point on this ellipse?"
+            },
+            "reason": "practice-ellipse",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "סכום המרחקים אל שני המוקדים שווה ל־2a=10",
+                "en": "The sum of the two focal distances is 2a=10"
+              },
+              {
+                "he": "כל מרחק אל מוקד שווה ל־5",
+                "en": "Each focal distance is 5"
+              }
+            ],
+            "correct": 0
           }
         ]
       },
@@ -4178,6 +4269,29 @@
             ],
             "kind": "equation",
             "target": "x^2/9-y^2/16=1"
+          },
+          {
+            "label": {
+              "he": "מה מתקיים בשני ענפי ההיפרבולה?",
+              "en": "What holds on both branches of the hyperbola?"
+            },
+            "reason": "practice-hyperbola",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "הערך המוחלט של הפרש המרחקים למוקדים הוא 2a=6",
+                "en": "The absolute difference of focal distances is 2a=6"
+              },
+              {
+                "he": "ההפרש באותו סדר הוא תמיד 6",
+                "en": "The difference in one fixed order is always 6"
+              }
+            ],
+            "correct": 0
           }
         ]
       },
@@ -4216,6 +4330,29 @@
               "-3",
               "3"
             ]
+          },
+          {
+            "label": {
+              "he": "מדוע כל נקודה על כל אחד מהישרים מתאימה?",
+              "en": "Why does each point on either line work?"
+            },
+            "reason": "practice-area",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "רק כאשר x בין 0 ל־8 הגובה הוא 3",
+                "en": "The height is 3 only for x between 0 and 8"
+              },
+              {
+                "he": "לכל x הגובה הוא 3 ולכן השטח 8·3/2=12",
+                "en": "For every x the height is 3 so the area is 8·3/2=12"
+              }
+            ],
+            "correct": 1
           }
         ]
       },
@@ -4264,6 +4401,25 @@
               "1",
               "0"
             ]
+          },
+          {
+            "label": {
+              "he": "עבור נקודה מותרת P=(1,y), איזו נקודה T משחזרת אותה?",
+              "en": "For an eligible P=(1,y), which T reconstructs it?"
+            },
+            "reason": "practice-ratio",
+            "from": [
+              1,
+              2,
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              "T=(4,y)",
+              "T=(4,4y)",
+              "T=(4,y/4)"
+            ],
+            "correct": 1
           }
         ]
       }

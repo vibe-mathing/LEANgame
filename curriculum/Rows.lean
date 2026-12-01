@@ -87,6 +87,21 @@ def exact? : TrigPractice.Expr → Option Rat
     let v := x^y.num.natAbs
     return if y < 0 then 1/v else v
   | _ => none
+
+def aboveMean (sample : List TrigPractice.Expr) : Bool := Id.run do
+  let some [a,b,c,d] := sample.mapM exact? | return false
+  return 3*d > a+b+c
+
+def medianWitness (sample medians : List TrigPractice.Expr) : Bool := Id.run do
+  let some [a,b,c,d] := sample.mapM exact? | return false
+  let some [before,after] := medians.mapM exact? | return false
+  let lo := min (min a b) c
+  let hi := max (max a b) c
+  let mid := a+b+c-lo-hi
+  -- Inserting d into three sorted values gives these two middle values.
+  let newMid := (max lo (min mid d) + min hi (max mid d))/2
+  return before == mid && after == newMid && newMid ≤ mid
+
 def number (target input : TrigPractice.Expr) (places : Nat) : Bool := Id.run do
   if let some t := exact? target then
     if let some s := exact? input then

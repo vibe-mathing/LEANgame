@@ -21,7 +21,10 @@ function claimFields(row,index,values){
       ${row.options.map((s,k)=>`<option value="${k}" ${values[0]===String(k)?'selected':''}>${esc(label(s))}</option>`).join('')}</select>`;
   }
   const fields=values.map((v,k)=>{
-    const name=values.length===1?title:title+' · '+(k+1);
+    const fieldName=row.kind==='sample'?[word('נתון ראשון','First value'),word('נתון שני','Second value'),word('נתון שלישי','Third value'),word('ערך להוספה','Value to add')][k]:
+      row.kind==='medians'?[word('לפני','Before'),word('אחרי','After')][k]:'';
+    const name=fieldName|| (values.length===1?title:title+' · '+(k+1));
+    if(fieldName)return `<label><small>${esc(fieldName)}</small><input aria-label="${esc(name)}" data-value="${k}" dir="ltr" autocomplete="off" maxlength="170" value="${esc(v)}"></label>`;
     return `<input aria-label="${esc(name)}" data-value="${k}" dir="ltr" autocomplete="off" maxlength="170" value="${esc(v)}">`;
   }).join('');
   return head+`<span class="wb-inputs" dir="ltr">${fields}</span>`;
