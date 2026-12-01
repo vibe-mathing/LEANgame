@@ -5,6 +5,8 @@ import {practiceReasons} from '../curriculum/reasons.js';
 import {curriculumOf} from '../assets/js/curriculum.js';
 import {blank,completed,jobFor,proofStamp,restored,symbolic} from '../assets/js/curriculum-lean.js';
 import {numberValue} from '../assets/js/numeric-expression.js';
+import {progressKey} from '../assets/js/curriculum-credit.js';
+import {draftKey,questionOrder} from '../assets/js/curriculum-journey.js';
 
 const bilingual=t=>typeof t==='string'?t.trim():t?.he.trim()&&t?.en.trim();
 let count=0,rowCount=0;
@@ -13,6 +15,14 @@ for(const unit of [3,4,5]){
   for(const meta of practiceTopics.filter(g=>g.unit===unit)){
     const group=bank[meta.id];
     assert.equal(group.questions.length,meta.count);
+    const order=questionOrder(meta);
+    assert.deepEqual(order.slice().sort((a,b)=>a-b),Array.from({length:meta.count},(_,n)=>n+1));
+    assert.deepEqual(order.slice(-2),[11,12]);
+    for(const id of order) {
+      const prior={id:meta.id};
+      assert.equal(progressKey(meta,id)===progressKey(prior,id),!meta.revised?.includes(id));
+      assert.equal(draftKey(meta,id)===draftKey(prior,id),!meta.revised?.includes(id));
+    }
     for(const [i,q] of group.questions.entries()){
       const key=meta.id+'/'+(i+1),rows=q.proof;
       assert.ok(bilingual(q.prompt)&&bilingual(q.solution)&&rows.length,key);

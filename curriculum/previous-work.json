@@ -1,0 +1,843 @@
+{
+  "3-graphs": {
+    "9": {
+      "prompt": {
+        "he": "שטח טרפז הוא `A=(a+b)h/2`. בטאו את b וחשבו אותו אם השטח 42 סמ״ר, הגובה 6 ס״מ והבסיס a הוא 5 ס״מ.",
+        "en": "A trapezoid has area `A=(a+b)h/2`. Make b the subject, then use area 42 cm², height 6 cm and base a of 5 cm."
+      },
+      "fields": [
+        [
+          "b [cm]",
+          "b [cm]"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "b"
+        },
+        {
+          "label": {
+            "he": "אורך הבסיס b בס״מ",
+            "en": "Base b in cm"
+          }
+        }
+      ]
+    }
+  },
+  "3-linear": {
+    "9": {
+      "prompt": {
+        "he": "מד גובה ישן מוסיף 1.2 ס״מ לכל קריאה נכונה. כיצד משתנים השיפוע והחיתוך עם הציר האנכי בגרף הגובה מול הגיל?",
+        "en": "An old height gauge adds 1.2 cm to every correct reading. How do the slope and vertical intercept of a linear height–age graph change?"
+      },
+      "fields": [],
+      "rows": [
+        {
+          "label": {
+            "he": "השיפוע החדש חלקי הישן, כאשר הישן שונה מאפס",
+            "en": "Ratio of new to old slope when the old slope is nonzero"
+          }
+        },
+        {
+          "label": {
+            "he": "התוספת לחיתוך עם ציר הגובה",
+            "en": "Increase in vertical intercept"
+          }
+        }
+      ]
+    }
+  },
+  "3-word": {
+    "7": {
+      "prompt": {
+        "he": "שני שותפים חילקו רווח ביחס 3 ל־5. השותף שקיבל יותר קיבל 340 ₪ יותר. מה היה הרווח הכולל?",
+        "en": "Two partners share profit in the ratio 3 to 5. The larger share exceeds the smaller by ₪340. Find their total profit."
+      },
+      "fields": [
+        [
+          "₪",
+          "₪"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "שווי יחידת יחס",
+            "en": "Value of one ratio unit"
+          }
+        },
+        {
+          "label": {
+            "he": "סך הרווח",
+            "en": "Total profit"
+          }
+        }
+      ]
+    }
+  },
+  "3-area": {
+    "9": {
+      "prompt": {
+        "he": "שני ריבועי נייר בעלי צלעות x ו־`10−x` ס״מ. האם סכום שטחיהם יכול להיות 46 סמ״ר?",
+        "en": "Two paper squares have sides x and `10−x` cm. Can their total area equal 46 cm²?"
+      },
+      "fields": [
+        [
+          "האם השטח אפשרי?",
+          "Is the area possible?"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "השטח הכולל המזערי בסמ״ר",
+            "en": "Minimum total area in square centimetres"
+          }
+        },
+        {
+          "label": {
+            "he": "האם ייתכן שטח 46?",
+            "en": "Can the total equal 46?"
+          },
+          "options": [
+            {
+              "he": "לא",
+              "en": "No"
+            },
+            {
+              "he": "כן",
+              "en": "Yes"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "3-routes": {
+    "7": {
+      "prompt": {
+        "he": "רכבת צעצוע משלימה הקפה של 4.5 מ׳ ב־18 שניות. כמה מטרים תעבור ב־7 דקות במהירות קבועה?",
+        "en": "A model train covers a 4.5 m lap in 18 seconds. How far does it travel in 7 minutes at that speed?"
+      },
+      "fields": [
+        [
+          "d [m]",
+          "d [m]"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "מהירות במטרים לשנייה",
+            "en": "Speed in metres per second"
+          }
+        },
+        {
+          "label": {
+            "he": "מרחק בשבע דקות במטרים",
+            "en": "Distance in seven minutes in metres"
+          }
+        }
+      ]
+    }
+  },
+  "3-prob": {
+    "2": {
+      "prompt": {
+        "he": "בוחרים באקראי מספר שלם מ־1 עד 15. מה הסיכוי שהוא כפולה של 3 או של 5?",
+        "en": "Pick an integer uniformly from 1 to 15. Find the chance it is a multiple of 3 or 5."
+      },
+      "fields": [
+        [
+          "P",
+          "P"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "מספר התוצאות באיחוד",
+            "en": "Number of outcomes in the union"
+          }
+        },
+        {
+          "label": {
+            "he": "הסתברות",
+            "en": "Probability"
+          }
+        }
+      ]
+    }
+  },
+  "3-growth": {
+    "5": {
+      "prompt": {
+        "he": "מקרר מאבד בכל שעה 20% מהפרש הטמפרטורות בינו לסביבה. ההפרש בתחילה 25 מעלות. מה יהיה ההפרש אחרי 3 שעות?",
+        "en": "A cooler loses 20% of its temperature difference from the surroundings per hour. The initial difference is 25 degrees. Find it after 3 hours."
+      },
+      "fields": [
+        [
+          "ΔT [°]",
+          "ΔT [°]"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "החלק שנשאר בכל שעה",
+            "en": "Fraction remaining per hour"
+          }
+        },
+        {
+          "label": {
+            "he": "הפרש הטמפרטורות כעבור שלוש שעות",
+            "en": "Temperature difference after three hours"
+          }
+        }
+      ]
+    }
+  },
+  "3-quadratic": {
+    "3": {
+      "prompt": {
+        "he": "בחתך של שער, גובה הקשת במטרים הוא `y=9−x²`, והקרקע היא `y=0`. מה רוחב הפתח בקרקע?",
+        "en": "An arch has cross-section `y=9−x²` metres above ground `y=0`. Find its width at ground level."
+      },
+      "fields": [
+        [
+          "רוחב [m]",
+          "Width [m]"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "חיתוכי הקרקע, ערכי x",
+            "en": "Ground intercepts, x-values"
+          }
+        },
+        {
+          "label": {
+            "he": "הרוחב במטרים",
+            "en": "Width in metres"
+          }
+        }
+      ]
+    }
+  },
+  "3-lp": {
+    "4": {
+      "prompt": {
+        "he": "בתחום `x≥2, y≥3` מצאו את כל הנקודות הממזערות את `P=4x`.",
+        "en": "Find every minimizer of `P=4x` on `x≥2, y≥3`."
+      },
+      "fields": [
+        [
+          "x",
+          "x"
+        ],
+        [
+          "y",
+          "y"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "ערך המינימום",
+            "en": "Minimum objective value"
+          }
+        },
+        {
+          "label": {
+            "he": "כל נקודות המינימום",
+            "en": "All minimizers"
+          },
+          "options": [
+            "x=2, y≥3",
+            {
+              "he": "x=2, y=3 בלבד",
+              "en": "Only x=2, y=3"
+            },
+            "x≥2, y=3"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "prompt": {
+        "he": "קודקודי תחום משולשי הם `(0,0),(8,0),(0,4)`. לאיזה k המטרה `kx+6y` מרבית בשני הקודקודים שעל הצירים החיוביים?",
+        "en": "A feasible triangle has vertices `(0,0),(8,0),(0,4)`. For which k does `kx+6y` attain its maximum at both positive axis intercepts?"
+      },
+      "fields": [
+        [
+          "k",
+          "k"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "ערך המטרה ב־(0,4)",
+            "en": "Objective at (0,4)"
+          }
+        },
+        {
+          "label": {
+            "he": "k עבור שוויון בשני הקודקודים",
+            "en": "k giving equal values at both vertices"
+          }
+        }
+      ]
+    },
+    "7": {
+      "prompt": {
+        "he": "בתחום `x,y≥0, x+y≤10` הרווח הוא `px+4y`. מתי `(10,0)` המקסימום היחיד?",
+        "en": "On `x,y≥0, x+y≤10` profit is `px+4y`. When is `(10,0)` the unique maximizer?"
+      },
+      "fields": [
+        [
+          "p",
+          "p"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "ערכי המטרה בשני הקצוות הם 10p ו־40. התנאי ליחידות",
+            "en": "Objective values at the two intercepts are 10p and 40. Condition for uniqueness"
+          },
+          "options": [
+            "p≥4",
+            "p<4",
+            "p>4"
+          ]
+        }
+      ]
+    },
+    "9": {
+      "prompt": {
+        "he": "עסק דורש לפחות 6 יחידות בסך הכול. העלות היא `kx+2y`, כאשר `x,y≥0, x+y≥6, k>0`. לאיזה k כדאי לבחור רק את הסוג הראשון, באופן יחיד?",
+        "en": "A firm needs at least 6 units and pays `kx+2y`, with `x,y≥0, x+y≥6, k>0`. For which k is buying only type x uniquely optimal?"
+      },
+      "fields": [
+        [
+          "k",
+          "k"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "תחום k שבו רק רכישת x אופטימלית",
+            "en": "Range of k for buying only x to be uniquely optimal"
+          },
+          "options": [
+            "k>2",
+            "0<k<2",
+            "0<k≤2"
+          ]
+        },
+        {
+          "label": {
+            "he": "הכמויות האופטימליות (x,y)",
+            "en": "Optimal quantities (x,y)"
+          }
+        }
+      ]
+    }
+  },
+  "3-solids": {
+    "10": {
+      "prompt": {
+        "he": "שני גלילים שווי נפח. רדיוס השני כפול מרדיוס הראשון. מה היחס בין גובה השני לגובה הראשון ובין שטחי המעטפת באותו סדר?",
+        "en": "Two cylinders have equal volume. The second has twice the radius of the first. Find second-to-first ratios of heights and lateral areas."
+      },
+      "fields": [
+        [
+          "h₂/h₁",
+          "h₂/h₁"
+        ],
+        [
+          "A₂/A₁",
+          "A₂/A₁"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "יחס הגבהים, שני חלקי ראשון",
+            "en": "Height ratio, second to first"
+          }
+        },
+        {
+          "label": {
+            "he": "יחס שטחי המעטפת",
+            "en": "Ratio of lateral areas"
+          }
+        }
+      ]
+    }
+  },
+  "3-views": {
+    "10": {
+      "prompt": {
+        "he": "בתרשים `[2,1] / [0,1]` צובעים את כל פאות היחידה החיצוניות פרט לתחתית המונחת על הרצפה. כמה פאות יצבעו?",
+        "en": "For `[2,1] / [0,1]` paint every exposed unit face except those resting on the floor. How many faces are painted?"
+      },
+      "fields": [
+        [
+          "מספר פאות",
+          "Face count"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "זוגות פאות צמודות ואז פאות על הרצפה",
+            "en": "Pairs of touching faces, then faces on the floor"
+          }
+        },
+        {
+          "label": {
+            "he": "מספר הפאות הצבועות",
+            "en": "Painted faces"
+          }
+        }
+      ]
+    }
+  },
+  "4-stats": {
+    "8": {
+      "prompt": {
+        "he": "מי מתאר קשר ליניארי חזק יותר, מדגם עם `r=−0.87` או עם `r=0.65`? ציינו גם את הכיוון.",
+        "en": "Which sample has the stronger linear association, `r=−0.87` or `r=0.65`? Give its direction too."
+      },
+      "fields": [
+        [
+          "r של המדגם החזק",
+          "r of stronger sample"
+        ],
+        [
+          "כיוון",
+          "Direction"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "ערכו המוחלט של המתאם החזק",
+            "en": "Magnitude of the stronger correlation"
+          }
+        },
+        {
+          "label": {
+            "he": "כיוון הקשר החזק",
+            "en": "Direction of stronger association"
+          },
+          "options": [
+            {
+              "he": "שלילי",
+              "en": "Negative"
+            },
+            {
+              "he": "אפס",
+              "en": "Zero"
+            },
+            {
+              "he": "חיובי",
+              "en": "Positive"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "4-prob": {
+    "9": {
+      "prompt": {
+        "he": "למאורעות בלתי תלויים `P(A)=0.3, P(A∪B)=0.65`. מצאו את `P(B)`.",
+        "en": "For independent events `P(A)=0.3, P(A∪B)=0.65`. Find `P(B)`."
+      },
+      "fields": [
+        [
+          "P",
+          "P"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "P(Aᶜ∩B)"
+        },
+        {
+          "label": "P(B)"
+        }
+      ]
+    }
+  },
+  "4-diff": {
+    "7": {
+      "prompt": {
+        "he": "ידוע כי `f′(x)=(x−2)²(x+1)`. באילו מאפסי הנגזרת משתנה כיוון המונוטוניות?",
+        "en": "Given `f′(x)=(x−2)²(x+1)`, at which derivative zeros does monotonicity change?"
+      },
+      "fields": [
+        [
+          "x",
+          "x"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "אפסי הנגזרת",
+            "en": "Derivative zeros"
+          }
+        },
+        {
+          "label": {
+            "he": "באיזה אפס משתנה כיוון המונוטוניות?",
+            "en": "At which zero does monotonicity change?"
+          }
+        }
+      ]
+    }
+  },
+  "4-integral": {
+    "10": {
+      "prompt": {
+        "he": "הוכיחו בלי לחשב קדומה כי `∫₁²(x²+2)dx>3`.",
+        "en": "Without finding an antiderivative, prove `∫₁²(x²+2)dx>3`."
+      },
+      "fields": [],
+      "rows": [
+        {
+          "label": {
+            "he": "חסם תחתון לפונקציה בקטע",
+            "en": "Lower bound of the integrand on the interval"
+          }
+        },
+        {
+          "label": {
+            "he": "מדוע האינטגרל גדול ממש מ־3?",
+            "en": "Why is the integral strictly greater than 3?"
+          },
+          "options": [
+            {
+              "he": "די בשוויון בקצה השמאלי",
+              "en": "Equality at the left endpoint alone suffices"
+            },
+            {
+              "he": "הפונקציה גדולה מ־3 בכל הקטע הפתוח",
+              "en": "It exceeds 3 throughout the open interval"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "4-sequences": {
+    "5": {
+      "prompt": {
+        "he": "סכום סדרה הנדסית אינסופית הוא 18 ומנתה `−1/3`. מצאו את האיבר הראשון.",
+        "en": "An infinite geometric series sums to 18 and has ratio `−1/3`. Find the first term."
+      },
+      "fields": [
+        [
+          "a₁",
+          "a₁"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "a₁"
+        }
+      ]
+    }
+  },
+  "4-space": {
+    "2": {
+      "prompt": {
+        "he": "עבור `u=(1,2,−1), v=(3,0,2)` מצאו `2u−v`.",
+        "en": "For `u=(1,2,−1), v=(3,0,2)` find `2u−v`."
+      },
+      "fields": [
+        [
+          "2u−v",
+          "2u−v"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "רכיבי 2u−v",
+            "en": "Components of 2u−v"
+          }
+        }
+      ]
+    },
+    "9": {
+      "prompt": {
+        "he": "שני וקטורים בלתי מקבילים u,v פורשים מישור דרך O. לישר דרך O כיוון w המאונך לשניהם. מה הזווית בין הישר לכל ישר במישור העובר ב־O? נמקו.",
+        "en": "Nonparallel vectors u,v span a plane through O. A line through O has direction w perpendicular to both. Find its angle with every line in the plane through O. Justify."
+      },
+      "fields": [
+        [
+          "θ [°]",
+          "θ [°]"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "w·(au+bv)"
+        },
+        {
+          "label": {
+            "he": "הזווית במעלות",
+            "en": "Angle in degrees"
+          }
+        }
+      ]
+    },
+    "10": {
+      "prompt": {
+        "he": "הווקטורים u,v מקיימים `|u|=3, |v|=4, |u+v|=√37`. מצאו את המכפלה הסקלרית ואת `|u−v|`.",
+        "en": "Vectors satisfy `|u|=3, |v|=4, |u+v|=√37`. Find their dot product and `|u−v|`."
+      },
+      "fields": [
+        [
+          "u·v",
+          "u·v"
+        ],
+        [
+          "אורך ההפרש",
+          "Length of difference"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "u·v"
+        },
+        {
+          "label": {
+            "he": "אורך u−v",
+            "en": "Length of u−v"
+          }
+        }
+      ]
+    }
+  },
+  "5-seq": {
+    "9": {
+      "prompt": {
+        "he": "נתונות `aₙ=2ⁿ, bₙ=3ⁿ`. האם `aₙ+bₙ` הנדסית? הוכיחו או הפריכו.",
+        "en": "Given `aₙ=2ⁿ, bₙ=3ⁿ`, is `aₙ+bₙ` geometric? Prove or refute."
+      },
+      "fields": [
+        [
+          "האם הסדרה הנדסית?",
+          "Is the sequence geometric?"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "שלושת האיברים הראשונים של סדרת הסכומים",
+            "en": "First three terms of the sum sequence"
+          }
+        },
+        {
+          "label": {
+            "he": "האם הסדרה הנדסית?",
+            "en": "Is the sequence geometric?"
+          },
+          "options": [
+            {
+              "he": "לא",
+              "en": "No"
+            },
+            {
+              "he": "כן",
+              "en": "Yes"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "5-induction": {
+    "7": {
+      "prompt": {
+        "he": "נתון `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`. הוכיחו `uₙ=n³+3`.",
+        "en": "For `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`, prove `uₙ=n³+3`."
+      },
+      "fields": [],
+      "rows": [
+        {
+          "label": {
+            "he": "ערך הבסיס",
+            "en": "Base value"
+          }
+        },
+        {
+          "label": {
+            "he": "uₙ₊₁ לאחר צעד האינדוקציה",
+            "en": "uₙ₊₁ after the induction step"
+          }
+        }
+      ]
+    }
+  },
+  "5-prob": {
+    "6": {
+      "prompt": {
+        "he": "שני מאורעות בלתי תלויים מקיימים `P(A∪B)=0.72, P(A)=0.3`. מצאו `P(B/Aᶜ)`.",
+        "en": "Independent events satisfy `P(A∪B)=0.72, P(A)=0.3`. Find `P(B/Aᶜ)`."
+      },
+      "fields": [
+        [
+          "P",
+          "P"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "P(B)"
+        },
+        {
+          "label": "P(B∣Aᶜ)"
+        }
+      ]
+    }
+  },
+  "5-diff": {
+    "8": {
+      "prompt": {
+        "he": "נתון `g(x)=f(2x−1)`, כאשר `f′(3)=7, f″(3)=−2`. מצאו את שתי הנגזרות של g ב־2.",
+        "en": "For `g(x)=f(2x−1)` with `f′(3)=7, f″(3)=−2`, find the first and second derivatives of g at 2."
+      },
+      "fields": [
+        [
+          "g′(2)",
+          "g′(2)"
+        ],
+        [
+          "g″(2)",
+          "g″(2)"
+        ]
+      ],
+      "rows": [
+        {
+          "label": "g′(2)"
+        },
+        {
+          "label": "g″(2)"
+        }
+      ]
+    }
+  },
+  "5-integral": {
+    "5": {
+      "prompt": {
+        "he": "חשבו `∫₀^(π/2)(2sin x−cos x)dx`.",
+        "en": "Evaluate `∫₀^(π/2)(2sin x−cos x)dx`."
+      },
+      "fields": [
+        [
+          "∫",
+          "∫"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "קדומה עם קבוע אפס",
+            "en": "Antiderivative with zero constant"
+          },
+          "options": [
+            "2cos(x)−sin(x)",
+            "−2cos(x)−sin(x)",
+            "−2cos(x)+sin(x)"
+          ]
+        },
+        {
+          "label": {
+            "he": "ערך האינטגרל",
+            "en": "Integral value"
+          }
+        }
+      ]
+    }
+  },
+  "5-vec": {
+    "8": {
+      "prompt": {
+        "he": "האם הישרים `r=(t,0,0)` ו־`s=(0,1,u)` מקבילים, נחתכים או מצטלבים? חשבו גם את המרחק ביניהם.",
+        "en": "Classify `r=(t,0,0)` and `s=(0,1,u)` and find their distance."
+      },
+      "fields": [
+        [
+          "d",
+          "d"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "מדוע הישרים מצטלבים?",
+            "en": "Why are the lines skew?"
+          },
+          "options": [
+            {
+              "he": "וקטורי הכיוון מקבילים",
+              "en": "Their directions are parallel"
+            },
+            {
+              "he": "יש להם נקודת חיתוך אחת",
+              "en": "They meet once"
+            },
+            {
+              "he": "אינם מקבילים ואין נקודה משותפת",
+              "en": "Nonparallel and no common point"
+            }
+          ]
+        },
+        {
+          "label": {
+            "he": "המרחק",
+            "en": "Distance"
+          }
+        }
+      ]
+    }
+  },
+  "5-complex": {
+    "2": {
+      "prompt": {
+        "he": "מצאו את החלק הממשי ואת החלק המדומה של `z=(1−i)⁶`.",
+        "en": "Find the real and imaginary parts of `z=(1−i)⁶`."
+      },
+      "fields": [
+        [
+          "Re(z)",
+          "Re(z)"
+        ],
+        [
+          "Im(z)",
+          "Im(z)"
+        ]
+      ],
+      "rows": [
+        {
+          "label": {
+            "he": "חלק ממשי ומדומה של (1−i)²",
+            "en": "Real and imaginary parts of (1−i)²"
+          }
+        },
+        {
+          "label": "Re z, Im z"
+        }
+      ]
+    }
+  }
+}

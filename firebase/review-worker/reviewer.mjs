@@ -16,7 +16,10 @@ export function exercise(job) {
   const review = reviews[job.group]?.[job.number - 1]?.review;
   if (!question || (!review && !question.writtenReason)) return null;
   const lang = job.language;
-  return { question: question.prompt[lang], diagram: question.diagram?.[lang], context: group.note?.[lang],
+  const heights = question.cubePlan?.map(row => row.join(', ')).join(' / ');
+  const diagram = heights ? (lang === 'he' ? 'גובהי הערמות מחזית לעורף, בכל שורה משמאל לימין. ' : 'Stack heights from front to back, left to right in each row. ') + heights
+    : question.image?.alt?.[lang] || question.diagram?.[lang] || (job.number <= 10 && group.referenceImage?.alt?.[lang]);
+  return { question: question.prompt[lang], diagram: diagram || undefined, context: group.note?.[lang],
     workedExample: question.writtenReason?.[lang] || question.solution[lang],
     criteria: review?.[lang === 'he' ? 0 : 1] || 'Assess whether the explanation justifies the requested result. Accept equivalent methods.' };
 }

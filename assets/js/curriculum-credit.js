@@ -1,5 +1,6 @@
 export const release = 'curriculum-rows-1';
-export const progressKey = (group,n) => 'curriculum-'+group+'-'+n;
+export const storageSlot = (group,n) => group.revised?.includes(n) ? n+'-exam2' : n;
+export const progressKey = (group,n) => 'curriculum-'+(group.id || group)+'-'+storageSlot(group,n);
 export const rowStamp = entries => JSON.stringify(entries.map(e=>[e.values,e.reason]));
 export function proofStamp(key,entries,marks) {
   return JSON.stringify([release,key,rowStamp(entries),marks]);

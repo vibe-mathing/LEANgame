@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 285"><style>text{font-family:Arial,sans-serif;fill:#152d44}.axis,.edge{stroke:#263f52;stroke-width:1.8}.grid{stroke:#d7e0e4;stroke-width:1}.curve{stroke:#155e75;stroke-width:3;stroke-linejoin:round}.guide{stroke:#99500b;stroke-width:2.5}.hidden{stroke:#637988;stroke-dasharray:5 4;stroke-width:1.4}</style><rect width="100%" height="100%" fill="#fff"/>
+<line class="grid" x1="65" y1="250" x2="65" y2="33" />
+<line class="grid" x1="65" y1="250" x2="338" y2="250" />
+<text x="65" y="269" text-anchor="middle" font-size="14">0</text>
+<text x="52" y="254" text-anchor="middle" font-size="14">0</text>
+<line class="grid" x1="104" y1="250" x2="104" y2="33" />
+<line class="grid" x1="65" y1="219" x2="338" y2="219" />
+<text x="104" y="269" text-anchor="middle" font-size="14">1</text>
+<text x="52" y="223" text-anchor="middle" font-size="14">1</text>
+<line class="grid" x1="143" y1="250" x2="143" y2="33" />
+<line class="grid" x1="65" y1="188" x2="338" y2="188" />
+<text x="143" y="269" text-anchor="middle" font-size="14">2</text>
+<text x="52" y="192" text-anchor="middle" font-size="14">2</text>
+<line class="grid" x1="182" y1="250" x2="182" y2="33" />
+<line class="grid" x1="65" y1="157" x2="338" y2="157" />
+<text x="182" y="269" text-anchor="middle" font-size="14">3</text>
+<text x="52" y="161" text-anchor="middle" font-size="14">3</text>
+<line class="grid" x1="221" y1="250" x2="221" y2="33" />
+<line class="grid" x1="65" y1="126" x2="338" y2="126" />
+<text x="221" y="269" text-anchor="middle" font-size="14">4</text>
+<text x="52" y="130" text-anchor="middle" font-size="14">4</text>
+<line class="grid" x1="260" y1="250" x2="260" y2="33" />
+<line class="grid" x1="65" y1="95" x2="338" y2="95" />
+<text x="260" y="269" text-anchor="middle" font-size="14">5</text>
+<text x="52" y="99" text-anchor="middle" font-size="14">5</text>
+<line class="grid" x1="299" y1="250" x2="299" y2="33" />
+<line class="grid" x1="65" y1="64" x2="338" y2="64" />
+<text x="299" y="269" text-anchor="middle" font-size="14">6</text>
+<text x="52" y="68" text-anchor="middle" font-size="14">6</text>
+<line class="grid" x1="338" y1="250" x2="338" y2="33" />
+<line class="grid" x1="65" y1="33" x2="338" y2="33" />
+<text x="338" y="269" text-anchor="middle" font-size="14">7</text>
+<text x="52" y="37" text-anchor="middle" font-size="14">7</text>
+<polyline class="curve" points="65.00,250.00 299.00,250.00 221.00,126.00 65.00,64.00 65.00,250.00" fill="#c9e8e3"/>
+<line class="axis" x1="65" y1="250" x2="345.8" y2="250" />
+<line class="axis" x1="65" y1="250" x2="65" y2="25.25" />
+<text x="355.55" y="255" text-anchor="middle" font-size="14">x</text>
+<text x="64" y="12.849999999999994" text-anchor="middle" font-size="14">y</text>
+<circle cx="65" cy="250" r="4" fill="#153f51"/>
+<circle cx="299" cy="250" r="4" fill="#153f51"/>
+<circle cx="221" cy="126" r="4" fill="#153f51"/>
+<circle cx="65" cy="64" r="4" fill="#153f51"/>
+</svg>

@@ -119,6 +119,24 @@ function equation(s) {
 export function graphCoefficients(s) {
   return equation(s).map(([n,d])=>Number(n)/Number(d));
 }
+// Orient every inequality as a residual that is positive or zero on the allowed side.
+export function inequalityParts(text) {
+  const parts=text.trim().replace(/≤/g,'<=').replace(/≥/g,'>=').split(/(<=|>=|<|>)/);
+  if(parts.length!==3 || !parts[0].trim() || !parts[2].trim()) throw Error('inequality');
+  const [left,op,right]=parts;
+  return {residual:op[0]==='>' ? '('+left+')-('+right+')' : '('+right+')-('+left+')',strict:op.length===1};
+}
+export function matchesLinearInequality(target,input) {
+  const a=inequalityParts(target), b=inequalityParts(input);
+  if(a.strict!==b.strict)return false;
+  const p=polynomial(a.residual), q=polynomial(b.residual);
+  const pivot=p.findIndex(([n],i)=>i>0 && n!==0n);
+  if(pivot<0 || p.slice(3).some(([n])=>n!==0n) || p[pivot][0]*q[pivot][0]<=0n)return false;
+  return p.every((v,i)=>{
+    const [x,xd]=mul(v,q[pivot]), [y,yd]=mul(q[i],p[pivot]);
+    return x===y && xd===yd;
+  });
+}
 function scalarKey(s) {
   const p=polynomial(s);
   if (!isScalar(p)) throw Error('scalar');

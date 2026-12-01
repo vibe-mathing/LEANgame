@@ -26,7 +26,7 @@ const examples = {
 };
 function positive(f) {
   if (f.type === 'choices') return f.answer.split(':')[1];
-  if (f.type === 'round' || f.type === 'poly') return f.answer.split(':')[1];
+  if (['round','poly','formula'].includes(f.type)) return f.answer.split(':')[1];
   if (f.type === 'table' || f.type === 'tablepct' || f.type === 'estimate') return f.answer.split(';')[0];
   return f.answer;
 }
@@ -78,6 +78,13 @@ const check = (id, yes, no) => {
   for (const vals of no) assert.equal(assess(row(id), vals).success, false, id + ' rejects ' + vals);
 };
 check('3-graphs.3', [['7;2'], ['14/2;1+1']], [['2;2'], ['2'], ['7;2;2']]);
+check('3-lp.4',
+  [['16>=x+y','100>=4x+10y','yes','6'],['y<=16-x','5y<=50-2x','yes','6']],
+  [['x+y<16','2x+5y<=50','yes','6'],['x+y>=16','2x+5y<=50','yes','6'],
+   ['x+y<=16','2x+5y<=50+x*x','yes','6'],['x+y<=16','2x+5y>=50','yes','6']]);
+check('4-integral.10',
+  [['a*a','(a^2)*a*4/3','9']],
+  [['a^2','4*a^2/3','9'],['a^2','4*a^3/3+(a-3)','9']]);
 check('3-area.10', [['8<=x<=12'], ['12≥x≥8'], ['[8,12]']], [['8<x<=12'], ['12≥y≥7'], ['[8,12)']]);
 check('3-linear.6', [['16>x>10']], [['[10,16]'], ['t>10<t']]);
 check('3-prob.1', [['50%'], ['2/4'], ['0.5']], [['50'], ['0.51/1'], ['1/0'], ['1+'], ['0.4999/1']]);

@@ -1,12 +1,12 @@
 import { esc, L, t } from './i18n.js';
 import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import { warmup, writtenGuidance } from './study-plan.js';
-import { practiceTopics } from '../../curriculum/catalog.js?v=exam-practice-1';
-import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=exam-practice-2';
-import { mountSelfCheck } from './curriculum-self-check.js?v=exam-practice-1';
+import { practiceTopics } from '../../curriculum/catalog.js?v=workbook-sequence-1';
+import { home, groupHref, questionHref, questionOrder, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=workbook-sequence-1';
+import { mountSelfCheck } from './curriculum-self-check.js?v=workbook-sequence-1';
 import { bindComparison, writtenReview } from './curriculum-written.js?v=curriculum-review-2';
-import { completed, progressKey } from './curriculum-credit.js';
-import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
+import { completed, progressKey } from './curriculum-credit.js?v=workbook-sequence-1';
+import { mountCurriculumPlayer } from './curriculum-player.js?v=workbook-sequence-1';
 
 const unitBooks = new Map();
 const word = (he, en) => L({he, en});
@@ -25,7 +25,7 @@ function workbookImage(image) {
 }
 
 function cubePlan(rows) {
-  const labels = [word('חזית','Front'), word('עורף','Back')];
+  const labels = rows.map((_,i)=>i===0 ? word('חזית','Front') : i===rows.length-1 ? word('עורף','Back') : word('שורה ','Row ')+(i+1));
   return `<div class="wb-table"><table dir="ltr"><caption>${word('גובהי הערמות, משמאל לימין','Stack heights, left to right')}</caption>
     <tbody>${rows.map((row,i) => `<tr><th scope="row">${labels[i]}</th>${row.map(h => `<td>${esc(h)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
@@ -51,7 +51,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=exam-practice-2', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=workbook-sequence-1', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -73,7 +73,8 @@ function preparationLinks(meta, group, subject) {
   const numbers = [meta.examPracticeStart, ...prep.questions];
   return `<details class="lean-peek wb-preparation"><summary>${word('תרגילי הכנה לשאלה זו','Practice for this question')}</summary>
     <p>${esc(L(prep))}</p><ul>${numbers.map(n => {
-      const label = word('שאלה ' + n, 'Question ' + n);
+      const position=questionOrder(meta).indexOf(n)+1;
+      const label = word('שאלה ' + position, 'Question ' + position);
       return `<li><a href="${esc(questionHref(meta,n,subject))}">${label} · ${renderText(L(group.questions[n-1].prompt))}</a></li>`;
     }).join('')}</ul></details>`;
 }
@@ -83,21 +84,22 @@ function groupPage(meta, group, subject, progress) {
   document.title = title + ' · LEANgame';
   return `<section class="wrap wb-page">${breadcrumbs(groupCrumbs(meta,subject))}<h1>${esc(title)}</h1>
     <p class="wb-meta">${units(meta.unit)} · ${word('כיתה ', 'Grade ') + esc(L(meta.grade))} · ${word('שאלון ', 'Paper ') + esc(meta.paper)}</p>
-    <ol class="wb-questions">${group.questions.map((q, i) => {
-      const key = progressKey(meta.id, i+1);
+    <ol class="wb-questions">${questionOrder(meta).map(n => {
+      const q=group.questions[n-1],key=progressKey(meta,n);
       const verified = completed(key, q.proof, progress(key));
-      const reviewed = q.writtenReason && writtenReview(selfCheckDraftKey(meta, i+1)).complete;
+      const reviewed = q.writtenReason && writtenReview(selfCheckDraftKey(meta, n)).complete;
       const mark = verified ? word('✓ אומת ב־Lean', '✓ Lean verified') : reviewed ? word('הושלם בהשוואה עצמית', 'Self-reviewed') : '';
-      return `<li><a href="${questionHref(meta, i+1,subject)}">${renderText(L(q.prompt))}${mark ? ` <small class="wb-complete">(${mark})</small>` : ''}</a></li>`;
+      return `<li><a href="${questionHref(meta,n,subject)}">${renderText(L(q.prompt))}${mark ? ` <small class="wb-complete">(${mark})</small>` : ''}</a></li>`;
     }).join('')}</ol>
     ${references(group)}</section>`;
 }
 
 function questionPage(host, meta, group, n, subject, context) {
   const q = group.questions[n-1];
-  const next = n === meta.count ? nextStage(meta,subject) : null;
+  const order=questionOrder(meta), index=order.indexOf(n), position=index+1;
+  const next = position === meta.count ? nextStage(meta,subject) : null;
   const title = t('tp.problems', {n:meta.count});
-  const heading = word('שאלה ' + n + ' מתוך ' + meta.count, 'Question ' + n + ' of ' + meta.count);
+  const heading = word('שאלה ' + position + ' מתוך ' + meta.count, 'Question ' + position + ' of ' + meta.count);
   const examPair = n >= meta.examPracticeStart && group.examExample;
   const examLabel = n === meta.examPracticeStart ? word('שאלת הכנה','Warm-up') : word('שאלה בסגנון הבגרות','Bagrut-style question');
   document.title = heading + ' · ' + L(meta.name) + ' · LEANgame';
@@ -109,6 +111,7 @@ function questionPage(host, meta, group, n, subject, context) {
     <p class="wb-prompt">${L(q.prompt).split('\n').map(renderText).join('<br>')}</p>
     ${q.cubePlan ? cubePlan(q.cubePlan) : ''}
     ${q.image ? workbookImage(q.image) : q.diagram ? workbookImage({file:'tank-volume.svg',alt:q.diagram}) : ''}
+    ${!examPair && group.referenceImage ? workbookImage(group.referenceImage) : ''}
     ${meta.id === '4-normal' && !examPair ? zTable() : ''}
     ${n === meta.examPracticeStart + 1 && group.examPreparation ? preparationLinks(meta,group,subject) : ''}
     ${writtenGuidance(meta.id)}
@@ -133,10 +136,10 @@ function questionPage(host, meta, group, n, subject, context) {
     ${q.writtenReason ? '' : `<details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>`}
     </article>
     <nav class="wb-pager" aria-label="${word('מעבר בין שאלות','Question navigation')}">
-    ${n > 1 ? link(questionHref(meta,n-1,subject),word('השאלה הקודמת','Previous question')) : ''}
+    ${index > 0 ? link(questionHref(meta,order[index-1],subject),word('השאלה הקודמת','Previous question')) : ''}
     ${link(groupHref(meta,subject),title)}
-    ${n < meta.count ? link(questionHref(meta,n+1,subject),word('השאלה הבאה','Next question')) :
-      next ? link(questionHref(next,1,subject),word('לשלב הבא · ','Next stage · ') + L(next.name)) :
+    ${position < meta.count ? link(questionHref(meta,order[index+1],subject),word('השאלה הבאה','Next question')) :
+      next ? link(questionHref(next,questionOrder(next)[0],subject),word('לשלב הבא · ','Next stage · ') + L(next.name)) :
       link(subjectHref(subject) + '/' + meta.unit,t('tp.journey'))}
     </nav>${examPair ? examReference(examPair) : ''}${references(group)}</section>`;
   const field = host.querySelector('#wbDraft');
@@ -175,6 +178,11 @@ function questionPage(host, meta, group, n, subject, context) {
     } catch { /* The answer remains editable in memory. */ }
   };
   mountCurriculumPlayer(host.querySelector('#wbProof'),meta,group,n,context);
+  if(meta.revised?.includes(n)) {
+    import('./curriculum-previous.js').then(m=>{
+      if(context.active())m.showPreviousWork(field.closest('article'),meta,n,context.progress);
+    });
+  }
 }
 
 function examReference(ref) {

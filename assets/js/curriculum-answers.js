@@ -1,5 +1,6 @@
 import { rational, add, mul } from './analytic-math.js';
-import { exactSquareRoot, graphCoefficients, matchesAnswer } from './analytic-answer.js';
+import { exactSquareRoot, graphCoefficients, matchesAnswer, matchesLinearInequality } from './analytic-answer.js?v=workbook-sequence-1';
+import { equivalentExpression } from './parameter-formula.js';
 import { numberSyntax, numberValue } from './numeric-expression.js';
 import { correct as checkNumericStep } from './trig-practice-model.js';
 
@@ -205,6 +206,11 @@ function fieldResult(f, raw) {
       const leftOK = l === a || f.allowBoundary?.includes('left'),
         rightOK = r === b || f.allowBoundary?.includes('right');
       return leftOK && rightOK ? 'ok' : 'boundary';
+    } else if (type === 'ineq') {
+      ok = matchesLinearInequality(answer, text);
+    } else if (type === 'formula') {
+      const [variables, formula] = answer.split(':');
+      ok = equivalentExpression({parameters: variables.split(','), formula}, text);
     } else if (type === 'eq' || type === 'poly') {
       let source = text,
         reference = answer;

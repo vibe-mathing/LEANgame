@@ -68,6 +68,18 @@ def expression (target input : E) (equation : Bool) : Bool := Id.run do
   let right := mul b.num a.den
   return if equation then proportional left right else same left right
 
+-- Two globally defined linear inequalities with the same boundary must also
+-- agree on which side is feasible. Only a positive scale preserves that side.
+def sameHalfPlane (target input : E) : Bool := Id.run do
+  let some a := target.form | return false
+  let some b := input.form | return false
+  if !a.holes.isEmpty || !b.holes.isEmpty then return false
+  let left := mul a.num b.den
+  let right := mul b.num a.den
+  let some (key,c) := left.find? (fun t => t.1 != 1) | return false
+  let some d := right.lookup key | return false
+  return c*d > 0 && proportional left right
+
 -- Use exact rationals for ordinary school arithmetic. Delegate radicals and
 -- transcendental values to the existing bounded-interval decision procedure.
 def exact? : TrigPractice.Expr → Option Rat

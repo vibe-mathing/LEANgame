@@ -1,5 +1,5 @@
 import { esc, getLang, L } from './i18n.js';
-import { assess } from './curriculum-answers.js?v=exam-practice-1';
+import { assess } from './curriculum-answers.js?v=workbook-sequence-1';
 
 const word = (he, en) => L({ he, en });
 const localized = (pair) => pair[getLang() === 'he' ? 0 : 1];
@@ -7,7 +7,7 @@ let catalogue;
 
 function loadCatalogue() {
   if (!catalogue) {
-    catalogue = fetch(new URL('../../curriculum/self-check.json?v=exam-practice-1', import.meta.url))
+    catalogue = fetch(new URL('../../curriculum/self-check.json?v=workbook-sequence-1', import.meta.url))
       .then((response) => {
         if (!response.ok) throw Error('Self-check catalogue unavailable');
         return response.json();
@@ -73,6 +73,9 @@ function hint(field) {
         'אפשר לכתוב קטע כמו ‎[2,5)‎ או אי־שוויון כמו ‎2≤x<5‎. לאינסוף כתבו ∞ או inf.',
         'Use an interval such as [2,5) or an inequality such as 2≤x<5. Use ∞ or inf for infinity.',
       );
+    case 'ineq':
+      return word('כתבו את האילוץ משני צדי סימן אי־השוויון. אפשר להקליד <= או >=.', 'Enter both sides of the inequality. You can type <= or >=.');
+    case 'formula':
     case 'poly':
       return word(
         'הזינו את אגף ימין עם המשתנה שבשם השדה.',

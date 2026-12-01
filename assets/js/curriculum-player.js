@@ -1,6 +1,6 @@
 import {esc,L,t} from './i18n.js';
 import {practiceReasons} from '../../curriculum/reasons.js';
-import {blank,progressKey,restored,rowStamp,proofStamp,verifyRows} from './curriculum-lean.js?v=curriculum-rows-1';
+import {blank,progressKey,restored,rowStamp,proofStamp,verifyRows} from './curriculum-lean.js?v=workbook-sequence-1';
 
 const word=(he,en)=>L({he,en});
 const label=value=>typeof value==='string'?value:L(value);
@@ -31,7 +31,7 @@ function claimFields(row,index,values){
 }
 
 export function mountCurriculumPlayer(host,meta,group,n,{active,progress,save}){
-  const rows=group.questions[n-1].proof,key=progressKey(meta.id,n),saved=progress(key);
+  const rows=group.questions[n-1].proof,key=progressKey(meta,n),saved=progress(key);
   const entries=rows.map((row,i)=>{
     const entry=saved?.entries?.[i],empty=blank(row);
     if(Array.isArray(entry?.values)&&entry.values.length===empty.values.length&&entry.values.every(v=>typeof v==='string')&&typeof entry.reason==='string')return entry;

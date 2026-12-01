@@ -301,51 +301,55 @@
       },
       {
         "prompt": {
-          "he": "נתונות `aₙ=2ⁿ, bₙ=3ⁿ`. האם `aₙ+bₙ` הנדסית? הוכיחו או הפריכו.",
-          "en": "Given `aₙ=2ⁿ, bₙ=3ⁿ`, is `aₙ+bₙ` geometric? Prove or refute."
+          "he": "בסדרה הנדסית חיובית בת תשעה איברים, סכום ששת האיברים האחרונים גדול פי 8 מסכום ששת הראשונים. מצאו את מנת הסדרה בלי לחשב כל איבר בנפרד. אם האיבר הראשון 3, מצאו את סכום האיברים שבמקומות השלישי, השישי והתשיעי.",
+          "en": "In a positive nine-term geometric sequence, the sum of the last six terms is eight times the sum of the first six. Find the ratio without computing the terms individually. If the first term is 3, find the sum of the third, sixth and ninth terms."
         },
         "solution": {
-          "he": "שלושת האיברים הראשונים 5,13,35, אבל `13²≠5·35`.",
-          "en": "The first three terms are 5,13,35 and `13²≠5·35`."
+          "he": "לכל איבר בשישייה הראשונה מתאים איבר הנמצא שלושה מקומות אחריו בשישייה האחרונה. לכן `q³=8`, ומכאן `q=2`. האיברים במקומות המבוקשים הם 12, 96 ו־768. סכומם 876. החפיפה בין השישיות אינה משנה את ההתאמה איבר לאיבר.",
+          "en": "Pair terms 1–6 with terms 4–9. Each is multiplied by q³, even though the two blocks overlap. Their sum ratio gives q³=8, hence q=2. Starting at 3 gives terms 12, 96 and 768 in positions 3, 6 and 9. Their sum is 876."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "שלושת האיברים הראשונים של סדרת הסכומים",
-              "en": "First three terms of the sum sequence"
+              "he": "מספר המקומות בהזזה",
+              "en": "Number of positions in the shift"
             },
-            "reason": "practice-sub",
+            "reason": "practice-geometric",
             "kind": "numbers",
             "targets": [
-              "2+3",
-              "2^2+3^2",
-              "2^3+3^3"
+              "3"
             ]
           },
           {
             "label": {
-              "he": "האם הסדרה הנדסית?",
-              "en": "Is the sequence geometric?"
+              "he": "מנת הסדרה",
+              "en": "Common ratio"
             },
-            "reason": "practice-geometric",
+            "reason": "practice-geoSum",
             "from": [
               1
             ],
-            "kind": "choice",
-            "options": [
-              {
-                "he": "לא",
-                "en": "No"
-              },
-              {
-                "he": "כן",
-                "en": "Yes"
-              }
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום שלושת האיברים המסומנים",
+              "en": "Sum of the three selected terms"
+            },
+            "reason": "practice-geoSum",
+            "from": [
+              2
             ],
-            "correct": 0
+            "kind": "numbers",
+            "targets": [
+              "876"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -734,35 +738,69 @@
       },
       {
         "prompt": {
-          "he": "נתון `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`. הוכיחו `uₙ=n³+3`.",
-          "en": "For `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`, prove `uₙ=n³+3`."
+          "he": "פסיפס ריבועי שלב 1 מורכב מאריח אחד. במעבר משלב k לשלב הבא מוסיפים שורה בת k אריחים ועמודה בת k אריחים ואריח פינתי אחד, בלי חפיפה. כתבו כמה אריחים נוספו. הוכיחו באינדוקציה שמספר האריחים הכולל בשלב n הוא n². באיזה שלב מתווספים בדיוק 31 אריחים במעבר לשלב שאחריו?",
+          "en": "Stage 1 of a square mosaic contains one tile. To pass from stage k to the next, add a strip of k tiles along each of two adjacent sides and one corner tile. These pieces do not overlap. Express the number added. Prove by induction that stage n has n² tiles. From which stage does the move to the next add exactly 31 tiles?"
         },
         "solution": {
-          "he": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`",
-          "en": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`"
+          "he": "במעבר מתווספים `2k+1` אריחים. בבסיס יש אריח אחד, כדרוש. נניח שבשלב k יש `k²` אריחים. לאחר ההוספה נקבל `k²+2k+1=(k+1)²`, ולכן הטענה נכונה לכל n חיובי. המשוואה `2k+1=31` נותנת `k=15`, כלומר במעבר משלב 15 לשלב 16.",
+          "en": "The two strips and corner contribute 2k+1 tiles. Stage 1 has 1=1² tile. Assume stage k has k² tiles. Adding the new pieces gives k²+2k+1=(k+1)², which proves the successor case and hence the result for every positive n. Solving 2k+1=31 gives k=15, the move from 15 to 16."
         },
         "proof": [
           {
             "label": {
-              "he": "ערך הבסיס",
-              "en": "Base value"
+              "he": "מספר האריחים במקרה הבסיס",
+              "en": "Tile count in the base case"
             },
             "reason": "practice-base",
             "kind": "numbers",
             "targets": [
-              "1^3+3"
+              "1"
             ]
           },
           {
             "label": {
-              "he": "uₙ₊₁ לאחר צעד האינדוקציה",
-              "en": "uₙ₊₁ after the induction step"
+              "he": "מספר האריחים הנוספים לפי k",
+              "en": "Added tiles in terms of k"
+            },
+            "reason": "practice-pattern",
+            "kind": "expression",
+            "target": "2*k+1"
+          },
+          {
+            "label": {
+              "he": "סך האריחים בשלב הבא לאחר הצבת ההנחה, לפי k",
+              "en": "Total at the next stage after using the hypothesis, in k"
             },
             "reason": "practice-induction",
+            "from": [
+              1,
+              2
+            ],
             "kind": "expression",
-            "target": "(n+1)^3+3"
+            "target": "(k+1)^2"
+          },
+          {
+            "label": {
+              "he": "מספר השלב שממנו מתחילים את המעבר המבוקש",
+              "en": "Starting stage of the requested move"
+            },
+            "reason": "practice-equation",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "15"
+            ]
           }
-        ]
+        ],
+        "image": {
+          "file": "mosaic-stages.svg",
+          "alt": {
+            "he": "ריבועי אריחים בשלבים 2, 3 ו־4. בכל ריבוע מסומנים בצבע השורה העליונה והעמודה הימנית שנוספו לריבוע הקודם.",
+            "en": "Square tile patterns at stages 2, 3 and 4. In each, the top row and right column added to the preceding square are shaded."
+          }
+        }
       },
       {
         "prompt": {
@@ -1220,35 +1258,63 @@
       },
       {
         "prompt": {
-          "he": "שני מאורעות בלתי תלויים מקיימים `P(A∪B)=0.72, P(A)=0.3`. מצאו `P(B/Aᶜ)`.",
-          "en": "Independent events satisfy `P(A∪B)=0.72, P(A)=0.3`. Find `P(B/Aᶜ)`."
+          "he": "למרכז שירות מגיעים משלוחים משני מחסנים. 60% מהמשלוחים מגיעים ממחסן א׳. ההסתברות לאיחור היא 0.1 למשלוח מא׳ ו־0.25 למשלוח מב׳. חשבו את ההסתברות שמשלוח אקראי יאחר. מנהל טוען שאיחור אינו משנה את ההסתברות שהמשלוח בא מא׳. בדקו את הטענה והסבירו לפי חישוב הסתברות מותנית.",
+          "en": "A service centre receives 60% of its deliveries from warehouse A and the rest from B. Late probabilities are 0.1 for deliveries from A and 0.25 for those from B. Find the probability a randomly chosen delivery is late. A manager says that learning of a delay leaves the probability of origin A unchanged. Test the claim using conditional probability."
         },
         "solution": {
-          "he": "האיחוד מורכב מהתרחשות המאורע הראשון ומהתרחשות השני כאשר הראשון אינו קורה. ההפרש בין הסתברויות האיחוד והמאורע הראשון הוא הסתברות האפשרות השנייה, שאותה מתנים במשלים. `0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`",
-          "en": "The union consists of A together with B occurring outside A. Subtract the probability of A, then divide the remainder by the probability of its complement. `0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`"
+          "he": "תרומת א׳ לאיחורים היא `0.6·0.1=0.06`, ותרומת ב׳ היא `0.4·0.25=0.10`. הסיכוי הכולל לאיחור הוא 0.16. מתוך המשלוחים שאיחרו חלקם של משלוחי א׳ הוא `0.06/0.16=3/8`, קטן מ־0.6. המידע משנה את ההסתברות ולכן הטענה שגויה.",
+          "en": "The joint late probabilities from A and B are 0.06 and 0.10. Their sum is 0.16. Among delayed deliveries the chance of A is 0.06/0.16=3/8, below the original 0.6. The manager’s claim fails."
         },
-        "writtenReason": true,
         "proof": [
           {
-            "label": "P(B)",
-            "reason": "practice-union",
+            "label": {
+              "he": "הסתברות לאיחור",
+              "en": "Probability of a delay"
+            },
+            "reason": "practice-totalProb",
             "kind": "numbers",
             "targets": [
-              "((0.72-0.3)/(1-0.3))"
+              "0.16"
             ]
           },
           {
-            "label": "P(B∣Aᶜ)",
-            "reason": "practice-independent",
+            "label": {
+              "he": "הסתברות למקור א׳ בהינתן איחור",
+              "en": "Probability of A given a delay"
+            },
+            "reason": "practice-conditional",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "0.6"
+              "3/8"
             ]
+          },
+          {
+            "label": {
+              "he": "האם המקור והאיחור בלתי תלויים?",
+              "en": "Are origin and delay independent?"
+            },
+            "reason": "practice-independent",
+            "from": [
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -1857,32 +1923,62 @@
       },
       {
         "prompt": {
-          "he": "נתון `g(x)=f(2x−1)`, כאשר `f′(3)=7, f″(3)=−2`. מצאו את שתי הנגזרות של g ב־2.",
-          "en": "For `g(x)=f(2x−1)` with `f′(3)=7, f″(3)=−2`, find the first and second derivatives of g at 2."
+          "he": "לפונקציה הגזירה f יש מקסימום מקומי יחיד בנקודה `(3,5)` ומינימום מקומי יחיד בנקודה `(7,1)`. מגדירים `g(x)=f(2x−1)−4`. מצאו את נקודות הקיצון של g ואת סוגן. הוכיחו לפי הנגזרת מדוע סוגי הקיצון נשמרים. אם המשוואה `f(x)=6` נפתרת בשני ערכי x בדיוק, בכמה נקודות הגרף של g יפגוש את הישר `y=2`?",
+          "en": "Function f has its only local maximum at (3,5) and its only local minimum at (7,1). Define `g(x)=f(2x−1)−4`. Find and classify the extrema of g. Assuming f is differentiable, use the derivative to explain why the types are preserved. If `f(x)=6` has exactly two solutions, how many times does g meet the line y=2?"
         },
         "solution": {
-          "he": "בכל גזירה של הפונקציה המורכבת מתקבל גורם 2 מן הפונקציה הפנימית. כאשר מציבים 2 בארגומנט החיצוני מתקבל הארגומנט הנתון 3. `g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`",
-          "en": "Each differentiation contributes a factor of two from the inner function. At x equal to two the inner argument is three, where the derivative values are known. `g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`"
+          "he": "פותרים `2x−1=3,7` ומפחיתים 4 מן הגובה. מתקבלים מקסימום `(2,1)` ומינימום `(4,−3)`. הנגזרת `g′(x)=2f′(2x−1)` עוברת באותו סדר של סימנים כי המקדם 2 חיובי. גם ישירות, השינוי במשתנה שומר על סדר וההזזה האנכית שומרת על השוואות גבהים. לכל פתרון של `f(t)=6` מתאים בדיוק `x=(t+1)/2`, ולכן יש שני חיתוכים.",
+          "en": "Solving 2x−1=3 or 7 and subtracting 4 from each height gives a maximum at (2,1) and a minimum at (4,−3). The positive factor in g′(x)=2f′(2x−1) preserves derivative signs in the same order. Equivalently, the increasing change of variable preserves the local comparison of heights. Each solution t of f(t)=6 gives exactly one x=(t+1)/2, hence two intersections."
         },
-        "writtenReason": true,
         "proof": [
           {
-            "label": "g′(2)",
-            "reason": "practice-chain",
+            "label": {
+              "he": "נקודת המקסימום של g",
+              "en": "Maximum point of g"
+            },
+            "reason": "practice-changeVar",
             "kind": "numbers",
             "targets": [
-              "2*7"
+              "2",
+              "1"
             ]
           },
           {
-            "label": "g″(2)",
+            "label": {
+              "he": "נקודת המינימום של g",
+              "en": "Minimum point of g"
+            },
+            "reason": "practice-changeVar",
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "-3"
+            ]
+          },
+          {
+            "label": {
+              "he": "המקדם של f′(2x−1) בנגזרת g′",
+              "en": "Multiplier of f′(2x−1) in g′"
+            },
             "reason": "practice-chain",
             "kind": "numbers",
             "targets": [
-              "4*(-2)"
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר החיתוכים",
+              "en": "Number of intersections"
+            },
+            "reason": "practice-changeVar",
+            "kind": "numbers",
+            "targets": [
+              "2"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -2222,33 +2318,29 @@
       },
       {
         "prompt": {
-          "he": "חשבו `∫₀^(π/2)(2sin x−cos x)dx`.",
-          "en": "Evaluate `∫₀^(π/2)(2sin x−cos x)dx`."
+          "he": "קצב זרימה חתום אל מכל מתואר על ידי `r(t)=2cos(t)` ליטרים בדקה בתחום `0≤t≤π`, כאשר t בדקות והזוויות ברדיאנים. הגדירו את השינוי המצטבר `F(x)=∫₀ˣr(t)dt`. באיזה זמן F מרבית, ומה ערכה? מצאו את השינוי נטו עד הסוף ואת הכמות הכוללת שעברה בצינור בשני הכיוונים.",
+          "en": "The signed inflow to a tank is `r(t)=2cos(t)` litres per minute for `0≤t≤π`, with t in minutes and angles in radians. Let `F(x)=∫₀ˣr(t)dt` be the accumulated change. When and at what value is F maximal? Find the final net change and the total volume passing through the pipe in either direction."
         },
         "solution": {
-          "he": "בוחרים קדומה שגזירתה תחזיר את שני האיברים עם הסימנים הנכונים. מחסרים את ערכה באפס מערכה בגבול העליון. `[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`",
-          "en": "Choose an antiderivative whose derivative gives both terms with their signs. Subtract its value at zero from its value at the upper limit. `[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`"
+          "he": "מתקבל `F(x)=2sin(x)`. עד `π/2` הקצב חיובי ואחר כך שלילי, ולכן הערך המרבי הוא 2 ליטרים בזמן `π/2`. בסוף `F(π)=0`. נכנסו 2 ליטרים ויצאו 2 ליטרים, ולכן הכמות הכוללת שעברה היא 4 ליטרים.",
+          "en": "Integrating gives F(x)=2sin(x). The rate changes from positive to negative at π/2, so the maximum is 2 litres at that time. The final net change is zero. Two litres entered and two left, giving 4 litres of total flow."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "קדומה עם קבוע אפס",
-              "en": "Antiderivative with zero constant"
+              "he": "זמן השגת המקסימום (דקות)",
+              "en": "Time of maximum (minutes)"
             },
-            "reason": "practice-antiderivative",
-            "kind": "choice",
-            "options": [
-              "2cos(x)−sin(x)",
-              "−2cos(x)−sin(x)",
-              "−2cos(x)+sin(x)"
-            ],
-            "correct": 1
+            "reason": "practice-sign",
+            "kind": "numbers",
+            "targets": [
+              "pi/2"
+            ]
           },
           {
             "label": {
-              "he": "ערך האינטגרל",
-              "en": "Integral value"
+              "he": "השינוי המצטבר המרבי (ליטרים)",
+              "en": "Maximum accumulated change (litres)"
             },
             "reason": "practice-ftc",
             "from": [
@@ -2256,10 +2348,37 @@
             ],
             "kind": "numbers",
             "targets": [
-              "-1-(-2)"
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "שינוי נטו בסוף (ליטרים)",
+              "en": "Final net change (litres)"
+            },
+            "reason": "practice-ftc",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "הכמות הכוללת שעברה (ליטרים)",
+              "en": "Total volume passing through (litres)"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              2,
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -3994,49 +4113,72 @@
       },
       {
         "prompt": {
-          "he": "האם הישרים `r=(t,0,0)` ו־`s=(0,1,u)` מקבילים, נחתכים או מצטלבים? חשבו גם את המרחק ביניהם.",
-          "en": "Classify `r=(t,0,0)` and `s=(0,1,u)` and find their distance."
+          "he": "שני מוטות ישרים נמצאים בתיבה המלבנית. קצות המוט הראשון הם `A(0,0,0), B(6,0,0)`; קצות המוט השני הם `C(0,4,3), D(0,8,3)`. הראו שהישרים שעליהם מונחים המוטות מצטלבים במרחב (אינם מקבילים ואינם נחתכים). מצאו את המרחק בין הישרים ואת המרחק הקטן ביותר בין המוטות הסופיים. הסבירו מדוע שני המרחקים שונים.",
+          "en": "Two straight rods lie inside a rectangular box. The first has endpoints `A(0,0,0), B(6,0,0)` and the second `C(0,4,3), D(0,8,3)`. Show that their supporting lines are skew. Find the distance between the full lines and the shortest distance between the finite rods. Explain why these distances differ."
         },
         "solution": {
-          "he": "הכיוונים אינם מקבילים וערכי y שונים. הישרים מצטלבים. הקטע מ־`(0,0,0)` ל־`(0,1,0)` מאונך לשניהם ואורכו 1.",
-          "en": "Their directions are not parallel and their y-coordinates differ. They are skew. The segment from `(0,0,0)` to `(0,1,0)` is perpendicular to both and has length 1."
+          "he": "כיווני הישרים מקבילים לצירי x ו־y, והם במפלסים שונים, ולכן הם מצטלבים במרחב. האנך המשותף לישרים עובר בין `(0,0,0)` ל־`(0,0,3)` ואורכו 3. הנקודה השנייה אינה על המוט CD. ריבוע המרחק בין נקודות המוטות הוא `x²+y²+9`, כאשר `0≤x≤6` ו־`4≤y≤8`. המינימום מתקבל ב־A וב־C ושווה `√25=5`.",
+          "en": "The directions are along the x- and y-axes at different z-levels, so the lines are skew. Their common perpendicular joins (0,0,0) to (0,0,3), a distance of 3. Its upper endpoint lies outside CD. For the rods the squared distance is x²+y²+9 with 0≤x≤6 and 4≤y≤8. It is smallest at A and C, giving distance 5."
         },
         "proof": [
           {
             "label": {
-              "he": "מדוע הישרים מצטלבים?",
-              "en": "Why are the lines skew?"
+              "he": "האם הישרים נחתכים?",
+              "en": "Do the lines intersect?"
             },
             "reason": "practice-line3d",
             "kind": "choice",
             "options": [
               {
-                "he": "וקטורי הכיוון מקבילים",
-                "en": "Their directions are parallel"
+                "he": "כן",
+                "en": "Yes"
               },
               {
-                "he": "יש להם נקודת חיתוך אחת",
-                "en": "They meet once"
-              },
-              {
-                "he": "אינם מקבילים ואין נקודה משותפת",
-                "en": "Nonparallel and no common point"
+                "he": "לא",
+                "en": "No"
               }
             ],
-            "correct": 2
+            "correct": 1
           },
           {
             "label": {
-              "he": "המרחק",
-              "en": "Distance"
+              "he": "המרחק בין הישרים",
+              "en": "Distance between the lines"
             },
             "reason": "practice-perp",
             "kind": "numbers",
             "targets": [
-              "1"
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערכי x ו־y הממזערים את המרחק בין המוטות",
+              "en": "Minimising x and y for the rods"
+            },
+            "reason": "practice-domain",
+            "kind": "numbers",
+            "targets": [
+              "0",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "המרחק בין המוטות",
+              "en": "Distance between the rods"
+            },
+            "reason": "practice-distance",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4282,40 +4424,58 @@
       },
       {
         "prompt": {
-          "he": "מצאו את החלק הממשי ואת החלק המדומה של `z=(1−i)⁶`.",
-          "en": "Find the real and imaginary parts of `z=(1−i)⁶`."
+          "he": "הנקודה A מייצגת את המספר `z=1−i`. כופלים את z ב־i פעם אחת ומקבלים את B, ופעם נוספת ומקבלים את C. רשמו את B ואת C בצורה קרטזית. הוכיחו ש־A,B,C הם שלושה קודקודים עוקבים של ריבוע שמרכזו בראשית ומצאו את שטחו.",
+          "en": "Point A represents `z=1−i`. Multiply by i to obtain B and by i once more to obtain C. Give B and C in Cartesian form. Prove that A, B and C are consecutive vertices of a square centred at the origin, and find its area."
         },
         "solution": {
-          "he": "נוח לחשב קודם את הריבוע ולהעלות אותו בחזקה שלישית. התוצאה מדומה טהורה ולכן החלק הממשי אפס. `(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`",
-          "en": "Square first, then cube the result. The resulting number is purely imaginary, so its real part is zero. `(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`"
+          "he": "מתקבלים `B=1+i` ו־`C=−1+i`. כפל ב־i מסובב ב־90° ושומר על המודול, לכן ארבעת הסיבובים נותנים קודקודי ריבוע שמרכזו בראשית. הצלע AB אנכית ואורכה 2, ולכן השטח 4.",
+          "en": "The products are B=1+i and C=−1+i. Each multiplication rotates a point by 90° about the origin and preserves its distance from the origin. The four successive images form a square. Its side AB is vertical with length 2, giving area 4."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "חלק ממשי ומדומה של (1−i)²",
-              "en": "Real and imaginary parts of (1−i)²"
+              "he": "החלק הממשי והמדומה של B",
+              "en": "Real and imaginary parts of B"
             },
-            "reason": "practice-complex",
+            "reason": "practice-complexProduct",
             "kind": "numbers",
             "targets": [
-              "0",
-              "-2"
+              "1",
+              "1"
             ]
           },
           {
-            "label": "Re z, Im z",
-            "reason": "practice-complex",
+            "label": {
+              "he": "החלק הממשי והמדומה של C",
+              "en": "Real and imaginary parts of C"
+            },
+            "reason": "practice-complexProduct",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "0",
-              "8"
+              "-1",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח הריבוע",
+              "en": "Area of the square"
+            },
+            "reason": "practice-area",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {

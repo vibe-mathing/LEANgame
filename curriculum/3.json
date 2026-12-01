@@ -320,24 +320,24 @@
       },
       {
         "prompt": {
-          "he": "שטח טרפז הוא `A=(a+b)h/2`. בטאו את b וחשבו אותו אם השטח 42 סמ״ר, הגובה 6 ס״מ והבסיס a הוא 5 ס״מ.",
-          "en": "A trapezoid has area `A=(a+b)h/2`. Make b the subject, then use area 42 cm², height 6 cm and base a of 5 cm."
+          "he": "בקטע האחרון של גרף המכל לפניכם מתקיים `V=30−3(t−5)`. תלמיד טוען שהמכל הגיע ל־21 ליטר רק פעם אחת. בודדו את t בנוסחה ומצאו את זמן החצייה בקטע הזה. בדקו בגרף אם הייתה חצייה נוספת.",
+          "en": "On the last segment of the tank graph, `V=30−3(t−5)`. A pupil claims the tank held 21 litres only once. Rearrange the formula for t and find the crossing on this segment. Use the graph to decide whether there was another crossing."
         },
         "solution": {
-          "he": "`b=2A/h−a=14−5=9 cm`",
-          "en": "`b=2A/h−a=14−5=9 cm`"
+          "he": "מתקבל `t=5+(30−V)/3`. עבור 21 ליטר מתקבלות 8 דקות. בעלייה מ־12 ל־30 נוספו 6 ליטרים בדקה, ולכן המכל הגיע ל־21 ליטר גם אחרי 1.5 דקות.",
+          "en": "Rearranging gives `t=5+(30−V)/3`, so the draining segment crosses at 8 minutes. During filling, the level rises from 12 at 6 litres per minute and reaches 21 after 1.5 minutes. Both times lie on their respective segments."
         },
         "proof": [
           {
-            "label": "b",
+            "label": "t(V)",
             "reason": "practice-rearrange",
             "kind": "expression",
-            "target": "2*A/h-a"
+            "target": "15-V/3"
           },
           {
             "label": {
-              "he": "אורך הבסיס b בס״מ",
-              "en": "Base b in cm"
+              "he": "זמן החצייה בירידה (דקות)",
+              "en": "Crossing during draining (minutes)"
             },
             "reason": "practice-sub",
             "from": [
@@ -345,10 +345,26 @@
             ],
             "kind": "numbers",
             "targets": [
-              "2*42/6-5"
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן החצייה בעלייה (דקות)",
+              "en": "Crossing during filling (minutes)"
+            },
+            "reason": "practice-graph",
+            "kind": "numbers",
+            "targets": [
+              "3/2"
             ]
           }
-        ]
+        ],
+        "writtenReason": true,
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
       },
       {
         "prompt": {
@@ -849,38 +865,53 @@
       },
       {
         "prompt": {
-          "he": "מד גובה ישן מוסיף 1.2 ס״מ לכל קריאה נכונה. כיצד משתנים השיפוע והחיתוך עם הציר האנכי בגרף הגובה מול הגיל?",
-          "en": "An old height gauge adds 1.2 cm to every correct reading. How do the slope and vertical intercept of a linear height–age graph change?"
+          "he": "שליח גובה 16 ש״ח דמי הזמנה ו־4 ש״ח לכל קילומטר. שליחה אחרת גובה 28 ש״ח דמי הזמנה ו־2.5 ש״ח לקילומטר. באיזה מרחק שתי ההצעות שוות? הזמנה למרחק 12 ק״מ מקבלת הנחה של 5 ש״ח אצל השליח הראשון בלבד. איזו הצעה זולה אז ובכמה?",
+          "en": "One courier charges ₪16 plus ₪4 per kilometre. Another charges ₪28 plus ₪2.50 per kilometre. At what distance are the prices equal? For a 12 km trip only the first courier offers a ₪5 discount. Which offer is cheaper then, and by how much?"
         },
         "solution": {
-          "he": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. השיפוע נשמר והחיתוך עולה ב־1.2.",
-          "en": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. The slope stays the same and the intercept increases by 1.2."
+          "he": "פותרים `16+4x=28+2.5x` ומקבלים 8 ק״מ. בנסיעה של 12 ק״מ משלמים לראשון `16+48−5=59` ש״ח ולשנייה `28+30=58` ש״ח. ההצעה השנייה זולה בשקל.",
+          "en": "Equating `16+4x` and `28+2.5x` gives 8 km. At 12 km the discounted first price is ₪59 and the second is ₪58, so the second courier saves ₪1."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "השיפוע החדש חלקי הישן, כאשר הישן שונה מאפס",
-              "en": "Ratio of new to old slope when the old slope is nonzero"
+              "he": "מרחק במחיר שווה (ק״מ)",
+              "en": "Break-even distance (km)"
             },
-            "reason": "practice-translation",
+            "reason": "practice-equation",
             "kind": "numbers",
             "targets": [
-              "1"
+              "8"
             ]
           },
           {
             "label": {
-              "he": "התוספת לחיתוך עם ציר הגובה",
-              "en": "Increase in vertical intercept"
+              "he": "שני המחירים אחרי ההנחה, לפי סדר ההצעות",
+              "en": "Prices after the discount, in offer order"
             },
-            "reason": "practice-translation",
+            "reason": "practice-sub",
             "kind": "numbers",
             "targets": [
-              "1.2"
+              "59",
+              "58"
+            ]
+          },
+          {
+            "label": {
+              "he": "החיסכון בהצעה הזולה (ש״ח)",
+              "en": "Saving with the cheaper offer (₪)"
+            },
+            "reason": "practice-difference",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -1275,41 +1306,52 @@
       },
       {
         "prompt": {
-          "he": "שני שותפים חילקו רווח ביחס 3 ל־5. השותף שקיבל יותר קיבל 340 ₪ יותר. מה היה הרווח הכולל?",
-          "en": "Two partners share profit in the ratio 3 to 5. The larger share exceeds the smaller by ₪340. Find their total profit."
+          "he": "בדוכן שילמו 210 ש״ח על 30 כוסות רב־פעמיות ועוד 90 ש״ח על שכירת השולחן. 20 כוסות נמכרו ב־14 ש״ח כל אחת. באיזה מחיר אחיד יש למכור כל אחת מעשר הכוסות שנותרו כדי שהרווח יהיה 100 ש״ח? האם הנחה של 20% מהמחיר המקורי תספיק?",
+          "en": "A stall paid ₪210 for 30 reusable cups and ₪90 to rent a table. Twenty cups sold for ₪14 each. What price per cup on the remaining ten would give a profit of ₪100? Would discounting the original price by 20% still reach that profit?"
         },
         "solution": {
-          "he": "הפער בין המנות הוא שני חלקי יחס. אחרי שמוצאים את שוויו של חלק אחד, מחברים את שמונת החלקים של שני השותפים. `(5−3)u=340, 8u=1,360 ₪`",
-          "en": "The gap between the shares is two ratio units. Find the value of one unit, then count all eight units. `(5−3)u=340, 8u=1,360 ₪`"
+          "he": "העלות הכוללת 300 ש״ח. כדי להרוויח 100 ש״ח דרוש פדיון של 400 ש״ח. כבר התקבלו 280 ש״ח, ולכן כל כוס שנותרה צריכה להימכר ב־12 ש״ח. מחיר לאחר הנחה הוא 11.20 ש״ח, והרווח יהיה 92 ש״ח בלבד.",
+          "en": "Costs total ₪300. The required revenue is ₪400, of which ₪280 has already been collected. The remaining ten must bring in ₪120, or ₪12 per cup. A 20% discount gives ₪11.20 per cup and a profit of ₪92."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "שווי יחידת יחס",
-              "en": "Value of one ratio unit"
+              "he": "פדיון הדרוש (ש״ח)",
+              "en": "Required revenue (₪)"
             },
-            "reason": "practice-ratio",
+            "reason": "practice-budget",
             "kind": "numbers",
             "targets": [
-              "340/(5-3)"
+              "400"
             ]
           },
           {
             "label": {
-              "he": "סך הרווח",
-              "en": "Total profit"
+              "he": "מחיר לכוס שנותרה (ש״ח)",
+              "en": "Required price per remaining cup (₪)"
             },
-            "reason": "practice-ratio",
+            "reason": "practice-unitRate",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "8*340/(5-3)"
+              "12"
+            ]
+          },
+          {
+            "label": {
+              "he": "הרווח לאחר הנחה של 20% (ש״ח)",
+              "en": "Profit with the 20% discount (₪)"
+            },
+            "reason": "practice-profit",
+            "kind": "numbers",
+            "targets": [
+              "92"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -1841,49 +1883,53 @@
       },
       {
         "prompt": {
-          "he": "שני ריבועי נייר בעלי צלעות x ו־`10−x` ס״מ. האם סכום שטחיהם יכול להיות 46 סמ״ר?",
-          "en": "Two paper squares have sides x and `10−x` cm. Can their total area equal 46 cm²?"
+          "he": "לשתי גינות מלבניות יש 24 מטר גדר כל אחת. בגינה א׳ האורך 8 מ׳. בגינה ב׳ מקטינים את האורך במטר ומגדילים את הרוחב במטר. בכמה משתנה השטח? האם העברה של מטר נוסף מהאורך לרוחב תגדיל שוב את השטח? נמקו בעזרת המידות.",
+          "en": "Two rectangular gardens each use 24 m of fence. Garden A is 8 m long. Garden B is one metre shorter and one metre wider. How much area is gained? Would transferring one more metre from length to width increase the area again? Use the dimensions to justify your decision."
         },
         "solution": {
-          "he": "בהשלמת ריבוע מתקבל שטח מזערי של 50 סמ״ר כאשר שני הריבועים שווים. לכן 46 סמ״ר נמצא מתחת לכל שטח אפשרי. `A=2(x−5)²+50≥50>46`",
-          "en": "Completing the square gives a minimum total of 50 cm² when the squares are equal. A total of 46 cm² is below this bound. `A=2(x−5)²+50≥50>46`"
+          "he": "סכום שתי צלעות סמוכות הוא 12 מ׳. שטח הגינה הראשונה הוא `8·4=32` מ״ר ושל השנייה `7·5=35` מ״ר. התוספת היא 3 מ״ר. בהעברה נוספת מתקבל ריבוע של 6 על 6, כלומר 36 מ״ר ותוספת של 1 מ״ר.",
+          "en": "Adjacent sides sum to 12 m. The areas change from `8·4=32` to `7·5=35` square metres, a gain of 3. Transferring another metre produces a 6 by 6 square with area 36, a further gain of 1."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "השטח הכולל המזערי בסמ״ר",
-              "en": "Minimum total area in square centimetres"
+              "he": "שטחי א׳ וב׳ לפי הסדר (מ״ר)",
+              "en": "Areas of A and B in order (m²)"
             },
-            "reason": "practice-vertex",
+            "reason": "practice-area",
             "kind": "numbers",
             "targets": [
-              "5^2+5^2"
+              "32",
+              "35"
             ]
           },
           {
             "label": {
-              "he": "האם ייתכן שטח 46?",
-              "en": "Can the total equal 46?"
+              "he": "תוספת השטח הראשונה (מ״ר)",
+              "en": "First area gain (m²)"
             },
-            "reason": "practice-inequality",
+            "reason": "practice-difference",
             "from": [
               1
             ],
-            "kind": "choice",
-            "options": [
-              {
-                "he": "לא",
-                "en": "No"
-              },
-              {
-                "he": "כן",
-                "en": "Yes"
-              }
-            ],
-            "correct": 0
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח הגינה לאחר השינוי הנוסף (מ״ר)",
+              "en": "Area after the second change (m²)"
+            },
+            "reason": "practice-area",
+            "kind": "numbers",
+            "targets": [
+              "36"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -2266,41 +2312,68 @@
       },
       {
         "prompt": {
-          "he": "רכבת צעצוע משלימה הקפה של 4.5 מ׳ ב־18 שניות. כמה מטרים תעבור ב־7 דקות במהירות קבועה?",
-          "en": "A model train covers a 4.5 m lap in 18 seconds. How far does it travel in 7 minutes at that speed?"
+          "he": "ביומן הליכה נרשמו המרחקים המצטברים מתחילת המסלול. בשעה 08:00 המרחק היה 0 ק״מ, ב־08:40 הוא היה 3 ק״מ, ב־09:00 עדיין 3 ק״מ, וב־09:30 הוא היה 5 ק״מ. בכל קטע הלכו במהירות קבועה או נחו. כמה דקות נמשכה המנוחה? באיזה קטע הלכו מהר יותר? אם ימשיכו במהירות הקטע האחרון, באיזו שעה יגיעו לק״מ השביעי?",
+          "en": "A walking log gives cumulative distance. At 08:00 it was 0 km, at 08:40 it was 3 km, at 09:00 it was still 3 km, and at 09:30 it was 5 km. On each interval the group either rested or walked at a constant speed. How long was the rest? Which walking interval was faster? If the final speed continues, at what time will they reach kilometre seven?"
         },
         "solution": {
-          "he": "בשבע דקות יש 420 שניות. המרחק הכולל הוא אורך הקפה כפול מספר ההקפות, כולל חלקי הקפה. `4.5·420/18=105 m`",
-          "en": "Seven minutes is 420 seconds. Multiply the lap length by the number of laps, including any fractional lap. `4.5·420/18=105 m`"
+          "he": "מ־08:40 עד 09:00 המרחק לא השתנה, ולכן נחו 20 דקות. בקטע הראשון המהירות `3/(2/3)=4.5` קמ״ש, ובאחרון `2/(1/2)=4` קמ״ש. הקטע הראשון מהיר יותר. שני הקילומטרים הנוספים יימשכו חצי שעה, עד 10:00.",
+          "en": "The 20-minute interval starting at 08:40 has no increase in distance. The first walking speed is 3 divided by two thirds of an hour, or 4.5 km/h. The final speed is 4 km/h. The first interval is faster. The next 2 km take 30 minutes, giving an arrival time of 10:00."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "מהירות במטרים לשנייה",
-              "en": "Speed in metres per second"
+              "he": "משך המנוחה (דקות)",
+              "en": "Rest duration (minutes)"
             },
-            "reason": "practice-speed",
+            "reason": "practice-clock",
             "kind": "numbers",
             "targets": [
-              "4.5/18"
+              "20"
             ]
           },
           {
             "label": {
-              "he": "מרחק בשבע דקות במטרים",
-              "en": "Distance in seven minutes in metres"
+              "he": "מהירויות ההליכה לפי סדר הקטעים (קמ״ש)",
+              "en": "Walking speeds in interval order (km/h)"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "4.5",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "משך ההליכה הנוספת עד ק״מ 7 (דקות)",
+              "en": "Additional walking time to kilometre seven (minutes)"
             },
             "reason": "practice-speed",
             "from": [
-              1
+              2
             ],
             "kind": "numbers",
             "targets": [
-              "4.5*7*60/18"
+              "30"
+            ]
+          },
+          {
+            "label": {
+              "he": "שעה ודקות, בשני שדות",
+              "en": "Hour and minute, in two fields"
+            },
+            "reason": "practice-clock",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10",
+              "0"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -3077,41 +3150,41 @@
       },
       {
         "prompt": {
-          "he": "בוחרים באקראי מספר שלם מ־1 עד 15. מה הסיכוי שהוא כפולה של 3 או של 5?",
-          "en": "Pick an integer uniformly from 1 to 15. Find the chance it is a multiple of 3 or 5."
+          "he": "ביריד מחלקים באקראי אחד מ־24 כרטיסים. על 10 כרטיסים מודפס כוכב, על 8 ירח ועל 3 מודפסים שניהם. מי שמקבל לפחות אחד מהסמלים זוכה. כמה כרטיסים מזכים בפרס? מהי ההסתברות לא לזכות? הסבירו כיצד ספרתם את הכרטיסים שעליהם שני סמלים.",
+          "en": "A fair hands out one of 24 tickets at random. Ten have a star, eight have a moon and three have both. A ticket wins if it has either symbol or both. How many tickets win? What is the probability of losing? Explain how you counted tickets carrying both symbols."
         },
         "solution": {
-          "he": "סופרים את הכפולות של כל מספר, ומחסרים את 15 פעם אחת כי הוא נספר בשתי הקבוצות. `(5+3−1)/15=7/15`",
-          "en": "Count the multiples of three and the multiples of five. The number 15 occurs in both lists, so subtract one from the combined count. `(5+3−1)/15=7/15`"
+          "he": "בחיבור `10+8` נספרו שלושת הכרטיסים המשותפים פעמיים. לכן יש `10+8−3=15` כרטיסים זוכים. תשעה אינם זוכים וההסתברות היא `9/24=3/8`.",
+          "en": "Adding 10 and 8 counts the three shared tickets twice. The number of winning tickets is `10+8−3=15`. Nine lose, so the probability of losing is `9/24=3/8`."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "מספר התוצאות באיחוד",
-              "en": "Number of outcomes in the union"
+              "he": "מספר הכרטיסים הזוכים",
+              "en": "Winning tickets"
             },
             "reason": "practice-union",
             "kind": "numbers",
             "targets": [
-              "5+3-1"
+              "15"
             ]
           },
           {
             "label": {
-              "he": "הסתברות",
-              "en": "Probability"
+              "he": "ההסתברות לא לזכות",
+              "en": "Probability of losing"
             },
-            "reason": "practice-probability",
+            "reason": "practice-complement",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "7/15"
+              "3/8"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -3681,41 +3754,56 @@
       },
       {
         "prompt": {
-          "he": "מקרר מאבד בכל שעה 20% מהפרש הטמפרטורות בינו לסביבה. ההפרש בתחילה 25 מעלות. מה יהיה ההפרש אחרי 3 שעות?",
-          "en": "A cooler loses 20% of its temperature difference from the surroundings per hour. The initial difference is 25 degrees. Find it after 3 hours."
+          "he": "בשוק נמכרו בדוכן א׳ 200 כרטיסים בשבוע הראשון. המכירות גדלו ב־20% בכל שבוע לעומת השבוע שקדם לו. בדוכן ב׳ נמכרו 230 כרטיסים בכל שבוע. מי מכר יותר בשבוע השני, ובכמה? האם אותו דוכן מוביל גם במכירות המצטברות בשני השבועות? נמקו במספרים.",
+          "en": "Stall A sold 200 tickets in its first week. Weekly sales grew by 20% from the preceding week. Stall B sold 230 tickets every week. Which stall sold more in week two, and by how many? Does the same stall lead in total sales across both weeks? Use the totals to explain."
         },
         "solution": {
-          "he": "אחרי כל שעה נשארים 80% מהפרש הטמפרטורות שהיה בתחילתה. כופלים באותו מקדם שלוש פעמים. `25·0.8³=12.8°`",
-          "en": "Each hour retains 80% of the temperature difference at the start of that hour. Apply the factor three times. `25·0.8³=12.8°`"
+          "he": "בשבוע השני א׳ מכר `200·1.2=240` כרטיסים, עשרה יותר מב׳. בשבועיים יחד א׳ מכר 440 כרטיסים וב׳ מכר 460. אף שא׳ הוביל בשבוע השני, ב׳ עדיין מוביל בסכום הכולל.",
+          "en": "In week two A sells 240, ten more than B. Across both weeks A sells `200+240=440` and B sells `230+230=460`. B leads overall."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "החלק שנשאר בכל שעה",
-              "en": "Fraction remaining per hour"
+              "he": "מכירות א׳ בשבוע השני",
+              "en": "A’s second-week sales"
             },
-            "reason": "practice-percent",
+            "reason": "practice-growth",
             "kind": "numbers",
             "targets": [
-              "1-0.2"
+              "240"
             ]
           },
           {
             "label": {
-              "he": "הפרש הטמפרטורות כעבור שלוש שעות",
-              "en": "Temperature difference after three hours"
+              "he": "ההפרש בשבוע השני",
+              "en": "Second-week gap"
             },
-            "reason": "practice-growth",
+            "reason": "practice-difference",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "25*0.8^3"
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "מכירות מצטברות של א׳ וב׳ לפי הסדר",
+              "en": "Totals for A and B, in order"
+            },
+            "reason": "practice-sum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "440",
+              "460"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4100,31 +4188,30 @@
       },
       {
         "prompt": {
-          "he": "בחתך של שער, גובה הקשת במטרים הוא `y=9−x²`, והקרקע היא `y=0`. מה רוחב הפתח בקרקע?",
-          "en": "An arch has cross-section `y=9−x²` metres above ground `y=0`. Find its width at ground level."
+          "he": "רוחב שביל נמדד משפתו השמאלית. גובה סילון מים מעל השביל הוא `h(x)=4x−x²` במטרים, בתחום `0≤x≤4`. באילו שני מרחקים מהשפה השמאלית גובה הסילון הוא 3 מ׳? כמה מטרים מפרידים בין הנקודות? הסבירו מדוע מיקום הנקודה הימנית לבדו אינו הרוחב המבוקש.",
+          "en": "Distance x along a path is measured from its left edge. A fountain jet has height `h(x)=4x−x²` metres for `0≤x≤4`. At which two distances is the height 3 m? How far apart are those points? Explain how the choice of origin affects your calculation."
         },
         "solution": {
-          "he": "בקצות הפתח גובה הקשת הוא אפס. הרוחב הוא המרחק האופקי בין שני הפתרונות. `x=±3 ⇒ width=6 m`",
-          "en": "The arch meets the ground where its height is zero. Its width is the horizontal distance between the two solutions. `x=±3 ⇒ width=6 m`"
+          "he": "פותרים `4x−x²=3`, כלומר `(x−1)(x−3)=0`. הנקודות נמצאות במרחקים 1 ו־3 מ׳ מהשפה. המרחק ביניהן הוא ההפרש, 2 מ׳. שתי המדידות מתחילות באותה שפה.",
+          "en": "Solving `4x−x²=3` gives `(x−1)(x−3)=0`. The positions are 1 and 3 metres from the same edge, so their separation is the difference, 2 metres."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "חיתוכי הקרקע, ערכי x",
-              "en": "Ground intercepts, x-values"
+              "he": "שני המרחקים מהשפה (מ׳)",
+              "en": "Both positions from the edge (m)"
             },
             "reason": "practice-equation",
             "kind": "set",
             "targets": [
-              "-3",
+              "1",
               "3"
             ]
           },
           {
             "label": {
-              "he": "הרוחב במטרים",
-              "en": "Width in metres"
+              "he": "המרחק בין הנקודות (מ׳)",
+              "en": "Separation (m)"
             },
             "reason": "practice-difference",
             "from": [
@@ -4132,10 +4219,11 @@
             ],
             "kind": "numbers",
             "targets": [
-              "3-(-3)"
+              "2"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4514,7 +4602,7 @@
         }
       ]
     },
-    "examPreparation": {"he": "מביטוי מגבלת משאב אחת לבחירת תכנית ייצור המקיימת שתי מגבלות וממקסמת רווח.", "en": "Express one resource limit, then choose the most profitable production plan that meets two limits at once.", "questions": [1, 5]},
+    "examPreparation": {"he": "מביטוי מגבלת משאב אחת לבחירת תכנית ייצור המקיימת שתי מגבלות וממקסמת רווח.", "en": "Express one resource limit, then choose the most profitable production plan that meets two limits at once.", "questions": [4, 6]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=4"},
     "questions": [
       {
@@ -4650,47 +4738,72 @@
       },
       {
         "prompt": {
-          "he": "בתחום `x≥2, y≥3` מצאו את כל הנקודות הממזערות את `P=4x`.",
-          "en": "Find every minimizer of `P=4x` on `x≥2, y≥3`."
+          "he": "מארגנים מרכיבים סלים קטנים וגדולים. בסל קטן 2 בקבוקים ובגדול 5. יש 50 בקבוקים ולכל היותר 16 סלים ריקים. נסמן את מספר הסלים הקטנים ב־x ואת הגדולים ב־y. כתבו את שני האילוצים, כולל תנאי הכמויות. האם אפשר להכין 10 קטנים ו־6 גדולים? אם כבר הכינו 8 קטנים, כמה גדולים אפשר להוסיף לכל היותר?",
+          "en": "Organisers pack small and large baskets. A small basket takes 2 bottles and a large one 5. There are 50 bottles and at most 16 empty baskets. Let x and y count small and large baskets. Write the two constraints and the conditions on the counts. Is a plan of 10 small and 6 large baskets feasible? If 8 small baskets have been packed, how many large ones can still be made?"
         },
         "solution": {
-          "he": "ערך המטרה תלוי רק במשתנה הראשון. בוחרים את ערכו המותר הקטן ביותר, וכל ערך מותר של המשתנה השני נותן אותו מינימום. `P_min=8, (x,y)=(2,y), y≥3`",
-          "en": "Only the first variable affects the objective. Fix it at its smallest allowed value, and every feasible second coordinate gives the same minimum. `P_min=8, (x,y)=(2,y), y≥3`"
+          "he": "האילוצים הם `x+y≤16`, `2x+5y≤50`, ושתי הכמויות שלמות ואי־שליליות. התכנית הראשונה מנצלת בדיוק 16 סלים ו־50 בקבוקים ולכן אפשרית. אחרי 8 קטנים נשארים 8 סלים ו־34 בקבוקים. הבקבוקים מספיקים רק ל־6 סלים גדולים.",
+          "en": "The nonnegative whole counts satisfy `x+y≤16` and `2x+5y≤50`. The first plan uses exactly 16 baskets and 50 bottles, so it is feasible. After 8 small baskets, 8 empty baskets and 34 bottles remain. The bottles permit only 6 large baskets."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "ערך המינימום",
-              "en": "Minimum objective value"
+              "he": "אילוץ הסלים",
+              "en": "Basket constraint"
             },
-            "reason": "practice-optimize",
-            "kind": "numbers",
-            "targets": [
-              "4*2"
-            ]
+            "reason": "practice-constraints",
+            "kind": "inequality",
+            "target": "x+y<=16"
           },
           {
             "label": {
-              "he": "כל נקודות המינימום",
-              "en": "All minimizers"
+              "he": "אילוץ הבקבוקים",
+              "en": "Bottle constraint"
+            },
+            "reason": "practice-constraints",
+            "kind": "inequality",
+            "target": "2*x+5*y<=50"
+          },
+          {
+            "label": {
+              "he": "האם התכנית הראשונה אפשרית?",
+              "en": "Is the first plan feasible?"
             },
             "reason": "practice-constraints",
             "from": [
-              1
+              1,
+              2
             ],
             "kind": "choice",
             "options": [
-              "x=2, y≥3",
               {
-                "he": "x=2, y=3 בלבד",
-                "en": "Only x=2, y=3"
+                "he": "כן",
+                "en": "Yes"
               },
-              "x≥2, y=3"
+              {
+                "he": "לא",
+                "en": "No"
+              }
             ],
             "correct": 0
+          },
+          {
+            "label": {
+              "he": "מספר מרבי של סלים גדולים אחרי 8 קטנים",
+              "en": "Maximum large baskets after 8 small ones"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4732,67 +4845,123 @@
       },
       {
         "prompt": {
-          "he": "קודקודי תחום משולשי הם `(0,0),(8,0),(0,4)`. לאיזה k המטרה `kx+6y` מרבית בשני הקודקודים שעל הצירים החיוביים?",
-          "en": "A feasible triangle has vertices `(0,0),(8,0),(0,4)`. For which k does `kx+6y` attain its maximum at both positive axis intercepts?"
+          "he": "בתחום האפשרי שבגרף, x הוא מספר ערכות הציור ו־y מספר ערכות המשחק. הרווח מערכה הוא 5 ש״ח לציור ו־3 ש״ח למשחק. קראו מהגרף את הקודקוד שבמפגש שני הישרים המשופעים. חשבו את הרווח שם ובשני הקודקודים שעל הצירים (מלבד הראשית). איזו תכנית מניבה את הרווח המרבי?",
+          "en": "In the shaded feasible region, x counts art kits and y counts game kits. Profit is ₪5 per art kit and ₪3 per game kit. Read the vertex where the two sloping boundaries meet. Find the profit there and at the two nonzero axis vertices. Which plan maximises profit?"
         },
         "solution": {
-          "he": "פונקציית המטרה מקבלת את אותו ערך בשני חיתוכי הצירים המבוקשים. משווים את הערכים ובודקים שהערך בקודקוד השלישי קטן יותר. `8k=24 ⇒ k=3, P_max=24`",
-          "en": "Equate the objective at the two specified intercepts, then check that the third vertex gives a lower value. `8k=24 ⇒ k=3, P_max=24`"
+          "he": "קודקוד המפגש הוא `(4,4)`. הרווח בו הוא 32 ש״ח. בנקודה `(6,0)` הרווח 30 ש״ח, ובנקודה `(0,6)` הרווח 18 ש״ח. בראשית הרווח אפס. לפי השוואת הקודקודים כדאי להכין ארבע ערכות מכל סוג.",
+          "en": "The two lines meet at (4,4), giving profit `5·4+3·4=32`. At (6,0) the profit is 30 and at (0,6) it is 18. The origin gives zero. Comparing the vertices gives an optimum of four of each kit."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "ערך המטרה ב־(0,4)",
-              "en": "Objective at (0,4)"
+              "he": "קודקוד המפגש (x,y)",
+              "en": "Intersection vertex (x,y)"
             },
-            "reason": "practice-sub",
+            "reason": "practice-intersection",
             "kind": "numbers",
             "targets": [
-              "6*4"
+              "4",
+              "4"
             ]
           },
           {
             "label": {
-              "he": "k עבור שוויון בשני הקודקודים",
-              "en": "k giving equal values at both vertices"
+              "he": "רווח ב־(6,0) ואחריו ב־(0,6)",
+              "en": "Profits at (6,0) and (0,6), in order"
             },
-            "reason": "practice-equation",
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "30",
+              "18"
+            ]
+          },
+          {
+            "label": {
+              "he": "הרווח המרבי (ש״ח)",
+              "en": "Maximum profit (₪)"
+            },
+            "reason": "practice-optimize",
             "from": [
-              1
+              1,
+              2
             ],
             "kind": "numbers",
             "targets": [
-              "24/8"
+              "32"
             ]
           }
-        ]
+        ],
+        "writtenReason": true,
+        "image": {
+          "file": "kit-region.svg",
+          "alt": {
+            "he": "תחום מותר מוצלל. הצירים x,y מסומנים בהפרשים של יחידה. קדקודי התחום לפי הסדר (0,0), (6,0), (4,4), (0,6).",
+            "en": "Shaded feasible region with unit grid lines. Its vertices in boundary order are (0,0), (6,0), (4,4), (0,6)."
+          }
+        }
       },
       {
         "prompt": {
-          "he": "בתחום `x,y≥0, x+y≤10` הרווח הוא `px+4y`. מתי `(10,0)` המקסימום היחיד?",
-          "en": "On `x,y≥0, x+y≤10` profit is `px+4y`. When is `(10,0)` the unique maximizer?"
+          "he": "מנהלת קייטנה מזמינה x מיניבוסים של 12 מקומות ו־y אוטובוסים של 30 מקומות. דרושים לפחות 180 מקומות וניתן להזמין לכל היותר 9 כלי רכב. כתבו את האילוצים. כשהוזמנו 3 אוטובוסים, האם אפשר לעמוד בשתי הדרישות? וכשהוזמנו 4, מהו המספר הקטן ביותר של מיניבוסים הדרוש?",
+          "en": "A camp hires x minibuses seating 12 and y buses seating 30. It needs at least 180 seats and can hire at most 9 vehicles. Write the constraints. Can both requirements be met with 3 buses? With 4 buses, what is the smallest number of minibuses that works?"
         },
         "solution": {
-          "he": "`10p>40 ⇒ p>4`",
-          "en": "`10p>40 ⇒ p>4`"
+          "he": "נדרשים `12x+30y≥180` ו־`x+y≤9`, במספרים שלמים אי־שליליים. עם 3 אוטובוסים מותר להוסיף רק 6 מיניבוסים ומתקבלים לכל היותר 162 מקומות. עם 4 אוטובוסים חסרים 60 מקומות, ולכן 5 מיניבוסים מספיקים ובסך הכול מוזמנים 9 כלי רכב.",
+          "en": "The nonnegative whole counts satisfy `12x+30y≥180` and `x+y≤9`. With 3 buses, at most 6 minibuses give a total of 162 seats, below 180. With 4 buses, the remaining 60 seats need 5 minibuses. All 9 vehicles are then used."
         },
         "proof": [
           {
             "label": {
-              "he": "ערכי המטרה בשני הקצוות הם 10p ו־40. התנאי ליחידות",
-              "en": "Objective values at the two intercepts are 10p and 40. Condition for uniqueness"
+              "he": "אילוץ מספר המקומות",
+              "en": "Seat requirement"
             },
-            "reason": "practice-optimize",
-            "kind": "choice",
-            "options": [
-              "p≥4",
-              "p<4",
-              "p>4"
+            "reason": "practice-constraints",
+            "kind": "inequality",
+            "target": "12*x+30*y>=180"
+          },
+          {
+            "label": {
+              "he": "אילוץ מספר כלי הרכב",
+              "en": "Vehicle limit"
+            },
+            "reason": "practice-constraints",
+            "kind": "inequality",
+            "target": "x+y<=9"
+          },
+          {
+            "label": {
+              "he": "מרב המקומות עם 3 אוטובוסים",
+              "en": "Most seats with 3 buses"
+            },
+            "reason": "practice-constraints",
+            "from": [
+              1,
+              2
             ],
-            "correct": 2
+            "kind": "numbers",
+            "targets": [
+              "162"
+            ]
+          },
+          {
+            "label": {
+              "he": "מינימום מיניבוסים עם 4 אוטובוסים",
+              "en": "Fewest minibuses with 4 buses"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4851,42 +5020,63 @@
       },
       {
         "prompt": {
-          "he": "עסק דורש לפחות 6 יחידות בסך הכול. העלות היא `kx+2y`, כאשר `x,y≥0, x+y≥6, k>0`. לאיזה k כדאי לבחור רק את הסוג הראשון, באופן יחיד?",
-          "en": "A firm needs at least 6 units and pays `kx+2y`, with `x,y≥0, x+y≥6, k>0`. For which k is buying only type x uniquely optimal?"
+          "he": "במאפייה תכנית ייצור יומית יכולה להיות כל נקודה בתחום שקודקודיו `(0,0),(6,0),(4,4),(0,6)`. המספר הראשון מונה מארזי לחם והשני מארזי עוגיות. הרווח ממארז עוגיות הוא 4 ש״ח. איזה רווח ממארז לחם ייתן אותו רווח יומי לתכניות `(6,0)` ו־`(4,4)`? בדקו אם גם `(5,2)` היא תכנית מיטבית במחיר הזה.",
+          "en": "A bakery can use any whole-number plan in a feasible polygon with vertices `(0,0),(6,0),(4,4),(0,6)`. The coordinates count bread and biscuit packs. Biscuit profit is ₪4 per pack. What profit per bread pack gives the same daily profit for (6,0) and (4,4)? Check whether (5,2) is also optimal at that price."
         },
         "solution": {
-          "he": "קנייה של שש יחידות מספיקה, כי שני המחירים חיוביים. כדי שכל היחידות יהיו מסוג אחד בפתרון היחיד, מחירו חייב להיות נמוך ממש מהמחיר האחר. `0<k<2 ⇒ (x,y)=(6,0)`. במחיר שווה כל החלוקות של 6 יחידות מיטביות.",
-          "en": "Six units suffice since both prices are positive. For all six to come from one type in the unique optimum, its unit price must be strictly lower. `0<k<2 ⇒ (x,y)=(6,0)`. At equal prices every split of 6 is optimal."
+          "he": "אם הרווח ללחם הוא p, השוויון הוא `6p=4p+16`, ומכאן `p=8`. שתי התכניות מרוויחות 48 ש״ח לעומת 24 ו־0 בקודקודים הנותרים. `(5,2)` נמצאת באמצע הקטע שבין שתי התכניות המיטביות, והרווח בה הוא `5·8+2·4=48`.",
+          "en": "Writing p for bread profit gives `6p=4p+16`, hence p=8. Both vertices earn ₪48, compared with ₪24 and zero at the other two. The midpoint (5,2) is feasible and earns `5·8+2·4=48`, so it is optimal too."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "תחום k שבו רק רכישת x אופטימלית",
-              "en": "Range of k for buying only x to be uniquely optimal"
+              "he": "רווח ממארז לחם (ש״ח)",
+              "en": "Profit per bread pack (₪)"
             },
-            "reason": "practice-optimize",
-            "kind": "choice",
-            "options": [
-              "k>2",
-              "0<k<2",
-              "0<k≤2"
-            ],
-            "correct": 1
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "8"
+            ]
           },
           {
             "label": {
-              "he": "הכמויות האופטימליות (x,y)",
-              "en": "Optimal quantities (x,y)"
+              "he": "הרווח בתכנית (5,2)",
+              "en": "Profit at (5,2)"
             },
-            "reason": "practice-constraints",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
             "kind": "numbers",
             "targets": [
-              "6",
-              "0"
+              "48"
             ]
+          },
+          {
+            "label": {
+              "he": "האם (5,2) מיטבית?",
+              "en": "Is (5,2) optimal?"
+            },
+            "reason": "practice-optimize",
+            "from": [
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -5078,6 +5268,7 @@
     },
     "examPreparation": {"he": "ממדידת מרחק מהממוצע ביחידות של סטיית תקן להסקת סטיית התקן ושיעור התצפיות בשני הזנבות.", "en": "Measure a deviation in standard deviations, then recover the scale of a distribution and calculate the share in both tails.", "questions": [6, 8]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=8"},
+    "referenceImage": {"file":"normal-bands.svg","alt":{"he":"עקומה נורמלית בסולם z. בצד אחד של הממוצע הרצועות העוקבות מכילות בקירוב 19%, 15%, 9%, 5%, 1.5% ו־0.5%. הצד השני סימטרי.","en":"Normal curve on a z scale. Each half has successive approximate bands of 19%, 15%, 9%, 5%, 1.5% and 0.5% working outwards from the mean."}},
     "questions": [
       {
         "prompt": {
@@ -5839,29 +6030,29 @@
       },
       {
         "prompt": {
-          "he": "שני גלילים שווי נפח. רדיוס השני כפול מרדיוס הראשון. מה היחס בין גובה השני לגובה הראשון ובין שטחי המעטפת באותו סדר?",
-          "en": "Two cylinders have equal volume. The second has twice the radius of the first. Find second-to-first ratios of heights and lateral areas."
+          "he": "לשני מכלים גליליים פתוחים קיבולת שווה. במכל הראשון הרדיוס הפנימי 10 ס״מ והגובה 24 ס״מ. במכל השני הרדיוס הפנימי 20 ס״מ. מצאו את גובהו. עוטפים רק את הדופן המעוגלת של כל מכל. איזה מכל דורש פחות חומר לעיטוף, ובכמה אחוזים? התעלמו מעובי הדופן.",
+          "en": "Two open cylindrical containers have equal capacities. The first has inner radius 10 cm and height 24 cm. The second has inner radius 20 cm. Find its height. Only the curved wall of each container will be wrapped. Which needs less material and by what percentage? Ignore wall thickness."
         },
         "solution": {
-          "he": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`",
-          "en": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`"
+          "he": "השוואת הנפחים נותנת `π·10²·24=π·20²·h` ולכן `h=6` ס״מ. שטחי המעטפת הם `2π·10·24=480π` ו־`2π·20·6=240π` סמ״ר. המכל השני דורש חצי מכמות החומר הנדרשת לראשון, חיסכון של 50%.",
+          "en": "Equating volumes gives `100π·24=400πh`, so h=6 cm. The curved walls measure 480π and 240π square centimetres. The second needs half as much wrapping as the first, a saving of 50%."
         },
         "proof": [
           {
             "label": {
-              "he": "יחס הגבהים, שני חלקי ראשון",
-              "en": "Height ratio, second to first"
+              "he": "גובה המכל השני (ס״מ)",
+              "en": "Height of the second container (cm)"
             },
             "reason": "practice-volume",
             "kind": "numbers",
             "targets": [
-              "1/2^2"
+              "6"
             ]
           },
           {
             "label": {
-              "he": "יחס שטחי המעטפת",
-              "en": "Ratio of lateral areas"
+              "he": "יחס שטח העיטוף של השני לראשון",
+              "en": "Wrapping-area ratio, second to first"
             },
             "reason": "practice-surface",
             "from": [
@@ -5869,10 +6060,25 @@
             ],
             "kind": "numbers",
             "targets": [
-              "2/4"
+              "1/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחוז החיסכון",
+              "en": "Percentage saving"
+            },
+            "reason": "practice-percent",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "50"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -5966,8 +6172,8 @@
     "questions": [
       {
         "prompt": {
-          "he": "בתרשים `[2,0,1] / [1,3,2]` כמה קוביות במבנה?",
-          "en": "How many cubes are in plan `[2,0,1] / [1,3,2]`?"
+          "he": "כמה קוביות יש במבנה שבתכנית הגבהים?",
+          "en": "How many cubes are in the building shown in the height plan?"
         },
         "solution": {
           "he": "כל מספר בתוכנית הוא מספר הקוביות בערימה שמתחת למשבצת שלו. סוכמים את כל הערימות. `2+0+1+1+3+2=9`",
@@ -6001,12 +6207,24 @@
               "3+6"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ]
         ]
       },
       {
         "prompt": {
-          "he": "בתרשים `[1,4,0] / [3,1,2]` מה הגבהים במבט מלפנים משמאל לימין?",
-          "en": "Find the front-view heights, left to right, for `[1,4,0] / [3,1,2]`."
+          "he": "מהם גובהי מבט החזית של המבנה, משמאל לימין?",
+          "en": "What are the front-view heights of this building, from left to right?"
         },
         "solution": {
           "he": "במבט מלפנים הערימות שבאותה עמודה מסתירות זו את זו. בכל עמודה קוראים את הגובה הגדול ביותר. `[max(1,3),max(4,1),max(0,2)]=[3,4,2]`",
@@ -6027,12 +6245,24 @@
               "2"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
         ]
       },
       {
         "prompt": {
-          "he": "בתרשים `[1,0,2] / [3,2,1] / [0,1,1]` מה הגבהים במבט מן הצד, בסדר מהשורה הקדמית לאחורית?",
-          "en": "For `[1,0,2] / [3,2,1] / [0,1,1]`, give the side-view heights ordered front to back."
+          "he": "מהם גובהי מבט הצד של המבנה? רשמו אותם לפי סדר השורות, מחזית לעורף.",
+          "en": "What are the side-view heights? Give them in row order from front to back."
         },
         "solution": {
           "he": "במבט הצד כל שורה נראית כעמודה אחת שגובהה כגובה הערימה הגבוהה ביותר באותה שורה. שומרים על הסדר מלפנים לאחור. `[max(1,0,2),max(3,2,1),max(0,1,1)]=[2,3,1]`",
@@ -6053,12 +6283,29 @@
               "1"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
         ]
       },
       {
         "prompt": {
-          "he": "בתרשים `[0,2,2] / [1,0,3]` שטח הפאה של כל קובייה 4 סמ״ר. מה שטח ההיטל במבט מלמעלה?",
-          "en": "Each cube face has area 4 cm². Find the top-view footprint of `[0,2,2] / [1,0,3]`."
+          "he": "שטח פאה של קובייה הוא 4 סמ״ר. מה השטח שמכסה המבנה במבט מלמעלה?",
+          "en": "One cube face has area 4 cm². What footprint does the building cover as seen from above?"
         },
         "solution": {
           "he": "מלמעלה נראית משבצת אחת לכל מיקום תפוס, בלי קשר לגובהו. ארבע המשבצות התפוסות תורמות ארבעה סמ״ר כל אחת. `4·4=16 cm²`",
@@ -6091,12 +6338,24 @@
               "4*4"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
         ]
       },
       {
         "prompt": {
-          "he": "בתרשים `[1,2] / [3,1]` מוסיפים קובייה לערמה הקדמית־שמאלית. אילו מבין המבט מלפנים והמבט מלמעלה משתנים?",
-          "en": "Add a cube to the front-left stack of `[1,2] / [3,1]`. Which of the front and top views changes?"
+          "he": "מוסיפים קובייה לערמה הקדמית השמאלית. האם מבט החזית משתנה? האם המבט מלמעלה משתנה? נמקו.",
+          "en": "Add one cube to the front-left stack. Does the front view change? Does the top view change? Explain."
         },
         "solution": {
           "he": "שניהם נשמרים. הגובה 2 עדיין מוסתר בהיטל על ידי גובה 3, וטביעת הרגל זהה.",
@@ -6141,6 +6400,16 @@
             ],
             "correct": 1
           }
+        ],
+        "cubePlan": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ]
         ]
       },
       {
@@ -6187,8 +6456,8 @@
       },
       {
         "prompt": {
-          "he": "התרשים `[2,x] / [1,2]` מכיל 9 קוביות. מצאו את x ואת הגבהים מלפנים.",
-          "en": "Plan `[2,x] / [1,2]` contains 9 cubes. Find x and the front heights."
+          "he": "במבנה 9 קוביות. מצאו את הגובה החסר x ואת גובהי מבט החזית משמאל לימין.",
+          "en": "The building contains 9 cubes. Find the missing height x and the front heights from left to right."
         },
         "solution": {
           "he": "מחסרים מתשע את סכום שלוש הערימות הידועות. במבט החזית בוחרים את הערימה הגבוהה בכל עמודה. `x=9−5=4, [2,4]`",
@@ -6219,12 +6488,22 @@
               "4"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            2,
+            "x"
+          ],
+          [
+            1,
+            2
+          ]
         ]
       },
       {
         "prompt": {
-          "he": "בתרשים `[3,2] / [2,1]` כמה קוביות צריך להוסיף כדי לקבל תיבה מלאה בגובה 3?",
-          "en": "How many cubes must be added to `[3,2] / [2,1]` to fill a rectangular block of height 3?"
+          "he": "כמה קוביות יש להוסיף למבנה שבתכנית כדי למלא תיבה בגובה 3 על אותו בסיס?",
+          "en": "How many cubes must be added to fill a rectangular block of height 3 on the same base?"
         },
         "solution": {
           "he": "בגוש המלא ארבע ערימות בגובה שלוש. מחסרים ממספר הקוביות בגוש המלא את הקוביות שכבר נמצאות בו. `2·2·3−(3+2+2+1)=4`",
@@ -6257,6 +6536,16 @@
               "12-(3+2+2+1)"
             ]
           }
+        ],
+        "cubePlan": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
         ]
       },
       {
@@ -6301,20 +6590,33 @@
       },
       {
         "prompt": {
-          "he": "בתרשים `[2,1] / [0,1]` צובעים את כל פאות היחידה החיצוניות פרט לתחתית המונחת על הרצפה. כמה פאות יצבעו?",
-          "en": "For `[2,1] / [0,1]` paint every exposed unit face except those resting on the floor. How many faces are painted?"
+          "he": "תכנית הגבהים מתארת שתי שורות של ערמות קוביות, מן החזית לעורף. רשמו את גובהי מבט החזית משמאל לימין ואת גובהי מבט הצד לפי הסדר חזית–עורף. מסירים קובייה אחת מראש אחת הערמות. מכמה ערמות אפשר להסיר אותה בלי לשנות אף אחד משני המבטים? נמקו.",
+          "en": "The height plan shows two rows of cube stacks, from front to back. Give the front heights left to right and the side heights in front-to-back order. One cube is removed from the top of one stack. From how many stacks can it be removed without changing either view? Explain."
         },
         "solution": {
-          "he": "ל־4 קוביות 24 פאות. יש 3 זוגות פאות במגע ו־3 פאות על הרצפה. `24−2·3−3=15`.",
-          "en": "Four cubes have 24 faces. Three face pairs touch and three faces rest on the floor, giving `24−2·3−3=15`."
+          "he": "המקסימום בכל עמודה נותן את החזית `(3,3,2)`, והמקסימום בכל שורה נותן את הצד `(3,3)`. בכל עמודה יש ערמה יחידה שמשיגה את גובה החזית. אי אפשר להקטין אותה. אפשר להקטין כל אחת משלוש הערמות האחרות, שגובהיהן 2, 1, 1, בלי לשנות גם את המקסימום בשורתה.",
+          "en": "Column maxima give front heights (3,3,2), and row maxima give side heights (3,3). Each column has a unique tallest stack, so removing from it changes the front view. Each of the other three stacks can lose one cube without changing its row maximum either."
         },
         "proof": [
           {
             "label": {
-              "he": "זוגות פאות צמודות ואז פאות על הרצפה",
-              "en": "Pairs of touching faces, then faces on the floor"
+              "he": "מבט חזית משמאל לימין",
+              "en": "Front heights from left to right"
             },
-            "reason": "practice-count",
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "3",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מבט צד מחזית לעורף",
+              "en": "Side heights from front to back"
+            },
+            "reason": "practice-projection",
             "kind": "numbers",
             "targets": [
               "3",
@@ -6323,18 +6625,32 @@
           },
           {
             "label": {
-              "he": "מספר הפאות הצבועות",
-              "en": "Painted faces"
+              "he": "מספר הערמות האפשריות",
+              "en": "Number of eligible stacks"
             },
-            "reason": "practice-surface",
+            "reason": "practice-count",
             "from": [
-              1
+              1,
+              2
             ],
             "kind": "numbers",
             "targets": [
-              "4*6-2*3-3"
+              "3"
             ]
           }
+        ],
+        "writtenReason": true,
+        "cubePlan": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ]
         ]
       },
       {

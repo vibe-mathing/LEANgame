@@ -248,53 +248,68 @@
       },
       {
         "prompt": {
-          "he": "מי מתאר קשר ליניארי חזק יותר, מדגם עם `r=−0.87` או עם `r=0.65`? ציינו גם את הכיוון.",
-          "en": "Which sample has the stronger linear association, `r=−0.87` or `r=0.65`? Give its direction too."
+          "he": "בדיאגרמת הפיזור כל נקודה מייצגת יום אחד. הציר האופקי מציג כמה שעות נפתחה קופת התיאטרון והאנכי את מספר הכרטיסים שנמכרו. איזה משני מקדמי המתאם, `0.97` או `−0.97`, מתאים לכיוון הקשר? ישר הרגרסיה הנתון הוא `ŷ=3x+12`. קראו מהתרשים את המכירות ביום של 4 שעות וחשבו את ההפרש בין המכירות בפועל לבין הניבוי. האם הניבוי גבוה מדי או נמוך מדי?",
+          "en": "Each point in the scatter plot represents one day. The axes show ticket-office opening hours and tickets sold. Which correlation, 0.97 or −0.97, fits the direction of the association? The fitted line is `ŷ=3x+12`. Read the observation for the four-hour day and find observed minus predicted sales. Did the line overpredict or underpredict?"
         },
         "solution": {
-          "he": "לראשון ערך מוחלט גדול יותר, `0.87>0.65`, וכיוון הקשר שלילי.",
-          "en": "The first has greater absolute correlation, `0.87>0.65`, and its direction is negative."
+          "he": "ענן הנקודות עולה משמאל לימין, ולכן המקדם המתאים בכיוונו הוא החיובי. ב־4 שעות נמכרו בפועל 26 כרטיסים. הישר מנבא 24. ההפרש `26−24=2` חיובי, ולכן הניבוי נמוך מהמכירות בפועל.",
+          "en": "Sales generally rise with opening hours, so the positive sign fits. At four hours the plotted observation is 26 tickets and the line predicts 24. The residual is +2 tickets, so the line underpredicts."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "ערכו המוחלט של המתאם החזק",
-              "en": "Magnitude of the stronger correlation"
+              "he": "האם הקשר חיובי?",
+              "en": "Is the association positive?"
             },
-            "reason": "practice-compare",
+            "reason": "practice-regression",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "מכירות בפועל וניבוי עבור 4 שעות, לפי הסדר",
+              "en": "Observed and predicted sales at 4 hours, in order"
+            },
+            "reason": "practice-sub",
             "kind": "numbers",
             "targets": [
-              "0.87"
+              "26",
+              "24"
             ]
           },
           {
             "label": {
-              "he": "כיוון הקשר החזק",
-              "en": "Direction of stronger association"
+              "he": "בפועל פחות ניבוי (כרטיסים)",
+              "en": "Observed minus predicted (tickets)"
             },
-            "reason": "practice-interpret",
+            "reason": "practice-difference",
             "from": [
-              1
+              2
             ],
-            "kind": "choice",
-            "options": [
-              {
-                "he": "שלילי",
-                "en": "Negative"
-              },
-              {
-                "he": "אפס",
-                "en": "Zero"
-              },
-              {
-                "he": "חיובי",
-                "en": "Positive"
-              }
-            ],
-            "correct": 0
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true,
+        "image": {
+          "file": "ticket-scatter.svg",
+          "alt": {
+            "he": "דיאגרמת פיזור. ציר x הוא שעות הפתיחה, ציר y הוא מספר הכרטיסים. הנקודות הן (2,17), (3,21), (4,26), (5,27), (6,29).",
+            "en": "Scatter plot with opening hours on x and ticket sales on y. Points are (2,17), (3,21), (4,26), (5,27), (6,29)."
+          }
+        }
       },
       {
         "prompt": {
@@ -1285,35 +1300,55 @@
       },
       {
         "prompt": {
-          "he": "למאורעות בלתי תלויים `P(A)=0.3, P(A∪B)=0.65`. מצאו את `P(B)`.",
-          "en": "For independent events `P(A)=0.3, P(A∪B)=0.65`. Find `P(B)`."
+          "he": "במפעל בודקים כל פריט בשתי בדיקות בלתי תלויות. הסיכוי שהבדיקה הראשונה תתריע הוא 0.2. ב־32% מהפריטים לפחות אחת הבדיקות מתריעה. מצאו את ההסתברות שהשנייה תתריע. מתוך הפריטים שקיבלו התרעה כלשהי, איזה חלק קיבל התרעה בשתי הבדיקות?",
+          "en": "A factory applies two independent tests to every item. The first raises an alert with probability 0.2. At least one raises an alert for 32% of items. Find the probability of an alert from the second test. Among the items with any alert, what fraction raised alerts on both tests?"
         },
         "solution": {
-          "he": "בנוסחת האיחוד מחליפים את הסתברות החיתוך במכפלה בגלל אי־התלות, ואז פותרים עבור ההסתברות החסרה. `0.3+p−0.3p=0.65 ⇒ p=0.5`",
-          "en": "In the union formula replace the intersection by a product using independence, then solve for the missing probability. `0.3+p−0.3p=0.65 ⇒ p=0.5`"
+          "he": "הסיכוי שלא תהיה שום התרעה הוא 0.68. אם p הוא הסיכוי להתרעה בשנייה, מתקבל `0.8(1−p)=0.68`, ולכן `p=0.15`. שתי הבדיקות מתריעות בהסתברות `0.2·0.15=0.03`. מתוך הפריטים שניתנה לגביהם התרעה, החלק הוא `0.03/0.32=3/32`.",
+          "en": "The probability of no alert is 0.68. Independence gives `0.8(1−p)=0.68`, hence p=0.15. The joint probability is `0.2·0.15=0.03`. Conditioning on any alert gives `0.03/0.32=3/32`."
         },
-        "writtenReason": true,
         "proof": [
           {
-            "label": "P(Aᶜ∩B)",
-            "reason": "practice-difference",
+            "label": {
+              "he": "הסתברות לאפס התרעות",
+              "en": "Probability of no alert"
+            },
+            "reason": "practice-complement",
             "kind": "numbers",
             "targets": [
-              "0.65-0.3"
+              "0.68"
             ]
           },
           {
-            "label": "P(B)",
+            "label": {
+              "he": "הסתברות להתרעה בבדיקה השנייה",
+              "en": "Probability of a second-test alert"
+            },
             "reason": "practice-independent",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "(0.65-0.3)/(1-0.3)"
+              "0.15"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות לשתי התרעות מבין הפריטים עם התרעה",
+              "en": "Both alerts given any alert"
+            },
+            "reason": "practice-conditional",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3/32"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -2829,21 +2864,20 @@
       },
       {
         "prompt": {
-          "he": "ידוע כי `f′(x)=(x−2)²(x+1)`. באילו מאפסי הנגזרת משתנה כיוון המונוטוניות?",
-          "en": "Given `f′(x)=(x−2)²(x+1)`, at which derivative zeros does monotonicity change?"
+          "he": "התרשים מציג את גרף הנגזרת `f′(x)` בתחום `−2≤x≤4`. באילו שתי נקודות פנימיות יש לגרף f משיק אופקי? קבעו באיזו מהן יש קיצון מקומי ומאיזה סוג. נמקו לפי סימן הנגזרת משני צדי כל נקודה. שרטטו במחברת סקיצה אפשרית של f.",
+          "en": "The graph shows `f′(x)` on `−2≤x≤4`. At which two interior x-values does f have a horizontal tangent? Which is a local extremum of f, and of what type? Justify using the derivative’s sign on both sides of each point. Sketch one possible graph of f."
         },
         "solution": {
-          "he": "הסימן משתנה משלילי לחיובי ב־`−1`. הגורם הריבועי מתאפס ב־2 בלי שינוי סימן.",
-          "en": "The sign changes from negative to positive at `−1`. The squared factor vanishes at 2 without a sign change."
+          "he": "הנגזרת מתאפסת ב־`x=−1` וב־`x=2`. ב־`−1` היא עוברת משלילית לחיובית ולכן ל־f יש מינימום. בשני צדי 2 הנגזרת חיובית, ולכן הפונקציה ממשיכה לעלות דרך משיק אופקי. כל סקיצה שיורדת עד `−1`, עולה אחר כך ומשתטחת לרגע ב־2 מתאימה לתכונות האלה.",
+          "en": "The derivative vanishes at −1 and 2. At −1 it changes from negative to positive, giving a local minimum. It stays positive on both sides of 2, so f rises through a horizontal tangent there. A sketch should fall to −1, rise afterwards and flatten at 2. Its vertical position is unrestricted."
         },
-        "writtenReason": true,
         "proof": [
           {
             "label": {
-              "he": "אפסי הנגזרת",
-              "en": "Derivative zeros"
+              "he": "ערכי x של משיקים אופקיים",
+              "en": "x-values of horizontal tangents"
             },
-            "reason": "practice-equation",
+            "reason": "practice-stationary",
             "kind": "set",
             "targets": [
               "-1",
@@ -2852,8 +2886,8 @@
           },
           {
             "label": {
-              "he": "באיזה אפס משתנה כיוון המונוטוניות?",
-              "en": "At which zero does monotonicity change?"
+              "he": "ערך x של המינימום הפנימי",
+              "en": "x-value of the interior minimum"
             },
             "reason": "practice-sign",
             "from": [
@@ -2863,8 +2897,38 @@
             "targets": [
               "-1"
             ]
+          },
+          {
+            "label": {
+              "he": "האם f משנה כיוון ב־2?",
+              "en": "Does f change direction at 2?"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
           }
-        ]
+        ],
+        "writtenReason": true,
+        "image": {
+          "file": "derivative-signs.svg",
+          "alt": {
+            "he": "גרף הנגזרת נמצא מתחת לציר x משמאל ל־‎−1, חוצה את הציר ב־‎−1, נוגע בציר ב־2 ונמצא מעליו משני צדי 2.",
+            "en": "The derivative lies below the axis to the left of −1, crosses it at −1, touches it at 2 and is above the axis on both sides of 2."
+          }
+        }
       },
       {
         "prompt": {
@@ -3449,48 +3513,49 @@
       },
       {
         "prompt": {
-          "he": "הוכיחו בלי לחשב קדומה כי `∫₁²(x²+2)dx>3`.",
-          "en": "Without finding an antiderivative, prove `∫₁²(x²+2)dx>3`."
+          "he": "ישר אופקי `y=c` עם `c>0` חותך את הפרבולה `y=x²` בשתי נקודות. השטח הכלוא ביניהם הוא 36 יחידות שטח. נסמן ב־a את שיעור ה־x החיובי של נקודת חיתוך. הביעו את c ואת השטח באמצעות a, ומצאו את גובה הישר. נמקו את גבולות האינטגרל ואת בחירת הגרף העליון.",
+          "en": "A horizontal line `y=c`, with `c>0`, meets the parabola `y=x²` twice. They enclose 36 square units. Let a be the positive x-coordinate of an intersection. Express c and the enclosed area in terms of a, then find the height of the line. Justify the limits of integration and which graph is above."
         },
         "solution": {
-          "he": "בקטע אורך 1 הפונקציה לפחות 3 וגדולה ממש מ־3 לכל `x>1`, ולכן השטח גדול מ־3.",
-          "en": "On this unit interval the integrand is at least 3 and strictly greater for every `x>1`, so the area exceeds 3."
+          "he": "בנקודת החיתוך `c=a²`, והחיתוך השני הוא ב־`−a`. בקטע שביניהם הישר מעל הפרבולה. מסימטריה השטח הוא `2∫₀ᵃ(a²−x²)dx=4a³/3`. נשווה ל־36 ונקבל `a³=27`, לכן `a=3` ו־`c=9`.",
+          "en": "At the intersection c=a². Symmetry puts the other intersection at −a and the horizontal line is above the curve in between. Twice the integral of a²−x² from 0 to a gives 4a³/3. Setting this equal to 36 gives a=3 and c=9."
         },
         "proof": [
           {
-            "label": {
-              "he": "חסם תחתון לפונקציה בקטע",
-              "en": "Lower bound of the integrand on the interval"
-            },
-            "reason": "practice-inequality",
-            "kind": "numbers",
-            "targets": [
-              "1^2+2"
-            ]
+            "label": "c(a)",
+            "reason": "practice-intersection",
+            "kind": "expression",
+            "target": "a^2"
           },
           {
             "label": {
-              "he": "מדוע האינטגרל גדול ממש מ־3?",
-              "en": "Why is the integral strictly greater than 3?"
+              "he": "השטח כפונקציה של a",
+              "en": "Area in terms of a"
             },
-            "reason": "practice-integralBound",
+            "reason": "practice-areaIntegral",
             "from": [
               1
             ],
-            "kind": "choice",
-            "options": [
-              {
-                "he": "די בשוויון בקצה השמאלי",
-                "en": "Equality at the left endpoint alone suffices"
-              },
-              {
-                "he": "הפונקציה גדולה מ־3 בכל הקטע הפתוח",
-                "en": "It exceeds 3 throughout the open interval"
-              }
+            "kind": "expression",
+            "target": "4*a^3/3"
+          },
+          {
+            "label": {
+              "he": "גובה הישר",
+              "en": "Height of the line"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1,
+              2
             ],
-            "correct": 1
+            "kind": "numbers",
+            "targets": [
+              "9"
+            ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -4781,27 +4846,71 @@
       },
       {
         "prompt": {
-          "he": "סכום סדרה הנדסית אינסופית הוא 18 ומנתה `−1/3`. מצאו את האיבר הראשון.",
-          "en": "An infinite geometric series sums to 18 and has ratio `−1/3`. Find the first term."
+          "he": "בסדרה הנדסית האיבר השני הוא 6 והרביעי הוא 1.5. מצאו את שתי המנות האפשריות והסבירו מדוע הנתונים אינם קובעים את הסימן. לאחר מכן נודע שסכום שלושת האיברים הראשונים חיובי. קבעו את המנה ואת הסכום הזה. אם ממשיכים את הסדרה ללא סוף, מה סכומה?",
+          "en": "In a geometric sequence the second term is 6 and the fourth is 1.5. Find both possible ratios and explain why the given terms leave the sign undecided. You then learn that the first three terms have a positive sum. Determine the ratio and that sum. If the sequence continues indefinitely, find its total sum."
         },
         "solution": {
-          "he": "`a₁=18(1+1/3)=24`",
-          "en": "`a₁=18(1+1/3)=24`"
+          "he": "האיברים מרוחקים שני מקומות, ולכן `q²=1.5/6=1/4` ו־`q=±1/2`. עבור חצי שלושת האיברים הם 12, 6, 3 וסכומם 21. עבור מינוס חצי הם `−12,6,−3` וסכומם `−9`. תנאי הסכום החיובי קובע שהמנה היא חצי. ערכה המוחלט קטן מ־1 ולכן הסכום האינסופי הוא `12/(1−1/2)=24`.",
+          "en": "The two-index gap gives q²=1/4, so either sign is possible. For q=1/2 the terms are 12, 6, 3 and sum to 21. For q=−1/2 they are −12, 6, −3 and sum to −9. The positive sum selects q=1/2. Since its magnitude is less than one, the infinite sum is 12/(1−1/2)=24."
         },
-          "writtenReason": {
-            "he": "הסכום שמתחיל באיבר השני שווה למנה כפול סכום הסדרה כולה, כי כל האיברים הוכפלו באותה מנה. לכן סכום הזנב הוא `−18/3 = −6`. כדי שהסכום הכולל יהיה 18, האיבר הראשון צריך להיות 24.",
-            "en": "The sum starting at the second term equals the common ratio times the entire sum, since every term is scaled by that ratio. The tail therefore sums to `−18/3 = −6`. The first term must be 24 to give a total of 18."
-          },
         "proof": [
           {
-            "label": "a₁",
+            "label": {
+              "he": "שתי המנות האפשריות",
+              "en": "Both possible ratios"
+            },
+            "reason": "practice-geometric",
+            "kind": "set",
+            "targets": [
+              "-1/2",
+              "1/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום שלושת האיברים כאשר המנה שלילית",
+              "en": "First-three sum for the negative ratio"
+            },
             "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
             "kind": "numbers",
             "targets": [
-              "18*(1+1/3)"
+              "-9"
+            ]
+          },
+          {
+            "label": {
+              "he": "המנה שנבחרה והסכום המתאים",
+              "en": "Selected ratio and its first-three sum"
+            },
+            "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/2",
+              "21"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום הסדרה האינסופית",
+              "en": "Infinite sum"
+            },
+            "reason": "practice-geoSum",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "24"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {
@@ -5116,7 +5225,7 @@
         }
       ]
     },
-    "examPreparation": {"he": "מבחירת שני משולשים ישרי זווית במרחב לזיהוי ההיטל הדרוש לחישוב זווית בין כבל לרצפה.", "en": "Use two right triangles in space, then identify the projection needed to find the angle between a cable and the floor.", "questions": [1, 6]},
+    "examPreparation": {"he": "מבחירת שני משולשים ישרי זווית במרחב לזיהוי ההיטל הדרוש לחישוב זווית בין כבל לרצפה.", "en": "Use two right triangles in space, then identify the projection needed to find the angle between a cable and the floor.", "questions": [6, 9]},
     "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=2"},
     "questions": [
       {
@@ -5164,32 +5273,47 @@
       },
       {
         "prompt": {
-          "he": "עבור `u=(1,2,−1), v=(3,0,2)` מצאו `2u−v`.",
-          "en": "For `u=(1,2,−1), v=(3,0,2)` find `2u−v`."
+          "he": "בתיבה שבתרשים `AB=8, AD=6, AE=4` ס״מ. הנקודה M היא אמצע אלכסון הפאה BE. נסמן `u=AB⃗, v=AD⃗, w=AE⃗`. הביעו את הווקטור מ־A ל־M בעזרת u,v,w, ואז חשבו את המרחק AM. הסבירו באיזו פאה נערך החישוב.",
+          "en": "In the box shown, `AB=8, AD=6, AE=4` cm. M is the midpoint of the face diagonal BE. Let u, v and w be the vectors from A to B, D and E respectively. Express the vector from A to M in that basis, then find the length AM. Explain which face contains your calculation."
         },
         "solution": {
-          "he": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`",
-          "en": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`"
+          "he": "הווקטור לאמצע קטע הוא ממוצע וקטורי הקצוות, ולכן `AM⃗=(u+w)/2`. הפאה ABFE מלבנית, ו־u ו־w מאונכים. רכיבי AM לאורכה ולגובהה הם 4 ו־2 ס״מ, ולכן `AM=√20` ס״מ.",
+          "en": "The midpoint vector is the average of the endpoint vectors, giving `(u+w)/2`. M lies on face ABFE. The components along its perpendicular edges are 4 and 2 cm. Their hypotenuse is √20 cm."
         },
-          "writtenReason": {
-            "he": "תחילה כופלים כל רכיב של `u` ב־2 ומקבלים `(2,4,−2)`. אחר כך מחסרים מכל רכיב את הרכיב המתאים של `v`. בפרט, ברכיב השלישי מתקבל `−2−2=−4`, ולכן הווקטור הוא `(−1,4,−4)`.",
-            "en": "Double each component of `u` to get `(2,4,−2)`. Subtract the matching component of `v` in each position. In particular the third component is `−2−2=−4`, giving `(−1,4,−4)`."
-          },
         "proof": [
           {
             "label": {
-              "he": "רכיבי 2u−v",
-              "en": "Components of 2u−v"
+              "he": "המקדמים של u,v,w לפי הסדר",
+              "en": "Coefficients of u,v,w, in order"
             },
-            "reason": "practice-vector",
+            "reason": "practice-midpoint",
             "kind": "numbers",
             "targets": [
-              "2*1-3",
-              "2*2-0",
-              "2*(-1)-2"
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "label": "AM (cm)",
+            "reason": "practice-pythagoras",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "sqrt(20)"
             ]
           }
-        ]
+        ],
+        "writtenReason": true,
+        "image": {
+          "file": "box-midpoint.svg",
+          "alt": {
+            "he": "תיבה. ABCD הוא הבסיס, EFGH הפאה העליונה. E מעל A ו־F מעל B. הקטע BE מסומן ו־M באמצעו.",
+            "en": "Box with base ABCD and top EFGH. E is above A and F above B. The diagonal BE and its midpoint M are marked."
+          }
+        }
       },
       {
         "prompt": {
@@ -5424,79 +5548,115 @@
       },
       {
         "prompt": {
-          "he": "שני וקטורים בלתי מקבילים u,v פורשים מישור דרך O. לישר דרך O כיוון w המאונך לשניהם. מה הזווית בין הישר לכל ישר במישור העובר ב־O? נמקו.",
-          "en": "Nonparallel vectors u,v span a plane through O. A line through O has direction w perpendicular to both. Find its angle with every line in the plane through O. Justify."
+          "he": "בתיבה שבתרשים `AB=8, AD=6, AE=4` ס״מ. כבל נמתח מ־D ל־F. איזה קטע בבסיס הוא ההיטל של הכבל? חשבו את אורך ההיטל ואת אורך הכבל. מצאו את טנגנס הזווית שבין הכבל לבסיס ונמקו מדוע הזווית נמדדת באמצעות ההיטל הזה.",
+          "en": "In the box shown, `AB=8, AD=6, AE=4` cm. A cable joins D to F. Identify its projection on the base and find the lengths of the projection and the cable. Find the tangent of the angle between the cable and the base. Explain why this projection defines the angle."
         },
         "solution": {
-          "he": "`w·(au+bv)=a(w·u)+b(w·v)=0`, ולכן הזווית 90°.",
-          "en": "`w·(au+bv)=a(w·u)+b(w·v)=0`, so the angle is 90°."
+          "he": "הנקודה F נמצאת ישר מעל B, ולכן היטל DF הוא DB. אלכסון הבסיס הוא `√(8²+6²)=10`. במשולש DBF מתקבלת זווית ישרה ב־B, ולכן אורך הכבל `√116` והטנגנס של הזווית ב־D הוא `4/10=2/5`.",
+          "en": "F is vertically above B, so DF projects to DB. The base diagonal is 10 cm. Triangle DBF is right-angled at B, giving a cable length of √116 cm. The angle at D is between the cable and its projection, so its tangent is 4/10=2/5."
         },
-          "writtenReason": {
-            "he": "כל וקטור כיוון של ישר במישור הוא צירוף ליניארי `au+bv`. מכפלתו ב־`w` היא `a(w·u)+b(w·v)`. שתי המכפלות שבסוגריים מתאפסות לפי הנתון, ולכן `w` ניצב לכל כיוון במישור והזווית היא `90°`.",
-            "en": "Every direction vector of a line in the plane is a linear combination `au+bv`. Its dot product with `w` is `a(w·u)+b(w·v)`. Both dot products in parentheses vanish by hypothesis, so `w` is perpendicular to every such direction and the angle is `90°`."
-          },
         "proof": [
           {
-            "label": "w·(au+bv)",
-            "reason": "practice-dot",
+            "label": {
+              "he": "אורך ההיטל (ס״מ)",
+              "en": "Projection length (cm)"
+            },
+            "reason": "practice-pythagoras",
             "kind": "numbers",
             "targets": [
-              "0"
+              "10"
             ]
           },
           {
             "label": {
-              "he": "הזווית במעלות",
-              "en": "Angle in degrees"
+              "he": "אורך הכבל (ס״מ)",
+              "en": "Cable length (cm)"
             },
-            "reason": "practice-perp",
+            "reason": "practice-pythagoras",
             "from": [
               1
             ],
             "kind": "numbers",
             "targets": [
-              "90"
-            ]
-          }
-        ]
-      },
-      {
-        "prompt": {
-          "he": "הווקטורים u,v מקיימים `|u|=3, |v|=4, |u+v|=√37`. מצאו את המכפלה הסקלרית ואת `|u−v|`.",
-          "en": "Vectors satisfy `|u|=3, |v|=4, |u+v|=√37`. Find their dot product and `|u−v|`."
-        },
-        "solution": {
-          "he": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`",
-          "en": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`"
-        },
-          "writtenReason": {
-            "he": "בפיתוח ריבוע אורך הסכום מופיעים ריבועי האורכים, שסכומם 25, ועוד פעמיים המכפלה הסקלרית. ההפרש בין 37 ל־25 הוא 12, ולכן המכפלה היא 6. בריבוע אורך ההפרש מחסרים את אותו איבר כפול ומקבלים `25−12=13`. האורך הוא `√13`.",
-            "en": "The squared length of the sum contains the two squared lengths, totalling 25, plus twice the dot product. The gap from 25 to 37 is 12, so the dot product is 6. In the squared length of the difference this same double product is subtracted, giving `25−12=13`. The length is `√13`."
-          },
-        "proof": [
-          {
-            "label": "u·v",
-            "reason": "practice-dot",
-            "kind": "numbers",
-            "targets": [
-              "(37-9-16)/2"
+              "sqrt(116)"
             ]
           },
           {
             "label": {
-              "he": "אורך u−v",
-              "en": "Length of u−v"
+              "he": "טנגנס הזווית",
+              "en": "Tangent of the angle"
+            },
+            "reason": "practice-trig",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2/5"
+            ]
+          }
+        ],
+        "writtenReason": true,
+        "image": {
+          "file": "box-cable.svg",
+          "alt": {
+            "he": "תיבה. ABCD הוא הבסיס, EFGH הפאה העליונה. F מעל B. מסומנים הכבל DF והקטע DB שבבסיס.",
+            "en": "Box with base ABCD and top EFGH, with F above B. Cable DF and base segment DB are shown."
+          }
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסיס מנסרה ישרה הוא מקבילית. אורכי שתי צלעות סמוכות הם 6 ו־8 ס״מ והזווית ביניהן 60°. חשבו את אורכי שני אלכסוני הבסיס. גובה המנסרה 5 ס״מ. מתקינים מוט מקודקוד בבסיס לקודקוד הנגדי בפאה העליונה, והיטלו הוא אלכסון הבסיס הקצר. מה אורך המוט? נמקו את בחירת האלכסון.",
+          "en": "A right prism has a parallelogram base with adjacent sides 6 and 8 cm and included angle 60°. Find the lengths of both base diagonals. The prism is 5 cm high. A rod joins a base vertex to the opposite top vertex, and its projection is the shorter base diagonal. Find the rod length and justify your choice of diagonal."
+        },
+        "solution": {
+          "he": "המכפלה הסקלרית של וקטורי הצלעות היא `6·8·cos60°=24`. ריבועי אורכי סכום הווקטורים והפרשם הם `36+64+48=148` ו־`36+64−48=52`. לכן אורכי האלכסונים הם `√52,√148`. לוקחים את הקצר, ומתקבל אורך מוט של `√(52+25)=√77` ס״מ.",
+          "en": "The dot product of the side vectors is 24. The squared lengths of their sum and difference are 148 and 52. Thus the diagonals have lengths √52 and √148. The rod, its shorter projection and the perpendicular height form a right triangle, giving rod length √77 cm."
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "המכפלה הסקלרית של וקטורי הצלעות",
+              "en": "Dot product of the side vectors"
+            },
+            "reason": "practice-dot",
+            "kind": "numbers",
+            "targets": [
+              "24"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורכי שני אלכסוני הבסיס (ס״מ)",
+              "en": "Both base diagonal lengths (cm)"
             },
             "reason": "practice-norm",
             "from": [
               1
             ],
+            "kind": "set",
+            "targets": [
+              "sqrt(52)",
+              "sqrt(148)"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורך המוט (ס״מ)",
+              "en": "Rod length (cm)"
+            },
+            "reason": "practice-pythagoras",
+            "from": [
+              2
+            ],
             "kind": "numbers",
             "targets": [
-              "sqrt(9+16-2*6)"
+              "sqrt(77)"
             ]
           }
-        ]
+        ],
+        "writtenReason": true
       },
       {
         "prompt": {

@@ -1,8 +1,8 @@
 import {expr, certificate, readCertificate} from './trig-lean.js?v=trig-kernel-1';
 import {loadEngine} from './analytic-lean.js?v=analytic-path-1';
 import {practiceReasons} from '../../curriculum/reasons.js';
-import {release} from './curriculum-credit.js';
-export {progressKey,restored,rowStamp,proofStamp,completed} from './curriculum-credit.js';
+export {progressKey,restored,rowStamp,proofStamp,completed} from './curriculum-credit.js?v=workbook-sequence-1';
+import {inequalityParts} from './analytic-answer.js?v=workbook-sequence-1';
 
 export const blank = row => ({values:Array(row.targets?.length || 1).fill(''),reason:''});
 
@@ -95,6 +95,14 @@ function claim(row,values,entries){
     if(!/^\d$/.test(v)||Number(v)>=row.options.length)return 'false';
     return `(TrigPractice.Part.choice ${row.correct} (some ${Number(v)})).check`;
   }
+  if(row.kind==='inequality'){
+    const target=inequalityParts(row.target);
+    try {
+      const entered=inequalityParts(values[0]), vars=['x','y'];
+      if(entered.strict!==target.strict)return 'false';
+      return 'CurriculumRows.sameHalfPlane '+symbolic(target.residual,vars)+' '+symbolic(entered.residual,vars);
+    }catch{return 'false';}
+  }
   if(row.kind==='equation'||row.kind==='expression'){
     const variables=[...new Set(row.target.match(/[A-Za-z]/g)||[])];
     const target=formula(row,row.target,variables);
@@ -138,7 +146,7 @@ export function librarySource(core,rows) {
 }
 let library;
 async function fetchText(path){
-  const r=await fetch(new URL('../../'+path+'?v='+release,import.meta.url));
+  const r=await fetch(new URL('../../'+path+'?v=workbook-sequence-1',import.meta.url));
   if(!r.ok)throw Error('missing proof library');return r.text();
 }
 export async function verifyRows(rows,entries) {
