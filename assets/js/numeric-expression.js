@@ -12,7 +12,7 @@ const functions = {
 };
 
 // A single grammar for numeric previews and the syntax sent to the Lean kernel.
-function parse(source, angleUnit, syntax) {
+function parse(source, angleUnit, syntax, variables=false) {
   const call=(op,x)=>syntax ? [op,x] : functions[op](x);
   const binary=(op,x,y)=>syntax ? [op,x,y] :
     op==='+' ? x+y : op==='-' ? x-y : op==='*' ? x*y : op==='/' ? x/y : x**y;
@@ -21,11 +21,12 @@ function parse(source, angleUnit, syntax) {
     .replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/²/g, '^2')
     .replace(/³/g, '^3').replace(/,/g, '.')
     .replace(/(sin|cos|tan)⁻¹(?=\s*\()/g, (_, fn) => 'a' + fn + (angleUnit === 'deg' ? 'd' : ''));
-  if (!s.length || s.length > 180) return NaN;
-  const tokens = s.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g) || [];
+  if (!s.length || s.length > (variables ? 450 : 180)) return NaN;
+  const tokens = s.match(/#\d+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g) || [];
   let i = 0;
   function atom() {
     const token = tokens[i++];
+    if (variables && /^#\d+$/.test(token)) return ['var',Number(token.slice(1))];
     if (token === '(') {
       const result = sum();
       if (tokens[i++] !== ')') throw new Error();
@@ -65,7 +66,7 @@ function parse(source, angleUnit, syntax) {
     while (i < tokens.length) {
       const op = tokens[i];
       if (op === '*' || op === '/') { i++; x=binary(op,x,unary()); }
-      else if (op === '(' || op === 'pi' || op === 'e' || Object.hasOwn(functions, op)) x=binary('*',x,unary());
+      else if (op === '(' || op === 'pi' || op === 'e' || Object.hasOwn(functions, op) || (variables && op.startsWith('#'))) x=binary('*',x,unary());
       else break;
       if (!valid(x)) throw new Error();
     }
@@ -87,3 +88,4 @@ function parse(source, angleUnit, syntax) {
 
 export const numberValue=(source,angleUnit='rad')=>parse(source,angleUnit,false);
 export const numberSyntax=source=>parse(source,'rad',true);
+export const variableSyntax=source=>parse(source,'rad',true,true);

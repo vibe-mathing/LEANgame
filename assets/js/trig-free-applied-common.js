@@ -1,0 +1,26 @@
+export const eq = (key, names, value) => ({ key, names, value: String(value) });
+export const statement = (key, ...names) => ({ key, names });
+export const answer = (key, step, names, statements = []) => ({ key, step, names, statements });
+export const degrees = fact => ({ ...fact, unit:'°' });
+export const radians = fact => ({ ...fact, unit:'rad' });
+export const because = (he, en) => ({ he, en });
+export const rule = (to, reason, ...needs) => ({ to, reason, needs });
+export const proof = (givens, facts, goals, rules) => ({ givens, facts, goals, rules });
+
+export const pyth = because('משפט פיתגורס', 'Pythagorean theorem');
+export const projection = because('היטל מאונך על מישור', 'Orthogonal projection onto a plane');
+export const linePlane = because('זווית בין ישר למישור', 'Angle between a line and a plane');
+export const tan = because('הגדרת הטנגנס במשולש ישר זווית', 'Tangent in a right triangle');
+export const sin = because('הגדרת הסינוס במשולש ישר זווית', 'Sine in a right triangle');
+export const cos = because('הגדרת הקוסינוס במשולש ישר זווית', 'Cosine in a right triangle');
+export const dot = because('מכפלה סקלרית לפי רכיבים', 'Dot product in coordinates');
+export const dotAngle = because('מכפלה סקלרית לפי אורכים וזווית', 'Dot product using lengths and angle');
+export const norm = because('אורך וקטור לפי רכיבים', 'Vector length from components');
+export const arg = because('זווית ייחוס וסימני הרכיבים', 'Reference angle and component signs');
+export const modulus = because('מרחק מספר מרוכב מהראשית', 'Complex modulus as distance from the origin');
+export const polar = because('הצגה קוטבית של מספר מרוכב', 'Polar form of a complex number');
+export const calc = because('חישוב', 'Calculation');
+export const substitute = because('הצבה בפונקציה', 'Substitution in the function');
+export const period = because('מחזור של סינוס או קוסינוס', 'Period of sine or cosine');
+export const range = because('תחום הערכים של סינוס וקוסינוס', 'Range of sine and cosine');
+export const angleNames = ['θ', 'α', 'theta', 'alpha', 'הזווית', 'angle'];

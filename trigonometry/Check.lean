@@ -156,11 +156,12 @@ def Fn.run : Fn → I → Option I
   | .rad, x => some (TrigPractice.rad x)
   | .deg, x => TrigPractice.deg x
 inductive Expr where
-  | bad | num (n : Int) (d : Nat) | pi | e
+  | bad | var (key : Nat) | num (n : Int) (d : Nat) | pi | e
   | fn (f : Fn) (x : Expr) | neg (x : Expr)
   | add (a b : Expr) | mul (a b : Expr) | div (a b : Expr) | pow (a b : Expr)
 def Expr.eval : Expr → Option I
   | .bad => none
+  | .var _ => none
   | .num n d => if d == 0 then none else some (frac n d)
   | .pi => some TrigPractice.pi
   | .e => exponential (whole 1)

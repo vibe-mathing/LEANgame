@@ -8,11 +8,14 @@ import { guidedJob, verify } from './trig-lean.js';
 import { certified, stamp } from './trig-credit.js?v=trig-paired-2';
 import { isStaff } from './auth.js';
 import { showFigure } from './trig-drawing.js';
+import { exerciseSpec } from './trig-free-spec.js';
+import { prepareSpec } from './trig-free-model.js';
+import { mountIndependent } from './trig-free-ui.js';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
 export const label = value => value?.[getLang()] || value?.he || '';
 export function practiceStyles() {
-  for (const file of ['../css/trig-practice.css?v=trig-diagrams-1','../vendor/temml/Temml-Local.css']) {
+  for (const file of ['../css/trig-practice.css?v=independent-1','../vendor/temml/Temml-Local.css']) {
     const href = new URL(file,import.meta.url).href;
     if ([...document.styleSheets].some(s => s.href === href) || [...document.querySelectorAll('link')].some(l => l.href === href)) continue;
     const link = document.createElement('link');
@@ -169,7 +172,7 @@ function questionFacts(q) {
 
 function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, builtin, saved={}, persist, onSolved, preview=false}) {
   const answers = proofAnswers(q,saved);
-  const key = builtin || JSON.stringify([q.topic,q.prompt,q.steps]);
+  const key = builtin || JSON.stringify([q.topic,q.prompt,q.steps,...(q.independent?[q.independent]:[])]);
   const count = q.steps.length / 2;
   const complete = certified(key,saved) && saved.answers.length === q.steps.length;
   const partial = saved.rowCount;
@@ -207,7 +210,7 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
       </div></section></div></div></div>`;
   const $ = selector => root.querySelector(selector);
   const form = $('#composer'), rows = $('#rows'), score = $('[data-score]'), solved = $('#solved');
-  copyAnswerAfter($('.nb-head'), () => Array.from({length:count}, (_,row) => {
+  if(!builtin && !q.independent)copyAnswerAfter($('.nb-head'), () => Array.from({length:count}, (_,row) => {
     const i = row*2;
     return proofLine(row+1, namedAnswer(label(q.steps[i].ask), answerText(q.steps[i],answers[i])),
       answerText(q.steps[i+1],answers[i+1]));
@@ -219,6 +222,10 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
       const free = $('.pp').classList.toggle('dg-free');
       e.currentTarget.setAttribute('aria-pressed',String(!free));
     };
+  }
+  if(builtin || q.independent) {
+    const spec=prepareSpec(builtin ? exerciseSpec(builtin,q) : q.independent,q);
+    return mountIndependent(root,q,spec,{key,saved,persist,onSolved,next,format:mathText,translate:w});
   }
   function save() {
     persist?.({answers, rowDraftVersion:2, rowCount:checked, rowProof:checked > 0 ? stamp(key,answers.slice(0,checked*2)) : null,

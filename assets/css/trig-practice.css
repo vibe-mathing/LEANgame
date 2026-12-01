@@ -75,6 +75,15 @@
 .trig-template-preview { max-width: 25rem; }
 .trig-template-preview svg { display: block; width: 100%; }
 .trig-figure-caption { margin: 0 0 .35rem; text-align: center; font-size: .93rem; }
+.trig-given-buttons, .trig-symbols, .trig-citations [data-refs] { display:flex; gap:.35rem; flex-wrap:wrap; }
+.trig-given-buttons, .trig-symbols { padding:.5rem; }
+.trig-given-buttons .tool-btn, .trig-symbols .tool-btn { height:auto; min-height:2.25rem; white-space:normal; }
+.trig-citations .refchip { display:inline-flex; align-items:center; gap:.3rem; }
+.trig-citations .refchip:has(:checked) { background:var(--pen-soft); color:var(--pen); }
+.trig-player .trig-citations input[type=checkbox] { width:auto; }
+.trig-player .trig-checked { color:var(--ok); }
+.trig-player tr[data-mark=no] { background:color-mix(in srgb,var(--bad, #a33d26) 9%,transparent); }
+.trig-player input#claimInput { width:100%; box-sizing:border-box; }
 @media(min-width:1041px) {
   .trig-player .pp-problem { max-height: calc(100dvh - 100px); }
   .trig-player .diagram-card .dg { max-height: clamp(155px, 30vh, 270px); }

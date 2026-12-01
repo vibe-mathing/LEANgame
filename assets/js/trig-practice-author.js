@@ -6,7 +6,9 @@ import { stages } from './trig-stages.js';
 import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-diagrams-1';
 import { editCollectionDrawing } from './author.js';
 import { showFigure, resolveFigure } from './trig-drawing.js';
-import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-diagrams-1';
+import { exerciseSpec } from './trig-free-spec.js';
+import { prepareSpec } from './trig-free-model.js';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=independent-1';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});
@@ -25,6 +27,7 @@ export async function practiceAuthor(host,{template,record,alive}) {
   let q=record ? JSON.parse(record.data) : template ? structuredClone((await loadPractice(template))[template]) : newExercise();
   if (!alive()) return;
   if (!q) { host.textContent=w('השאלה לא נמצאה','Exercise not found'); return; }
+  if(template && !record) q.independent=exerciseSpec(template,q);
   let status=record?.status || 'draft';
   if(saved?.q && saved.base===(record?.updatedAt || null)) { q=saved.q;status=saved.status; }
   let lang=getLang(), busy=false, closeDrawing;
@@ -64,6 +67,9 @@ export async function practiceAuthor(host,{template,record,alive}) {
           '<input dir="ltr" data-value value="'+esc(s.value)+'"></label>')+
         ((paired?q.steps.length>2 && i%2===0:q.steps.length>1)?'<button type="button" class="tool-btn" data-remove>'+(paired?w('הסרת שורה','Remove row'):w('הסרת סעיף','Remove part'))+'</button>':'')+'</fieldset>').join('')+
       '<button type="button" class="tool-btn" data-add '+(q.steps.length+(paired?2:1)>40?'disabled':'')+'>'+(paired?w('הוספת שורת טענה ונימוק','Add claim and reason'):w('הוספת סעיף','Add part'))+'</button>'+
+      (paired?'<details class="lean-peek"><summary>'+w('כללי ההוכחה העצמאית','Independent proof rules')+'</summary><p>'+
+        w('הגדירו נתונים, מסקנות ונימוקים לכל היסק. אפשר לערוך את הכללים בעותק של שאלת מאגר.','Define givens, goals and the premises for each inference. A copy of a catalogue question includes its editable rules.')+
+        '</p><label class="au-field">JSON<textarea dir="ltr" rows="7" data-proof-spec>'+esc(q.independent?JSON.stringify(q.independent,null,2):'')+'</textarea></label></details>':'')+
       textField(w('דרך פתרון','Worked solution'),q,'worked',true)+
       '<label class="au-field">'+w('שמירה במאגר','Bank visibility')+'<select data-status>'+options([['draft',w('טיוטה','Draft')],['published',w('פרסום לכולם','Publish for everyone')]],status)+'</select></label>'+
       '<div class="cta-row"><button type="button" class="btn btn-ghost" data-try>'+w('נסו לפתור','Try solving')+'</button><button class="btn btn-primary" type="submit">'+w('שמירה במאגר','Save to bank')+'</button></div>'+
@@ -72,12 +78,19 @@ export async function practiceAuthor(host,{template,record,alive}) {
     if(q.figure) showFigure(form.querySelector('[data-figure-preview]'),q);
     const msg=s=>{ form.querySelector('[data-message]').textContent=s; };
     function ready() {
+      if(q.independent) {
+        try { prepareSpec(q.independent,q); } catch { msg(w('בדקו את הנתונים, המטרות וכללי ההוכחה העצמאית.','Check the givens, goals and independent proof rules.'));return false; }
+      }
       if(validExercise(q)) return true;
       msg(w('בדקו שיש כותרת, שאלה, דרך פתרון ושם לכל סעיף בעברית. ודאו שהערכים תקינים ושמסומנת אפשרות נכונה בכל שאלת בחירה.','Check the Hebrew title, prompt, solution and part labels, the numeric expressions and the correct option in each choice.'));
       return false;
     }
     form.oninput=e=>{
       const el=e.target, box=el.closest('[data-index]'), step=box && q.steps[Number(box.dataset.index)];
+      if(el.hasAttribute('data-proof-spec')) {
+        if(!el.value.trim()) delete q.independent;
+        else { try { q.independent=JSON.parse(el.value); } catch { q.independent=el.value; } }
+      }
       if(el.hasAttribute('data-text')) (step||q)[el.dataset.text][lang]=el.value;
       if(el.hasAttribute('data-value')) step.value=el.value;
       if(el.hasAttribute('data-correct')) step.correct=Number(el.value)-1;

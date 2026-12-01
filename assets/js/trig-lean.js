@@ -7,7 +7,7 @@ const list=xs=>'['+xs.join(', ')+']';
 const funcs=new Set('sqrt abs ln exp sin cos tan asin acos atan sind cosd tand asind acosd atand rad deg'.split(' '));
 const binary={'+':'add','*':'mul','/':'div','^':'pow'};
 // Emit only trusted constructors, exact decimal literals and bounded indices.
-function term(ast){
+export function term(ast){
   if(typeof ast==='string'){
     if(ast==='pi'||ast==='e')return '.'+ast;
     const m=/^(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/.exec(ast);
@@ -19,6 +19,7 @@ function term(ast){
   }
   if(!Array.isArray(ast))return '.bad';
   const [op,a,b]=ast;
+  if(op==='var')return Number.isSafeInteger(a) && a>0 ? '(.var '+a+')' : '.bad';
   if(op==='neg')return `(.neg ${term(a)})`;
   if(op==='-')return `(.add ${term(a)} (.neg ${term(b)}))`;
   if(Object.hasOwn(binary,op))return `(.${binary[op]} ${term(a)} ${term(b)})`;
@@ -60,9 +61,10 @@ export function readCertificate(result,job,name='StudentTrig'){
 }
 let runtime,attempt=0;
 const libraries=new Map();
-function fetchLibrary(file){
-  if(!libraries.has(file))libraries.set(file,fetch(new URL('../../trigonometry/'+file+'.lean?v='+release,import.meta.url)).then(r=>{if(!r.ok)throw Error('Missing Lean rules');return r.text();}).catch(e=>{libraries.delete(file);throw e;}));
-  return libraries.get(file);
+function fetchLibrary(file,version=release){
+  const key=file+'.lean?v='+version;
+  if(!libraries.has(key))libraries.set(key,fetch(new URL('../../trigonometry/'+key,import.meta.url)).then(r=>{if(!r.ok)throw Error('Missing Lean rules');return r.text();}).catch(e=>{libraries.delete(key);throw e;}));
+  return libraries.get(key);
 }
 function loadRuntime(){
   const url=new URL('../../../bagrut/assets/js/browser-lean.js',import.meta.url);
@@ -70,8 +72,9 @@ function loadRuntime(){
   return runtime??=import(url.href).catch(e=>{runtime=null;attempt++;throw e;});
 }
 export async function verify(job,guess){
-  const [core,proof,{runLean}]=await Promise.all([fetchLibrary('Check'),job.table?fetchLibrary('Proof'):'',loadRuntime()]);
-  const src=core+'\n'+proof;
+  const version=job.independent?'independent-1':release;
+  const [core,proof,independent,{runLean}]=await Promise.all([fetchLibrary('Check',version),job.table||job.independent?fetchLibrary('Proof',version):'',job.independent?fetchLibrary('Independent',version):'',loadRuntime()]);
+  const src=[core,proof,independent].join('\n');
   let expected=maskOf(guess);
   for(let attempt=0;attempt<2;attempt++){
     const result=readCertificate(await runLean(src+'\n'+certificate(job,expected)),job);

@@ -1,5 +1,5 @@
 import { insertPick } from './play-extras.js';
-import { earned } from './trig-credit.js?v=trig-paired-2';
+import { earned } from './trig-credit.js?v=independent-1';
 import { MIXED_STAGE } from './mixed-stage.js';
 
 // Loaded by the live geometry site for installed phone apps. Keep the site's diagram, editor,
