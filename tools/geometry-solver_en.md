@@ -1,0 +1,46 @@
+# Geometry solver
+
+[Open the solver](../geometry/solver.html?lang=en) from the teacher question bank. Select a school question or load a question JSON file. Edit the givens and goals, then choose **Find a proof**. A goal such as `∢ABC = ?` asks for its value. The table includes the reason and the earlier row numbers for each step. **Check with Lean on this device** runs the school's existing certificate checker and displays its verdict. Solver use saves no student progress.
+
+## Running the same search from the command line
+
+Run these commands in the website repository.
+
+```sh
+node tools/solve-geometry.mjs L08 6 --find AD
+node tools/solve-geometry.mjs question.json
+node tests/geometry-solver.mjs
+```
+
+The first example finds 13 by introducing the median of an isosceles triangle. This JSON example has a non-scale drawing and gives the answer `√13`.
+
+```json
+{
+  "stage": "L08",
+  "points": {"A": [0, 3], "B": [4, 0], "C": [1, 0]},
+  "segments": ["AB", "AC", "BC"],
+  "givens": ["∢ACB = 90°", "AC = 2", "BC = 3"],
+  "goal": "AB = ?"
+}
+```
+
+Add `additionalGoals` for further goals of the same question. All must follow from the supplied givens. The search uses permitted curriculum theorems on named points, the drawing's incidence and order, and algebra over the equations it establishes. It reconstructs just the dependency chain needed for the goals and replays it with the game checker. For example, knowing one leg is 2 and the other 3 yields the equation `AB² = 13`; positivity selects its square root. The solver can add a missing segment or try a median on a supported base configuration. A finite search can finish without finding a proof. The default time budget is five seconds per question, configurable with `--ms`.
+
+## Exact coordinate solver
+
+The exact solver runs locally with Python and the Z3 Python package.
+
+```sh
+python -m pip install z3-solver
+node tools/solve-geometry.mjs question.json --exact
+node tools/solve-geometry.mjs L08 6 --find AD --exact
+python tests/geometry-exact.py
+```
+
+The coordinate solver assigns unknown real coordinates to distinct named points. It first checks that the givens have a realization. To prove a claim, it searches for a realization violating it. To find a value, it obtains a candidate in one realization and searches for a second realization giving a different value. Only an unsatisfiable second search establishes uniqueness. Rational numbers and algebraic roots stay exact. An underdetermined quantity comes with two example figures. Contradictory givens, an undefined goal, unsupported notation and a timeout have separate outcomes.
+
+The input vocabulary includes lengths, triangle areas, convex quadrilateral areas, rational arithmetic, square roots, integer powers 0–32, strict and non-strict inequalities, plane congruence and similarity, parallels and perpendiculars, and the main parallelogram family. It accepts unsigned angle comparisons, basic trigonometric ratios and rational degree constants whose fraction of a turn has denominator at most 720. An open angle is reported as an exact inverse cosine in degrees. Angle sums are handled by the classroom theorem search. Explicit `config` entries can state betweenness, a nondegenerate triangle, a circle or a tangent. In exact mode `points` can also be an array of point names.
+
+By default the exact solver ignores drawing coordinates. Use `--diagram-order` when the order type of the drawing (orientation and order of collinear points) is intended as part of the hypothesis. Use `--exact --ms 0` for an unlimited search. Quantifier-free polynomial constraints over the reals admit a decision procedure. This guarantee applies after a question has been correctly encoded in that vocabulary. Z3's verdict is independent of a Lean certificate and does not produce classroom proof rows. [Decision procedure](https://www.microsoft.com/en-us/research/publication/solving-non-linear-arithmetic/)
+
+The regression suite replays independently found proofs for all 124 standard questions in stages L01–L11. All 86 numerical goals in that bank are withheld from the search. The mixed workbook, Bagrut exam bank, unrestricted constructions and prose questions are outside this coverage count.

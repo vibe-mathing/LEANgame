@@ -620,6 +620,7 @@ async function pageBank(host, parts, alive) {
       <p class="kicker">${esc(tt('bank.kicker'))}</p>
       <h1 class="acct-h">${esc(tt('bank.title'))}</h1>
       <p class="acct-lead">${esc(tt('bank.lead'))}</p>
+      <a href="geometry/solver.html?lang=${getLang()}">${getLang()==='he'?'פותר גיאומטריה':'Geometry solver'}</a>
       ${staff ? `<div class="au-head-actions"><a class="btn btn-primary btn-small" href="#/author">${tic('plus')} ${esc(tt('bank.new'))}</a></div>` : ''}
     </header>
     <div class="au-bank-bar">

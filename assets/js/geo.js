@@ -10,7 +10,7 @@ import { REASONS, STAGES } from './data.js';
 import { getLang } from './i18n.js';
 import * as alg from './algebra.js';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
-import { installListed } from './listed-checker.js';
+import { installListed, position } from './listed-checker.js?v=geometry-search-1';
 import { listedClaim } from './listed-claims.js';
 import { sheetByReason, checkSheetFormula, referenceClaim, sheetCertificate } from './sheet-formulas.js';
 export { expandNames };
@@ -2669,6 +2669,15 @@ export function leanTheorem(problem, results, upto, picture = []) {
 // geometry …), named parameters, more claim types and the numeric fallback for "חשבון": geo-more.js.
 installMore({ CHECKS, REASONS, matches, fail2, gives, refNames, circles, tangents, triples, sideOf, between, degenerate, eqVec, parseClaim, QUADS, claimKey, lineKey });
 export const citationWitness = installListed({ CHECKS, REASONS, matches, normKey, claimPoints, sideOf, between, convexQuad, parseClaim });
+export const figureCondition = (problem, kind, points) =>
+  position(kind + ' ' + points, Object.fromEntries([...points].map(p => [p,p])), problem, { sideOf, between, convexQuad });
+// The proof search already has parsed, justified premises. Replay its finished
+// table through checkProof as well, including the player's citation checks.
+export function acceptsInference(problem, reason, claim, cited) {
+  if (!problem.allowed.includes(reason)) return false;
+  const result = CHECKS[reason]?.(claim, cited, problem);
+  return !!result?.ok && !result.numeric && !result.rounded;
+}
 export const isCurriculumReason = id => REASONS[id]?.kind === 'theorem' || sheetByReason.has(id);
 import {curriculumApplication as geometryApplication} from './curriculum-certificate.js';
 export {exactFact} from './curriculum-certificate.js';

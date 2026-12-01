@@ -48,7 +48,7 @@ function bind(vars, pool, env, groups, next) {
   );
   return pool.some((p) => !used.has(p) && bind(rest, pool, { ...env, [k]: p }, groups, next));
 }
-function position(condition, env, p, api) {
+export function position(condition, env, p, api) {
   const [kind, vars] = condition.split(' ');
   const pts = [...vars].map((x) => env[x]);
   const [a, b, c, d, v, w, o] = pts;

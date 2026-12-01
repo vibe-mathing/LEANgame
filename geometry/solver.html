@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פותר גיאומטריה · LEANgame</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/geometry-list.css">
+  <style>
+    .figure-inputs { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:center }
+    svg.dg { width:100%; height:auto; max-height:18rem; direction:ltr }
+    .dg-line,.dg-tick,.dg-arc {fill:none;stroke:currentColor;stroke-width:2}
+    .dg-cons {stroke-dasharray:6 4} .dg-point,.dg-label {fill:currentColor}
+    .dg-label {text-anchor:middle;dominant-baseline:central;font:600 16px system-ui}
+    .dg-picks,.dg-pick,.dg-build,.dg-hl,.dg-vars {display:none}
+    select,textarea,button {font:inherit;color:inherit}
+    select,textarea {width:100%;box-sizing:border-box;padding:.45rem}
+    textarea {resize:vertical} button {padding:.4rem .9rem;cursor:pointer}
+    .actions {display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    table {width:100%;border-collapse:collapse} th,td {text-align:start;padding:.5rem;border-bottom:1px solid #84958d}
+    td:nth-child(2) {direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere}
+    #status {min-height:1.6em} #conditions {font-size:.9rem}
+    @media(max-width:600px){.figure-inputs{grid-template-columns:1fr;gap:.25rem}svg.dg{max-height:11rem}}
+  </style>
+</head>
+<body><main>
+  <nav><a id="back" href="../#/hs/geometry">חזרה לגיאומטריה</a><a id="language" href="?lang=en">English</a></nav>
+  <h1 id="title">פותר גיאומטריה</h1>
+  <label for="question" id="question-label">שאלה</label><select id="question"></select>
+  <details><summary id="import-label">טעינת שאלה מקובץ JSON</summary><input id="import" type="file" accept=".json,application/json" aria-labelledby="import-label"></details>
+  <div class="figure-inputs">
+    <div><div id="figure"></div><p id="conditions"></p></div>
+    <div><label for="givens" id="givens-label">נתונים, אחד בכל שורה</label><textarea id="givens" dir="auto" rows="4"></textarea>
+    <label for="goals" id="goals-label">מה להוכיח או לחשב?</label><textarea id="goals" dir="auto" rows="2" aria-describedby="help"></textarea>
+    <small id="help">אפשר לכתוב AB = ? כדי לחשב אורך. לכל יעד יש להקדיש שורה.</small></div>
+  </div>
+  <div class="actions"><button id="solve" type="button">חיפוש הוכחה</button><button id="lean" type="button" hidden>בדיקה ב־Lean במכשיר</button></div>
+  <p id="status" role="status"></p><div id="proof"></div><div id="kernel"></div>
+</main><script type="module" src="../assets/js/geometry-solver-page.js"></script></body>
+</html>
