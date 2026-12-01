@@ -794,6 +794,8 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
   const renamed = renamedAngles(p);
   // "How to write a proof" shows only in the game's first question (stage 1, question 1).
   const firstQuestion = !bank && stage === STAGES[0].id && n === 1;
+  const expressionGoal = bank?.bagrut && (p.conclusion?.expressionAnswer ||
+    /הביעו|בטאו|כביטוי|כפונקציה/.test(p.intro?.he || ''));
 
   return `
   <div class="pp">
@@ -814,7 +816,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
           <header class="pp-head">
             <p class="kicker">${trig ? t('nav.trigonometry') + ' · ' + t('cur.units', { n: p.units.join(' · ') }) : t('tp.stage', { n: sNum }) + ' · ' + L(st.name)}</p>
             <h1>${L(p.title)}</h1>
-            <p class="intro">${rich(L(p.intro))}</p>
+            ${expressionGoal ? '' : '<p class="intro">'+rich(L(p.intro))+'</p>'}
           </header>
           <div class="diagram-card paper" id="diagram">
             <button type="button" class="dg-angle" id="dgAngle" aria-pressed="false" title="${esc(PX('angleTitle'))}"><b aria-hidden="true">∢</b><span>${esc(PX('angleBtn'))}</span></button>
@@ -823,8 +825,8 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
           <p class="dg-tip">${esc(PX('tip'))}</p>
           <dl class="facts">
             <div class="fact-group goal">
-              <dt title="${t('pp.goalLong')}">${t('pp.goal')}</dt>
-              <dd><ul>${[p.goal, ...(p.additionalGoals || [])].map((goal, i) => `<li data-claim="${esc(goal)}"><button type="button" class="fact-action" disabled>${mathSpan(fmtClaim(i ? p.otherGoalsParsed[i - 1] : p.goalParsed))}</button></li>`).join('')}</ul></dd>
+              <dt>${expressionGoal ? L({he:'צריך להביע',en:'Express'}) : t('pp.goal')}</dt>
+              <dd>${expressionGoal ? rich(L(p.intro) || p.intro.he) : '<ul>'+[p.goal, ...(p.additionalGoals || [])].map((goal, i) => `<li data-claim="${esc(goal)}"><button type="button" class="fact-action" disabled>${mathSpan(fmtClaim(i ? p.otherGoalsParsed[i - 1] : p.goalParsed))}</button></li>`).join('')+'</ul>'}</dd>
             </div>
             <div class="fact-group">
               <dt>${t('pp.given')}</dt>
@@ -965,6 +967,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   const hintKey = bank?.bagrut && `bagrut.hints.${bank.bagrut.id}/${bank.bagrut.part}`;
   const trigTable=!bank && freeTrig(pk);
   const solvedHere = () => trigTable?freeCertified(pk,progress()[pk]):!!progress()[pk]?.solved;
+  const formulaDraft = bank?.bagrut && p.conclusion?.expressionAnswer?.formula &&
+    `bagrut.formulaDraft.${bank.bagrut.id}/${bank.bagrut.part}`;
   const save = (data) => {
     // the editor's preview saves no progress, but a solved proof unlocks publishing (qbank.js)
     if (bank && bank.draft) {
@@ -974,7 +978,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     }
     saveProgress(stage, n, data, pk);
   };
-  const saved = bank && bank.draft ? null : progress()[pk];
+  const saved = formulaDraft ? store.get(formulaDraft,null) : bank && bank.draft ? null : progress()[pk];
   const state = {
     rows: restoreReasonRows(saved?.rows || [], [p]),
     reason: null,
@@ -1154,6 +1158,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   for (const ev of ['keyup', 'pointerup']) input.addEventListener(ev, () => syncBuild());
   let result = checkProof(p, state.rows);
   const conclusion = mountConclusion($('#proof-conclusion', root), p.conclusion, () => renderRows());
+  if (conclusion && saved?.conclusion) conclusion.write(saved.conclusion);
   if (conclusion && !conclusion.check(result.solvedAt >= 0, expressionWitness(p,result.results,state.rows))) result.solvedAt = -1;
   let wasSolved = result.solvedAt >= 0;
 
@@ -1285,6 +1290,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       save({rows:state.rows,solved,kernelProof:solved?freeStamp(pk,state.rows):null});
       return;
     }
+    if (formulaDraft) store.set(formulaDraft,{rows:state.rows,conclusion:conclusion.read()});
     save({ rows: state.rows, solved: result.solvedAt >= 0 || (!examContext && solvedHere()) });
   }
 
@@ -2177,6 +2183,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     btn.classList.remove('armed');
     btn.querySelector('span:last-child').textContent = t('pp.reset');
     state.rows = [];
+    conclusion?.write();
     resetComposer();
     wasSolved = false;
     renderRows();

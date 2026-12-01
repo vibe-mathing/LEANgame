@@ -2,12 +2,14 @@
 import { getLang } from './i18n.js';
 
 import { numberValue } from './numeric-expression.js';
+import { equivalentExpression } from './parameter-formula.js';
 const equal = (a, b) => Number.isFinite(a) && Number.isFinite(b) &&
   Math.abs(a - b) <= 8 * Number.EPSILON * Math.max(1, Math.abs(a), Math.abs(b));
 
 export function validConclusion(s) {
   const labels = a => Array.isArray(a) && a.length > 0 && a.every(x => typeof x === 'string' && x.trim());
   if (!s || typeof s.prompt !== 'string' || !s.prompt.trim()) return false;
+  if (s.expressionAnswer?.formula) return equivalentExpression(s.expressionAnswer,s.expressionAnswer.formula);
   if (s.options) return labels(s.options) && s.options.length >= 2 && new Set(s.options).size === s.options.length &&
     Number.isInteger(s.correct) && s.correct >= 0 && s.correct < s.options.length;
   if (!labels(s.fields)) return false;
@@ -18,6 +20,7 @@ export function validConclusion(s) {
 }
 
 export function acceptsConclusion(spec, answers) {
+  if (spec.expressionAnswer?.formula) return answers?.length===1 && equivalentExpression(spec.expressionAnswer,answers[0]);
   if (spec.options) return answers.length === 1 && answers[0] === spec.options[spec.correct];
   if (answers.length !== spec.fields?.length) return false;
   const values = answers.map(value => numberValue(value));
@@ -41,7 +44,23 @@ export function mountConclusion(host, spec, onEdit) {
   legend.textContent = spec.prompt;
   fieldset.append(legend);
   const fields = [];
-  if (spec.options) {
+  const formula=spec.expressionAnswer?.formula;
+  if (formula) {
+    const input=document.createElement('input');
+    input.type='text';
+    input.dir='ltr';
+    input.size=25;
+    input.maxLength=240;
+    input.autocomplete='off';
+    input.spellcheck=false;
+    input.setAttribute('aria-label',spec.prompt);
+    const help=document.createElement('small');
+    const names=spec.expressionAnswer.parameters.join(', ');
+    help.textContent=getLang()==='en' ? ' Enter an expression in '+names+'. Checked algebraically in your browser.' :
+      ' כתבו ביטוי באמצעות '+names+'. הביטוי נבדק אלגברית בדפדפן.';
+    fields.push(input);
+    fieldset.append(input,help);
+  } else if (spec.options) {
     const select = document.createElement('select');
     select.setAttribute('aria-label', spec.prompt);
     select.add(new Option(getLang() === 'en' ? 'Choose an answer' : 'בחרו תשובה', ''));
@@ -79,9 +98,15 @@ export function mountConclusion(host, spec, onEdit) {
         return true;
       }
       const ok = acceptsConclusion(spec, answers);
+      if (formula && answers[0]) {
+        message.textContent = ok ? (getLang()==='en' ? (proofReady?' Correct expression.':' Correct expression. Complete the supporting proof rows.') :
+          (proofReady?' הביטוי נכון.':' הביטוי נכון. השלימו את שורות ההוכחה שמנמקות אותו.')) :
+          (getLang()==='en'?' Check the expression and its parameters.':' בדקו את הביטוי ואת הפרמטרים.');
+        return ok;
+      }
       message.textContent = proofReady && !ok ? (getLang() === 'en' ? ' Check the final answer.' : ' בדקו את התשובה לשאלה המסכמת.') : '';
       return ok;
     },
-    model() { write(spec.options ? [spec.options[spec.correct]] : spec.example || spec.solutions[0]); },
+    model() { write(formula ? [formula] : spec.options ? [spec.options[spec.correct]] : spec.example || spec.solutions[0]); },
   };
 }

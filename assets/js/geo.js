@@ -1,4 +1,5 @@
 import { numberValue } from './numeric-expression.js';
+import { equivalentExpression, formulaCoefficient } from './parameter-formula.js';
 // The demo checker. In the real game every row is compiled by Lean; here the same
 // catalog rules run in the browser so the site can be played without a server.
 // It parses school notation (including sums like ∢AOC + ∢COB = 180°), normalizes it
@@ -2219,6 +2220,16 @@ export function requestedLine(problem) {
 }
 
 function examCalculation(text, problem, row, results) {
+  const spec = problem.conclusion?.expressionAnswer;
+  if (spec?.rounding && row.reason === 'algebra') {
+    const sides=text.split('=').map(s=>s.trim());
+    const quantity=sides.indexOf(spec.quantity);
+    if (sides.length===2 && quantity>=0 && formulaCoefficient(spec,sides[1-quantity])!==null) {
+      // Check the geometric derivation of the ratio from the cited rows. The
+      // conclusion checker separately verifies the student's parameter expression.
+      return problem.goal;
+    }
+  }
   const price = problem.appliedPrice;
   if (price && row.reason === 'algebra') {
     const priceInput = text.trim().replace(/^(?:מחיר|price)\s*[:=]\s*/i, '').replace(/\s*(?:₪|ש[״"]ח|NIS)$/i, '');
@@ -2270,11 +2281,11 @@ export function expressionWitness(problem, results, rows) {
     return used && /^[\d\s.,√²³°()+*·×⋅/^−–-]*$/.test(remaining);
   }
   for (let i = 0; i < results.length; i++) {
-    if (!results[i].ok || results[i].rounded || results[i].parsed?.claim?.type !== 'eq') continue;
+    if (!results[i].ok || (results[i].rounded && !spec.rounding) || results[i].parsed?.claim?.type !== 'eq') continue;
     const sides = rows[i].text.split('=');
     if (sides.length !== 2) continue;
     for (const j of [0,1]) {
-      if (!inParameters(sides[1-j])) continue;
+      if (spec.formula ? !equivalentExpression(spec,sides[1-j]) : !inParameters(sides[1-j])) continue;
       const lhs = parseClaim(sides[j]+'=0',problem);
       if (lhs.ok && claimKey(lhs.claim) === target) return i+1;
     }
@@ -2286,6 +2297,7 @@ export function parseProofRow(row, problem, previous) {
   const text = examCalculation(row.text, problem, row, previous);
   const parsed = parseClaim(text, problem);
   if (parsed.ok && text !== row.text) parsed.notation = row.text;
+  if (parsed.notation && text===problem.goal && problem.conclusion?.expressionAnswer?.rounding) parsed.ratioProjection=true;
   if (!parsed.ok && problem.appliedPrice && row.reason === 'algebra' &&
       (/^(?:מחיר|price)\s*[:=]/i.test(row.text) || parsed.error.key === 'onlyNumbers')) {
     return fail('priceCalculation');
@@ -2358,7 +2370,7 @@ export function checkProof(problem0, rows) {
       readings.push(...combos.slice(0, 27));
     }
     const check = CHECKS[rid];
-    const decimals = problem.rounding && rid === 'algebra' ? answerDecimals(row.text) : null;
+    const decimals = problem.rounding && rid === 'algebra' ? answerDecimals(parsed.ratioProjection ? problem.goal : row.text) : null;
     // an equilateral claim by a theorem or by calculation: each of its equations, same reason
     const parts = claim.type === 'equi' && rid !== 'given' ? claimEqs(claim) : [claim];
     const componentProofs = [];
