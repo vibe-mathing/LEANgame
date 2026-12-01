@@ -72,7 +72,7 @@ function curriculumMap(level,isSolved,saved) {
     foot:`<a class="btn btn-primary btn-small" href="${mixedHref(level)}">${word('לשאלות המשולבות','Open mixed questions')}</a>`}));
   return `<section class="topic-hero"><div class="wrap"><nav class="crumbs"><a href="#/">${t('nav.home')}</a></nav><h1 class="display">${t('nav.trigonometry')}</h1>
     <p class="lead">${word('בחרו את מספר יחידות הלימוד, ואז בחרו שאלה ופתרו אותה בטבלת טענה ונימוק.','Choose your study level, then select an exercise and solve it in a claim-and-reason table.')}</p>
-    ${levelTabs(level,trigMap)}</div></section><section class="section journey-section"><div class="wrap"><h2 class="h2">${word('מסלול הלימוד','Learning path')}</h2>
+    ${levelTabs(level,trigMap)}</div></section><section class="section journey-section"><div class="wrap"><h2 class="h2">${t('tp.journey')}</h2>
     <ol class="journey in">${cards.join('')}</ol></div></section><section class="section"><div class="wrap"><h2 class="h2">${word('משפטים ונוסחאות','Theorems and formulas')}</h2>
     <div data-trig-theorems aria-busy="true"></div></div></section>`;
 }

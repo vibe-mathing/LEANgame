@@ -112,12 +112,14 @@ import { MIXED_STAGE } from './mixed-stage.js';
       const pips = [...body.querySelectorAll('.pip')];
       if (!title || !level || !pips.length) return;
       const details = node('details'), summary = node('summary');
-      summary.append(level, title, node('span', 'phone-stage-count', pips.filter(a => a.classList.contains('done')).length + ' / ' + pips.length));
-      const caption = tr('שאלות שהושלמו', 'Questions completed');
-      summary.lastChild.setAttribute('aria-label', caption + ' ' + summary.lastChild.textContent);
+      const count = body.dataset.questionCount;
+      const progress = pips.filter(a => a.classList.contains('done')).length + ' / ' + pips.length;
+      const badge = node('span', 'phone-stage-count', count || progress);
+      if (!count) badge.setAttribute('aria-label', tr('שאלות שהושלמו', 'Questions completed') + ' ' + progress);
+      summary.append(level, title, badge);
       details.append(summary);
       for (const child of [...body.children]) details.append(child);
-      for (const pip of pips) {
+      for (const pip of count ? [] : pips) {
         const name = node('span', 'phone-question-name', pip.title);
         pip.append(name);
       }
@@ -296,8 +298,7 @@ import { MIXED_STAGE } from './mixed-stage.js';
     }
     const hero = root.querySelector('.hero');
     if (hero) home(hero);
-    const journey = root.querySelector('.journey');
-    if (journey) stages(journey);
+    root.querySelectorAll('.journey').forEach(stages);
   }
   document.addEventListener('click', e => {
     const id = e.target.closest('[data-scroll]')?.dataset.scroll;

@@ -1,17 +1,11 @@
 import { esc, L, t } from './i18n.js';
-import { TOPICS } from './data.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
+import { home, groupHref, questionHref, draftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js';
 
-const home = '#/hs/practice';
 const unitBooks = new Map();
 const word = (he, en) => L({he, en});
 const bankTitle = () => word('תרגול לפי תוכנית הלימודים', 'Curriculum practice');
 const units = n => t('cur.units', {n});
-const groupHref = group => home + '/' + group.id.replace('-', '/');
-const questionHref = (group, n) => groupHref(group) + '/' + n;
-const subjectTitle = id => id === 'mixed' ? word('שאלות קצרות משולבות', 'Mixed short questions') :
-  L(TOPICS.find(topic => topic.id === id)?.name);
-const subjectHref = id => ['geometry','analytic','mixed'].includes(id) ? home + '/' + id : '#/hs/' + id;
 const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
 
 function renderText(text) {
@@ -26,19 +20,15 @@ function breadcrumbs(links) {
 function catalogPage(subject, unit, topics) {
   const base = subject ? subjectHref(subject) : home;
   const available = [...new Set(topics.map(group => group.unit))].sort();
-  const visible = topics.filter(group => !unit || group.unit === unit);
   const title = subject ? subjectTitle(subject) : bankTitle();
   document.title = title + ' · LEANgame';
-  const crumbs = [link('#/', t('nav.home'))];
+  const crumbs = [link('#/hs', t('nav.allSubjects'))];
   if (subject) crumbs.push(link(home, bankTitle()));
   return `<section class="wrap wb-page">${breadcrumbs(crumbs)}
     <h1>${esc(title)}</h1>
     <nav class="tabs wb-filters" aria-label="${t('cur.filter')}">${[null, ...available].map(n =>
       `<a class="tab" href="${base}${n ? '/' + n : ''}" aria-current="${n === unit ? 'page' : 'false'}">${n ? units(n) : t('cur.allLevels')}</a>`).join('')}</nav>
-    ${available.filter(n => !unit || unit === n).map(n => `<section class="wb-level"><h2>${units(n)} <small>${t('tp.problems', {n: visible.filter(g => g.unit === n).reduce((count, g) => count + g.count, 0)})}</small></h2>
-      <ul class="wb-grid">${visible.filter(g => g.unit === n).map(g => `<li><a class="paper wb-card" href="${groupHref(g)}">
-        <strong>${esc(L(g.name))}</strong><span>${esc(word('שאלון ','Paper ') + g.paper)} · ${t('tp.problems', {n: g.count})}</span>
-      </a></li>`).join('')}</ul></section>`).join('')}
+    <h2 class="h2 wb-journey-heading">${t('tp.journey')}</h2>${unitJourneys(topics, unit, subject)}
   </section>`;
 }
 
@@ -56,26 +46,28 @@ function references(group) {
     `<li><a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.label)}</a></li>`).join('')}</ul></details>`;
 }
 
-function groupCrumbs(meta) {
-  return [link(home, bankTitle()), link(subjectHref(meta.subject) + '/' + meta.unit, subjectTitle(meta.subject) + ' · ' + units(meta.unit))];
+function groupCrumbs(meta, subject) {
+  return [link('#/hs', t('nav.allSubjects')), link(subjectHref(subject) + '/' + meta.unit,
+    (subject ? subjectTitle(subject) : t('tp.journey')) + ' · ' + units(meta.unit))];
 }
 
-function groupPage(meta, group) {
+function groupPage(meta, group, subject) {
   const title = L(meta.name);
   document.title = title + ' · LEANgame';
-  return `<section class="wrap wb-page">${breadcrumbs(groupCrumbs(meta))}<h1>${esc(title)}</h1>
+  return `<section class="wrap wb-page">${breadcrumbs(groupCrumbs(meta,subject))}<h1>${esc(title)}</h1>
     <p class="wb-meta">${units(meta.unit)} · ${word('כיתה ', 'Grade ') + esc(L(meta.grade))} · ${word('שאלון ', 'Paper ') + esc(meta.paper)}</p>
     <ol class="wb-questions">${group.questions.map((q, i) =>
-      `<li><a href="${questionHref(meta, i+1)}">${renderText(L(q.prompt))}</a></li>`).join('')}</ol>
+      `<li><a href="${questionHref(meta, i+1,subject)}">${renderText(L(q.prompt))}</a></li>`).join('')}</ol>
     ${references(group)}</section>`;
 }
 
-function questionPage(host, meta, group, n) {
+function questionPage(host, meta, group, n, subject) {
   const q = group.questions[n-1];
+  const next = n === meta.count ? nextStage(meta,subject) : null;
   const title = t('tp.problems', {n:meta.count});
   const heading = word('שאלה ' + n + ' מתוך ' + meta.count, 'Question ' + n + ' of ' + meta.count);
   document.title = heading + ' · ' + L(meta.name) + ' · LEANgame';
-  const crumbs = [...groupCrumbs(meta), link(groupHref(meta), L(meta.name))];
+  const crumbs = [...groupCrumbs(meta,subject), link(groupHref(meta,subject), L(meta.name))];
   host.innerHTML = `<section class="wrap wb-page">${breadcrumbs(crumbs)}
     <article class="paper wb-sheet"><header><p class="wb-meta">${esc(L(meta.name))} · ${units(meta.unit)}</p><h1>${heading}</h1></header>
     ${group.note ? `<p class="wb-note">${renderText(L(group.note))}</p>` : ''}
@@ -88,12 +80,14 @@ function questionPage(host, meta, group, n) {
     <details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>
     </article>
     <nav class="wb-pager" aria-label="${word('מעבר בין שאלות','Question navigation')}">
-    ${n > 1 ? link(questionHref(meta,n-1),word('השאלה הקודמת','Previous question')) : ''}
-    ${link(groupHref(meta),title)}
-    ${n < meta.count ? link(questionHref(meta,n+1),word('השאלה הבאה','Next question')) : ''}
+    ${n > 1 ? link(questionHref(meta,n-1,subject),word('השאלה הקודמת','Previous question')) : ''}
+    ${link(groupHref(meta,subject),title)}
+    ${n < meta.count ? link(questionHref(meta,n+1,subject),word('השאלה הבאה','Next question')) :
+      next ? link(questionHref(next,1,subject),word('לשלב הבא · ','Next stage · ') + L(next.name)) :
+      link(subjectHref(subject) + '/' + meta.unit,t('tp.journey'))}
     </nav>${references(group)}</section>`;
   const field = host.querySelector('#wbDraft');
-  const key = 'lg.curriculum-draft.' + meta.id + '.' + n;
+  const key = draftKey(meta, n);
   try { field.value = localStorage.getItem(key) || ''; } catch { /* Storage may be unavailable. */ }
   field.oninput = () => {
     try {
@@ -135,6 +129,6 @@ export async function mountPracticeBank(host, parts, active) {
   host.innerHTML = `<p class="wrap wb-page" role="status">${word('טוען שאלות…','Loading questions…')}</p>`;
   const book = await loadUnit(unit);
   if (!active()) return;
-  if (n) questionPage(host, group, book[group.id], n);
-  else host.innerHTML = groupPage(group, book[group.id]);
+  if (n) questionPage(host, group, book[group.id], n, subject);
+  else host.innerHTML = groupPage(group, book[group.id], subject);
 }

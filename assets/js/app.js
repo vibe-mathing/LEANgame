@@ -5,6 +5,7 @@ import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, 
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-stages-1';
 import { practiceTopics } from '../../curriculum/catalog.js';
+import { unitJourneys } from './curriculum-journey.js';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
@@ -19,7 +20,7 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=trig-kernel-1';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=school-journeys-1';
 import { earned } from './trig-credit.js';
 import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js';
 import { verify as verifyTrig } from './trig-lean.js';
@@ -186,7 +187,7 @@ function render() {
     document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
     after = root => {
       let active = true;
-      import('./curriculum-practice.js').then(module => {
+      import('./curriculum-practice.js?v=school-journeys-1').then(module => {
         if (active) return module.mountPracticeBank(root, route.parts, () => active);
       }).catch(() => {
         if (active) root.innerHTML = `<p class="wrap" role="alert">${L({he:'טעינת התרגול נכשלה. אפשר לרענן ולנסות שוב.',en:'Practice could not be loaded. Refresh to try again.'})}</p>`;
@@ -200,7 +201,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js?v=analytic-stages-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=school-journeys-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};
@@ -414,7 +415,7 @@ function schoolSubjects(heading) {
   return `<nav class="wrap school-subjects" aria-labelledby="schoolSubjectsHeading">
     <${heading} id="schoolSubjectsHeading">${t('nav.schoolSubjects')}</${heading}>
     <ul>${subjects.map(topic => `<li><a href="#/hs/${topic.id}">${glyph(topic.glyph, 'topic')}<span>${esc(L(topic.name))}</span></a></li>`).join('')}</ul>
-    <a class="subjects-workbook" href="#/hs/practice">${L({he:'שאלות לפי יחידות לימוד',en:'Practice questions by study level'})} ${icon('arrow','dir')}</a>
+    <a class="subjects-workbook" href="#/hs/practice">${L({he:'מסע השלבים לפי יחידות לימוד',en:'Curriculum journeys by study level'})} ${icon('arrow','dir')}</a>
   </nav>`;
 }
 
@@ -740,6 +741,10 @@ function viewTopic() {
       </ol>
     </div>
   </section>
+  <section class="section"><div class="wrap">
+      <h2 class="h2 wb-journey-heading">${L({he:'שלבי תרגול לפי יחידות לימוד',en:'Practice stages by study level'})}</h2>
+      ${unitJourneys(practiceTopics.filter(group => group.subject === 'geometry'), null, 'geometry')}
+  </div></section>
 
   <section class="section" id="bagrut">
     <div class="wrap">

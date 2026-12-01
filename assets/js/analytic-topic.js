@@ -46,6 +46,7 @@ function mapCard(t,list,i,progress,unit,mixed) {
     <h3><a href="${topicHref(t,unit)}">${esc(L(t.name))}</a></h3>${list.length?`<p>${level(units)} · ${word(done+' מתוך '+list.length+' הושלמו',done+' of '+list.length+' complete')}</p>`:''}
     ${mixed.length?`<a href="${topicHref(t,unit)}">${mixedTitle()} · ${mixed.length}</a>`:''}
     ${reference(t)}
+    ${t.id==='loci' && (!unit || unit==='5') ? `<p><a href="#/hs/practice/5/loci">${word('הוכחת שני הכיוונים · 10 שאלות ב־5 יח״ל','Proving both directions · 10 five-unit questions')}</a></p>` : ''}
     <div class="stage-foot"><div class="pips">${list.map((q,j)=>`<a class="pip ${progress(progressId(t,q)).solved?'done':''}" aria-label="${esc(L(q.title))}" title="${esc(L(q.title))}" href="${questionHref(t,q,unit)}">${j+1}</a>`).join('')}</div>
     <a class="btn btn-primary btn-small" href="${next?questionHref(t,next,unit):topicHref(t,unit)}">${translate(next && done===list.length?'tp.review':done?'tp.continue':'tp.start')}</a></div>
     </div></article></li>`;
@@ -121,8 +122,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
         <h2>${word('שאלות המקור לפי יחידות לימוד','Original questions by study units')}</h2>
         ${unit?`<a class="tool-btn" href="${sourceHref(unit)}">${word('כל 30 שאלות המקור','All 30 original questions')} · ${level(unit)}</a>`:sourceLinks()}
         <h2>${word('חוברת שאלות משולבות','Mixed question workbook')}</h2>${workbookLink(unit,mixed.length)}
-        <h2>${word('תרגול לפי נושא','Practice by topic')}</h2><ol class="journey in">${groups.filter(g=>g.list.length||g.mixed.length).map(({topic,list,mixed},i)=>mapCard(topic,list,i,mapProgress,unit,mixed)).join('')}</ol>
-        ${!unit || unit==='5' ? `<p><a class="btn btn-ghost" href="#/hs/practice/5/loci">${word('מקומות גאומטריים · 10 שאלות לתרגול ב־5 יח״ל','Geometric loci · 10 five-unit practice questions')}</a></p>` : ''}
+        <h2>${translate('tp.journey')}</h2><ol class="journey in">${groups.filter(g=>g.list.length||g.mixed.length).map(({topic,list,mixed},i)=>mapCard(topic,list,i,mapProgress,unit,mixed)).join('')}</ol>
         <details><summary>${word('תוכנית הלימודים של משרד החינוך','Ministry of Education curriculum')}</summary><ul>${curriculumSources.filter(s=>!unit||s.unit===unit).map(s=>`<li><a href="${s.href}" target="_blank" rel="noopener">${level(s.unit)} · ${esc(L(s))}</a></li>`).join('')}</ul></details>
         <div class="ag-actions"><a class="btn btn-ghost" href="${workbookEditor}">${word('כתיבת שאלה משולבת','Write a mixed question')}</a><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
         <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>

@@ -3,13 +3,20 @@
 .wb-filters { flex-wrap: wrap; max-width: 100%; }
 .wb-filters a { text-decoration: none; }
 .wb-filters [aria-current="page"] { color: var(--paper); background: var(--ink); }
-.wb-level { margin-top: 2.25rem; }
-.wb-level h2 { display: flex; align-items: baseline; gap: .65em; }
-.wb-level h2 small, .wb-meta, .wb-card span { color: var(--ink-2); font: 400 .95rem/1.5 var(--font-ui); }
-.wb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem; padding: 0; list-style: none; }
-.wb-card { display: grid; align-content: start; gap: .4rem; height: 100%; padding: 1.15rem; color: var(--ink); text-decoration: none; }
-.wb-card:hover, .wb-card:focus-visible { border-color: var(--pen); }
-.wb-card strong { font-size: 1.15rem; }
+.wb-journey-heading { margin-block: 2rem 1rem; }
+.wb-level + .wb-level { margin-top: 2.25rem; }
+.wb-track-title { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1rem; font: 700 1.35rem var(--font-display); }
+.wb-track-title small, .wb-meta { color: var(--ink-2); font: 400 .95rem/1.5 var(--font-ui); }
+.wb-journey .stage-body { min-width: 0; }
+.wb-journey .pips { width: 100%; flex-wrap: wrap; }
+.wb-journey .pip.has-draft { border-style: dashed; border-color: var(--pen); background: var(--pen-soft); }
+.wb-journey .wb-card { align-self: center; }
+.wb-journey.phone-stages .pips { display: flex; flex-wrap: wrap; }
+.wb-journey.phone-stages .pip { justify-content: center; width: 44px; }
+.wb-journey.phone-stages .phone-stage-count { direction: inherit; }
+@media (max-width: 860px) {
+  .wb-journey .pip { min-width: 44px; min-height: 44px; }
+}
 .wb-questions { max-width: 54rem; padding-inline-start: 2rem; }
 .wb-questions li { border-bottom: 1px solid var(--line-2); padding: .7rem .25rem; }
 .wb-questions a { color: var(--ink); line-height: 1.6; }
