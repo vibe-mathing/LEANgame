@@ -7,7 +7,7 @@ import { loadLocal,localQuestions,mountEditor } from './analytic-editor.js?v=ana
 import { analyticStages } from '../../analytic/topics.js?v=analytic-stages-1';
 import { author as workbookEditor, mixedTitle } from './analytic-mixed-model.js';
 import { openWorkbook, openWorkbookEditor, workbookEntries, workbookLink, workbookList } from './analytic-workbook.js';
-import { curriculumSources, topicReference } from '../../analytic/reference.js';
+import { curriculumSources, topicReference } from '../../analytic/reference.js?v=analytic-stages-1';
 import { mountPractice, practiceKey } from './analytic-practice.js?v=analytic-path-1';
 import { certified } from './analytic-lean.js?v=analytic-kernel-1';
 
