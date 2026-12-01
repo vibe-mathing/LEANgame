@@ -1,0 +1,7 @@
+{
+  "name": "leangame-ai-review-worker",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "firebase": "12.19.0" }
+}

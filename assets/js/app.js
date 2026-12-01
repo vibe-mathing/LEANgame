@@ -17,7 +17,7 @@ import { leanPanel } from './lean-panel.js';
 import { icon, glyph, LOGO } from './icons.js';
 import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, findRefs, congConclusions, congCandidates, hintWait, hintSeconds, hintTryLeft, isAdmin, fullAccess,
   onToolsChange, realAdmin, viewAs, setViewAs, exerciseViewOptions, exerciseTrack, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
-import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js';
+import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js?v=ai-review-1';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
 import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=school-journeys-1';
@@ -187,7 +187,7 @@ function render() {
     document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
     after = root => {
       let active = true;
-      import('./curriculum-practice.js?v=written-1').then(module => {
+      import('./curriculum-practice.js?v=ai-review-1').then(module => {
         if (active) return module.mountPracticeBank(root, route.parts, {
           active:()=>active, progress:key=>progress()[key]||{}, save:(key,data)=>saveProgress(null,null,data,key),
         });

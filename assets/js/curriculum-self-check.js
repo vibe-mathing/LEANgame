@@ -238,8 +238,14 @@ export async function mountSelfCheck(slot, groupId, n, key, onFinalAnswer) {
     const rules = await loadCatalogue();
     if (!slot.isConnected) return;
     const rule = rules[groupId]?.[n - 1];
-    if (rule) showQuestion(slot, rule, key, onFinalAnswer);
-    else
+    if (rule) {
+      showQuestion(slot, rule, key, onFinalAnswer);
+      if (rule.review && !onFinalAnswer) {
+        const panel = document.createElement('div');
+        slot.append(panel);
+        import('./ai-review.js').then(m => m.mountReviewAnswer(panel, groupId, n)).catch(() => {});
+      }
+    } else
       slot.textContent = word(
         'כתבו את הדרך שלכם והשוו אותה לפתרון המוסבר.',
         'Write your reasoning and compare it with the worked solution.',

@@ -332,6 +332,7 @@ async function firebaseBackend() {
   let handled;
   return {
     ownerClaimed: () => !!ownerUid,
+    reviewDatabase: () => ({ db, F }),
     start(cb) {
       A.onAuthStateChanged(auth, async (fu) => {
         if (busy) return;
@@ -573,6 +574,11 @@ async function need() {
 }
 
 export const accountsAvailable = async () => { await booted; return !!backend; };
+export async function reviewDatabase() {
+  await booted;
+  if (!backend?.reviewDatabase || !user || user.blocked) throw new AuthError('denied');
+  return backend.reviewDatabase();
+}
 // True once the owner has signed up (their uid is pinned in config/owner).
 export const ownerSignedUp = () => !!(backend && backend.ownerClaimed());
 

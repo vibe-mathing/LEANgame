@@ -932,6 +932,7 @@ async function pageAdmin(host, route, alive) {
       <h1 class="acct-h">${tt('adm.title')}</h1>
       ${isAdm ? '' : `<p class="acct-note">${ic('info')}<span>${tt('adm.teacherNote')}</span></p>`}
     </div>
+    ${isAdm ? '<section class="adm-sec" id="admAiReview"></section>' : ''}
     <section class="adm-sec">
       <h2 class="acct-h2">${tt('adm.links')}</h2>
       <p class="acct-hint">${tt('adm.linksLead')}</p>
@@ -1070,6 +1071,12 @@ async function pageAdmin(host, route, alive) {
     if (users.status === 'fulfilled') st.users = users.value;
     else { st.users = null; st.error = tt('adm.loadFail') + ' ' + errText(users.reason); }
     st.open = open.status === 'fulfilled' ? open.value : null;
+    if (isAdm && st.users) {
+      const panel = document.createElement('div');
+      $('#admAiReview').replaceChildren(panel);
+      const { mountReviewAdmin } = await import('./ai-review.js');
+      if (alive() && panel.isConnected) mountReviewAdmin(panel, st.users);
+    }
     drawLinks();
     drawTable();
   }

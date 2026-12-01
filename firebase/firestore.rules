@@ -191,6 +191,62 @@ service cloud.firestore {
         && request.resource.data.tracks is map;
     }
 
+    // The optional reviewer is run by an admin. One private submission slot per account.
+    function reviewAdmin() { return isAdmin() && !amBlocked(); }
+    function reviewAllowed(uid) {
+      return signedIn() && request.auth.uid == uid && !amBlocked()
+        && get(/databases/$(database)/documents/config/aiReview).data.enabled == true
+        && get(/databases/$(database)/documents/aiReviewGrants/$(uid)).data.enabled == true;
+    }
+    match /config/aiReview {
+      allow get: if signedIn();
+      allow write: if reviewAdmin()
+        && request.resource.data.keys().hasOnly(['enabled', 'changedAt', 'perStudent', 'perDay'])
+        && request.resource.data.perStudent is int && request.resource.data.perStudent in [1, 3, 5, 10, 20]
+        && request.resource.data.perDay is int && request.resource.data.perDay in [5, 10, 25, 50, 100]
+        && request.resource.data.enabled is bool && request.resource.data.changedAt == request.time;
+    }
+    match /config/aiReviewWorker {
+      allow get: if signedIn();
+      allow write: if reviewAdmin() && request.resource.data.keys().hasOnly(['seenAt'])
+        && request.resource.data.seenAt == request.time;
+    }
+    match /aiReviewGrants/{uid} {
+      allow get: if reviewAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if reviewAdmin();
+      allow write: if reviewAdmin() && exists(/databases/$(database)/documents/users/$(uid))
+        && request.resource.data.keys().hasOnly(['enabled', 'changedAt'])
+        && request.resource.data.enabled is bool && request.resource.data.changedAt == request.time;
+    }
+    match /aiReviewJobs/{uid} {
+      function submission() {
+        let d = request.resource.data;
+        return reviewAllowed(uid)
+          && d.keys().hasOnly(['id','group','number','language','answer','state','createdAt'])
+          && d.id is string && d.id.matches('[a-zA-Z0-9-]{36}')
+          && d.group is string && d.group.matches('[345]-[a-z0-9-]{1,50}')
+          && d.number is int && d.number >= 1 && d.number <= 10
+          && d.language in ['he', 'en']
+          && d.answer is string && d.answer.size() > 0 && d.answer.size() <= 2400
+          && d.state == 'pending' && d.createdAt == request.time
+          && get(/databases/$(database)/documents/config/aiReviewWorker).data.seenAt
+             > request.time - duration.value(150, 's');
+      }
+      allow get: if reviewAdmin() || reviewAllowed(uid);
+      allow list: if reviewAdmin();
+      allow create: if submission();
+      allow update: if reviewAdmin() || (submission()
+        && request.resource.data.id != resource.data.id
+        && (resource.data.state != 'done' || request.resource.data.group != resource.data.group
+            || request.resource.data.number != resource.data.number || request.resource.data.language != resource.data.language
+            || request.resource.data.answer != resource.data.answer)
+        && (resource.data.state in ['done','failed']
+            || resource.data.createdAt < request.time - duration.value(3, 'm')));
+    }
+    match /aiReviewUsage/{bucket} {
+      allow read, write: if reviewAdmin();
+    }
+
     // Teacher question bank (qbank.js, author.js). Staff add questions; the author or an admin
     // edits or deletes them. Published questions are open to everyone, drafts to staff only.
     //   teacherQuestions/{id} { authorUid, authorName, title, stage ('L01'…), status: 'published'|'draft',

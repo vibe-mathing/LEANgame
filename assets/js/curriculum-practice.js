@@ -1,7 +1,7 @@
 import { esc, L, t } from './i18n.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=written-1';
-import { mountSelfCheck } from './curriculum-self-check.js?v=written-1';
+import { mountSelfCheck } from './curriculum-self-check.js?v=ai-review-1';
 import { bindComparison, writtenReview } from './curriculum-written.js';
 import { completed, progressKey } from './curriculum-credit.js';
 import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
@@ -88,6 +88,7 @@ function questionPage(host, meta, group, n, subject, context) {
       <label class="wb-label" for="wbReason">${word('הנימוק שלי','My reasoning')}</label>
       <p id="wbReasonHelp">${word('הסבירו במילים שלכם איך הגעתם לתשובה. אחר כך פתחו את הנימוק לדוגמה והשוו בעצמכם.', 'Explain in your own words how you reached your answer. Then open the example and compare it with yours.')}</p>
       <textarea id="wbReason" rows="4" dir="auto" aria-describedby="wbReasonHelp"></textarea>
+      <div data-written-ai></div>
       <details class="lean-peek wb-solution wb-comparison"><summary>${word('הצגת נימוק לדוגמה להשוואה', 'Show example reasoning to compare')}</summary>
         <p>${renderText(L(q.writtenReason))}</p>
         <button type="button" class="btn btn-ghost">${word('השוויתי את הנימוקים', 'I compared the explanations')}</button></details>
@@ -116,6 +117,10 @@ function questionPage(host, meta, group, n, subject, context) {
     try { quickCheck.open = !!localStorage.getItem(answerKey); } catch { /* Drafts are optional. */ }
   }
   const onFinalAnswer = q.writtenReason ? bindComparison(host.querySelector('.wb-written'), answerKey) : undefined;
+  if (q.writtenReason) {
+    const panel = host.querySelector('[data-written-ai]'), reason = host.querySelector('#wbReason');
+    import('./ai-review.js').then(m => m.mountReviewAnswer(panel, meta.id, n, reason)).catch(() => {});
+  }
   mountSelfCheck(host.querySelector('.wb-self-check'), meta.id, n, answerKey, onFinalAnswer);
   try { field.value = localStorage.getItem(key) || ''; } catch { /* Storage may be unavailable. */ }
   field.closest('details').open=!!field.value;
