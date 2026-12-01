@@ -7,6 +7,7 @@ import { PROBLEMS_L01_L03_MORE } from './problems-l01-l03-more.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { TOPIC_PRACTICE } from './geometry-practice.js';
 import { geometryList } from './geometry-list.js';
+import { sheetReasons } from './sheet-formulas.js';
 
 export const TRACKS = [
   { id: 'hs', status: 'open', name: { he: 'תיכון', en: 'High school' } },
@@ -84,6 +85,7 @@ const R = (stage, kind, refs, lean, he, en, playable = false) => ({
 
 const angleBisector = geometryList.find((entry) => entry.id === 'bisector_thm');
 export const REASONS = {
+  ...sheetReasons,
   // always open
   given: R(null, 'given', 0, 'g', ['נתון', 'נתון', 'הטענה מופיעה בנתוני השאלה.'], ['Given', 'Given', 'The claim is one of the givens.'], true),
   from_diagram: R(null, 'given', 0, 'cfg', ['מהשרטוט', 'מהשרטוט', 'עובדת מיקום שרואים בשרטוט, למשל ש-$D$ נמצאת על $BC$.'], ['From the diagram', 'From the diagram', 'A position fact read off the diagram, such as $D$ lying on $BC$.']),

@@ -14,6 +14,7 @@
 //   (the fourth congruence theorem) and hypotenuse-leg.
 
 import {citableGeometry, geometryList, appendixLabel} from './geometry-list.js';
+import {sheetByReason} from './sheet-formulas.js';
 import {listedReasonId} from './listed-checker.js';
 export const LEVELS = [3, 4, 5];
 export const MINISTRY = {
@@ -37,6 +38,7 @@ const ALL = [3, 4, 5];
 const HS = [4, 5];
 
 export const REASON_CURRICULUM = {
+  ...Object.fromEntries([...sheetByReason].map(([id,row]) => [id,C(row.units)])),
   given: C(ALL), from_diagram: C(ALL), algebra: C(ALL),
   common_side: C(ALL, { opt: true }), common_angle: C(ALL, { opt: true }),
   segment_add: C(ALL, { opt: true }), angle_add: C(ALL, { opt: true }),

@@ -11,6 +11,7 @@ import * as alg from './algebra.js';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
 import { installListed } from './listed-checker.js';
 import { listedClaim } from './listed-claims.js';
+import { sheetByReason, checkSheetFormula } from './sheet-formulas.js';
 export { expandNames };
 
 const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
@@ -2301,7 +2302,13 @@ export function checkProof(problem0, rows) {
   rows.forEach((row, i) => {
     const n = i + 1;
     if (row.cons || isConsReason(row.reason)) { results.push(consResult(problem, row, n)); return; }
-    const parsed = parseProofRow(row,problem,results);
+    let parsed = parseProofRow(row,problem,results);
+    const formula = sheetByReason.has(row.reason);
+    // Identities can contain compound angles outside the geometry grammar.
+    // Preserve an ordinary geometry claim whenever it can be used by later rows.
+    if (formula && !parsed.ok && typeof row.text === 'string' && row.text.includes('=')) {
+      parsed = ok({type:'formula',extKey:'formula:'+row.text,extStr:row.text});
+    }
     const res = { n, parsed, ok: false, msg: null, lean: null, goal: false };
     results.push(res);
     if (!parsed.ok) { res.msg = parsed.error; return; }
@@ -2313,7 +2320,7 @@ export function checkProof(problem0, rows) {
       res.goalMatches = targets.flatMap((target, i) => target && (key === keys[i] || (problem.examMode && !problem.appliedPrice && scaledGoal(claim, target)) ||
         (problem.rounding && roundedGoal(claim, target, decimals, problem.rounding.min || 0, i === 0 ? problem.rounding.reference : undefined))) ? [i] : []);
     }
-    const head = `have s${n} : ${leanClaim(claim)} :=`;
+    const head = formula ? '' : `have s${n} : ${leanClaim(claim)} :=`;
     // a point a later construction row creates doesn't exist yet here
     const late = claimPoints(claim).find((x) => problem.consBorn && problem.consBorn[x] >= i);
     if (late) { res.msg = { key: 'notBuiltYet', vars: { p: `$${late}$`, n: problem.consBorn[late] + 1 } }; res.lean = `${head} sorry`; return; }
@@ -2324,6 +2331,18 @@ export function checkProof(problem0, rows) {
     for (const r of refs) {
       if (!Number.isSafeInteger(r) || r >= n || r < 1) { res.msg = { key: 'refFuture' }; res.lean = `${head} sorry`; return; }
       if (!results[r - 1].ok) { res.msg = { key: 'refBad', vars: { n: r } }; res.lean = `${head} sorry`; return; }
+    }
+    if (formula) {
+      const expand = text => expandNames(text,{...problem,leanScalars:true});
+      res.ok = refs.every(r => !results[r-1].rounded) &&
+        checkSheetFormula(rid,expand(row.text),problem,refs.map(r=>expand(rows[r-1].text)));
+      // Device certificates are constructed in the exam player. Keep the
+      // ordinary native proof sketch for statements its vocabulary can express.
+      if (res.ok) res.lean = claim.type === 'formula'
+        ? `-- Row ${n}: formula-sheet notation (${rid})`
+        : `have s${n} : ${leanClaim(claim)} := by exact?`;
+      res.msg = res.ok ? null : {key:'reasonNoFit',vars:{rid}};
+      return;
     }
     // A given stated in words ("AD bisects ∠BAC") may also be cited through its definition.
     const gi = problem.givens.findIndex((g, j) => (g.also || []).includes(rid) && claimKey(problem.givensParsed[j]) === key);
