@@ -3,14 +3,15 @@ import { currentUser } from './auth.js';
 import * as bank from './qbank.js';
 import { topics } from './trig-catalog.js';
 import { stages } from './trig-stages.js';
-import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-kernel-1';
+import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-diagrams-1';
 import { editCollectionDrawing } from './author.js';
-import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-kernel-1';
+import { showFigure, resolveFigure } from './trig-drawing.js';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-diagrams-1';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});
 const newReason=()=>({type:'choice',ask:{he:'נימוק',en:'Reason'},options:[blankText(),blankText()],correct:0});
-const newExercise=()=>({kind:'trig-practice',topic:topics[0].id,title:blankText(),prompt:blankText(),worked:blankText(),steps:[newStep()]});
+const newExercise=()=>({kind:'trig-practice',layout:'claim-reason',topic:topics[0].id,title:blankText(),prompt:blankText(),worked:blankText(),steps:[newStep(),newReason()]});
 const typeNames={
   number:['מספר מדויק','Exact number'],rounded:['מספר עם עיגול','Rounded number'],tuple:['רכיבים לפי סדר','Ordered components'],
   set:['קבוצת ערכים בכל סדר','Unordered set'],any:['אחת מכמה תשובות מספריות','Any one numeric answer'],choice:['בחירה בין אפשרויות','Multiple choice'],
@@ -45,7 +46,10 @@ export async function practiceAuthor(host,{template,record,alive}) {
         '<optgroup label="'+name+'">'+options(list.map(t=>[t.id,label(t.title)]),q.topic)+'</optgroup>').join('')+'</select></label>'+
       textField(w('כותרת','Title'),q,'title')+textField(w('נוסח השאלה','Question'),q,'prompt',true)+
       '<p class="muted">'+w('אפשר לכתוב נוסחאות LaTeX בין שני סימני דולר.','Write LaTeX formulas between dollar signs.')+'</p>'+
-      '<div><button type="button" class="tool-btn" data-open-figure>'+ (q.figure?w('עריכת שרטוט','Edit diagram'):w('הוספת שרטוט','Add diagram'))+'</button> '+
+      '<label class="au-field">'+w('סרטוט ממאגר הטריגונומטריה','Trigonometry diagram library')+'<select data-illustration><option value="">'+w('בחירת סרטוט','Choose a diagram')+'</option>'+
+      [...stages,...topics].map(group=>'<optgroup label="'+esc(label(group.title))+'">'+options(group.items.map(item=>[item.id,label(item.title)]),q.figure?.illustration)+'</optgroup>').join('')+'</select></label>'+
+      (q.figure?'<div class="trig-template-preview" data-figure-preview></div>':'')+
+      '<div><button type="button" class="tool-btn" data-open-figure>'+ (resolveFigure(q.figure)?.items?w('החלפה בסרטוט גיאומטרי','Replace with a geometric drawing'):q.figure?w('עריכת שרטוט','Edit diagram'):w('הוספת שרטוט','Add diagram'))+'</button> '+
       (q.figure?'<button type="button" class="tool-btn" data-remove-figure>'+w('הסרת שרטוט','Remove diagram')+'</button>':'')+'</div>'+
       '<label class="au-field">'+w('מבנה השאלה','Exercise format')+'<select data-layout>'+options([['parts',w('סעיפים','Parts')],['claim-reason',w('טבלת טענה ונימוק','Claim-and-reason table')]],paired?'claim-reason':'parts')+'</select></label>'+
       q.steps.map((s,i)=>'<fieldset data-index="'+i+'"><legend>'+(paired?(i%2?w('נימוק','Reason'):w('טענה','Claim'))+' '+(1+Math.floor(i/2)):w('סעיף','Part')+' '+(i+1))+'</legend>'+
@@ -65,6 +69,7 @@ export async function practiceAuthor(host,{template,record,alive}) {
       '<div class="cta-row"><button type="button" class="btn btn-ghost" data-try>'+w('נסו לפתור','Try solving')+'</button><button class="btn btn-primary" type="submit">'+w('שמירה במאגר','Save to bank')+'</button></div>'+
       '<p role="status" data-message></p></form><div data-drawing-tools></div></div>';
     const form=host.querySelector('form');
+    if(q.figure) showFigure(form.querySelector('[data-figure-preview]'),q);
     const msg=s=>{ form.querySelector('[data-message]').textContent=s; };
     function ready() {
       if(validExercise(q)) return true;
@@ -88,6 +93,7 @@ export async function practiceAuthor(host,{template,record,alive}) {
     };
     form.onchange=e=>{
       const el=e.target;
+      if(el.hasAttribute('data-illustration') && el.value) { q.figure={illustration:el.value};keep();draw(); }
       if(el.hasAttribute('data-lang')) { lang=el.value;draw(); }
       if(el.hasAttribute('data-layout')) {
         if(el.value==='claim-reason') {
@@ -115,9 +121,11 @@ export async function practiceAuthor(host,{template,record,alive}) {
         panel.innerHTML='<button type="button" class="tool-btn" data-cancel>'+w('חזרה ללא שמירה','Cancel drawing edits')+'</button><p role="status"></p><div data-canvas></div>';
         form.hidden=true;
         panel.querySelector('[data-cancel]').onclick=draw;
-        const figure=q.figure || {points:{A:[0,0],B:[4,0],C:[0,3]},segments:['AB','BC','CA'],circles:[]};
+        const previous=resolveFigure(q.figure);
+        const figure=previous?.points ? previous : {points:{A:[0,0],B:[4,0],C:[0,3]},segments:['AB','BC','CA'],circles:[]};
         closeDrawing=editCollectionDrawing(panel.querySelector('[data-canvas]'),{...figure,statement:q.prompt[lang]},({points,segments,circles,statement})=>{
           const result={points,segments,circles};
+          if(previous?.points && JSON.stringify([points,segments,circles])===JSON.stringify([previous.points,previous.segments,previous.circles])) Object.assign(result,previous);
           if(!validFigure(result)) {panel.querySelector('[role=status]').textContent=w('נדרשות לפחות שתי נקודות וקטע אחד.','Include at least two points and one segment.');return;}
           q.figure=result;q.prompt[lang]=statement;keep();draw();
         },{requireText:false});

@@ -20,11 +20,11 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js?v=ai-review-1';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=school-journeys-1';
-import { earned } from './trig-credit.js';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=trig-diagrams-1';
+import { earned } from './trig-credit.js?v=trig-paired-2';
 import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js';
 import { verify as verifyTrig } from './trig-lean.js';
-import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=trig-kernel-1';
+import { isPractice, isCurriculum, stageList, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=trig-diagrams-1';
 import { topics as trigTopics } from './trig-catalog.js';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
@@ -240,7 +240,7 @@ window.addEventListener('hashchange', render);
 
 function mountTopicPractice(root,route) {
   let alive=true;
-  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=trig-kernel-1')]).then(([all,ui])=>{
+  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=trig-diagrams-1')]).then(([all,ui])=>{
     if(!alive) return;
     const core=isCurriculum(route.id);
     const groups=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level));
@@ -250,7 +250,10 @@ function mountTopicPractice(root,route) {
     const key='trig-'+route.id, next=list[index+1];
     const back=core ? trigMap(route.level) : trigRoot+'/'+(route.level || 'all')+'/topic/'+all[route.id].topic;
     const nextHref=next ? practiceHref(next.id,route.level) : core ? mixedHref(route.level) : trigHref(route.level,trigList(route.level)[0]);
+    const group = groups.find(group=>group.items.some(item=>item.id===route.id));
     ui.mountPractice(root,all[route.id],{back,builtin:route.id,next:nextHref,nextMixed:core && !next,
+      prev:index>0 ? practiceHref(list[index-1].id,route.level) : null,
+      position:{n:group.items.findIndex(item=>item.id===route.id)+1,m:group.items.length},
       saved:progress()[key],persist:data=>saveProgress(null,null,data,key)});
   }).catch(()=>{if(alive) root.innerHTML=`<div class="wrap"><p>${L({he:'לא ניתן לפתוח את התרגיל.',en:'The exercise could not be loaded.'})}</p><a href="${trigMap(route.level)}">${t('nav.trigonometry')}</a></div>`;});
   return ()=>{alive=false;};
@@ -263,7 +266,7 @@ function mountTopicPractice(root,route) {
 function mountAuthor(root, route) {
   let alive = true;
   let off = null;
-  import('./author.js?v=analytic-workbook-1')
+  import('./author.js?v=trig-diagrams-1')
     .then((m) => { if (alive) off = m.bindAuthor(root, route.parts); })
     .catch((e) => console.error('[bank] editor not loaded', e));
   return () => { alive = false; if (off) off(); };
@@ -289,7 +292,7 @@ function mountBankProblem(root, route) {
       return;
     }
     if (isPractice(r.problem)) {
-      const ui=await import('./trig-practice-ui.js?v=trig-kernel-1');
+      const ui=await import('./trig-practice-ui.js?v=trig-diagrams-1');
       if (!alive) return;
       if (!validExercise(r.problem)) throw new Error('Invalid exercise');
       const key='tq-'+route.id, preview=!!r.meta.draft;

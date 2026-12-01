@@ -6,6 +6,7 @@ export const types = ['number', 'rounded', 'tuple', 'set', 'any', 'choice', 'gra
 export const isPractice = q => q?.kind === 'trig-practice';
 export const mixedPracticeCount = topics.reduce((sum, topic) => sum + topic.items.length, 0);
 const curriculumIds = new Set(stages.flatMap(stage => stage.items.map(item => item.id)));
+const drawingIds = new Set([...curriculumIds, ...topics.flatMap(topic => topic.items.map(item => item.id))]);
 export const practiceCount = mixedPracticeCount + curriculumIds.size;
 export const isCurriculum = id => curriculumIds.has(id);
 export const stageList = level => stages.filter(s => !level || s.sources.some(ref => Number(ref[0]) === level));
@@ -18,7 +19,7 @@ export const exampleAnswer = step => step.type === 'choice' ? String(step.correc
 const catalogues = new Map();
 export function loadPractice(id) {
   const file = isCurriculum(id) ? 'curriculum-practice.json' : 'practice.json';
-  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file + '?v=trig-kernel-1', import.meta.url)).then(r => {
+  if (!catalogues.has(file)) catalogues.set(file, fetch(new URL('../../trigonometry/' + file + '?v=trig-diagrams-1', import.meta.url)).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   }).catch(e => { catalogues.delete(file); throw e; }));
@@ -52,11 +53,23 @@ export function correct(step, answer) {
 
 const bilingual = field => typeof field?.he === 'string' && !!field.he.trim() && typeof field.en === 'string';
 export function validFigure(f) {
+  if (f?.illustration) return drawingIds.has(f.illustration);
   const points=Object.entries(f?.points || {});
   if(points.length<2 || points.length>26 || !points.every(([k,p])=>/^[A-Z]$/.test(k) && Array.isArray(p) && p.length===2 && p.every(v=>Number.isFinite(v) && Math.abs(v)<1e7))) return false;
   const pair=([a,b])=>a!==b && Object.hasOwn(f.points,a) && Object.hasOwn(f.points,b);
   return Array.isArray(f.segments) && f.segments.length>0 && f.segments.every(s=>typeof s==='string' && s.length===2 && pair(s)) &&
     Array.isArray(f.circles) && f.circles.every(c=>Array.isArray(c) && c.length===2 && pair(c));
+}
+
+// Earlier mixed questions stored all claims followed by a single method choice.
+// Keep each student's claim. The new row-specific reasons need their own selection.
+export function proofAnswers(q, saved = {}) {
+  const oldParts = q.legacyParts && saved.rowDraftVersion !== 2;
+  return q.steps.map((step, index) => {
+    const previous = oldParts && index % 2 ? undefined : saved.answers?.[oldParts ? index / 2 : index];
+    if (step.type === 'choice') return typeof previous === 'string' && /^\d+$/.test(previous) && step.options[Number(previous)] ? previous : '';
+    return Array.from({length: width(step)}, (_, i) => typeof previous?.[i] === 'string' && Array.isArray(previous) ? previous[i] : '');
+  });
 }
 export function validExercise(q) {
   if (!isPractice(q) || ![...stages, ...topics].some(t => t.id === q.topic) || ![q.title,q.prompt,q.worked].every(bilingual) ||

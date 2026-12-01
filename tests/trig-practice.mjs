@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { topics } from '../assets/js/trig-catalog.js';
-import { validExercise,exampleAnswer,correct,mixedPracticeCount,readValues } from '../assets/js/trig-practice-model.js';
+import { validExercise,exampleAnswer,correct,mixedPracticeCount,readValues,proofAnswers } from '../assets/js/trig-practice-model.js';
 import temml from '../assets/vendor/temml/temml.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../trigonometry/practice.json',import.meta.url)));
@@ -38,9 +38,12 @@ for(const topic of topics) {
     }
   }
 }
-assert(correct(data['surveying-1'].steps[1],['16.60']));
-assert(!correct(data['surveying-1'].steps[1],['16.6']));
-assert(!correct(data['surveying-1'].steps[1],['16.62']));
+const tower=data['surveying-1'], height=tower.steps[2];
+assert(correct(height,['16.60']));
+assert(!correct(height,['16.6']));
+assert(!correct(height,['16.62']));
+assert.deepEqual(proofAnswers(tower,{answers:['1',['16.60'],'1']}),['1','',['16.60'],'']);
+assert.deepEqual(proofAnswers(tower,{answers:['1','2',['16.60'],'0'],rowDraftVersion:2}),['1','2',['16.60'],'0']);
 assert(correct(data['right-triangles-1'].steps[0],['12/15']));
 assert(!correct(data['equations-1'].steps[0],['pi/3','pi/3','4pi/3','5pi/3']));
 console.log(Object.keys(data).length+' mixed trigonometry exercises, '+parts+' graded parts and both language versions passed.');

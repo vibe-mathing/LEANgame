@@ -802,7 +802,7 @@ async function pageEditor(host, parts, alive) {
     return;
   }
   if (parts[1] === 'trigonometry') {
-    const m=await import('./trig-practice-author.js');
+    const m=await import('./trig-practice-author.js?v=trig-diagrams-1');
     if(alive()) return m.practiceAuthor(host,{template:parts[2],alive});
     return;
   }
@@ -818,7 +818,7 @@ async function pageEditor(host, parts, alive) {
       if (!bank.canEdit(q)) { host.innerHTML = `<div class="acct-card paper acct-narrow"><p class="au-msg">${esc(tt('acc.notYours'))}</p></div>`; ED = null; return; }
       if (isTrigRecord(q)) {
         ED=null;
-        const m=await import('./trig-practice-author.js');
+        const m=await import('./trig-practice-author.js?v=trig-diagrams-1');
         if(alive()) return m.practiceAuthor(host,{record:q,alive});
         return;
       }

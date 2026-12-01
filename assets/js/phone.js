@@ -1,5 +1,5 @@
 import { insertPick } from './play-extras.js';
-import { earned } from './trig-credit.js';
+import { earned } from './trig-credit.js?v=trig-paired-2';
 import { MIXED_STAGE } from './mixed-stage.js';
 
 // Loaded by the live geometry site for installed phone apps. Keep the site's diagram, editor,
@@ -142,7 +142,7 @@ import { MIXED_STAGE } from './mixed-stage.js';
     const q = sel => pp.querySelector(sel);
     const input = q('#claimInput'), rows = q('#rows'), composer = q('#composer');
     const diagram = q('#diagram'), solved = q('#solved');
-    if (!input || !rows || !composer || !diagram || !solved) return null;
+    if ((!input && !pp.classList.contains('trig-player')) || !rows || !composer || !diagram || !solved) return null;
     const question = location.hash;
     if (/^#\/hs\/geometry\/L\d+\/\d+$/.test(question)) sessionStorage.setItem('lg.phone.question', question);
     const source = q('.pp-bar .crumbs a:last-of-type');
@@ -167,8 +167,8 @@ import { MIXED_STAGE } from './mixed-stage.js';
 
     // Consecutive taps build one type of expression at the original insertion point.
     let run, interrupted;
-    input.addEventListener('input', () => { run = null; });
-    input.addEventListener('pointerdown', () => { run = null; });
+    input?.addEventListener('input', () => { run = null; });
+    input?.addEventListener('pointerdown', () => { run = null; });
     composer.addEventListener('click', e => { if (e.target.closest('[data-sym]')) run = null; });
     composer.addEventListener('submit', () => { run = null; });
     pp.composePhonePick = (hit, caret, pick) => {

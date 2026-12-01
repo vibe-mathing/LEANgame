@@ -1,5 +1,5 @@
 import { numberSyntax } from './numeric-expression.js?v=trig-kernel-1';
-import { normalise, readValues } from './trig-practice-model.js?v=trig-kernel-1';
+import { normalise, readValues } from './trig-practice-model.js?v=trig-diagrams-1';
 
 import { release } from './trig-credit.js';
 export { certified, stamp } from './trig-credit.js';

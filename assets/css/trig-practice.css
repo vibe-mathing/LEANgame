@@ -36,3 +36,50 @@
   .trig-proof thead th:first-child { width: 1.3rem; }
   .trig-proof .trig-step, .trig-proof .trig-option { padding: .25rem; }
 }
+
+/* The question and notebook share the geometry player's responsive grid. */
+.trig-player .pp-problem, .trig-player .pp-proof, .trig-player [data-controls] { min-width: 0; }
+.trig-player .trig-proof { table-layout: fixed; }
+.trig-player .trig-proof th, .trig-player .trig-proof td { vertical-align: middle; overflow-wrap: anywhere; }
+.trig-player .trig-proof thead th { color: var(--muted); }
+.trig-player .trig-proof th:last-child { width: 3.1rem; }
+.trig-player .trig-proof tbody th { color: var(--pen); }
+.trig-player .trig-proof tbody td:first-of-type > div { font-weight: 650; }
+.trig-player .trig-proof .tool-btn { width: 2.4rem; padding: 0; justify-content: center; }
+.trig-player .trig-form { margin-block: 1rem 0; padding: clamp(.8rem, 2vw, 1.25rem); }
+.trig-player .trig-form[hidden] { display: none; }
+.trig-player [data-controls] { display: grid; gap: .45rem; }
+.trig-player .trig-form fieldset { margin: 0; padding: .6rem .8rem; border-color: var(--line-2); }
+.trig-player .trig-step .trig-values { justify-content: start; }
+[dir=rtl] .trig-player .trig-step .trig-values { justify-content: end; }
+.trig-player .trig-form .trig-number input { width: min(100%, 13rem); }
+.trig-player .trig-step[data-result=no] { border-color: var(--bad, #ab402e); }
+.trig-player .trig-option { line-height: 1.4; min-height: 2.5rem; align-items: center; cursor: pointer; }
+.trig-player .trig-notation { color: var(--muted); font-size: .91rem; }
+.trig-player summary { cursor: pointer; }
+.trig-player .lean-peek p { padding-inline: .85rem; }
+.trig-player .trig-feedback { margin-block: .65rem 0; }
+.trig-player .trig-feedback:empty { display: none; }
+.trig-player [data-lean-state=rejected] { color: var(--bad, #a33d26); }
+.trig-player [data-lean-state=accepted] { color: var(--ok); }
+.trig-player .solved a { margin-inline-start: .6rem; }
+.trig-player .facts dd, .trig-player fieldset, .trig-player td { overflow-wrap: anywhere; }
+.trig-player math { font-size: 1.05em; }
+.trig-player bdi { max-width: 100%; display: inline-block; overflow-x: auto; vertical-align: middle; }
+.trig-player [data-controls] .cmp-row { margin-bottom: .25rem; }
+.trig-scene { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trig-scene .dash { stroke: var(--muted); stroke-dasharray: 5 4; stroke-width: 1.35; }
+.trig-scene .dot { fill: var(--pen); stroke: var(--pen); }
+.trig-scene .fillpath { fill: var(--pen-soft); stroke: none; }
+.trig-scene text { font: 500 13px var(--font-ui), sans-serif; fill: var(--ink); stroke: var(--card); stroke-width: 3px; paint-order: stroke; }
+.trig-template-preview { max-width: 25rem; }
+.trig-template-preview svg { display: block; width: 100%; }
+.trig-figure-caption { margin: 0 0 .35rem; text-align: center; font-size: .93rem; }
+@media(min-width:1041px) {
+  .trig-player .pp-problem { max-height: calc(100dvh - 100px); }
+  .trig-player .diagram-card .dg { max-height: clamp(155px, 30vh, 270px); }
+}
+@media(max-width:600px) {
+  .trig-player .trig-proof th:last-child { width: 2.7rem; }
+  .trig-player .trig-points { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

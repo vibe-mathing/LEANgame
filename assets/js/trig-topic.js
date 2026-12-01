@@ -2,8 +2,8 @@ import { L, esc, mathSpan, rich, t } from './i18n.js';
 import { TRIG_QUESTIONS } from './trig-questions.js';
 import { fmtClaim, parseClaim } from './geo.js';
 import { topics } from './trig-catalog.js';
-import { certified } from './trig-lean.js';
-import { practiceHref, stageList } from './trig-practice-model.js?v=trig-kernel-1';
+import { certified } from './trig-credit.js?v=trig-paired-2';
+import { practiceHref, stageList } from './trig-practice-model.js?v=trig-diagrams-1';
 import { glyph, icon } from './icons.js';
 import { loadTrigReference } from '../../trigonometry/reference.js';
 
