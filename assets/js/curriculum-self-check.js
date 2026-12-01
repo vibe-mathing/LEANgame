@@ -7,7 +7,7 @@ let catalogue;
 
 function loadCatalogue() {
   if (!catalogue) {
-    catalogue = fetch(new URL('../../curriculum/self-check.json?v=written-1', import.meta.url))
+    catalogue = fetch(new URL('../../curriculum/self-check.json?v=curriculum-review-2', import.meta.url))
       .then((response) => {
         if (!response.ok) throw Error('Self-check catalogue unavailable');
         return response.json();
@@ -176,6 +176,20 @@ function feedback(flag, custom) {
 
 function showQuestion(slot, rule, key, onFinalAnswer) {
   const hasFields = rule.fields.length > 0;
+  if (!hasFields && onFinalAnswer) {
+    slot.innerHTML = `<label class="wb-label" for="wbOpenAnswer">${word('תשובה סופית','Final answer')}</label>
+      <p id="wbOpenHelp">${word('השוו בעצמכם גם את התשובה וגם את הנימוק לדוגמה שבהמשך.', 'Compare both your answer and your reasoning with the example below.')}</p>
+      <textarea id="wbOpenAnswer" rows="2" dir="auto" aria-describedby="wbOpenHelp"></textarea>`;
+    const input = slot.querySelector('textarea');
+    input.value = readAnswers(key)[0] || '';
+    if (input.value.trim()) onFinalAnswer([input.value]);
+    input.oninput = () => {
+      saveField(key, 0, input.value);
+      onFinalAnswer(null);
+      if (input.value.trim()) onFinalAnswer([input.value]);
+    };
+    return;
+  }
   const review = !onFinalAnswer && rule.review
     ? `<div class="wb-review"><h3>${word('בדקו את דרך הפתרון', 'Review your reasoning')}</h3><p>${esc(localized(rule.review))}</p></div>`
     : '';
@@ -219,7 +233,7 @@ function showQuestion(slot, rule, key, onFinalAnswer) {
       fields[i].setAttribute('aria-invalid', String(flag !== 'ok' && flag !== 'pending'));
     });
     verdict.textContent = success
-      ? onFinalAnswer ? word('התשובה הסופית נכונה. השוו את הנימוק שלכם לנימוק לדוגמה.', 'The final answer is correct. Compare your reasoning with the example.')
+      ? onFinalAnswer ? word('התשובות שהזנתם בשדות מתאימות. השוו את הנימוק שלכם לנימוק לדוגמה.', 'Your entries match the answer fields. Compare your reasoning with the example.')
         : rule.review
         ? word(
             'החלק שנבדק נכון. המשיכו לבדיקת דרך הפתרון.',

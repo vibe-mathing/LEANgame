@@ -21,9 +21,10 @@
           "en": "A geometric sequence has `a₂=−6, a₅=48`. Find the ratio and first term."
         },
         "solution": {
-          "he": "`q³=−8 ⇒ q=−2, a₁=3`",
-          "en": "`q³=−8 ⇒ q=−2, a₁=3`"
+          "he": "המעבר מהאיבר השני לחמישי כולל שלוש הכפלות באותה מנה. היחס בין האיברים שלילי, ולכן גם המנה שלילית. `q³=−8 ⇒ q=−2, a₁=3`",
+          "en": "From term two to term five there are three multiplications by the same ratio. The ratio of the given terms is negative, so the common ratio is negative too. `q³=−8 ⇒ q=−2, a₁=3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "q³",
@@ -53,9 +54,10 @@
           "en": "A positive infinite geometric series sums to 15 and starts with 6. Find the sum of its odd-indexed terms."
         },
         "solution": {
-          "he": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`",
-          "en": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`"
+          "he": "מנוסחת סכום הסדרה מוצאים את המנה. במעבר בין שני מקומות אי־זוגיים עוקבים מדלגים על איבר אחד, ולכן מנת תת־הסדרה היא ריבוע המנה המקורית. `q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`",
+          "en": "Recover the common ratio from the full sum. Consecutive odd positions skip a term, so their subsequence uses the square of that ratio. `q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "q",
@@ -120,9 +122,10 @@
           "en": "In `aₙ=2(−3)^(n−1)`, count and sum the negative terms among the first 11."
         },
         "solution": {
-          "he": "האיברים במקומות 2,4,6,8,10. סכומם `−6(9⁵−1)/8=−44286`.",
-          "en": "Indices 2,4,6,8,10 give five terms summing to `−6(9⁵−1)/8=−44286`."
+          "he": "הסימנים מתחלפים והאיבר הראשון חיובי, לכן האיברים השליליים נמצאים במקומות הזוגיים. הם יוצרים סדרה הנדסית שמנתה 9. האיברים במקומות 2,4,6,8,10. סכומם `−6(9⁵−1)/8=−44286`.",
+          "en": "The signs alternate starting with a positive term, so even positions are negative. These terms form a geometric sequence with ratio 9. Indices 2,4,6,8,10 give five terms summing to `−6(9⁵−1)/8=−44286`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -154,9 +157,10 @@
           "en": "With `a₁=81, q=1/3`, find the least n satisfying `aₙ<1/2`."
         },
         "solution": {
-          "he": "`a₅=1, a₆=1/3 ⇒ n=6`",
-          "en": "`a₅=1, a₆=1/3 ⇒ n=6`"
+          "he": "הסדרה חיובית ויורדת. מספיק לבדוק שהאיבר שנבחר קטן מהסף ושהאיבר שלפניו עדיין מעליו. `a₅=1, a₆=1/3 ⇒ n=6`",
+          "en": "The positive terms decrease. Check that the proposed term is below the threshold and that the immediately preceding term is still above it. `a₅=1, a₆=1/3 ⇒ n=6`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "a₅, a₆",
@@ -266,9 +270,10 @@
           "en": "In a convergent geometric series with nonzero sum, the tail starting at term four is one eighth of the full sum. Find the ratio."
         },
         "solution": {
-          "he": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`",
-          "en": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`"
+          "he": "הזנב מתחיל שלושה מקומות מאוחר יותר, ולכן כל איבר בו הוא האיבר המקביל בסדרה המקורית כפול קוביית המנה. היחס הזה נשמר גם בסכומים. `S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`",
+          "en": "The tail starts three places later. Each term equals its counterpart in the original series times the cube of the common ratio, so their sums have the same factor. `S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -301,6 +306,7 @@
           "he": "שלושת האיברים הראשונים 5,13,35, אבל `13²≠5·35`.",
           "en": "The first three terms are 5,13,35 and `13²≠5·35`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -835,9 +841,10 @@
           "en": "Five independent trials each succeed with probability 0.4. Find the probability of exactly three successes."
         },
         "solution": {
-          "he": "`C(5,3)·0.4³·0.6²=0.2304`",
-          "en": "`C(5,3)·0.4³·0.6²=0.2304`"
+          "he": "קובעים שלושה מקומות להצלחות מתוך חמישה. לכל בחירה אותה הסתברות בגלל אי־התלות, ולכן כופלים במספר הבחירות. `C(5,3)·0.4³·0.6²=0.2304`",
+          "en": "Choose three of the five positions for successes. By independence all such patterns have equal probability, so multiply by their count. `C(5,3)·0.4³·0.6²=0.2304`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -946,9 +953,10 @@
           "en": "A coin has heads probability p. Two independent tosses differ with probability 0.32. Find all p."
         },
         "solution": {
-          "he": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`",
-          "en": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`"
+          "he": "תוצאות שונות מתקבלות בשני סדרים אפשריים בעלי אותה הסתברות. שני הפתרונות מתקבלים גם מהחלפת התפקידים של עץ ופלי. `2p(1−p)=0.32 ⇒ p=0.2,0.8`",
+          "en": "Different outcomes can occur in two equally likely orders. Swapping heads and tails explains why both solutions work. `2p(1−p)=0.32 ⇒ p=0.2,0.8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -982,9 +990,10 @@
           "en": "Draw three tickets without replacement from 5 winning and 3 blank. Find the probability of exactly two winners."
         },
         "solution": {
-          "he": "`C(5,2)C(3,1)/C(8,3)=15/28`",
-          "en": "`C(5,2)C(3,1)/C(8,3)=15/28`"
+          "he": "בוחרים שני כרטיסים זוכים מתוך חמישה וכרטיס ריק מתוך שלושה. מחלקים במספר הדרכים לבחור כל שלושה כרטיסים ללא חשיבות לסדר. `C(5,2)C(3,1)/C(8,3)=15/28`",
+          "en": "Choose two of the five winning tickets and one of the three blanks. Divide by the number of unordered selections of any three tickets. `C(5,2)C(3,1)/C(8,3)=15/28`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1019,9 +1028,10 @@
           "en": "Independent events satisfy `P(A∪B)=0.72, P(A)=0.3`. Find `P(B/Aᶜ)`."
         },
         "solution": {
-          "he": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`",
-          "en": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`"
+          "he": "האיחוד מורכב מהתרחשות המאורע הראשון ומהתרחשות השני כאשר הראשון אינו קורה. ההפרש בין הסתברויות האיחוד והמאורע הראשון הוא הסתברות האפשרות השנייה, שאותה מתנים במשלים. `0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`",
+          "en": "The union consists of A together with B occurring outside A. Subtract the probability of A, then divide the remainder by the probability of its complement. `0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "P(B)",
@@ -1050,9 +1060,10 @@
           "en": "How many independent trials with success probability 1/4 are required for the chance of at least one success to exceed 0.8?"
         },
         "solution": {
-          "he": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`",
-          "en": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`"
+          "he": "משתמשים במאורע המשלים, שבו כל הניסויים נכשלים. ההסתברות שלו יורדת ככל שמוסיפים ניסויים, וצריכה להיות קטנה ממש מ־0.2. `(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`",
+          "en": "Use the complement in which every trial fails. Its probability decreases as trials are added and must be strictly below 0.2. `(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1274,6 +1285,7 @@
           "he": "`f″=20x³` משנה סימן ב־0, ולכן `(0,0)` פיתול ושיפועו `f′(0)=−5`.",
           "en": "`f″=20x³` changes sign at zero, so `(0,0)` is an inflection with slope `−5`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "f″(x)",
@@ -1406,9 +1418,10 @@
           "en": "For which two values of b is `y=3x+b` tangent to `y=x³`?"
         },
         "solution": {
-          "he": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`",
-          "en": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`"
+          "he": "בשתי נקודות ההשקה השיפוע שווה ל־3. לכל נקודה שמתקבלת מהנגזרת, מציבים את שיעוריה במשוואת הישר למציאת החותך המתאים. `3x²=3 ⇒ x=±1; b=x³−3x=∓2`",
+          "en": "At each contact point the slope is three. For each candidate from the derivative, substitute its coordinates in the line to find its intercept. `3x²=3 ⇒ x=±1; b=x³−3x=∓2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1570,9 +1583,10 @@
           "en": "For `g(x)=f(2x−1)` with `f′(3)=7, f″(3)=−2`, find the first and second derivatives of g at 2."
         },
         "solution": {
-          "he": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`",
-          "en": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`"
+          "he": "בכל גזירה של הפונקציה המורכבת מתקבל גורם 2 מן הפונקציה הפנימית. כאשר מציבים 2 בארגומנט החיצוני מתקבל הארגומנט הנתון 3. `g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`",
+          "en": "Each differentiation contributes a factor of two from the inner function. At x equal to two the inner argument is three, where the derivative values are known. `g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "g′(2)",
@@ -1732,9 +1746,10 @@
           "en": "Where does `A(x)=∫₀ˣ(t−1)(t−3)dt` decrease? Justify without finding an antiderivative."
         },
         "solution": {
-          "he": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`",
-          "en": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`"
+          "he": "לפי המשפט היסודי, נגזרת השטח המצטבר היא הפונקציה שבאינטגרל. המכפלה שלילית רק בין שני שורשיה. `A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`",
+          "en": "By the fundamental theorem the derivative of the accumulation function is the integrand. Its two factors have opposite signs only between the roots. `A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "A′(x)",
@@ -1770,9 +1785,10 @@
           "en": "Given `G(x)=∫₂ˣf(t)dt` and `∫₂⁵f(t)dt=−3`, find `G(2),G(5)` and the integral from 5 to 2."
         },
         "solution": {
-          "he": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`",
-          "en": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`"
+          "he": "אינטגרל על קטע שאורכו אפס שווה לאפס. החלפת סדר הגבולות הופכת את הסימן, והגבולות המקוריים נותנים את הערך הנתון. `G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`",
+          "en": "An interval of zero length has zero integral. The original limits give the supplied value, and reversing the limits negates it. `G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "G(2), G(5)",
@@ -1844,9 +1860,10 @@
           "en": "Evaluate `∫₀^(π/2)(2sin x−cos x)dx`."
         },
         "solution": {
-          "he": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`",
-          "en": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`"
+          "he": "בוחרים קדומה שגזירתה תחזיר את שני האיברים עם הסימנים הנכונים. מחסרים את ערכה באפס מערכה בגבול העליון. `[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`",
+          "en": "Choose an antiderivative whose derivative gives both terms with their signs. Subtract its value at zero from its value at the upper limit. `[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1884,9 +1901,10 @@
           "en": "Continuous f is odd and `∫₀³f(x)dx=5`. Find `∫₋₃⁰f(x)dx` and `∫₋₃³(f(x)+2)dx`."
         },
         "solution": {
-          "he": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`",
-          "en": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`"
+          "he": "לסימטריה האי־זוגית יש תרומות מנוגדות משני צדי האפס. לתוספת הקבועה יש תרומה השווה לקבוע כפול אורך הקטע. `∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`",
+          "en": "Odd symmetry gives opposite contributions on either side of zero. The added constant contributes its value times the interval length. `∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1954,6 +1972,7 @@
           "he": "שטח המשולש 4. מ־2.5 עד 4 נשאר משולש בגובה 1 וברוחב 1.5, ולכן עד 2.5 הצטבר `4−0.75=3.25`.",
           "en": "The full triangle has area 4. The remaining triangle from 2.5 to 4 has height 1 and base 1.5, so the accumulated area is `4−0.75=3.25`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1994,6 +2013,7 @@
           "he": "ההצבה `u=2x` נותנת `dx=du/2` וגבולות 0 ו־2, ולכן התוצאה `7/2`.",
           "en": "With `u=2x`, `dx=du/2` and the limits become 0 and 2, giving `7/2`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2103,6 +2123,7 @@
           "he": "`f(x)=x³, a=0` דוגמה נגדית. השיפוע אפס והפונקציה עולה משני הצדדים.",
           "en": "`f(x)=x³, a=0` is a counterexample. Its slope vanishes and it increases through zero."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2146,9 +2167,10 @@
           "en": "A real geometric sequence has `a₁=2, a₃=8`. Is the second term unique?"
         },
         "solution": {
-          "he": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`",
-          "en": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`"
+          "he": "מן האיבר הראשון לשלישי עוברים בשתי הכפלות. המנה יכולה להיות חיובית או שלילית, ושתי הבחירות מובילות לאותו איבר שלישי. `q²=4 ⇒ q=±2 ⇒ a₂=±4`",
+          "en": "Two ratio steps separate the first and third terms. A positive ratio and a negative ratio can give the same third term. `q²=4 ⇒ q=±2 ⇒ a₂=±4`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2185,9 +2207,10 @@
           "en": "Can two disjoint events with positive probabilities be independent? Justify."
         },
         "solution": {
-          "he": "`P(A∩B)=0<P(A)P(B)`, בניגוד לתנאי אי־תלות.",
-          "en": "`P(A∩B)=0<P(A)P(B)`, violating independence."
+          "he": "מאורעות זרים אינם מתרחשים יחד, ואילו מכפלת שתי הסתברויות חיוביות היא חיובית. תנאי אי־התלות אינו מתקיים. `P(A∩B)=0<P(A)P(B)`, בניגוד לתנאי אי־תלות.",
+          "en": "Disjoint events have zero probability of occurring together. The product of two positive probabilities is positive, violating the independence condition. `P(A∩B)=0<P(A)P(B)`, violating independence."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "P(A∩B)",
@@ -2227,9 +2250,10 @@
           "en": "A triangle has area 12 and two sides 6 and 4. Is their included angle determined uniquely?"
         },
         "solution": {
-          "he": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`",
-          "en": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`"
+          "he": "מחצית מכפלת שתי הצלעות כבר שווה לשטח הנתון. לכן סינוס הזווית הכלואה חייב להיות 1, ערך שמתקבל בזווית פנימית אחת בלבד. `12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`",
+          "en": "Half the product of the sides already equals the area. The included angle must therefore have sine one, attained by only one interior angle. `12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "sin γ",
@@ -2261,6 +2285,7 @@
           "he": "קחו `f(x)=x/√(1+x²)+2`. הנגזרת `(1+x²)^(−3/2)>0` והערכים בין 1 ל־3.",
           "en": "Take `f(x)=x/√(1+x²)+2`. Its derivative is `(1+x²)^(−3/2)>0` and its range lies between 1 and 3."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2310,9 +2335,10 @@
           "en": "In a triangle of sides 5, 7 and 8, is the angle opposite 8 acute or obtuse? Decide without computing the angle."
         },
         "solution": {
-          "he": "לפי משפט הקוסינוסים `cos γ=(25+49−64)/(2·5·7)>0`, ולכן הזווית חדה.",
-          "en": "The cosine rule gives `cos γ=(25+49−64)/(2·5·7)>0`, so it is acute."
+          "he": "לפי משפט הקוסינוסים סימן הקוסינוס נקבע מהשוואת ריבוע הצלע שמול הזווית לסכום ריבועי שתי האחרות. קוסינוס חיובי מתאים לזווית חדה. לפי משפט הקוסינוסים `cos γ=(25+49−64)/(2·5·7)>0`, ולכן הזווית חדה.",
+          "en": "By the cosine rule the sign of the cosine follows from comparing the opposite squared side to the sum of the other squared sides. Positive cosine means an acute angle. The cosine rule gives `cos γ=(25+49−64)/(2·5·7)>0`, so it is acute."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "cos γ",
@@ -2359,6 +2385,7 @@
           "he": "`f(x)=x` אי־זוגית, אבל `f′(x)=1` זוגית ואינה אי־זוגית.",
           "en": "`f(x)=x` is odd, but `f′(x)=1` is even and not odd."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2401,9 +2428,10 @@
           "en": "From `sin u=sin v` a student concludes `u=v`. Give two distinct angles between 0° and 180° as a counterexample and explain."
         },
         "solution": {
-          "he": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`",
-          "en": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`"
+          "he": "זוויות שונות שמשלימות יחד ל־180 מעלות הן בעלות אותו סינוס. כל זוג כזה בתחום הנתון, פרט לשתי זוויות של 90 מעלות, מספק דוגמה. `u=30°, v=150°; sin(180°−u)=sin u=1/2`",
+          "en": "Distinct supplementary angles have equal sines. Any such pair in the given range works, except the repeated right angle. `u=30°, v=150°; sin(180°−u)=sin u=1/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2438,6 +2466,7 @@
           "he": "יחס הדמיון הוא שורש יחס השטחים, `3:4=6:8`, והוא גם יחס הגבהים המתאימים.",
           "en": "The similarity ratio is the square root of the area ratio, `3:4=6:8`, also the ratio of corresponding heights."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2483,6 +2512,7 @@
           "he": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. הסכומים הם השואפים ל־1.",
           "en": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. The partial sums tend to 1."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2643,9 +2673,10 @@
           "en": "Evaluate the integral of `2x/(x²+4)` from 0 to 2 exactly."
         },
         "solution": {
-          "he": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`",
-          "en": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`"
+          "he": "המונה הוא נגזרת המכנה. לכן קדומה היא הלוגריתם הטבעי של המכנה החיובי, והפרש הלוגריתמים הוא לוגריתם המנה. `[ln(x²+4)]₀²=ln 8−ln 4=ln 2`",
+          "en": "The numerator is the derivative of the denominator. An antiderivative is the natural logarithm of that positive denominator, and the difference of logarithms is the logarithm of a quotient. `[ln(x²+4)]₀²=ln 8−ln 4=ln 2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2742,9 +2773,10 @@
           "en": "Solve `ln(x+3)−ln(x−1)=ln 3`."
         },
         "solution": {
-          "he": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`",
-          "en": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`"
+          "he": "תחילה דורשים ששני הארגומנטים יהיו חיוביים. הפרש הלוגריתמים הוא לוגריתם המנה, והפתרון שמתקבל עומד בתחום. `x>1, (x+3)/(x−1)=3 ⇒ x=3`",
+          "en": "Both logarithm arguments must first be positive. Combine their difference into the logarithm of a quotient and check the resulting solution in the domain. `x>1, (x+3)/(x−1)=3 ⇒ x=3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2838,9 +2870,10 @@
           "en": "An exponentially decaying amount falls from 150 to 96 in two hours. Find the exact elapsed time to reach 60."
         },
         "solution": {
-          "he": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`",
-          "en": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`"
+          "he": "בשעתיים נשארו 64% מהכמות, ולכן המקדם לשעה הוא השורש החיובי של 0.64. כדי למצוא את הזמן שבו נשארים 40% משווים חזקה של המקדם ל־0.4. `q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`",
+          "en": "After two hours 64% remains, so the hourly factor is the positive square root of 0.64. For the time at which 40% remains, equate a power of that factor to 0.4. `q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2930,9 +2963,10 @@
           "en": "Find the area between `y=eˣ` and `y=e^(−x)` on `0≤x≤ln 2`."
         },
         "solution": {
-          "he": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`",
-          "en": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`"
+          "he": "מימין לאפס הפונקציה המעריכית העולה היא העליונה. מחסרים ממנה את היורדת ומחשבים את האינטגרל של ההפרש. `A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`",
+          "en": "To the right of zero the increasing exponential lies above the decreasing one. Integrate their upper-minus-lower difference. `A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3023,9 +3057,10 @@
           "en": "Give a parametric representation of the line through `(1,−2,0)` and `(3,1,4)`."
         },
         "solution": {
-          "he": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`",
-          "en": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`"
+          "he": "לוקחים את אחת הנקודות כנקודת מוצא. ההפרש בין הנקודות הוא וקטור כיוון לאורך הישר. כפל שלו בפרמטר ממשי נותן את כל הנקודות על הישר. `r=(1,−2,0)+t(2,3,4), t∈ℝ`",
+          "en": "Choose either point as a starting point. Their displacement gives a direction along the line. Real multiples of it generate every point on that line. `r=(1,−2,0)+t(2,3,4), t∈ℝ`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3078,9 +3113,10 @@
           "en": "Find a plane through `(2,−1,3)` with normal `(1,2,−1)`."
         },
         "solution": {
-          "he": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`",
-          "en": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`"
+          "he": "כל וקטור מהנקודה הנתונה לנקודה אחרת במישור ניצב לנורמל. לכן המכפלה הסקלרית שלו בנורמל חייבת להתאפס. `(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`",
+          "en": "The displacement from the given point to any other point on the plane is perpendicular to the normal. Its dot product with the normal must vanish. `(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3120,6 +3156,7 @@
           "he": "בהצבה מתקבל `t+(2−t)+1=3` לכל t.",
           "en": "Substitution yields `t+(2−t)+1=3` for every t."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3160,9 +3197,10 @@
           "en": "Intersect `r=(1,0,2)+t(2,1,−1)` with `x+y+z=7`."
         },
         "solution": {
-          "he": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`",
-          "en": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`"
+          "he": "מציבים את שלושת רכיבי הנקודה הכללית שעל הישר במשוואת המישור. ערך הפרמטר שמתקבל קובע את נקודת החיתוך. `3+2t=7 ⇒ t=2 ⇒ (5,2,0)`",
+          "en": "Substitute the coordinates of a general point on the line into the plane equation. The resulting parameter gives the intersection point. `3+2t=7 ⇒ t=2 ⇒ (5,2,0)`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3199,9 +3237,10 @@
           "en": "Find the distance from `(3,−1,4)` to `2x−y+2z=6`."
         },
         "solution": {
-          "he": "`d=|6+1+8−6|/√(4+1+4)=3`",
-          "en": "`d=|6+1+8−6|/√(4+1+4)=3`"
+          "he": "הערך המוחלט של ההפרש בין שני אגפי משוואת המישור בנקודה מודד מרחק לאחר חלוקה באורך הנורמל. `d=|6+1+8−6|/√(4+1+4)=3`",
+          "en": "Evaluate the plane equation at the point and take the absolute residual. Divide by the normal’s length to convert that value to a distance. `d=|6+1+8−6|/√(4+1+4)=3`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3236,9 +3275,10 @@
           "en": "A line of direction `(1,1,√2)` crosses the xy-plane. Find its acute angle with the plane."
         },
         "solution": {
-          "he": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`",
-          "en": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`"
+          "he": "הרכיב האנכי של וקטור הכיוון ניצב למישור. היחס בין גודלו לאורך הווקטור הוא סינוס הזווית החדה עם המישור. `sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`",
+          "en": "The vertical component is perpendicular to the plane. Its magnitude divided by the vector length is the sine of the acute angle with the plane. `sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "sin θ",
@@ -3379,9 +3419,10 @@
           "en": "A triangular pyramid has vertices `(0,0,0),(6,0,0),(0,4,0),(1,1,5)`. Find its volume and the apex distance from the xy-base plane."
         },
         "solution": {
-          "he": "`B=6·4/2=12, h=5, V=Bh/3=20`",
-          "en": "`B=6·4/2=12, h=5, V=Bh/3=20`"
+          "he": "שני המקצועות בבסיס יוצאים מן הראשית וניצבים זה לזה. גובה הפירמידה הוא המרחק האנכי של הקודקוד ממישור הבסיס. `B=6·4/2=12, h=5, V=Bh/3=20`",
+          "en": "The two base edges from the origin are perpendicular. The height is the apex’s vertical distance from the base plane. `B=6·4/2=12, h=5, V=Bh/3=20`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3446,9 +3487,10 @@
           "en": "Write `(3+4i)/(2−i)` in Cartesian form."
         },
         "solution": {
-          "he": "`(3+4i)(2+i)/5=(2+11i)/5`",
-          "en": "`(3+4i)(2+i)/5=(2+11i)/5`"
+          "he": "כופלים את המונה ואת המכנה בצמוד של המכנה. כך המכנה נעשה ממשי ואפשר לקרוא בנפרד את שני הרכיבים. `(3+4i)(2+i)/5=(2+11i)/5`",
+          "en": "Multiply numerator and denominator by the denominator’s conjugate. This makes the denominator real so the two components can be read separately. `(3+4i)(2+i)/5=(2+11i)/5`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3484,9 +3526,10 @@
           "en": "Find the real and imaginary parts of `z=(1−i)⁶`."
         },
         "solution": {
-          "he": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`",
-          "en": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`"
+          "he": "נוח לחשב קודם את הריבוע ולהעלות אותו בחזקה שלישית. התוצאה מדומה טהורה ולכן החלק הממשי אפס. `(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`",
+          "en": "Square first, then cube the result. The resulting number is purely imaginary, so its real part is zero. `(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3559,9 +3602,10 @@
           "en": "Solve `z²−6z+13=0` and describe the symmetry of the roots."
         },
         "solution": {
-          "he": "`(z−3)²=−4 ⇒ z=3±2i`. הנקודות סימטריות ביחס לציר הממשי.",
-          "en": "`(z−3)²=−4 ⇒ z=3±2i`. The points are reflections across the real axis."
+          "he": "השלמת ריבוע נותנת שני שורשים צמודים. הם בעלי אותו שיעור ממשי ושיעורים מדומים מנוגדים. `(z−3)²=−4 ⇒ z=3±2i`. הנקודות סימטריות ביחס לציר הממשי.",
+          "en": "Complete the square to find the conjugate roots. They have equal real coordinates and opposite imaginary coordinates. `(z−3)²=−4 ⇒ z=3±2i`. The points are reflections across the real axis."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3653,9 +3697,10 @@
           "en": "Under `w=(1+i)z`, how do the length and direction of a nonzero position vector change?"
         },
         "solution": {
-          "he": "`1+i=√2 cis(π/4)`. האורך מוכפל ב־`√2` והווקטור מסתובב נגד השעון ב־45°.",
-          "en": "`1+i=√2 cis(π/4)`. Length is multiplied by `√2` and the direction rotates 45° counterclockwise."
+          "he": "בכפל מספרים מרוכבים כופלים את הערכים המוחלטים ומחברים את הזוויות. הצגת הכופל בצורה קוטבית נותנת ישירות את מקדם ההגדלה ואת הסיבוב. `1+i=√2 cis(π/4)`. האורך מוכפל ב־`√2` והווקטור מסתובב נגד השעון ב־45°.",
+          "en": "Complex multiplication multiplies lengths and adds arguments. The polar form of the multiplier gives the scale and rotation directly. `1+i=√2 cis(π/4)`. Length is multiplied by `√2` and the direction rotates 45° counterclockwise."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3725,9 +3770,10 @@
           "en": "The four roots of `z⁴=16` form a square. Find its area."
         },
         "solution": {
-          "he": "`z=±2,±2i`. שני האלכסונים באורך 4, ולכן `A=4·4/2=8`.",
-          "en": "`z=±2,±2i`. Both diagonals have length 4, hence `A=4·4/2=8`."
+          "he": "ארבעת השורשים נמצאים על הצירים במרחק 2 מהראשית. שני זוגות השורשים הנגדיים הם אלכסוני הריבוע. `z=±2,±2i`. שני האלכסונים באורך 4, ולכן `A=4·4/2=8`.",
+          "en": "All four roots lie on the axes two units from the origin. The pairs of opposite roots form the diagonals of the square. `z=±2,±2i`. Both diagonals have length 4, hence `A=4·4/2=8`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3854,9 +3900,10 @@
           "en": "Find the locus of points P equidistant from `A(−3,2)` and `B(5,2)`."
         },
         "solution": {
-          "he": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`",
-          "en": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`"
+          "he": "כל הנקודות שמרחקיהן משני קצות קטע שווים נמצאות על האנך האמצעי, וכל נקודה על האנך האמצעי שוות־מרחק מהם. הקטע אופקי ואמצעו בעל שיעור אופקי 1. `PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`",
+          "en": "The perpendicular bisector consists exactly of the points equidistant from the endpoints. This segment is horizontal and its midpoint has x-coordinate one. `PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -4127,6 +4174,7 @@
           "he": "`|y|=2|x| ⇔ y=2x` או `y=−2x`. הראשית כלולה כי שני המרחקים אפס.",
           "en": "`|y|=2|x| ⇔ y=2x` or `y=−2x`. The origin is included because both distances vanish."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -4304,6 +4352,7 @@
           "he": "`8|y|/2=12 ⇔ y=3` או `y=−3`. כל x אפשרי בשני הישרים.",
           "en": "`8|y|/2=12 ⇔ y=3` or `y=−3`. Every x on either line works."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {

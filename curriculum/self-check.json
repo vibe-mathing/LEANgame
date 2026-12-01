@@ -6,10 +6,10 @@
     {"fields":[{"label":["ΔV/Δt [L/min]","ΔV/Δt [L/min]"],"type":"num","answer":"-3"}],"review":["הסבירו במילים מה פירוש הסימן השלילי.","Interpret the negative rate in context."]},
     {"fields":[{"label":["V(t)","V(t)"],"type":"poly","answer":"t:12+6*t"}],"review":["מה מייצג האיבר הקבוע במכל?","What does the constant term represent in the tank?"]},
     {"fields":[{"label":["T(t)","T(t)"],"type":"poly","answer":"t:9+4*t"},{"label":["T(5) [°]","T(5) [°]"],"type":"num","answer":"29"}]},
-    {"fields":[],"review":["הבחינו בין השינוי במרחק מהבית לבין אורך המסלול. תארו מסלול אפשרי.","Distinguish distance from home from distance travelled. Describe a possible route."]},
+    {"fields":[{"label":["האם מרחק ההליכה חייב להיות 3 ק״מ?","Must the walk be exactly 3 km?"],"type":"binary","answer":"no"}],"review":["הבחינו בין השינוי במרחק מהבית לבין אורך המסלול. תארו מסלול אפשרי.","Distinguish distance from home from distance travelled. Describe a possible route."]},
     {"fields":[{"label":["C(F)","C(F)"],"type":"poly","answer":"F:(F-32)/1.8"},{"label":["C(59) [°C]","C(59) [°C]"],"type":"num","answer":"15"}]},
     {"fields":[{"label":["b [cm]","b [cm]"],"type":"num","answer":"9"}],"review":["בדקו את הנוסחה הסמלית על ידי הצבה מחדש בנוסחת השטח.","Check the rearranged formula by substituting it back into the area formula."]},
-    {"fields":[],"review":["השוו את השיפוע משני צדי כל נקודת אמצע.","Compare the slopes on the two sides of each midpoint."]}
+    {"fields":[{"label":["האם אפשר למצע גם בדקה 5?","Does averaging also work at minute 5?"],"type":"binary","answer":"no"}],"review":["השוו את השיפוע משני צדי כל נקודת אמצע.","Compare the slopes on the two sides of each midpoint."]}
   ],
   "3-linear": [
     {"fields":[{"label":["C(n)","C(n)"],"type":"poly","answer":"n:180+7*n"},{"label":["C(32) [₪]","C(32) [₪]"],"type":"num","answer":"404"}]},
@@ -348,13 +348,13 @@
     {"fields":[{"label":["f(x)=ax²+bx+c · a;b;c","f(x)=ax²+bx+c · a;b;c"],"type":"data","answer":"coeff"}],"custom":"integral"}
   ],
   "5-short": [
-    {"fields":[],"review":["חפשו פונקציה עם משיק אופקי שאינה מחליפה כיוון. אמתו את שני התנאים בנקודה.","Exhibit a function with a horizontal tangent but no change of monotonicity, and verify both conditions."]},
+    {"fields":[{"label":["האם בהכרח יש קיצון?","Must there be a local extremum?"],"type":"binary","answer":"no"}],"review":["חפשו פונקציה עם משיק אופקי שאינה מחליפה כיוון. אמתו את שני התנאים בנקודה.","Exhibit a function with a horizontal tangent but no change of monotonicity, and verify both conditions."]},
     {"fields":[{"label":["a₂","a₂"],"type":"set","answer":"-4;4"},{"label":["איבר יחיד?","Unique term?"],"type":"binary","answer":"no"}]},
     {"fields":[{"label":["האם אי־תלות אפשרית?","Can they be independent?"],"type":"binary","answer":"no"}],"review":["השוו את הסתברות החיתוך למכפלת ההסתברויות.","Compare the intersection probability with the product."]},
     {"fields":[{"label":["γ [°]","γ [°]"],"type":"num","answer":"90"},{"label":["זווית יחידה?","Unique angle?"],"type":"binary","answer":"yes"}]},
-    {"fields":[],"review":["תנו פונקציה שנגזרתה חיובית בכל הישר ושערכיה נשארים באותו צד של אפס.","Exhibit a function with positive derivative on the whole line and range strictly on one side of zero."]},
+    {"fields":[{"label":["האם הגרף חייב לחצות את ציר האופק?","Must the graph cross the x-axis?"],"type":"binary","answer":"no"}],"review":["תנו פונקציה שנגזרתה חיובית בכל הישר ושערכיה נשארים באותו צד של אפס.","Exhibit a function with positive derivative on the whole line and range strictly on one side of zero."]},
     {"fields":[{"label":["זווית חדה?","Acute angle?"],"type":"binary","answer":"yes"}],"review":["הכריעו לפי סימן הקוסינוס או בהשוואת ריבועי הצלעות, בלי לחשב את הזווית.","Justify the sign of the cosine or compare squared sides without computing the angle."]},
-    {"fields":[],"review":["בדקו דוגמה לפונקציה אי־זוגית, וגזרו אותה כדי להכריע בטענה.","Test an odd function and differentiate it to decide the claim."]},
+    {"fields":[{"label":["האם הנגזרת חייבת להיות אי־זוגית?","Must the derivative be odd?"],"type":"binary","answer":"no"}],"review":["בדקו דוגמה לפונקציה אי־זוגית, וגזרו אותה כדי להכריע בטענה.","Test an odd function and differentiate it to decide the claim."]},
     {"fields":[{"label":["u [°]","u [°]"],"type":"data","answer":"angle"},{"label":["v [°]","v [°]"],"type":"data","answer":"angle"}],"review":["נמקו את שוויון הסינוסים בעזרת הזהות המתאימה.","Explain the equal sines using the appropriate identity."],"custom":"angles"},
     {"fields":[{"label":["האם הגבהים מתאימים?","Are the heights possible?"],"type":"binary","answer":"yes"}],"review":["קשרו בין יחס השטחים ליחס הדמיון והשוו ליחס הגבהים.","Relate area ratio to linear scale, then compare it with the heights."]},
     {"fields":[{"label":["גבול האיבר","Limit of the terms"],"type":"num","answer":"0"}],"review":["חשבו את האיבר כהפרש בין סכומים והבדילו בין שני הגבולות.","Derive the term from successive sums and distinguish the two limits."]}

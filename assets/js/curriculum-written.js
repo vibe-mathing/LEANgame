@@ -23,8 +23,7 @@ export function bindComparison(section, key) {
   let checkedAnswers = null;
 
   function showComplete() {
-    status.textContent = word('התשובה הסופית נבדקה. סימנתם שהשוויתם את הנימוק בעצמכם.',
-      'The final answer was checked. You marked your reasoning as self-reviewed.');
+    status.textContent = word('סימנתם שהשלמתם את ההשוואה העצמית.', 'You marked your self-review as complete.');
     confirm.disabled = true;
   }
   if (saved.complete) {
@@ -54,7 +53,10 @@ export function bindComparison(section, key) {
       return;
     }
     if (!checkedAnswers) {
-      status.textContent = word('בדקו תחילה את התשובה הסופית.', 'Check the final answer first.');
+      const openAnswer = section.closest('.wb-sheet').querySelector('#wbOpenAnswer');
+      status.textContent = openAnswer ? word('הזינו תחילה את התשובה הסופית.', 'Enter your final answer first.')
+        : word('בדקו תחילה את התשובה הסופית.', 'Check the final answer first.');
+      openAnswer?.focus();
       return;
     }
     try {

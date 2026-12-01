@@ -1,8 +1,8 @@
 import { esc, L, t } from './i18n.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
-import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=written-1';
-import { mountSelfCheck } from './curriculum-self-check.js?v=ai-review-1';
-import { bindComparison, writtenReview } from './curriculum-written.js';
+import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-review-2';
+import { mountSelfCheck } from './curriculum-self-check.js?v=curriculum-review-2';
+import { bindComparison, writtenReview } from './curriculum-written.js?v=curriculum-review-2';
 import { completed, progressKey } from './curriculum-credit.js';
 import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
 
@@ -38,7 +38,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=written-1', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=curriculum-review-2', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -90,7 +90,7 @@ function questionPage(host, meta, group, n, subject, context) {
       <textarea id="wbReason" rows="4" dir="auto" aria-describedby="wbReasonHelp"></textarea>
       <div data-written-ai></div>
       <details class="lean-peek wb-solution wb-comparison"><summary>${word('הצגת נימוק לדוגמה להשוואה', 'Show example reasoning to compare')}</summary>
-        <p>${renderText(L(q.writtenReason))}</p>
+        <p>${renderText(L(q.writtenReason === true ? q.solution : q.writtenReason))}</p>
         <button type="button" class="btn btn-ghost">${word('השוויתי את הנימוקים', 'I compared the explanations')}</button></details>
       <p class="wb-verdict" role="status" aria-live="polite"></p>
     </section>

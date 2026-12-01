@@ -3,7 +3,7 @@ import { glyph } from './icons.js';
 import { TOPICS } from './data.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { journeyCompleted, progressKey } from './curriculum-credit.js';
-import { writtenReview } from './curriculum-written.js';
+import { writtenReview } from './curriculum-written.js?v=curriculum-review-2';
 
 const word = (he, en) => L({he, en});
 const level = n => t('cur.units', {n});

@@ -29,9 +29,10 @@
           "en": "Find the population standard deviation of `1,2,2,3`."
         },
         "solution": {
-          "he": "`μ=2, S=√[(1+0+0+1)/4]=√2/2`",
-          "en": "`μ=2, S=√[(1+0+0+1)/4]=√2/2`"
+          "he": "הממוצע הוא 2. רק שתי המדידות הקיצוניות תורמות לריבועי הסטיות. לשונות באוכלוסייה מחלקים בארבע, ואז מוציאים שורש. `μ=2, S=√[(1+0+0+1)/4]=√2/2`",
+          "en": "The mean is 2. Only the two extreme readings contribute to the squared deviations. For population variance divide by four, then take the square root for the standard deviation. `μ=2, S=√[(1+0+0+1)/4]=√2/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "μ",
@@ -60,9 +61,10 @@
           "en": "Groups of 15 and 25 pupils averaged 80 and 68. Find the pooled mean."
         },
         "solution": {
-          "he": "`(15·80+25·68)/40=72.5`",
-          "en": "`(15·80+25·68)/40=72.5`"
+          "he": "משחזרים את סכום הציונים של כל קבוצה על ידי כפל הממוצע בגודלה. מחלקים את הסכום המשותף במספר התלמידים הכולל. `(15·80+25·68)/40=72.5`",
+          "en": "Multiply each mean by its group size to recover the two score totals. Divide the combined total by the combined group size. `(15·80+25·68)/40=72.5`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -97,9 +99,10 @@
           "en": "Scores follow `Y=1.2X−5`. X has mean 65 and SD 8. Find both measures for Y."
         },
         "solution": {
-          "he": "`μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`",
-          "en": "`μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`"
+          "he": "הכפל משנה הן את הממוצע והן את מידת הפיזור. חיסור הקבוע מזיז את הממוצע, והמרחקים ממנו נשמרים לאחר ההזזה. `μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`",
+          "en": "Scaling changes both the mean and the spread. Subtracting the constant shifts the mean while preserving distances from that shifted mean. `μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -131,9 +134,10 @@
           "en": "The regression of y on x has slope 1.5 and means `(x̄,ȳ)=(4,13)`. Find the line."
         },
         "solution": {
-          "he": "`ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`",
-          "en": "`ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`"
+          "he": "ישר הרגרסיה עובר בנקודת הממוצעים. מציבים אותה יחד עם השיפוע בנוסחת ישר לפי נקודה ושיפוע. `ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`",
+          "en": "The regression line passes through the point of means. Use that point and the given slope in the point-slope equation. `ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -163,9 +167,10 @@
           "en": "For `r=−0.6, S_x=3, S_y=10`, find the slope in the regression of y on x."
         },
         "solution": {
-          "he": "`m=rS_y/S_x=−2`",
-          "en": "`m=rS_y/S_x=−2`"
+          "he": "שיפוע הרגרסיה של המשתנה המוסבר על המשתנה המסביר מתקבל מכפל המתאם ביחס בין סטיות התקן בסדר הזה. `m=rS_y/S_x=−2`",
+          "en": "For regression of y on x, multiply the correlation by the response standard deviation divided by the predictor standard deviation. `m=rS_y/S_x=−2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -186,9 +191,10 @@
           "en": "The line `ŷ=24−0.5x` predicts time in minutes. At `x=10` the observation was 22. Find observed minus predicted."
         },
         "solution": {
-          "he": "`ŷ=19, e=22−19=3 min`",
-          "en": "`ŷ=19, e=22−19=3 min`"
+          "he": "תחילה מנבאים זמן לפי הישר. השארית חיובית מפני שהתצפית בפועל גדולה מהזמן החזוי. `ŷ=19, e=22−19=3 min`",
+          "en": "First predict the time using the line. The residual is positive because the observation exceeds the prediction. `ŷ=19, e=22−19=3 min`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -223,9 +229,10 @@
           "en": "A regression has slope 0.9 and `S_x=4, S_y=6`. Find the correlation."
         },
         "solution": {
-          "he": "`r=0.9·4/6=0.6`",
-          "en": "`r=0.9·4/6=0.6`"
+          "he": "מבודדים את המתאם מנוסחת שיפוע הרגרסיה. משתמשים בסטיית התקן של המשתנה המסביר במונה. `r=0.9·4/6=0.6`",
+          "en": "Isolate the correlation in the regression-slope formula. The predictor standard deviation goes in the numerator. `r=0.9·4/6=0.6`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "r",
@@ -246,6 +253,7 @@
           "he": "לראשון ערך מוחלט גדול יותר, `0.87>0.65`, וכיוון הקשר שלילי.",
           "en": "The first has greater absolute correlation, `0.87>0.65`, and its direction is negative."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -292,9 +300,10 @@
           "en": "Add 3 to every x and keep y unchanged. The original line is `ŷ=2x+5`. Rewrite it in the new variable u."
         },
         "solution": {
-          "he": "`u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`",
-          "en": "`u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`"
+          "he": "אחרי ההזזה המשתנה הישן קטן ב־3 מן החדש. מחליפים את המשתנה הישן בביטוי הזה במשוואת הישר. `u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`",
+          "en": "The old variable is three less than the new one. Substitute that expression for the old variable in the line equation. `u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -325,6 +334,7 @@
           "he": "התחזית 45. המדגם אינו בודק אם הקשר הליניארי נמשך עד 50.",
           "en": "The prediction is 45. The sample provides no observations to check that the linear pattern continues to 50."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -390,9 +400,10 @@
           "en": "Scores are normal with mean 72 and SD 8. What proportion lies below 78?"
         },
         "solution": {
-          "he": "`z=0.75 ⇒ Φ(0.75)≈0.7730`",
-          "en": "`z=0.75 ⇒ Φ(0.75)≈0.7730`"
+          "he": "ציון 78 גבוה מהממוצע בשלושה רבעים של סטיית תקן. השטח שמשמאל לציון התקן המתאים מופיע בטבלה ישירות. `z=0.75 ⇒ Φ(0.75)≈0.7730`",
+          "en": "A score of 78 is three quarters of a standard deviation above the mean. The table directly gives the area to the left of that z-score. `z=0.75 ⇒ Φ(0.75)≈0.7730`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "z",
@@ -424,9 +435,10 @@
           "en": "Mean mass is 200 g with SD 12. Find the probability of a mass above 215 g."
         },
         "solution": {
-          "he": "`1−Φ(1.25)≈0.1060`",
-          "en": "`1−Φ(1.25)≈0.1060`"
+          "he": "המסה גבוהה מהממוצע ב־15 גרם, שהם 1.25 סטיות תקן. הטבלה נותנת את השטח שמשמאל ולכן מחסרים אותו מ־1 לקבלת הזנב הימני. `1−Φ(1.25)≈0.1060`",
+          "en": "The mass is 15 grams above the mean, or 1.25 standard deviations. Subtract the left-tail table entry from 1 for the right tail. `1−Φ(1.25)≈0.1060`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "z",
@@ -458,9 +470,10 @@
           "en": "Times have mean 32 min and SD 4. What proportion is between 30 and 35?"
         },
         "solution": {
-          "he": "`Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`",
-          "en": "`Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`"
+          "he": "ממירים כל גבול לציון תקן. חיסור השטח המצטבר עד הגבול הנמוך מהשטח עד הגבול הגבוה משאיר את התחום שביניהם. `Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`",
+          "en": "Standardize both limits. Subtracting the lower cumulative area from the upper cumulative area leaves the band between them. `Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -496,9 +509,10 @@
           "en": "Among 2,000 candidates, about how many should score at least 84 with mean 70 and SD 10? Round to the nearest person."
         },
         "solution": {
-          "he": "`2000[1−Φ(1.4)]≈2000·0.0810≈162`",
-          "en": "`2000[1−Φ(1.4)]≈2000·0.0810≈162`"
+          "he": "מחשבים תחילה את הסיכוי של מועמד יחיד לעבור את הסף. מכפילים במספר המועמדים ומעגלים למספר שלם. `2000[1−Φ(1.4)]≈2000·0.0810≈162`",
+          "en": "Find the upper-tail probability for one candidate. Multiply it by the number of candidates and round to a whole person. `2000[1−Φ(1.4)]≈2000·0.0810≈162`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "z",
@@ -530,9 +544,10 @@
           "en": "About 15.9% fall below the pass mark. Mean is 65 and SD 7. Find the mark."
         },
         "solution": {
-          "he": "`Φ(−1)≈0.1590 ⇒ x=65−7=58`",
-          "en": "`Φ(−1)≈0.1590 ⇒ x=65−7=58`"
+          "he": "לפי הטבלה, השטח המבוקש משמאל מתאים לציון תקן של מינוס אחת. מחסרים סטיית תקן אחת מהממוצע. `Φ(−1)≈0.1590 ⇒ x=65−7=58`",
+          "en": "The given left-tail area corresponds to a standard score of minus one. Subtract one standard deviation from the mean. `Φ(−1)≈0.1590 ⇒ x=65−7=58`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -567,9 +582,10 @@
           "en": "About 89.4% of sizes are below 55 and SD is 4. Use the table to recover the mean."
         },
         "solution": {
-          "he": "`Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`",
-          "en": "`Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`"
+          "he": "לפי הטבלה, הסף 55 נמצא 1.25 סטיות תקן מעל הממוצע. חוזרים ממנו אל הממוצע בחיסור חמש יחידות. `Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`",
+          "en": "The table puts 55 at 1.25 standard deviations above the mean. Step back by five units to recover the mean. `Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "z",
@@ -601,9 +617,10 @@
           "en": "Mean depth is 18 m and about 69.2% of readings are below 20 m. Find the SD."
         },
         "solution": {
-          "he": "`Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`",
-          "en": "`Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`"
+          "he": "השטח הנתון מתאים לציון תקן של חצי. הפער של שני מטרים שווה אפוא לחצי סטיית תקן. `Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`",
+          "en": "The given area corresponds to a z-score of one half. The two-metre gap is therefore half a standard deviation. `Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "z",
@@ -635,9 +652,10 @@
           "en": "A production line has mean 100 mm and SD 2 mm. Parts between 97 and 103 mm pass. Find the rejected proportion."
         },
         "solution": {
-          "he": "`2[1−Φ(1.50)]≈0.1340`",
-          "en": "`2[1−Φ(1.50)]≈0.1340`"
+          "he": "הגבולות סימטריים סביב הממוצע ונמצאים במרחק סטייה וחצי ממנו. מחוץ לגבולות יש שני זנבות שווי שטח. `2[1−Φ(1.50)]≈0.1340`",
+          "en": "Both limits lie one and a half standard deviations from the mean. The rejected observations are in two equal tails. `2[1−Φ(1.50)]≈0.1340`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -709,9 +727,10 @@
           "en": "Among values above the mean of a normal population, what percentage is also more than one SD above the mean?"
         },
         "solution": {
-          "he": "`100[1−Φ(1)]/0.5≈31.8%`",
-          "en": "`100[1−Φ(1)]/0.5≈31.8%`"
+          "he": "ההסתברות שמעל הממוצע היא חצי. כדי לחשב אחוז מתוך קבוצה זו, מחלקים את הסתברות הזנב שמעל סטיית תקן אחת בחצי. `100[1−Φ(1)]/0.5≈31.8%`",
+          "en": "Half the population lies above the mean. Divide the upper-tail probability beyond one standard deviation by one half to express it within this group. `100[1−Φ(1)]/0.5≈31.8%`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -768,9 +787,10 @@
           "en": "A club has 60 members, 35 runners, 25 swimmers and 12 doing both. Find the probability a randomly selected swimmer runs."
         },
         "solution": {
-          "he": "`P(R/S)=12/25`",
-          "en": "`P(R/S)=12/25`"
+          "he": "הבחירה כבר מוגבלת לשחיינים, ולכן מספר השחיינים הוא המכנה. מתוכם 12 גם רצים. `P(R/S)=12/25`",
+          "en": "Selection is restricted to swimmers, so the swimmer count is the denominator. Twelve of them also run. `P(R/S)=12/25`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -802,9 +822,10 @@
           "en": "Line A makes 70% of items with a 2% defect rate. The remaining output has a 5% defect rate. Find the overall defect probability."
         },
         "solution": {
-          "he": "`0.7·0.02+0.3·0.05=0.029`",
-          "en": "`0.7·0.02+0.3·0.05=0.029`"
+          "he": "כל קו תורם בהתאם לחלקו בייצור ולשיעור הפגומים בו. מחברים את ההסתברויות של שני המקורות הזרים. `0.7·0.02+0.3·0.05=0.029`",
+          "en": "Weight each defect rate by that line’s share of output. Add the two mutually exclusive sources of a defective item. `0.7·0.02+0.3·0.05=0.029`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -876,9 +897,10 @@
           "en": "Are events with `P(A)=0.4, P(B)=0.5, P(A∩B)=0.18` independent?"
         },
         "solution": {
-          "he": "`0.4·0.5=0.20≠0.18`, ולכן קיימת תלות.",
-          "en": "`0.4·0.5=0.20≠0.18`, so they are dependent."
+          "he": "אילו המאורעות היו בלתי תלויים, הסתברות החיתוך הייתה מכפלת ההסתברויות. הערך הנתון שונה מן המכפלה. `0.4·0.5=0.20≠0.18`, ולכן קיימת תלות.",
+          "en": "Independence would make the intersection probability equal to the product of the two probabilities. The given intersection differs from that product. `0.4·0.5=0.20≠0.18`, so they are dependent."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -924,9 +946,10 @@
           "en": "Two independent players score with probabilities 0.6 and 0.75. What is the probability exactly one scores?"
         },
         "solution": {
-          "he": "`0.6·0.25+0.4·0.75=0.45`",
-          "en": "`0.6·0.25+0.4·0.75=0.45`"
+          "he": "יש שתי אפשרויות זרות: הראשון קולע והשני מחטיא, או להפך. אי־התלות מאפשרת לכפול בתוך כל אפשרות. `0.6·0.25+0.4·0.75=0.45`",
+          "en": "The first player can score while the second misses, or vice versa. The cases are disjoint, and independence allows multiplication within each case. `0.6·0.25+0.4·0.75=0.45`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -961,9 +984,10 @@
           "en": "Draw two pens without replacement from 5 blue and 4 black. Find the probability of different colours."
         },
         "solution": {
-          "he": "`2·(5/9)(4/8)=5/9`",
-          "en": "`2·(5/9)(4/8)=5/9`"
+          "he": "שני סדרי הצבעים אפשריים ובעלי אותה הסתברות. לאחר ההוצאה הראשונה נשארים שמונה עטים. `2·(5/9)(4/8)=5/9`",
+          "en": "Both colour orders are possible and equally likely. After the first draw only eight pens remain. `2·(5/9)(4/8)=5/9`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -998,9 +1022,10 @@
           "en": "Given `P(A)=0.6, P(B)=0.45, P(A∪B)=0.8`, find the probability of B given A."
         },
         "solution": {
-          "he": "`P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`",
-          "en": "`P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`"
+          "he": "מנוסחת האיחוד משחזרים את ההסתברות לשני המאורעות יחד. מתנים בהתרחשות המאורע הראשון ולכן מחלקים בהסתברותו. `P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`",
+          "en": "Recover the intersection using the union formula. Conditioning on A means dividing that intersection by the probability of A. `P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "P(A∩B)",
@@ -1066,9 +1091,10 @@
           "en": "For independent events `P(A)=0.3, P(A∪B)=0.65`. Find `P(B)`."
         },
         "solution": {
-          "he": "`0.3+p−0.3p=0.65 ⇒ p=0.5`",
-          "en": "`0.3+p−0.3p=0.65 ⇒ p=0.5`"
+          "he": "בנוסחת האיחוד מחליפים את הסתברות החיתוך במכפלה בגלל אי־התלות, ואז פותרים עבור ההסתברות החסרה. `0.3+p−0.3p=0.65 ⇒ p=0.5`",
+          "en": "In the union formula replace the intersection by a product using independence, then solve for the missing probability. `0.3+p−0.3p=0.65 ⇒ p=0.5`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "P(Aᶜ∩B)",
@@ -1149,9 +1175,10 @@
           "en": "In triangle ABC, D is the midpoint of BC and centroid G lies on AD. If `GD=3.5` cm, find AD."
         },
         "solution": {
-          "he": "`AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`",
-          "en": "`AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`"
+          "he": "מרכז הכובד מחלק את התיכון ביחס שתיים לאחת. החלק הקצר, מהמרכז לאמצע הצלע, הוא שליש מאורך התיכון. `AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`",
+          "en": "The centroid divides a median in a two-to-one ratio. The short part from centroid to midpoint is one third of the whole median. `AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1189,6 +1216,7 @@
           "he": "אמצע הצלע שבין שני הקודקודים האחרונים הוא `M=(4,5.5)`. מפגש התיכונים נמצא בשני שלישים מהדרך מהקודקוד הראשון אל M, ולכן `G=(1,1)+(2/3)(3,4.5)=(3,4)`.",
           "en": "The last two vertices have midpoint `M=(4,5.5)`. The centroid lies two thirds of the way from the first vertex to M, so `G=(1,1)+(2/3)(3,4.5)=(3,4)`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1225,6 +1253,7 @@
           "he": "אמצע היתר שווה־מרחק משלושת הקודקודים, והרדיוס 13 ס״מ.",
           "en": "The hypotenuse midpoint is equidistant from the vertices. The radius is 13 cm."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1271,9 +1300,10 @@
           "en": "Given `A(−3,1), B(5,1), C(0,7)`, find the perpendicular bisector of AB."
         },
         "solution": {
-          "he": "האמצע הוא `(1,1)` והקטע אופקי, ולכן `x=1`.",
-          "en": "The midpoint is `(1,1)` and AB is horizontal, giving `x=1`."
+          "he": "לישר אופקי האנך הוא ישר אנכי. לכן משוואת האנך האמצעי נקבעת רק משיעור האמצע האופקי. האמצע הוא `(1,1)` והקטע אופקי, ולכן `x=1`.",
+          "en": "The perpendicular to a horizontal line is vertical. Its equation is fixed by the horizontal coordinate of the midpoint. The midpoint is `(1,1)` and AB is horizontal, giving `x=1`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1394,6 +1424,7 @@
           "he": "האנך לישר AB אנכי. העקב `(−2,0)` ומשמאל לקטע `0≤x≤4`.",
           "en": "The perpendicular to AB is vertical. Its foot `(−2,0)` is left of the segment `0≤x≤4`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -1527,6 +1558,7 @@
           "he": "עקב הגובה `(2,0)` שונה מאמצע AB שהוא `(3,0)`. זוהי דוגמה נגדית.",
           "en": "The altitude foot `(2,0)` differs from midpoint `(3,0)`, giving a counterexample."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2080,9 +2112,10 @@
           "en": "Differentiate `f(x)=2x³−3x²+5` and find the slope at `x=2`."
         },
         "solution": {
-          "he": "`f′=6x²−6x, f′(2)=12`",
-          "en": "`f′=6x²−6x, f′(2)=12`"
+          "he": "גוזרים כל חזקה לפי כלל החזקה. השיפוע בנקודה מתקבל מהצבת שיעור האיקס בנגזרת. `f′=6x²−6x, f′(2)=12`",
+          "en": "Apply the power rule term by term. The slope at a point is the derivative evaluated at its x-coordinate. `f′=6x²−6x, f′(2)=12`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "f′(x)",
@@ -2109,9 +2142,10 @@
           "en": "Find the tangent to `y=(x−3)²` at `x=1`."
         },
         "solution": {
-          "he": "`m=−4, y−4=−4(x−1) ⇒ y=−4x+8`",
-          "en": "`m=−4, y−4=−4(x−1) ⇒ y=−4x+8`"
+          "he": "הנגזרת קובעת את שיפוע המשיק. מחשבים גם את ערך הפונקציה כדי לקבל נקודה שהמשיק עובר דרכה. `m=−4, y−4=−4(x−1) ⇒ y=−4x+8`",
+          "en": "The derivative fixes the tangent slope. Evaluate the function as well to get a point through which the tangent passes. `m=−4, y−4=−4(x−1) ⇒ y=−4x+8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2186,9 +2220,10 @@
           "en": "Find the domain of `f(x)=√(2x−6)` and slope at `x=5`."
         },
         "solution": {
-          "he": "`x≥3, f′=1/√(2x−6), f′(5)=1/2`",
-          "en": "`x≥3, f′=1/√(2x−6), f′(5)=1/2`"
+          "he": "השורש מוגדר כאשר הביטוי שמתחתיו אי־שלילי. לחישוב השיפוע בנקודה הפנימית גוזרים לפי כלל השרשרת. `x≥3, f′=1/√(2x−6), f′(5)=1/2`",
+          "en": "The radicand must be nonnegative for the square root to exist. Use the chain rule to find the slope at the interior point. `x≥3, f′=1/√(2x−6), f′(5)=1/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2270,9 +2305,10 @@
           "en": "The graph of `g(x)=x²+ax+4` has a horizontal tangent at `x=−3`. Find a and the point's height."
         },
         "solution": {
-          "he": "`−6+a=0 ⇒ a=6, g(−3)=−5`",
-          "en": "`−6+a=0 ⇒ a=6, g(−3)=−5`"
+          "he": "במשיק אופקי הנגזרת מתאפסת. התנאי קובע את הפרמטר, שאותו מציבים בפונקציה המקורית למציאת הגובה. `−6+a=0 ⇒ a=6, g(−3)=−5`",
+          "en": "A horizontal tangent has zero derivative. This fixes the parameter. Substitute it into the original function to get the height. `−6+a=0 ⇒ a=6, g(−3)=−5`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "a",
@@ -2304,6 +2340,7 @@
           "he": "הסימן משתנה משלילי לחיובי ב־`−1`. הגורם הריבועי מתאפס ב־2 בלי שינוי סימן.",
           "en": "The sign changes from negative to positive at `−1`. The squared factor vanishes at 2 without a sign change."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2382,6 +2419,7 @@
           "he": "בצמצום מתקבל `y=x+2, x≠2`. בגרף חור בנקודה `(2,4)`.",
           "en": "Cancellation gives `y=x+2, x≠2`. There is a hole at `(2,4)`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2426,9 +2464,10 @@
           "en": "Find all points of `f(x)=x³` whose tangents are parallel to `y=12x−5`."
         },
         "solution": {
-          "he": "`3x²=12 ⇒ (−2,−8),(2,8)`",
-          "en": "`3x²=12 ⇒ (−2,−8),(2,8)`"
+          "he": "למשיקים מקבילים יש אותו שיפוע. משווים את הנגזרת ל־12 ומציבים את שני פתרונות המשוואה בפונקציה המקורית. `3x²=12 ⇒ (−2,−8),(2,8)`",
+          "en": "Parallel tangents have the same slope. Equate the derivative to 12 and evaluate the original function at both solutions. `3x²=12 ⇒ (−2,−8),(2,8)`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2483,9 +2522,10 @@
           "en": "Evaluate `∫₁³(2x+1) dx`."
         },
         "solution": {
-          "he": "`[x²+x]₁³=12−2=10`",
-          "en": "`[x²+x]₁³=12−2=10`"
+          "he": "מוצאים קדומה לאיבר הליניארי ולקבוע. מחסרים את ערך הקדומה בגבול התחתון מערכה בגבול העליון. `[x²+x]₁³=12−2=10`",
+          "en": "Find an antiderivative of the linear term and the constant. Subtract its lower-limit value from its upper-limit value. `[x²+x]₁³=12−2=10`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2518,9 +2558,10 @@
           "en": "Find the area below `y=6−2x` and above the x-axis in the first quadrant."
         },
         "solution": {
-          "he": "`x₀=3, A=3·6/2=9`",
-          "en": "`x₀=3, A=3·6/2=9`"
+          "he": "החיתוכים עם הצירים קובעים את ניצבי המשולש. לכן שטחו מחצית מכפלת החיתוכים. `x₀=3, A=3·6/2=9`",
+          "en": "The axis intercepts give the two perpendicular sides of the triangle. Its area is half their product. `x₀=3, A=3·6/2=9`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2558,9 +2599,10 @@
           "en": "Find the integral of `x³` from `−2` to 2 and the total area between graph and axis there."
         },
         "solution": {
-          "he": "הפונקציה אי־זוגית ולכן האינטגרל 0. השטח `2∫₀²x³dx=8`.",
-          "en": "Odd symmetry gives integral 0. The total area is `2∫₀²x³dx=8`."
+          "he": "משני צדי הראשית השטחים שווים בגודלם ומנוגדים בסימנם באינטגרל. בשטח הגיאומטרי סוכמים את הגדלים החיוביים. הפונקציה אי־זוגית ולכן האינטגרל 0. השטח `2∫₀²x³dx=8`.",
+          "en": "The two sides have equal magnitudes and opposite signs in the integral. For geometric area add the positive magnitudes. Odd symmetry gives integral 0. The total area is `2∫₀²x³dx=8`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2592,9 +2634,10 @@
           "en": "Which of `x³+x` and `x³−x` is an antiderivative of `3x²−1`? Explain."
         },
         "solution": {
-          "he": "`(x³−x)′=3x²−1`",
-          "en": "`(x³−x)′=3x²−1`"
+          "he": "בודקים קדומה על ידי גזירתה. הסימן של האיבר הליניארי קובע את הסימן של הקבוע בנגזרת. `(x³−x)′=3x²−1`",
+          "en": "Test an antiderivative by differentiating it. The sign of the linear term determines the sign of the constant in the derivative. `(x³−x)′=3x²−1`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2663,9 +2706,10 @@
           "en": "If `∫₀³f(x)dx=8` and `∫₀⁵f(x)dx=3`, find `∫₃⁵f(x)dx`."
         },
         "solution": {
-          "he": "`3−8=−5`",
-          "en": "`3−8=−5`"
+          "he": "האינטגרל על הקטע השלם הוא סכום האינטגרלים על שני חלקיו. מחסרים את החלק הראשון כדי למצוא את השני. `3−8=−5`",
+          "en": "The integral over the whole interval is the sum over its two parts. Subtract the first part to find the second. `3−8=−5`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2686,9 +2730,10 @@
           "en": "Find the geometric area between `y=x−1` and the x-axis from 0 to 3."
         },
         "solution": {
-          "he": "`A=(1·1)/2+(2·2)/2=5/2`",
-          "en": "`A=(1·1)/2+(2·2)/2=5/2`"
+          "he": "הישר חוצה את הציר באחת. כל צד תורם שטח משולש חיובי, גם בצד שבו ערכי הפונקציה שליליים. `A=(1·1)/2+(2·2)/2=5/2`",
+          "en": "The line crosses the axis at one. Both triangular regions contribute positive area, including where the function is negative. `A=(1·1)/2+(2·2)/2=5/2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2723,9 +2768,10 @@
           "en": "Find the area between `y=x²+1` and `y=x²−2` from `x=−1` to `x=3`."
         },
         "solution": {
-          "he": "`∫₋₁³3 dx=12`",
-          "en": "`∫₋₁³3 dx=12`"
+          "he": "ההפרש האנכי בין הפרבולות קבוע ושווה לשלוש. כופלים אותו באורך הקטע, ארבע. `∫₋₁³3 dx=12`",
+          "en": "The vertical gap between the parabolas is always three. Multiply it by the interval length, four. `∫₋₁³3 dx=12`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2760,9 +2806,10 @@
           "en": "Signed velocity is `v(t)=4−2t` m/s on `0≤t≤4`. Find displacement and total distance."
         },
         "solution": {
-          "he": "ההעתק `∫₀⁴v=0`. הדרך היא סכום שני שטחי משולשים, `4+4=8 m`.",
-          "en": "Displacement is `∫₀⁴v=0`. Distance is the sum of the two triangular areas, `4+4=8 m`."
+          "he": "המהירות מחליפה סימן באמצע הקטע. בהעתק שתי התרומות מבטלות זו את זו, ובאורך הדרך מחברים את הגדלים שלהן. ההעתק `∫₀⁴v=0`. הדרך היא סכום שני שטחי משולשים, `4+4=8 m`.",
+          "en": "Velocity changes sign halfway through. The two contributions cancel for displacement, while their magnitudes add for distance. Displacement is `∫₀⁴v=0`. Distance is the sum of the two triangular areas, `4+4=8 m`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2871,9 +2918,10 @@
           "en": "A population rises from 2,000 to 2,420 in two years. Find its constant annual percentage growth."
         },
         "solution": {
-          "he": "`q=√(2420/2000)=1.1 ⇒ 10%`",
-          "en": "`q=√(2420/2000)=1.1 ⇒ 10%`"
+          "he": "היחס בין האוכלוסייה הסופית להתחלתית הוא ריבוע מקדם הגידול השנתי. לוקחים שורש חיובי וממירים את המקדם לשיעור גידול. `q=√(2420/2000)=1.1 ⇒ 10%`",
+          "en": "The final-to-initial ratio is the square of the annual factor. Take its positive square root and convert the factor to a growth rate. `q=√(2420/2000)=1.1 ⇒ 10%`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "q",
@@ -2905,9 +2953,10 @@
           "en": "A material loses 12% of its mass per day. Find its exact half-life under continuous exponential modelling."
         },
         "solution": {
-          "he": "`0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` ימים.",
-          "en": "`0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` days."
+          "he": "אחרי כל יום נשארים 88% מהמסה. בזמן מחצית החיים מקדם השינוי המצטבר שווה לחצי, ולקיחת לוגריתם מבודדת את הזמן. `0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` ימים.",
+          "en": "Each day retains 88% of the mass. At the half-life the accumulated factor equals one half. Taking logarithms isolates the time. `0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` days."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2943,9 +2992,10 @@
           "en": "An annual subscription rises 8% and then falls 8%. Find the combined factor."
         },
         "solution": {
-          "he": "`1.08·0.92=0.9936`",
-          "en": "`1.08·0.92=0.9936`"
+          "he": "ההוזלה חלה על המחיר שכבר התייקר. כדי להביא בחשבון את שני השינויים כופלים את מקדמיהם. `1.08·0.92=0.9936`",
+          "en": "The decrease applies to the price after its increase. Multiply the two factors to account for both changes. `1.08·0.92=0.9936`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -2981,9 +3031,10 @@
           "en": "A culture measures 240 units after 3 hours and 960 after 7. Find its doubling time assuming exponential growth."
         },
         "solution": {
-          "he": "`960/240=4=2² ⇒ T=4/2=2 h`",
-          "en": "`960/240=4=2² ⇒ T=4/2=2 h`"
+          "he": "המסה גדלה פי ארבעה בארבע שעות. גידול פי ארבעה הוא שתי הכפלות, ולכן כל הכפלה נמשכת שעתיים. `960/240=4=2² ⇒ T=4/2=2 h`",
+          "en": "A factor of four over four hours corresponds to two doublings, each taking two hours. `960/240=4=2² ⇒ T=4/2=2 h`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3018,9 +3069,10 @@
           "en": "A machine loses 10% of its value annually. Its loss over the next two years is ₪3,800. Find its current value."
         },
         "solution": {
-          "he": "`V(1−0.9²)=3800 ⇒ V=20000 ₪`",
-          "en": "`V(1−0.9²)=3800 ⇒ V=20000 ₪`"
+          "he": "ההפסד הוא ההפרש בין השווי כיום לשווי לאחר שתי הפחתות שנתיות. לכן הוא מהווה 19% מהשווי הנוכחי. `V(1−0.9²)=3800 ⇒ V=20000 ₪`",
+          "en": "The loss is the current value minus the value after two yearly decreases. It amounts to 19% of the current value. `V(1−0.9²)=3800 ⇒ V=20000 ₪`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3055,9 +3107,10 @@
           "en": "Interest of 2% per quarter is compounded quarterly. Find the effective annual rate as a percentage."
         },
         "solution": {
-          "he": "`100(1.02⁴−1)=8.243216%`",
-          "en": "`100(1.02⁴−1)=8.243216%`"
+          "he": "בשנה ארבעה רבעונים. כופלים את המקדם הרבעוני ארבע פעמים ומחסרים את הקרן כדי לבטא רק את הריבית. `100(1.02⁴−1)=8.243216%`",
+          "en": "There are four quarters in a year. Compound the quarterly factor four times and subtract the principal to isolate interest. `100(1.02⁴−1)=8.243216%`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3092,9 +3145,10 @@
           "en": "Reservoirs follow `A=320·1.1ᵗ` and `B=605·0.8ᵗ`. When are they equal?"
         },
         "solution": {
-          "he": "`(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`",
-          "en": "`(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`"
+          "he": "בעת השוויון שתי הכמויות שוות. חלוקת המשוואה במקדמים המתאימים משאירה חזקה אחת של היחס בין מקדמי השינוי. `(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`",
+          "en": "Set the two quantities equal. Dividing out the common factors leaves a single power of the ratio of their growth factors. `(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3132,6 +3186,7 @@
           "he": "המנות שוות ל־0.8 וההפרשים משתנים. `57.6·0.8=46.08 g`.",
           "en": "The ratios equal 0.8 while differences change. `57.6·0.8=46.08 g`."
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3188,9 +3243,10 @@
           "en": "₪5,000 earns 4% annually. Withdraw ₪1,000 at the end of year two. Find the balance at the end of year three."
         },
         "solution": {
-          "he": "`(5000·1.04²−1000)·1.04=4584.32 ₪`",
-          "en": "`(5000·1.04²−1000)·1.04=4584.32 ₪`"
+          "he": "הריבית נצברת במשך שנתיים על מלוא הקרן. את הריבית של השנה השלישית מחשבים על הסכום שנשאר לאחר המשיכה. `(5000·1.04²−1000)·1.04=4584.32 ₪`",
+          "en": "Apply two years of interest to the full principal. In the third year interest applies only to the balance left after the withdrawal. `(5000·1.04²−1000)·1.04=4584.32 ₪`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3225,9 +3281,10 @@
           "en": "A pollutant falls to one quarter in 6 hours. What fraction remains after 9 hours at the same exponential rate?"
         },
         "solution": {
-          "he": "`(1/4)^(9/6)=1/8`",
-          "en": "`(1/4)^(9/6)=1/8`"
+          "he": "שש שעות הן שתי תקופות מחצית חיים, ולכן כל תקופה נמשכת שלוש שעות. בתשע שעות עוברות שלוש מחציות. `(1/4)^(9/6)=1/8`",
+          "en": "Six hours contain two half-lives, so each lasts three hours. Nine hours contain three halvings. `(1/4)^(9/6)=1/8`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3280,9 +3337,10 @@
           "en": "Solve `3^(2x−1)=27`."
         },
         "solution": {
-          "he": "`2x−1=3 ⇒ x=2`",
-          "en": "`2x−1=3 ⇒ x=2`"
+          "he": "כותבים את אגף ימין כחזקה של שלוש. מאחר שפונקציית החזקה בבסיס הזה חד־חד־ערכית, המעריכים שווים. `2x−1=3 ⇒ x=2`",
+          "en": "Rewrite the right side as a power of three. Powers of three are one-to-one, so the exponents must agree. `2x−1=3 ⇒ x=2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3314,9 +3372,10 @@
           "en": "Find the domain and vertical asymptote of `f(x)=ln(3x−6)`."
         },
         "solution": {
-          "he": "`3x−6>0 ⇒ x>2; x=2`",
-          "en": "`3x−6>0 ⇒ x>2; x=2`"
+          "he": "הארגומנט של הלוגריתם חייב להיות חיובי. כשהוא שואף לאפס מימין, ערך הלוגריתם שואף למינוס אינסוף ומתקבלת אסימפטוטה אנכית. `3x−6>0 ⇒ x>2; x=2`",
+          "en": "The logarithm requires a positive argument. As that argument approaches zero from above, the logarithm tends to negative infinity, giving a vertical asymptote. `3x−6>0 ⇒ x>2; x=2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
@@ -3422,9 +3481,10 @@
           "en": "Find the tangent to `y=e^(2x)+1` at `x=0`."
         },
         "solution": {
-          "he": "`y(0)=2, y′(0)=2 ⇒ y=2x+2`",
-          "en": "`y(0)=2, y′(0)=2 ⇒ y=2x+2`"
+          "he": "בנקודת ההשקה צריך לדעת גם את הגובה וגם את השיפוע. מוצאים את הגובה מהפונקציה ואת השיפוע מנגזרתה. `y(0)=2, y′(0)=2 ⇒ y=2x+2`",
+          "en": "At the contact point use the function for the height and its derivative for the slope. `y(0)=2, y′(0)=2 ⇒ y=2x+2`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": "y(0), y′(0)",
@@ -3529,9 +3589,10 @@
           "en": "Find the area between `y=eˣ`, the x-axis and `x=0, x=ln 5`."
         },
         "solution": {
-          "he": "`∫₀^(ln 5) eˣ dx=5−1=4`",
-          "en": "`∫₀^(ln 5) eˣ dx=5−1=4`"
+          "he": "הפונקציה חיובית בכל הקטע והקדומה שלה היא אותה פונקציה מעריכית. לכן השטח מתקבל מחיסור ערכי הקדומה בגבולות. `∫₀^(ln 5) eˣ dx=5−1=4`",
+          "en": "The function is positive throughout the interval and is its own antiderivative. Subtract the endpoint values to get the area. `∫₀^(ln 5) eˣ dx=5−1=4`"
         },
+        "writtenReason": true,
         "proof": [
           {
             "label": {
