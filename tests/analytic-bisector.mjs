@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkRow,givenRows,modelRows,problemError,replay,solved} from '../assets/js/analytic-model.js';
 import {sameLine} from '../assets/js/analytic-math.js';
+import {bisectorJob,bisectorStamp,bisectorCertified} from '../assets/js/analytic-bisector-lean.js';
 
 const q=JSON.parse(readFileSync(new URL('../analytic/bisector.json',import.meta.url)));
 assert.equal(problemError(q),'');
@@ -32,4 +33,16 @@ for(const points of [
   v.solution=modelRows(v);assert.equal(problemError(v),'');
 }
 assert.equal(problemError({...q,points:{...q.points,P:[0,0]}},false),'equidistant');
+const scope='analytic-bisector-1', points=JSON.stringify(q.points);
+const kernelProof=bisectorStamp(scope,points,q.solution);
+const saved={solved:true,points,rows:q.solution,kernelProof};
+assert.ok(bisectorCertified(scope,saved));
+assert.equal(bisectorCertified(scope,{...saved,kernelProof:null}),false);
+for(const delta of [{claim:'M(4,6)'},{reason:'slope'},{refs:[1]}]){
+  const rows=q.solution.map((r,i)=>i===0?{...r,...delta}:r);
+  assert.equal(bisectorCertified(scope,{...saved,rows}),false);
+  assert.notEqual(bisectorJob(q,rows,true).body,bisectorJob(q,q.solution,true).body);
+}
+assert.equal(bisectorCertified(scope,{...saved,points:'{}'}),false);
+assert.equal(bisectorCertified('other',saved),false);
 console.log('Bisector: editor export, equivalent equations, citations, alternate proofs and horizontal/vertical cases passed.');

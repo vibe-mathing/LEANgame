@@ -871,7 +871,8 @@ function shellHTML() {
       <p class="kicker"><a href="#/bank">${esc(tt('ed.kicker'))}</a></p>
       <h1 class="acct-h">${esc(ED.id ? tt('ed.titleEdit') : tt('ed.titleNew'))}</h1>
       <a class="tool-btn" href="#/author/collection">${getLang()==='he'?'עריכת אסופת שאלות':'Edit a question collection'}</a>
-      ${!ED.id && ED.step === 1 ? `<p><a class="btn btn-ghost" href="${editorHref()}">${esc(L({he:'כתיבת תרגיל בטריגונומטריה',en:'Write a trigonometry exercise'}))}</a></p>` : ''}
+      ${!ED.id && ED.step === 1 ? `<p><a class="btn btn-ghost" href="${editorHref()}">${esc(L({he:'כתיבת תרגיל בטריגונומטריה',en:'Write a trigonometry exercise'}))}</a>
+        <a class="btn btn-ghost" href="#/author/analytic">${esc(L({he:'כתיבת שאלת אנך אמצעי',en:'Write a perpendicular bisector exercise'}))}</a></p>` : ''}
       <ol class="au-steps" aria-label="steps">${steps}</ol>
       ${ED.restored && ED.step !== 3 ? `<p class="au-restored">${icon('info')} <span>${esc(tt('ed.restored'))}</span> <button type="button" class="linkish" id="auStartOver">${esc(tt('ed.startOver'))}</button></p>` : ''}
     </header>

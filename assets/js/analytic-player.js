@@ -1,5 +1,6 @@
 import { esc, getLang, L } from './i18n.js';
-import { reasons, goals, goalLabels, givenRows, replay, solved, checkRow } from './analytic-model.js';
+import { reasons, goals, goalLabels, givenRows, replay, solved, checkRow } from './analytic-model.js?v=analytic-path-1';
+import { verifyBisector, bisectorStamp } from './analytic-bisector-lean.js';
 import { plot, plottedPoints } from './analytic-graph.js?v=diagram-symbols';
 import { mountCoordinateVariables } from './analytic-variables.js';
 import { sourceGoal, unitName } from './analytic-sources.js';
@@ -18,8 +19,11 @@ const messages={
 function table(rows,caption) {
   return `<table class="ag-table"><caption>${caption}</caption><thead><tr><th>#</th><th>${word('טענה','Claim')}</th><th>${word('נימוק','Reason')}</th><th>${word('לפי שורות','From rows')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${math(r.claim)}</td><td>${esc(reasonName(r.reason))}</td><td dir="ltr">${refText(r.refs)}</td></tr>`).join('')}</tbody></table>`;
 }
-export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic',preview=false,source,scope='analytic-bisector-1'}={}) {
-  let proof=replay(q,Array.isArray(saved)?saved:[]);
+export function mountPlayer(host,q,{saved={},persist=()=>{},current,back='#/hs/analytic',preview=false,source,scope='analytic-bisector-1'}={}) {
+  let proof=replay(q,Array.isArray(saved.rows)?saved.rows:[]);
+  const points=JSON.stringify(q.points);
+  let verified=proof.length>3 && saved.kernelProof===bisectorStamp(scope,points,proof.slice(3));
+  let revision=0;
   const context = source ? unitName(source.unit) + ' · ' + word('שאלה ','Question ') + source.record.n
     : preview ? word('תצוגה מקדימה בעורך','Editor preview') : word('ישרים · 4 יח״ל · שאלה 1','Lines · 4 units · Question 1');
   host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="${source ? '#/hs/analytic' : esc(back)}">${word('גיאומטריה אנליטית','Analytic geometry')}</a>
@@ -33,7 +37,7 @@ export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic'
     <label>${word('נימוק','Reason')}<select id="agReason" required><option value="">${word('בחרו נימוק','Choose a reason')}</option>${reasonOptions()}</select></label>
     <label>${word('לפי שורות','Supporting rows')}<input id="agRefs" dir="ltr" placeholder="1, 2" autocomplete="off"></label>
     <button class="btn btn-primary">${word('בדיקת שורה','Check row')}</button></form>
-    <p id="agFeedback" role="status"></p><div class="ag-actions"><button type="button" id="agUndo" class="tool-btn">${word('הסרת השורה האחרונה','Undo last row')}</button></div>
+    <p id="agFeedback" role="status"></p><div class="ag-actions"><button type="button" id="agRecheck" class="btn btn-primary" hidden>${word('אימות השורות השמורות ב־Lean','Verify saved rows in Lean')}</button><button type="button" id="agUndo" class="tool-btn">${word('הסרת השורה האחרונה','Undo last row')}</button></div>
     <details><summary>${word('איך כותבים טענה?','How do I enter a claim?')}</summary><p>${word('לנקודה כותבים זוג שיעורים, למשל','Enter a point as a pair, for example')} ${math('M(x, y)')}.
       ${word('לשיפוע משתמשים בסימונים','For slopes use')} ${math('m_AB')} , ${math('m_ℓ')} ${word('(אפשר להקליד l). עבור שיפוע שאינו מוגדר כותבים undefined. לשייכות כותבים','(you can type l). For an undefined slope enter undefined. For incidence enter')} ${math('P ∈ ℓ')} ${word('או','or')} ${math('P on l')}.
       ${word('אפשר להזין משוואה בכל צורה ליניארית ולכתוב ריבוע של אורך, למשל','Enter any equivalent linear equation or a squared length, for example')} ${math('PA^2 = …')}.</p></details>
@@ -42,27 +46,68 @@ export function mountPlayer(host,q,{saved=[],persist=()=>{},back='#/hs/analytic'
     <a href="analytic/Bisector.lean">${word('משפט האנך האמצעי ב־Lean','Perpendicular bisector theorem in Lean')}</a></details></section></div>${source?.nav || ''}</section>`;
   const $=id=>host.querySelector('#'+id);
   let updateLabels;
-  function refresh(save=false) {
-    const complete=solved(proof);
-    $('agDrawing').innerHTML=plot(q,proof,getLang()==='en');
-    const points=plottedPoints(q,proof);
+  const form=$('agForm'),submit=form.querySelector('button');
+  const read=()=>({claim:$('agClaim').value.trim(),reason:$('agReason').value,refs:refsFrom($('agRefs').value)});
+  if(saved.draft){$('agClaim').value=saved.draft.claim||'';$('agReason').value=saved.draft.reason||'';$('agRefs').value=saved.draft.refsText||'';}
+  function record() {
+    const rows=proof.slice(3).map(({claim,reason,refs})=>({claim,reason,refs}));
+    persist({rows,solved:verified && solved(proof),kernelProof:verified?bisectorStamp(scope,points,rows):null,
+      draft:{claim:$('agClaim').value,reason:$('agReason').value,refsText:$('agRefs').value}});
+  }
+  function feedback(state,message) {
+    $('agFeedback').dataset.state=state;
+    $('agFeedback').textContent=message;
+  }
+  function refresh() {
+    const complete=verified && solved(proof), checked=verified?proof:givenRows(q);
+    $('agDrawing').innerHTML=plot(q,checked,getLang()==='en');
+    const points=plottedPoints(q,checked);
     if (updateLabels) updateLabels(points);
     else updateLabels=mountCoordinateVariables($('agDrawing'),points,{scope,signature:JSON.stringify(q.points),draft:preview});
     $('agProof').innerHTML=table(proof,word('טבלת טענה ונימוק','Claim and reason table'));
     $('agUndo').disabled=proof.length<=3;
-    $('agForm').hidden=complete;
-    $('agFeedback').textContent=complete?word('כל שלוש המטרות הוכחו. השאלה הושלמה!','All three goals proved. Question complete!'):'';
-    host.querySelectorAll('.ag-goals li').forEach((el,i)=>el.classList.toggle('ag-done',proof.some(r=>r.fact===goals[i])));
-    if(save) persist({rows:proof.slice(3).map(({claim,reason,refs})=>({claim,reason,refs})),solved:complete});
+    form.hidden=solved(proof);
+    $('agRecheck').hidden=verified || proof.length===3;
+    submit.disabled=false;$('agRecheck').disabled=false;
+    if(complete)feedback('verified',word('Lean אימת את כל שלוש המטרות. השאלה הושלמה!','Lean verified all three goals. Question complete!'));
+    else if(!verified && proof.length>3)feedback('draft',word('השורות שמורות וממתינות לאימות ב־Lean.','Your saved rows are ready for Lean verification.'));
+    else feedback(verified?'verified':'draft','');
+    host.querySelectorAll('.ag-goals li').forEach((el,i)=>el.classList.toggle('ag-done',checked.some(r=>r.fact===goals[i])));
   }
-  $('agForm').onsubmit=e=>{
-    e.preventDefault();
-    const row={claim:$('agClaim').value.trim(),reason:$('agReason').value,refs:refsFrom($('agRefs').value)};
-    const check=checkRow(q,row,proof);
-    if(check.error) { $('agFeedback').textContent=word(...messages[check.error]); return; }
-    proof.push({...row,fact:check.fact}); $('agForm').reset(); refresh(true);
-    if(!solved(proof)) { $('agFeedback').textContent=word('השורה התקבלה.','Row accepted.'); $('agClaim').focus(); }
+  async function verify(row) {
+    if(submit.disabled)return;
+    let proposed=proof;
+    if(row){
+      const check=checkRow(q,row,proof);
+      if(check.error){feedback('rejected',word(...messages[check.error]));return;}
+      proposed=[...proof,{...row,fact:check.fact}];
+    }
+    const request=++revision,before=JSON.stringify(current?.());
+    submit.disabled=true;$('agRecheck').disabled=true;
+    feedback('checking',word('Lean בודק את הטענות, הנימוקים והשורות שציינתם במכשיר שלכם.','Lean is checking your claims, reasons and cited rows on this device.'));
+    let result;
+    try{result=await verifyBisector(q,proposed.slice(3),solved(proposed));}catch{result={state:'unavailable'};}
+    if(request!==revision || !form.isConnected)return;
+    submit.disabled=false;$('agRecheck').disabled=false;
+    if(before!==JSON.stringify(current?.())){
+      feedback('draft',word('השורות השמורות השתנו. טענו את השאלה מחדש כדי להמשיך.','The saved rows changed. Reload the question to continue.'));
+      return;
+    }
+    if(result.state!=='verified'){
+      feedback(result.state,result.state==='rejected'?word('Lean דחה את השורה. בדקו את הטענה ואת מקורותיה.','Lean rejected the row. Check its claim and citations.'):
+        word('אימות Lean לא הסתיים. אפשר לנסות שוב.','Lean verification could not finish. Please retry.'));
+      return;
+    }
+    proof=proposed;verified=true;
+    if(row)form.reset();
+    record();refresh();
+    if(!solved(proof)){feedback('verified',word('Lean אימת את השורות.','Lean verified the rows.'));$('agClaim').focus();}
+  }
+  form.oninput=()=>{
+    revision++;submit.disabled=false;$('agRecheck').disabled=false;feedback('draft','');record();
   };
-  $('agUndo').onclick=()=>{if(proof.length>3) {proof.pop();refresh(true);}};
+  form.onsubmit=e=>{e.preventDefault();verify(read());};
+  $('agRecheck').onclick=()=>verify(null);
+  $('agUndo').onclick=()=>{if(proof.length>3){revision++;proof.pop();verified=false;record();refresh();}};
   refresh();
 }

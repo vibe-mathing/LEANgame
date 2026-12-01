@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { analyticTopics, analyticCount } from '../analytic/topics.js';
+import { topicReference } from '../analytic/reference.js';
 import { matchesAnswer, graphCoefficients } from '../assets/js/analytic-answer.js';
 import { checkedStep, practiceKey } from '../assets/js/analytic-practice.js';
 import { coordinatePlot } from '../assets/js/analytic-practice-graph.js';
@@ -10,6 +11,7 @@ const same = (answer,value,label='') => matchesAnswer({answer,label},value);
 const keys = new Set(), sources = new Set();
 let rows=0, measurements=0;
 for (const t of analyticTopics) {
+  for(const key of ['he','en','formula'])assert.ok(topicReference[t.id]?.[key],t.id+' '+key);
   const list=read('../analytic/topics/'+t.id+'.json');
   assert.equal(list.length+Number(t.id==='relations'),t.count);
   assert.ok(t.count>=10,t.id);

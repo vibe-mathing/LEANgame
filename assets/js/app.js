@@ -68,6 +68,7 @@ let pendingScroll = null;
 
 function renderChrome() {
   const route = currentRoute();
+  const analyticName = L(TOPICS.find(topic => topic.id === 'analytic').name);
   appInstall.innerHTML = appStrip(route.name === 'home');
   $('#topbar').innerHTML = `
     <a class="skip" href="#app">${t('nav.skip')}</a>
@@ -77,6 +78,7 @@ function renderChrome() {
         <a href="#/" ${route.name === 'home' ? 'aria-current="page"' : ''}>${t('nav.home')}</a>
         <a href="#/hs/geometry" ${route.name === 'topic' || (route.name === 'problem' && !route.trig) ? 'aria-current="page"' : ''}>${t('nav.geometry')}</a>
         <a href="${trigRoot}" ${route.name === 'trigonometry' || route.trig ? 'aria-current="page"' : ''}>${t('nav.trigonometry')}</a>
+        <a href="#/hs/analytic" ${route.name === 'analytic' && route.parts[0] === 'hs' ? 'aria-current="page"' : ''}>${analyticName}</a>
         <a href="#/bank" ${route.name === 'author' || route.name === 'tq' ? 'aria-current="page"' : ''}>${t('nav.bank')}</a>
         <button type="button" class="navlink" data-scroll="topics">${t('nav.topics')}</button>
         <button type="button" class="navlink" data-scroll="how">${t('nav.how')}</button>
@@ -99,6 +101,7 @@ function renderChrome() {
         <h4>${t('footer.game')}</h4>
         <a href="#/hs/geometry">${t('footer.map')}</a>
         <a href="${trigRoot}">${t('nav.trigonometry')}</a>
+        <a href="#/hs/analytic">${analyticName}</a>
         <a href="#/hs/geometry/L01/1">${t('footer.first')}</a>
         <a href="#/hs/geometry" data-scroll="toolbox">${t('footer.toolbox')}</a>
         <a href="#/bank">${t('nav.bank')}</a>
@@ -183,7 +186,7 @@ function render() {
     document.title=L({he:'גיאומטריה אנליטית',en:'Analytic geometry'})+' · LEANgame';
     after=root=>{
       let active=true;
-      import('./analytic-topic.js?v=diagram-symbols').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
+      import('./analytic-topic.js?v=analytic-path-1').then(m=>{if(active)return m.mountAnalytic(root,route.parts,{
         alive:()=>active,progress:key=>progress()[key]||{},save:(key,data)=>saveProgress(null,null,data,key),
       });}).catch(()=>{if(active)root.textContent=L({he:'טעינת המסלול נכשלה.',en:'The topic could not be loaded.'});});
       return ()=>{active=false;};
@@ -243,7 +246,7 @@ function mountTopicPractice(root,route) {
 function mountAuthor(root, route) {
   let alive = true;
   let off = null;
-  import('./author.js')
+  import('./author.js?v=analytic-path-1')
     .then((m) => { if (alive) off = m.bindAuthor(root, route.parts); })
     .catch((e) => console.error('[bank] editor not loaded', e));
   return () => { alive = false; if (off) off(); };
@@ -521,7 +524,7 @@ function viewHome() {
       <p class="kicker">${t('road.kicker')}</p>
       <h2 class="h2">${t('road.title')}</h2>
       <ol class="road">
-        ${[[1, 'now'], [2, 'now'], [3, 'later'], [4, 'later']].map(([i, s]) => `
+        ${[[1, 'now'], [2, 'now'], [3, 'now'], [4, 'later']].map(([i, s]) => `
           <li class="road-item r-${s}">
             <span class="road-dot"></span>
             <span class="road-when">${t('road.' + s)}</span>

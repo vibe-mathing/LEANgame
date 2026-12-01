@@ -1,5 +1,5 @@
 import { modelRows, pointNames, problemError } from './analytic-model.js';
-import { word,reasonOptions,refsFrom,refText,mountPlayer } from './analytic-player.js';
+import { word,reasonOptions,refsFrom,refText,mountPlayer } from './analytic-player.js?v=analytic-path-1';
 
 const prefix='lg.analytic.question.';
 export function localQuestions() {

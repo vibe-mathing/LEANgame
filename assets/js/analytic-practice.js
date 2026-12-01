@@ -37,7 +37,7 @@ export const practiceKey=(topic,id)=>'analytic-'+topic+'-'+id;
 export function checkedStep(step,entry) {
   return !!entry && (entry.reason===step.reason || !!step.also?.includes(entry.reason)) && matchesAnswer(step,entry.value);
 }
-export function mountPractice(host,q,topic,index,{saved={},persist,next,back,source,canonical=q,alive=()=>true,current=()=>saved}) {
+export function mountPractice(host,q,topic,index,{saved={},persist,next,back,source,map='#/hs/analytic',canonical=q,alive=()=>true,current=()=>saved}) {
   const key=practiceKey(topic.id,canonical.id);
   const entries=q.steps.map((_,i)=>saved.entries?.[i] || {value:'',reason:''});
   const restored=certified(key,saved) && saved.entries.length===q.steps.length;
@@ -45,7 +45,7 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
   const options=[...new Set([...q.steps.flatMap(s=>[s.reason,...(s.also||[])]),'substitute','distance','slope','midpoint'])].sort();
   const src=!source && q.source ? word('מבוסס על תרגיל '+q.source.split('.')[1]+' במאגר '+q.units+' יח״ל','Adapted from exercise '+q.source.split('.')[1]+' in the '+q.units+'-unit collection'):'';
   const picture=coordinatePlot(q.figure,word('הנתונים במערכת צירים','Givens on the coordinate plane'));
-  host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="#/hs/analytic">${word('גיאומטריה אנליטית','Analytic geometry')}</a> · <a href="${back}">${source ? unitName(source.unit) : esc(L(topic.name))}</a></nav>
+  host.innerHTML=`<section class="wrap ag-page"><nav class="crumbs"><a href="${map}">${word('גיאומטריה אנליטית','Analytic geometry')}</a> · <a href="${back}">${source ? unitName(source.unit) : esc(L(topic.name))}</a></nav>
     <p class="kicker">${esc(word(q.units+' יח״ל · שאלה '+index,q.units+' units · Question '+index))}${src ? ' · <a href="'+sourceHref(...q.source.split('.'))+'">'+esc(src)+'</a>' : ''}</p><h1>${esc(L(q.title))}</h1>
     ${q.note?`<p><small>${esc(L(q.note))}</small></p>`:''}${source ? sourceGoal(source.record) : ''}<p class="ag-givens">${esc(L(q.given))}</p>
     <div class="${picture?'ag-layout':'ag-single'}">${picture?'<section class="ag-panel"><div class="ag-drawing">'+picture+'</div></section>':''}

@@ -3,7 +3,7 @@ import { leanInputs } from './analytic-answer.js?v=analytic-kernel-1';
 const release='analytic-kernel-1';
 const urls=new Map();
 let enginePromise,loadAttempt=0;
-function loadEngine(){
+export function loadEngine(){
   if(!enginePromise){
     const url=new URL('../../../bagrut/assets/js/browser-lean.js',import.meta.url);
     if(loadAttempt)url.searchParams.set('retry',String(loadAttempt));
@@ -11,7 +11,7 @@ function loadEngine(){
   }
   return enginePromise;
 }
-function load(file) {
+export function loadAnalyticFile(file) {
   if(!urls.has(file)){
     const url=new URL('../../analytic/'+file,import.meta.url);
     url.searchParams.set('v',release);
@@ -93,7 +93,7 @@ export function kernelVerdict(result,job) {
   return {state:'unavailable'};
 }
 export async function verifyExercise(topic,q,edition,entries) {
-  const [library,definitions,{runLean}]=await Promise.all([load('Guided.lean'),load('conditions/'+topic+'.txt'),loadEngine()]);
+  const [library,definitions,{runLean}]=await Promise.all([loadAnalyticFile('Guided.lean'),loadAnalyticFile('conditions/'+topic+'.txt'),loadEngine()]);
   const job=proofBody(topic,q,edition,entries,definitions);
   const result=await runLean(library+'\n'+job.body);
   return kernelVerdict(result,job);

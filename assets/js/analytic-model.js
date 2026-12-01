@@ -25,26 +25,31 @@ export function geometry({points:{A,B,P}}) {
   const distance2=Q=>(P[0]-Q[0])**2+(P[1]-Q[1])**2;
   return {dx,dy,sx,sy,line:[2*dx,2*dy,-dx*sx-dy*sy], da:distance2(A),db:distance2(B)};
 }
-function correctSlope(s,n,d) {
-  return d ? scalarEquals(s,n,d) : ['undefined','לאמוגדר','בלתימוגדר','אינומוגדר'].includes(s);
+export function parseBisectorClaim(input) {
+  const s=normalize(input);
+  let m=s.match(/^m=?\(([^,;]+)[,;]([^,;]+)\)$/);
+  if(m)return {fact:'mid',coords:m.slice(1)};
+  m=s.match(/^m_?(ab|ba|l)=(.+)$/);
+  if(m)return {fact:m[1]==='l'?'perpSlope':'slope',value:['undefined','לאמוגדר','בלתימוגדר','אינומוגדר'].includes(m[2])?null:m[2]};
+  if (['p∈l','ponl','pעלl','pנמצאתעלl'].includes(s)) return {fact:'on'};
+  m=s.match(/^(pa|ap|pb|bp)=(pa|ap|pb|bp)$/);
+  if (m && m[1].includes('a')!==m[2].includes('a')) return {fact:'equal'};
+  m=s.match(/^(pa|ap|pb|bp)(?:²|\^2)=(.+)$/);
+  if(m)return {fact:m[1].includes('a')?'pa2':'pb2',value:m[2]};
+  return s.includes('=')?{fact:'line',value:s.replace(/^l:/,'')}:null;
 }
 function claimFact(q,input) {
-  const s=normalize(input), g=geometry(q);
-  let m=s.match(/^m=?\(([^,;]+)[,;]([^,;]+)\)$/);
-  if (m && scalarEquals(m[1],g.sx,2) && scalarEquals(m[2],g.sy,2)) return 'mid';
-  m=s.match(/^m_?(ab|ba|l)=(.+)$/);
-  if (m) return m[1]==='l' ? (correctSlope(m[2],-g.dx,g.dy) && 'perpSlope')
-    : (correctSlope(m[2],g.dy,g.dx) && 'slope');
-  if (['p∈l','ponl','pעלl','pנמצאתעלl'].includes(s)) return 'on';
-  m=s.match(/^(pa|ap|pb|bp)=(pa|ap|pb|bp)$/);
-  if (m && m[1].includes('a')!==m[2].includes('a')) return 'equal';
-  m=s.match(/^(pa|ap|pb|bp)(?:²|\^2)=(.+)$/);
-  if (m) {
-    const a=m[1].includes('a');
-    return scalarEquals(m[2],a?g.da:g.db) && (a?'pa2':'pb2');
+  const claim=parseBisectorClaim(input);
+  if(!claim)return null;
+  const {fact,value,coords}=claim,g=geometry(q);
+  switch(fact) {
+    case 'mid': return scalarEquals(coords[0],g.sx,2) && scalarEquals(coords[1],g.sy,2) && fact;
+    case 'slope': return (g.dx?scalarEquals(value,g.dy,g.dx):value===null) && fact;
+    case 'perpSlope': return (g.dy?scalarEquals(value,-g.dx,g.dy):value===null) && fact;
+    case 'pa2': case 'pb2': return scalarEquals(value,fact==='pa2'?g.da:g.db) && fact;
+    case 'line': return sameLine(value,g.line) && fact;
+    default: return fact;
   }
-  if (sameLine(s.replace(/^l:/,''),g.line)) return 'line';
-  return null;
 }
 const rules = {
   mid:{midpoint:['A','B']}, slope:{slope:['A','B']}, perpSlope:{perpendicular:['slope']},
@@ -56,7 +61,7 @@ export function checkRow(q,row,previous) {
   const fact=claimFact(q,row.claim);
   if (!fact) return {error:'claim'};
   const needs=rules[fact]?.[row.reason];
-  if (!needs) return {error:'reason'};
+  if (!Array.isArray(needs)) return {error:'reason'};
   const refs=row.refs;
   if (!Array.isArray(refs) || refs.some(n=>!Number.isInteger(n)||n<1||n>previous.length)) return {error:'refs'};
   const sources=refs.map(n=>previous[n-1].fact);
