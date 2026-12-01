@@ -339,6 +339,9 @@ function simpleTerm(side, of) {
 export function parseClaim(input, ctx) {
   const result=parseGeometryClaim(input,ctx);
   if(result.ok)return result;
+  // A reference expression extends the notation. An ambiguous circle or
+  // incompatible geometric dimensions still needs the original diagnostic.
+  if(['circAmbiguous','arcNoCircle','lengthAndArea','lengthAndAngle','mixedTypes'].includes(result.error?.key))return result;
   const formula=referenceClaim(input);
   return formula?ok(formula):result;
 }
@@ -2669,6 +2672,7 @@ export const citationWitness = installListed({ CHECKS, REASONS, matches, normKey
 export const isCurriculumReason = id => REASONS[id]?.kind === 'theorem' || sheetByReason.has(id);
 import {curriculumApplication as geometryApplication} from './curriculum-certificate.js';
 export {exactFact} from './curriculum-certificate.js';
+export {metricEquation} from './sheet-formulas.js';
 export function curriculumApplication(geo,problem,row,referenced){
   if(!sheetByReason.has(row.reason))return geometryApplication(geo,problem,row,referenced);
   const cited=referenced.map(r=>r.text ?? (r.claim && fmtClaim(r.claim)));

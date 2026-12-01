@@ -51,8 +51,10 @@ for(const [fn,rhs] of [['sin','x=2kπ+α∨x=(2k+1)π-α'],['cos','x=2kπ+α∨x
   iff(fn+'_equation','xα',fn+'(x)='+fn+'(α)','∃k∈ℤ,'+rhs,...(fn==='tan'?['cos(α)≠0','cos(x)≠0']:[]));
 for(const fn of ['sin','cos']){
   const goal=fn+'(arc'+fn+'(t))=t';
-  rule('arc'+fn,'t',goal,'-1≤t','t≤1');
-  rule('arc'+fn,'t',goal,'-1≤t≤1');
+  for(const lower of ['≤','<'])for(const upper of ['≤','<']){
+    rule('arc'+fn,'t',goal,'-1'+lower+'t','t'+upper+'1');
+    rule('arc'+fn,'t',goal,'-1'+lower+'t'+upper+'1');
+  }
 }
 rule('arctan','t','tan(arctan(t))=t');
 rule('arctan','t','cos(arctan(t))≠0');
@@ -100,6 +102,16 @@ export function formulaTokens(text) {
       const count=result[j+1]==='°'?2:1;
       result.splice(j,count,'(',...result.slice(j,j+count),')');
     }
+  }
+  // Reverse a single comparison, or a descending chain as a whole, while
+  // leaving the order inside each operand and each quantified formula intact.
+  if(result.some(t=>t==='≥'||t==='>') && !result.some(t=>['<','≤','=','⇔','⇒','∈',',','∨'].includes(t))){
+    const operands=[[]], relations=[];
+    for(const t of result){
+      if(t==='≥'||t==='>'){relations.push(t==='≥'?'≤':'<');operands.push([]);}
+      else operands.at(-1).push(t);
+    }
+    if(operands.every(s=>s.length))return operands.reverse().flatMap((s,i)=>i?[relations[relations.length-i],...s]:s);
   }
   return result;
 }

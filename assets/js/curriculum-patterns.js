@@ -77,6 +77,12 @@ add('cyclic_quad','∢ABC+∢CDA=180',[],['circle OABCD','convex ABCD']);
 // Definitions and intermediate facts may themselves be cited by a listed rule.
 // These patterns do not add new entries to the Ministry catalog.
 add('segment_add','AB+BC=AC',[],['between ABC']);
+for(const angle of ['∢ABC','∢BCA','∢CAB']){
+  add('equi_angles',angle+'=60',['AB=BC','BC=CA'],tri);
+  add('equi_angles',angle+'=60',['△ABC שווה צלעות'],tri);
+}
+add('area_split','S△ABC=S△ABD+S△ADC',[],['tri ABC','between BDC']);
+add('quad_area','S□ABCD=S△ABC+S△ACD',[],['convex ABCD']);
 add('angle_add','∢ABD+∢DBC=∢ABC',[],['tri ABC','insideAngle ABDC']);
 add('straight_angle','∢ABC=180',[],['between ABC']);
 add('perp_def','∢ABC=90',['AB⊥BC'],['tri ABC']);

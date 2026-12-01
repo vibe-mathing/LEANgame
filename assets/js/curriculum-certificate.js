@@ -6,7 +6,7 @@ const tokens = text => text.match(/S△|S□|P_|[a-z]+(?:[A-Z][a-z]+)*|[A-Z]|[^A
 const isPoint = token => /^[A-Z]$/.test(token);
 const render = (text, env) => tokens(text).map(t => isPoint(t) ? env[t] : t).join('');
 
-export function exactFact(geo, claim) {
+export function exactFact(geo, claim, problem) {
   if (!claim) return null;
   if (!['eq','ineq'].includes(claim.type)) return geo.claimKey(claim) || null;
   // Keep coefficients at their parsed precision. The game's six-decimal
@@ -26,8 +26,33 @@ export function exactFact(geo, claim) {
   const scale = Math.min(...terms.map(t=>t[2]));
   const totals = new Map();
   for (const [key,n,power] of terms) totals.set(key,(totals.get(key)||0n)+n*10n**BigInt(power-scale));
-  const entries = [...totals].filter(([,x]) => x !== 0n).sort(([a],[b]) => a < b ? -1 : 1);
+  let entries = [...totals].filter(([,x]) => x !== 0n).sort(([a],[b]) => a < b ? -1 : 1);
   if (!entries.length) return claim.type==='eq' ? 'reflexive:'+JSON.stringify([...totals.keys()].sort()) : null;
+  // Clear denominators only for quantities known to be strictly positive.
+  // This also handles reciprocal proportions with exact integer coefficients.
+  if(problem && entries.some(([key])=>key.includes('^-')) && entries.every(([key])=>key==='1' ||
+      key.split('*').every(f=>/^(?:s:[A-Z]{2}|S:[A-Z]{3})(?:\^-?\d+)?$/.test(f)))){
+    const powers=entries.map(([key])=>new Map(key==='1'?[]:key.split('*').map(k=>{
+      const [name,power]=k.split('^');return [name,Number(power||1)];
+    })));
+    const denominators=new Set(powers.flatMap(f=>[...f.keys()]));
+    for(const atom of denominators){
+      const scale=Math.min(...powers.map(f=>f.get(atom)||0));
+      if(scale>=0)continue;
+      const seg=/^s:([A-Z])([A-Z])$/.exec(atom),area=/^S:([A-Z]{3})$/.exec(atom);
+      if(seg){
+        const [a,b]=seg.slice(1).map(k=>problem.points[k]);
+        if(!a||!b||!a.some((x,i)=>x!==b[i]))continue;
+      }else if(area){
+        const [a,b,c]=[...area[1]].map(k=>problem.points[k]);
+        if(!a||!b||!c||Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<=1e-6 ||
+          problem.pendingCollinear?.some(t=>[...t].every(k=>area[1].includes(k))))continue;
+      }else continue;
+      for(const f of powers)f.set(atom,(f.get(atom)||0)-scale);
+    }
+    entries=entries.map(([,v],i)=>[[...powers[i]].filter(([,e])=>e!==0).sort(([a],[b])=>a<b?-1:1)
+      .map(([k,e])=>e===1?k:k+'^'+e).join('*')||'1',v]).sort(([a],[b])=>a<b?-1:1);
+  }
   // Nonzero multiples express the same equation. For inequalities only a
   // positive multiple preserves the direction.
   let gcd=0n;
@@ -43,7 +68,13 @@ export function curriculumApplication(geo,problem,row,referenced) {
   const parse = text => geo.parseClaim(text,problem).claim;
   const claim = parse(row.text);
   if (!claim || referenced.some(r => !r.claim)) return null;
-  const witness = geo.citationWitness(problem,row.reason,claim,referenced);
+  const actual=exactFact(geo,claim,problem);
+  if(!actual)return null;
+  const actualRefs=new Map(referenced.map(r=>[r.n,exactFact(geo,r.claim,problem)]));
+  const key=text=>exactFact(geo,parse(text),problem);
+  const witness = geo.citationWitness(problem,row.reason,claim,referenced,(pattern,env,order)=>
+    key(render(pattern.goal,env))===actual &&
+    pattern.refs.every((s,i)=>actualRefs.get(order[i]) && key(render(s,env))===actualRefs.get(order[i])));
   if (!witness) return null;
   const {pattern,env,order} = witness;
   const premises = order.map(n => referenced.find(r => r.n === n));
@@ -51,12 +82,11 @@ export function curriculumApplication(geo,problem,row,referenced) {
   const dictionary = new Map();
   for (const field of fields) {
     const literal = render(field,env);
-    const key = exactFact(geo,parse(literal));
+    const key = exactFact(geo,parse(literal),problem);
     if (!key) return null;
     dictionary.set(literal,key);
   }
-  const actual = exactFact(geo,claim);
-  const cited = premises.map(r => exactFact(geo,r.claim));
+  const cited = premises.map(r => exactFact(geo,r.claim,problem));
   if (!actual || cited.some(k => !k)) return null;
   // Position and incidence have a separate predicate. Their witnesses come
   // from the authored problem's scoped diagram, never a metric observation.

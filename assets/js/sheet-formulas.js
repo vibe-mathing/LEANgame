@@ -43,6 +43,11 @@ function expression(text, points) {
     const t=tokens[i++];
     if(t==='(') { const a=sum(); if(tokens[i++]!==')') throw Error(); return a; }
     if(t==='sin' || t==='cos') return node(t,atom());
+    if(t==='√'){
+      const value=atom();
+      if(!/^\d+(?:\.\d+)?$/.test(value.op))throw Error();
+      return node('sqrt',value);
+    }
     if(t==='-') return node('neg',power());
     if(/^(?:\d+(?:\.\d+)?|[αβγθπxyt])$/.test(t || '')) return node(t);
     const m=/^(S△|∢|⌒|[SP]\(|sector\(|rad\(∢?)?([A-Z]{1,3})\)?$/.exec(t || '');
@@ -63,6 +68,7 @@ function equation(text,points) {
   if(halves.length!==2)throw Error();
   return halves.map(side=>expression(side,points));
 }
+export const metricEquation=equation;
 function key(n,bindings={}) {
   if(!n.args.length) return bindings[n.op] || n.op;
   if(n.op==='*' || n.op==='+'){

@@ -881,7 +881,7 @@ function viewProblem({ stage, n, problem: p, bank, trig, level }) {
               <div class="cmp-head"><span class="cmp-row" id="cmpRow"></span><span class="live-lean" id="liveLean" dir="ltr" hidden></span></div>
               <label class="cmp-label" for="claimInput">${t('pp.claim')}</label>
               <div class="claim-field">
-                <input id="claimInput" class="claim-input" dir="ltr" spellcheck="false" autocapitalize="characters" placeholder="${t('pp.claimPh')}">
+                <input id="claimInput" class="claim-input" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="${t('pp.claimPh')}">
                 <div class="symkeys" role="group" aria-label="symbols">
                   ${['∢', '△', 'S△', 'S□', '≅', '⊥', '∥', '∼', '<', '>', '=', '+', '−', '²', '/', '°'].filter((s) => sNum >= ({ '∥': 4, '<': 5, '>': 5, '²': 6, '∼': 9, '/': 9, 'S△': 6, 'S□': 6 }[s] || 1)).map((s) => `<button type="button" class="symkey" data-sym="${s}">${s}</button>`).join('')}<button type="button" class="symkey symkey-del" data-sym="⌫" title="${esc(PX('backspace'))}" aria-label="${esc(PX('backspace'))}">⌫</button>
                 </div>
@@ -999,7 +999,8 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     scope: pk, draft: !!bank?.draft, onChange() { renderRows(); updatePreview(); },
   });
   const proofInput = () => variables.expand(input.value.trim());
-  const formatInput = value => liveFormat(value, variables.active || !!Object.keys(p.names || {}).length);
+  const formulaInput=!!bank?.bagrut || p.allowed.some(id=>REASONS[id]?.kind==='formula');
+  const formatInput = value => liveFormat(value, formulaInput || variables.active || !!Object.keys(p.names || {}).length);
   const parseInput = text => parseProofRow({ text, reason:state.reason || 'algebra', refs:[...state.refs] },
     p, result.results.slice(0, upto()));
   // the construction tool (constructions-ui.js) adds its row at the end of the proof

@@ -34,8 +34,8 @@ const legacy = {
 export const listedReasonId = (id) => legacy[id] || id;
 const special = new Set(['regular_circumcircle', 'regular_incircle', 'polygon_angle_sum']);
 const transversalTests = new Set(['alt_par', 'corr_par', 'coint_par']);
-const letters = (pattern) => [...new Set(pattern.replace(/S△|P_/g, '').match(/[A-Z]/g) || [])];
-const fill = (pattern, env) => pattern.replace(/S△|P_|[A-Z]/g, (k) => env[k] || k);
+const letters = (pattern) => [...new Set(pattern.replace(/S[△□]|P_/g, '').match(/[A-Z]/g) || [])];
+const fill = (pattern, env) => pattern.replace(/S[△□]|P_|[A-Z]/g, (k) => env[k] || k);
 function bind(vars, pool, env, groups, next) {
   const missing = vars.filter((k) => !env[k]);
   if (!missing.length) return next(env);
@@ -159,7 +159,7 @@ export function installListed(api) {
         const vars = letters(pattern.position.map((pos) => pos.split(' ')[1]).join(''));
         return bind(vars, p.pointNames, env, groups, (v) => {
           if (!pattern.position.every(pos => position(pos,v,p,api))) return false;
-          if (witness) witness(v, order);
+          if (witness) return witness(v,order)!==false;
           return true;
         });
       }
@@ -218,7 +218,7 @@ export function installListed(api) {
     }
     return resolve(0, {}, refs, []);
   }
-  function citationWitness(p, id, claim, refs) {
+  function citationWitness(p, id, claim, refs, accept=()=>true) {
     let found;
     for (const pattern of curriculumPatterns[id] || []) {
       if (pattern.refs.length !== refs.length) continue;
@@ -226,7 +226,7 @@ export function installListed(api) {
       if (vars.every(v=>p.pointNames.includes(v)) && matchesText(p,claim,pattern.goal) &&
           pattern.refs.every((text,i)=>matchesText(p,refs[i].claim,text))) {
         const identity = Object.fromEntries(vars.map(v=>[v,v]));
-        if (pattern.position.every(s=>position(s,identity,p,api)))
+        if (pattern.position.every(s=>position(s,identity,p,api)) && accept(pattern,identity,refs.map(r=>r.n)))
           return {pattern,env:identity,order:refs.map(r=>r.n)};
       }
       // A polygon may have 26 vertices. Its cyclic boundary gives the binding
@@ -237,11 +237,14 @@ export function installListed(api) {
         if (vertices?.length !== polygon.length || refs.length !== pattern.refs.length) continue;
         const env = Object.fromEntries([...polygon].map((v,i) => [v,vertices[i]]));
         if (position(pattern.position[0],env,p,api) && matchesText(p,claim,fill(pattern.goal,env)) &&
-            refs.every((r,i) => matchesText(p,r.claim,fill(pattern.refs[i],env))))
+            refs.every((r,i) => matchesText(p,r.claim,fill(pattern.refs[i],env))) && accept(pattern,env,refs.map(r=>r.n)))
           return {pattern, env, order: refs.map(r => r.n)};
         continue;
       }
-      if (apply(pattern,claim,refs,p,(env,order) => { found = {pattern,env,order}; })) return found;
+      if (apply(pattern,claim,refs,p,(env,order) => {
+        if(!accept(pattern,env,order))return false;
+        found={pattern,env,order};return true;
+      })) return found;
     }
     return null;
   }
