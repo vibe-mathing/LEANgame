@@ -1,4 +1,5 @@
 import { esc, getLang, mathSpan } from './i18n.js';
+import { copyAnswerAfter, proofLine } from './copy-answer.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { renderDiagram } from './diagram.js';
 import { diagramProblem, mountDiagramVariables } from './diagram-variables.js?v=diagram-symbols';
@@ -61,6 +62,12 @@ export function mountCollectionQuestion(root,q,{saved=[],onSave=()=>{},back=coll
     <p role="status" id="mxStatus"></p><div id="mxComplete"></div></section></div>
     <details class="paper mx-model"><summary>${tr('הצגת פתרון בטבלת טענה ונימוק','View worked proof table')}</summary><div class="mx-table-wrap"></div></details></section>`;
   const $=s=>root.querySelector(s), form=$('#mxForm'), claim=$('#mxClaim'),reason=$('#mxReason'),refs=$('#mxRefs'),message=$('#mxStatus');
+  copyAnswerAfter($('.mx-work h2'), () => {
+    const lines = rows.map((r, i) => proofLine(i+1, known(r.text,0), known(r.reason,1), r.refs));
+    const i = editing < 0 ? lines.length : editing;
+    lines[i] = proofLine(i+1, claim.value.trim(), reason.value.trim(), refs.value);
+    return lines;
+  });
   $('#mxPickClaim').onchange=e=>{if(e.target.value)claim.value=e.target.value;};
   $('#mxPickReason').onchange=e=>{if(e.target.value)reason.value=e.target.value;};
   const drawing=drawingFor(q), diagram=renderDiagram(drawing,{label:esc(view.title),animate:false,width:480,height:330,pad:42});

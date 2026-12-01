@@ -1,4 +1,5 @@
 import { esc, L, t } from './i18n.js';
+import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import { warmup, writtenGuidance } from './study-plan.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
 import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-review-2';
@@ -113,6 +114,20 @@ function questionPage(host, meta, group, n, subject, context) {
       link(subjectHref(subject) + '/' + meta.unit,t('tp.journey'))}
     </nav>${references(group)}</section>`;
   const field = host.querySelector('#wbDraft');
+  copyAnswerAfter(field.closest('details'), () => {
+    const lines = Array.from(host.querySelectorAll('.wb-self-check [data-answer], #wbOpenAnswer'), el =>
+      namedAnswer(el.labels[0].textContent.trim(), fieldAnswer(el)));
+    lines.push(namedAnswer(word('הנימוק שלי','My reasoning'), fieldAnswer(host.querySelector('#wbReason, .wb-review textarea'))));
+    host.querySelectorAll('.wb-proof tbody tr').forEach((tr,i) => {
+      const values = Array.from(tr.querySelectorAll('[data-value]'), fieldAnswer);
+      const value = values.some(Boolean) ? values.map(v => v || '…').join(', ') : '';
+      const reason = fieldAnswer(tr.querySelector('[data-reason]'));
+      if (value || reason) lines.push(proofLine(i+1,
+        namedAnswer(tr.querySelector('.wb-row-label bdi').textContent, value), reason, q.proof[i].from));
+    });
+    lines.push(namedAnswer(word('החישובים שלי','My working'), fieldAnswer(field)));
+    return lines;
+  });
   const key = draftKey(meta, n);
   const quickCheck = host.querySelector('.wb-quick-check');
   const answerKey = selfCheckDraftKey(meta, n);

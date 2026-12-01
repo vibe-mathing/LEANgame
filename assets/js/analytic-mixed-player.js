@@ -1,4 +1,5 @@
 import {esc, L} from './i18n.js';
+import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import {coordinatePlot} from './analytic-practice-graph.js';
 import {mountCoordinateVariables} from './analytic-variables.js';
 import {completed, figure, mixedTitle, partDone, reasons, rowInputs, showText, signature, stamp, verifyPart, word} from './analytic-mixed-model.js';
@@ -36,6 +37,12 @@ export function mountMixedPlayer(host,q,{scope,current,persist,back,next,edit,nu
     ${edit?'<a class="tool-btn" href="'+edit+'">'+word('פתיחה בעורך השאלות','Open in the question editor')+'</a>':''}</nav></section>`;
   if(picture && Object.keys(graph.points).length>=2)mountCoordinateVariables(host.querySelector('.ag-drawing'),graph.points,{scope,signature:JSON.stringify(q.diagram),draft:preview});
   const complete=host.querySelector('[data-complete]');
+  copyAnswerAfter(complete, () => Array.from(host.querySelectorAll('form[data-part]')).flatMap((form,i) => {
+    const lines = Array.from(form.querySelectorAll('fieldset'), (f,j) => proofLine(j+1,
+      namedAnswer(f.querySelector('legend').textContent, fieldAnswer(f.querySelector('[data-value]'))),
+      fieldAnswer(f.querySelector('[data-reason]')))).filter(Boolean);
+    return lines.length ? [partTitle(i), ...lines] : [];
+  }));
   host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>host.querySelector(`form[data-part="${b.dataset.jump}"] [data-value]`).focus());
   const report=()=>{complete.textContent=completed(q,saved())?word('✓ כל הסעיפים אומתו ב־Lean.','✓ Lean verified all parts.'):'';};
   for(const form of host.querySelectorAll('form[data-part]')){

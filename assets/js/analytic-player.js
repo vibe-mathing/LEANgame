@@ -1,4 +1,5 @@
 import { esc, getLang, L } from './i18n.js';
+import { copyAnswerAfter, fieldAnswer, proofLine } from './copy-answer.js';
 import { reasons, goals, goalLabels, givenRows, replay, solved, checkRow } from './analytic-model.js?v=analytic-path-1';
 import { verifyBisector, bisectorStamp } from './analytic-bisector-lean.js';
 import { plot, plottedPoints } from './analytic-graph.js?v=diagram-symbols';
@@ -47,6 +48,11 @@ export function mountPlayer(host,q,{saved={},persist=()=>{},current,back='#/hs/a
   const $=id=>host.querySelector('#'+id);
   let updateLabels;
   const form=$('agForm'),submit=form.querySelector('button');
+  copyAnswerAfter($('agProof'), () => {
+    const lines = proof.slice(3).map((r,i) => proofLine(i+4,r.claim,reasonName(r.reason),r.refs));
+    if (!form.hidden) lines.push(proofLine(proof.length+1,fieldAnswer($('agClaim')),fieldAnswer($('agReason')),$('agRefs').value));
+    return lines;
+  });
   const read=()=>({claim:$('agClaim').value.trim(),reason:$('agReason').value,refs:refsFrom($('agRefs').value)});
   if(saved.draft){$('agClaim').value=saved.draft.claim||'';$('agReason').value=saved.draft.reason||'';$('agRefs').value=saved.draft.refsText||'';}
   function record() {

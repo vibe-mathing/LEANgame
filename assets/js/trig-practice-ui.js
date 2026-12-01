@@ -1,6 +1,7 @@
 import temml from '../vendor/temml/temml.mjs';
 import { getLang, esc, t } from './i18n.js';
 import { icon } from './icons.js';
+import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { numberValue } from './numeric-expression.js';
 import { correct, width, editorHref, proofAnswers } from './trig-practice-model.js?v=trig-diagrams-1';
 import { guidedJob, verify } from './trig-lean.js';
@@ -108,6 +109,8 @@ export function mountPractice(root, q, options) {
     form.querySelector('[type=submit]').disabled=state==='checking';
   }
   const form=root.querySelector('form.trig-form');
+  copyAnswerAfter(form, () => q.steps.map((step,i) =>
+    proofLine(i+1, namedAnswer(label(step.ask), answerText(step,answers[i])), '')));
   form.oninput=e=>{
     const input=e.target;
     if (!input.hasAttribute('data-part')) return;
@@ -139,6 +142,15 @@ export function mountPractice(root, q, options) {
     feedback();
   };
   feedback();
+}
+
+function answerText(step, answer) {
+  if (step.type === 'choice') return answer === '' ? '' : label(step.options[Number(answer)]);
+  if (!answer.some(value => value.trim())) return '';
+  const values = answer.map(value => value.trim() || '…');
+  if (step.type === 'graph') return values.filter((_,i) => i%2 === 0)
+    .map((x,i) => '(' + x + ', ' + values[2*i+1] + ')').join(', ');
+  return values.join(', ');
 }
 
 function questionFacts(q) {
@@ -195,6 +207,11 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
       </div></section></div></div></div>`;
   const $ = selector => root.querySelector(selector);
   const form = $('#composer'), rows = $('#rows'), score = $('[data-score]'), solved = $('#solved');
+  copyAnswerAfter($('.nb-head'), () => Array.from({length:count}, (_,row) => {
+    const i = row*2;
+    return proofLine(row+1, namedAnswer(label(q.steps[i].ask), answerText(q.steps[i],answers[i])),
+      answerText(q.steps[i+1],answers[i+1]));
+  }));
   if (q.figure) {
     const host = $('[data-figure]');
     showFigure(host,q,{scope:'trig-practice-'+(builtin || key),draft:preview});

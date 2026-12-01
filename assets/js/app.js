@@ -10,6 +10,7 @@ import { unitJourneys } from './curriculum-journey.js?v=curriculum-review-2';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
+import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
 import { citeVariableGivens, mountDiagramVariables } from './diagram-variables.js?v=diagram-symbols';
@@ -1626,6 +1627,20 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
 
   // --- reason field: "given" and "algebra" as buttons, everything else typed with completion
   const reasonInput = $('#reasonInput', root);
+  if (!bank?.bagrut) copyAnswerAfter($('.nb-head', root), () => {
+    const lines = state.rows.map((row, i) =>
+      proofLine(i + 1, variables.display(row), L(REASONS[row.reason]?.name), row.refs));
+    const index = state.editing ?? lines.length;
+    const claim = input.value.trim();
+    const existing = state.rows[index];
+    const sameAutoRow = existing?.auto && claim === variables.display(existing) && !state.reason && !reasonInput.value.trim();
+    if (!sameAutoRow) lines[index] = proofLine(index + 1, claim,
+      L(REASONS[state.reason]?.name) || reasonInput.value.trim(), selectedRefs());
+    conclusion?.read().forEach((value, i) => {
+      lines.push(namedAnswer(p.conclusion.fields?.[i] || p.conclusion.prompt, value.trim()));
+    });
+    return lines;
+  });
   let composingReason = false;
   const sugg = $('#reasonSugg', root);
   const chosen = $('#reasonChosen', root);

@@ -1188,3 +1188,7 @@ a.pager-btn:hover { border-color: var(--pen); color: var(--pen); }
   /* a long claim in a proof row wraps at its spaces instead of running into the reason column */
   .pclaim .math { white-space: normal; min-width: 0; }
 }
+
+.answer-copy { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.answer-copy [role="status"] { font-size: .9rem; }
+.answer-copy textarea { flex-basis: 100%; min-width: 0; font: inherit; }

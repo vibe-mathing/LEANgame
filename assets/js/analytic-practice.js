@@ -1,4 +1,5 @@
 import { esc, L } from './i18n.js';
+import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import { word } from './analytic-player.js';
 import { sourceGoal, sourceHref, unitName } from './analytic-sources.js';
 import { matchesAnswer, leanInputs, pointCoordinates } from './analytic-answer.js?v=diagram-symbols';
@@ -62,6 +63,8 @@ export function mountPractice(host,q,topic,index,{saved={},persist,next,back,sou
       </section></div>${source ? source.nav : `<nav class="ag-actions"><a class="btn btn-ghost" href="${back}">${word('לשאלות הנושא','Topic questions')}</a>
       ${next?`<a class="btn btn-ghost" href="${next}">${word('השאלה הבאה','Next question')}</a>`:''}</nav>`}</section>`;
   const form=host.querySelector('#agPractice'), fields=[...form.querySelectorAll('fieldset')];
+  copyAnswerAfter(form, () => fields.map((f,i) => proofLine(i+1,
+    namedAnswer(label(q.steps[i].label), fieldAnswer(f.querySelector('input'))), fieldAnswer(f.querySelector('select')))));
   const status=host.querySelector('#agPracticeStatus');
   const drawing = host.querySelector('.ag-drawing');
   let updateLabels, drawn;
