@@ -2408,6 +2408,17 @@ export function proofCompletion(results, goalCount = 1, examMode = false) {
   return { solvedAt: blocked ? -1 : last, blocked };
 }
 
+// Use the nearest earlier checked equality of the angles opposite the claimed sides.
+export function oppositeAngleRow(problem, results, claim, upto) {
+  if (!claim || !isEqOf(claim, 'seg') || !problem.allowed.includes('iso_converse')) return null;
+  for (let i = upto - 1; i >= 0; i--) {
+    const row = results[i];
+    if (!row.ok || row.rounded || !isEqOf(row.parsed.claim, 'ang')) continue;
+    if (CHECKS.iso_converse(claim, [{ n: row.n, claim: row.parsed.claim }], problem).ok) return row.n;
+  }
+  return null;
+}
+
 // For a 60° angle, use the same side-equality check as a manually cited theorem.
 // A row naming an equilateral triangle supplies its three equations under a single citation.
 function equilateralAngleReason(problem, results, claim, upto) {

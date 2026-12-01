@@ -4,7 +4,7 @@ import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount } from '../../analytic/topics.js';
-import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -1417,22 +1417,36 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     renderReasonField();
     const r = state.reason ? REASONS[state.reason] : null;
     $('#rinfo', root).innerHTML = r ? `<b>${esc(L(r.name))}.</b> ${rich(L(r.statement))}` : '';
+    renderReferences();
+    updateLiveLean();
+  }
+
+  function inferredAngleRow() {
+    if (state.reason !== 'iso_converse' || state.refs.size) return null;
+    return oppositeAngleRow(p, result.results, parseInput(proofInput()).claim, upto());
+  }
+
+  function selectedRefs(inferred = inferredAngleRow()) {
+    return inferred ? [inferred] : [...state.refs].sort((a, b) => a - b);
+  }
+
+  function renderReferences() {
     const diameterEvidence = state.reason === 'semicircle' && p.pendingCollinear?.length;
-    const needs = diameterEvidence ? 1 : r?.refs;
+    const needs = diameterEvidence ? 1 : REASONS[state.reason]?.refs;
     const field = $('#refsField', root);
     field.hidden = !needs;
     if (needs) {
       const maxRow = state.editing != null ? state.editing : state.rows.length;
-      $('#refsHint', root).textContent = diameterEvidence ? t('pp.refsDiameter') : needs === 'many' ? t('pp.refsPickMany') : needs === 1 ? t('pp.refsPick1') : t('pp.refsPick', { n: needs });
+      const inferred = inferredAngleRow();
+      $('#refsHint', root).textContent = inferred ? t('pp.refsOppositeAngles', { n: inferred }) : diameterEvidence ? t('pp.refsDiameter') : needs === 'many' ? t('pp.refsPickMany') : needs === 1 ? t('pp.refsPick1') : t('pp.refsPick', { n: needs });
       $('#refChips', root).innerHTML = maxRow === 0
         ? `<span class="muted">${t('pp.refsNone')}</span>`
         : Array.from({ length: maxRow }, (_, i) => i + 1).map((k) => {
           const res = result.results[k - 1];
           const claim = res && res.parsed.ok ? variables.display(state.rows[k - 1], fmtClaim(res.parsed.claim)) : state.rows[k - 1].text;
-          return `<button type="button" class="refchip${res && res.ok ? '' : ' is-bad'}" aria-pressed="${state.refs.has(k)}" data-k="${k}" title="${esc(claim)}"><b>${k}</b><span>${mathSpan(claim)}</span></button>`;
+          return `<button type="button" class="refchip${res && res.ok ? '' : ' is-bad'}" aria-pressed="${k === inferred || state.refs.has(k)}" data-k="${k}" title="${esc(claim)}"><b>${k}</b><span>${mathSpan(claim)}</span></button>`;
         }).join('');
     }
-    updateLiveLean();
   }
 
   function updateLiveLean() {
@@ -1444,7 +1458,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const auto = currentAuto();
     const rid = state.reason || (auto && auto.reason);
     const reason = rid ? REASONS[rid].lean : '…';
-    const refs = (state.reason ? [...state.refs] : auto ? auto.refs : []).sort((a, b) => a - b).map((k) => 's' + k).join(' ');
+    const refs = (state.reason ? selectedRefs() : auto ? auto.refs : []).sort((a, b) => a - b).map((k) => 's' + k).join(' ');
     liveLean.innerHTML = `<span class="ll-tag">${t('pp.livePrefix')}</span> ${leanHTML(`have s${nn} : ${claim} := ${reason}${refs ? ' ' + refs : ''}`)}`;
   }
 
@@ -1467,6 +1481,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     }
     syncPreviewHighlight();
     renderReasonField();
+    if (state.reason === 'iso_converse') renderReferences();
     updateLiveLean();
     syncBuild();
   }
@@ -1491,13 +1506,15 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     }
     const at = upto();
     let prefix = state.rows.slice(0, at);
-    const chosen = state.reason ? { reason: state.reason, refs: [...state.refs].sort((a, b) => a - b) } : null;
     const keepInvalidCitation = citesUncheckedRow();
     for (const part of parts) {
       const entry = variables.proofRow({ text: part });
       const text = entry.text;
       const done = checkProof(p, prefix).results;
-      const a = autoReason(p, done, parseClaim(text, p).claim, prefix.length);
+      const claim = parseClaim(text, p).claim;
+      const a = autoReason(p, done, claim, prefix.length);
+      const inferred = state.reason === 'iso_converse' && !state.refs.size && oppositeAngleRow(p, done, claim, prefix.length);
+      const chosen = state.reason ? { reason: state.reason, refs: selectedRefs(inferred) } : null;
       const auto = a && p.allowed.includes(a.reason) ? { ...a, auto: true } : null;
       const withReason = reason => citeVariableGivens(p, [...prefix, { ...entry, ...reason }], prefix.length);
       const fits = reason => reason && checkProof(p, withReason(reason)).results.at(-1).ok;
@@ -1592,7 +1609,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const v = proofInput();
     if (!v || (!state.reason && currentAuto())) return null;
     const theorem = state.reason && state.reason !== 'algebra' ? state.reason : null;
-    const refs = [...state.refs].sort((a, b) => a - b);
+    const refs = selectedRefs();
     const key = `${v}|${upto()}|${rowsKey()}|${p.allowed.join()}|${state.reason || ''}|${refs.join()}`;
     if (addMemo.key !== key) {
       let val = null;
@@ -1804,7 +1821,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     if (ad) { applyAddition(ad); return; }
     if (state.reason) {
       if (state.reason === 'equi_angles' && !state.refs.size) state.refs = new Set(autoFor(state.reason)?.refs);
-      row = { text, reason: state.reason, refs: [...state.refs].sort((a, b) => a - b) };
+      row = { text, reason: state.reason, refs: selectedRefs() };
     } else {
       const auto = currentAuto();
       const sk = auto ? null : currentSkip();

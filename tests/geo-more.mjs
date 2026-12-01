@@ -4,7 +4,7 @@
 // Each case is a small problem and proof rows. A case says which rows must pass, and that the goal is
 // reached or not. Wrong rows (missing a cited row, a wrong value) must be refused.
 
-import { prepareProblem, checkProof, parseClaim, fmtClaim, claimKey, liveFormat, leanTheorem, autoReason } from '../assets/js/geo.js';
+import { prepareProblem, checkProof, parseClaim, fmtClaim, claimKey, liveFormat, leanTheorem, autoReason, oppositeAngleRow } from '../assets/js/geo.js';
 import { leanOfClaim, problemToLean } from '../assets/js/leanconv.js';
 import { REASONS } from '../assets/js/data.js';
 import { buildReview } from '../assets/js/qparse.js';
@@ -151,6 +151,24 @@ proof('sim_area without the ratio refused', circ, [R('△MOA ∼ △OEA', 'given
   proof('far end from the midpoint', p, [R('A(1;9)', 'given'), R('G(2;8)', 'given'), R('AG = GF', 'given'), R('F(3;7)', 'line_point', [1, 2, 3])], { rows: [true, true, true, true] });
   proof('vertical line through a point', p, [R('M(3;5)', 'given'), R('ME ⊥ OD', 'given'), R('ME: x = 3', 'line_eq', [1, 2])], { rows: [true, true, true] });
   proof('a vertical line without the ⊥ row refused', p, [R('M(3;5)', 'given'), R('ME: x = 3', 'line_eq', [1])], { rows: [true, false] });
+}
+
+// The student chose equal sides opposite equal angles. Record the actual checked row.
+{
+  const p = problem({ points: { A: [0,0], B: [1,2], C: [2,0] }, segments: ['AB','BC','CA'],
+    givens: ['∢BAC = 65°', '∢ACB = 65°'], goal: 'AB = BC' });
+  const rows = [...p.givens.map(g => R(g.claim, 'given')), R('∢BCA = ∢CAB', 'algebra', [1,2]),
+    ...Array.from({length: 16}, () => R('AB = AB', 'common_side'))];
+  const results = checkProof(p, rows).results;
+  const ref = (text, upto = rows.length) => oppositeAngleRow(p, results, parseClaim(text, p).claim, upto);
+  check('opposite angles in an older calculated row', ref('CB = BA') === 3 &&
+    checkProof(p, [...rows, R(p.goal, 'iso_converse', [3])]).solvedAt === rows.length);
+  check('two separate measures still need their equality proved', ref(p.goal, 2) === null);
+  check('other sides need other opposite angles', ref('AB = AC') === null);
+  const bad = checkProof(p, [R('∢BAC = ∢ACB', 'given')]).results;
+  check('do not cite an unjustified equality', !bad[0].ok && oppositeAngleRow(p, bad, p.goalParsed, 1) === null);
+  p.allowed = p.allowed.filter(id => id !== 'iso_converse');
+  check('respect the opposite-angles theorem lock', ref(p.goal) === null);
 }
 
 // An equilateral triangle can be cited as one fact or as two side equalities.
