@@ -4,6 +4,8 @@
 
 ## Running the same search from the command line
 
+Use `"parameters": ["AB"]` in a question JSON file to ask for a linear expression in `AB`. For example, with `BC-AB=7` as a given and `BC=?` as the goal, the solver returns `BC = AB+7` and cites the given. The browser accepts the same file.
+
 Run these commands in the website repository.
 
 ```sh

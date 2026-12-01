@@ -59,6 +59,16 @@ assert.equal(search(['AB=1', 'AB=2'], 'AC=8').status, 'inconsistent-givens');
 assert.equal(search(['7AB=1'], 'AB=?').goals[0], 'AB = 1/7');
 assert.equal(search(['AC=2', 'BC=3', '∢ACB=90'], 'AB=?').goals[0], 'AB = √13');
 assert.equal(search(['∢ABC=90','∢BAC=53','AC=8'], 'BC=?').goals[0], 'BC = 8*sin53°');
+const adjacent = search(['∢ABC=90', '∢BAC=53', 'AC=8'], 'AB=?');
+const operation = /\*(sin|cos|tan)/.exec(adjacent.goals[0])[1];
+const ratioRefs = adjacent.rows.at(-1).refs.map(n => adjacent.rows[n - 1]);
+assert.equal(ratioRefs.length, 3);
+assert(ratioRefs.some(row => row.reason === operation + '_def'));
+const parametric = search(['BC-AB=7'], 'BC=?', { parameters: ['AB'] });
+assert.equal(parametric.goals[0], 'BC = AB+7');
+assert.equal(parametric.rows.at(-1).reason, 'algebra');
+assert.equal(search(['BC-AB=11'], 'BC=?', { parameters: ['AB'] }).goals[0], 'BC = AB+11');
+assert.notEqual(search(['BC-AB=7'], 'BC=?', { parameters: ['AC'] }).status, 'solved');
 for (const goal of ['∢BAC=90', 'BC=5', 'AB=AC', 'AC=?']) {
   assert.notEqual(search([], goal).status, 'solved', goal);
 }

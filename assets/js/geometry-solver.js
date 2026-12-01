@@ -72,6 +72,7 @@ function exactLinearCombination(target, cited) {
 // witness is replayed and shortened before it is returned as a proof row.
 class EquationBasis {
   rows = new Map();
+  constructor(parameters) { this.parameters = parameters; }
   reduce(vector) {
     const v = new Map(vector),
       refs = new Set();
@@ -85,7 +86,7 @@ class EquationBasis {
   }
   insert(vector, n) {
     const { v, refs } = this.reduce(vector);
-    const pivot = [...v.keys()].find((k) => k !== '1');
+    const pivot = [...v.keys()].find((k) => k !== '1' && !this.parameters?.has(k));
     if (!pivot) return;
     refs.add(n);
     this.rows.set(pivot, { v: algebra.scale(v, 1 / v.get(pivot)), refs });
@@ -184,6 +185,13 @@ function searchFigure(input, options = {}) {
     }
     return cache.get(text);
   }
+  const parameters = new Map();
+  for (const name of input.parameters || []) {
+    const term = parse(name + '=0')?.claim.left;
+    if (!term || !['seg', 'ang', 'area', 'area4'].includes(term.kind)) return { status: 'unsupported', rows: [] };
+    parameters.set(geo.termKey(term), name);
+  }
+  const symbolic = parameters.size ? new EquationBasis(parameters) : null;
   const rows = [],
     facts = [],
     have = new Map(),
@@ -241,6 +249,7 @@ function searchFigure(input, options = {}) {
       if (v.size) {
         eqs.push({ v, n });
         basis.insert(v, n);
+        symbolic?.insert(v, n);
         arithmetic = null;
       }
     } else if (f.claim.type === 'ineq') inequalities.push({ v: geo.eqVec(f.claim), n });
@@ -326,29 +335,29 @@ function searchFigure(input, options = {}) {
     if (target.left?.kind !== 'seg') return [];
     const values = new Map();
     const ratios = [];
-    for (const row of rows) {
+    for (const [index, row] of rows.entries()) {
       const s = row.text.replace(/\s/g, '');
       const measure = /^(∢?[A-Z]{2,3})=(\d+(?:\.\d+)?(?:\/\d+)?°?)$/.exec(s);
       if (measure) {
         const term = parse(row.text)?.claim.left;
-        if (term) values.set(geo.termKey(term), measure[2]);
+        if (term) values.set(geo.termKey(term), { value: measure[2], row: index + 1 });
       }
       if (['sin_def', 'cos_def', 'tan_def'].includes(row.reason)) {
         const ratio = /^(sin|cos|tan)(∢[A-Z]{3})=([A-Z]{2})\/([A-Z]{2})$/i.exec(s);
-        if (ratio) ratios.push(ratio);
+        if (ratio) ratios.push({ ratio, row: index + 1 });
       }
     }
     const wanted = geo.termKey(target.left),
       answers = [];
-    for (const [, fn, angle, top, bottom] of ratios) {
+    for (const { ratio: [, fn, angle, top, bottom], row } of ratios) {
       const term = parse(angle + '=0')?.claim.left;
       const degrees = term && values.get(geo.termKey(term));
       if (!degrees) continue;
-      const trig = fn.toLowerCase() + degrees.replace(/°$/, '') + '°';
+      const trig = fn.toLowerCase() + degrees.value.replace(/°$/, '') + '°';
       const a = geo.segKey(...top),
         b = geo.segKey(...bottom);
-      if (a === wanted && values.has(b)) answers.push(values.get(b) + '*' + trig);
-      if (b === wanted && values.has(a)) answers.push(values.get(a) + '/' + trig);
+      const side = a === wanted ? values.get(b) : b === wanted ? values.get(a) : null;
+      if (side) answers.push({ rhs: side.value + (a === wanted ? '*' : '/') + trig, refs: [row, degrees.row, side.row] });
     }
     return answers;
   }
@@ -379,6 +388,26 @@ function searchFigure(input, options = {}) {
         continue;
       }
       const v = geo.eqVec(target);
+      if (symbolic) {
+        const { v: terms, refs } = symbolic.reduce(v);
+        if (refs.size && [...terms].every(([key, co]) => (key === '1' || parameters.has(key)) && /^-?\d+(?:\.\d{1,8})?$/.test(String(co)))) {
+          const rhs = [...terms].map(([key, co]) => key === '1' ? String(co) :
+            (co === 1 ? '' : co === -1 ? '-' : co + '*') + parameters.get(key)).join('+').replace(/\+\-/g, '-') || '0';
+          const f = parse(queries[i] + ' = ' + rhs);
+          if (f && p.allowed.includes('algebra')) {
+            let n = add(f, 'algebra', [...refs]);
+            // A rearranged given has the same equation key. Show the requested
+            // expression, with its own algebra row citing the original form.
+            if (n && rows[n-1].text !== f.text && geo.acceptsInference(p, 'algebra', f.claim, [facts[n-1]])) {
+              rows.push({text:f.text, reason:'algebra', refs:[n]});
+              n = rows.length;
+              facts.push({n, claim:f.claim});
+              have.set(f.key, n);
+            }
+            if (n) { ends.push(n); actual.push(f.text); continue; }
+          }
+        }
+      }
       const raw = basis.reduce(v).v;
       const residual = [...raw.keys()].every((k) => k === '1')
         ? raw
@@ -388,10 +417,12 @@ function searchFigure(input, options = {}) {
       if (!Number.isFinite(value)) return null;
       let partner;
       const answers = Number.isSafeInteger(value) ? [] : trigValues(target);
-      for (const rhs of unique([...answers, ...numericText(value, target.of === 'ang')])) {
+      for (const { rhs, refs } of [...answers, ...numericText(value, target.of === 'ang').map(rhs => ({ rhs }))]) {
         const f = parse(queries[i] + ' = ' + rhs);
         if (!f || Math.abs(f.claim.R.k - value) > 1e-12 * Math.max(1, Math.abs(value))) continue;
-        const n = prove(f, true);
+        // Keep the exact named ratio and its substitutions in a symbolic trig
+        // proof. Equivalent numerical values can have different supporting rows.
+        const n = refs ? add(f, 'algebra', refs) : prove(f, true);
         if (n) {
           partner = [n, f.text];
           break;
@@ -549,6 +580,7 @@ export function solveGeometry(input, options = {}) {
           (s) => typeof s === 'string' && s.length === 2 && [...s].every((k) => Object.hasOwn(input.points, k)),
         ))) ||
     (input.additionalGoals && !Array.isArray(input.additionalGoals)) ||
+    (input.parameters && (!Array.isArray(input.parameters) || !input.parameters.every(s => typeof s === 'string' && /^(?:[A-Z]{2}|∢[A-Z]{3}|S△[A-Z]{3}|S□[A-Z]{4})$/.test(s)))) ||
     !Object.entries(input.points).every(
       ([k, v]) => /^[A-Z]$/.test(k) && Array.isArray(v) && v.length === 2 && v.every(Number.isFinite),
     )
@@ -565,6 +597,7 @@ export function solveGeometry(input, options = {}) {
       'givens',
       'goal',
       'additionalGoals',
+      'parameters',
       'stage',
       'proves',
       'allowed',

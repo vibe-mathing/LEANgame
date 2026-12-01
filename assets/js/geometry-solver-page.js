@@ -124,6 +124,7 @@ el('import').onchange = async (event) => {
       !Array.isArray(data.givens) ||
       !data.givens.every((g) => typeof (g?.claim ?? g) === 'string') ||
       typeof data.goal !== 'string' ||
+      (data.parameters !== undefined && (!Array.isArray(data.parameters) || !data.parameters.every(name => typeof name === 'string'))) ||
       !(data.additionalGoals || []).every((s) => typeof s === 'string') ||
       !(data.segments || []).every((s) => typeof s === 'string' && s.length === 2 && [...s].every(point)) ||
       data.pendingCollinear?.length ||
@@ -147,6 +148,7 @@ el('import').onchange = async (event) => {
       givens: data.givens.map((g) => ({ claim: g?.claim ?? g })),
       goal: data.goal,
       additionalGoals: data.additionalGoals || [],
+      parameters: data.parameters,
       proves: data.proves,
       allowed: data.allowed,
       requiredReasons: data.requiredReasons,
@@ -192,6 +194,7 @@ el('solve').onclick = () => {
     segments: q.segments,
     config: q.config,
     givens: lines('givens').map((claim) => ({ claim })),
+    parameters: q.parameters,
     goal,
     additionalGoals,
     stage,
