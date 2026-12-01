@@ -60,4 +60,11 @@ assert.equal(checked(proved, proved.goal, 'algebra', rows, [4]).rows.length, 2);
 assert.equal(plan(proved, proved.goal, null, [...rows.slice(0,3), given('AC = 12')]), null);
 const exactOnly = problem('cos(BAC) = 12/13', [right, 'AC = 12', 'AB = 13'], {rounding: null});
 assert.equal(plan(exactOnly, 'cos BAC = 0.92'), null);
+const area=prepareProblem(structuredClone(TRIG_QUESTIONS.find(q=>q.key==='trig-area-to-sine')),'L11');
+const formula={text:'S△ABC=AB·AC·sin∢BAC/2',reason:'tri_area',refs:[]};
+const partial={text:'S△ABC=60sin∢BAC',reason:'algebra',refs:[1,2,4]};
+const start=[...area.givens.map(g=>given(g.claim)),formula];
+assert(checkProof(area,[...start,partial,{text:area.goal,reason:'algebra',refs:[3,5]}]).results.every(r=>r.ok));
+for(const invalid of [{...partial,refs:[1,4]},{...partial,text:'S△ABC=59sin∢BAC'}])
+  assert.equal(checkProof(area,[...start,invalid]).results.at(-1).ok,false);
 console.log('Cosine and tangent: direct values and symbolic ratios, swapped sides, proof evidence, permissions, rounding and tangent above one passed.');

@@ -102,6 +102,7 @@ function measures(q,n) {
   if([2,5,8].includes(n)){
     const [h,ang]=({2:[4,28],5:[6,36],8:[8,52]})[n];p.g('rect','ABCD מלבן|ABCD is a rectangle');p.g('h','BC|AD|h|גובה המלבן|height',h);p.g('A','∠BAC|∠CAB|A',ang);
     p.s('base','AB|CD|בסיס|base',0);p.by('base','tangent','rect h A');
+      p.f('diagonal','AC|אלכסון|diagonal',h+'/sind('+ang+')');p.by('diagonal','sine','rect h A');p.by('base','cosine','rect diagonal A');
     p.s('area','S|שטח המלבן|rectangle area',1);p.by('area','rectangle','rect base h');return p.end('base area');
   }
   if([3,6,9].includes(n)){
@@ -113,6 +114,8 @@ function measures(q,n) {
     p.s('area',areaNames,1);p.by('area','baseHeight','h base');p.by('area','baseHeight','h half iso alt');return p.end('h area');
   }
   const [l,h]=n===4?[3,5]:[5,13];p.g('right',C,90);p.g('opp','BC',l);p.g('hyp','AB',h);
+  p.f('sinA','sin(A)|sin A',l+'/'+h);p.by('sinA','sine','right opp hyp');
+  p.f('cosA','cos(A)|cos A','sqrt(1-('+l+'/'+h+')^2)');p.by('cosA','identity','right sinA');p.by('adj','cosine','right hyp cosA');
   p.s('adj','AC|הניצב השני|other leg',0);p.by('adj','pythagoras','right opp hyp');p.s('per',perimeterNames,1);p.by('per','perimeter','adj opp hyp');return p.end('adj per');
 }
 export function rightSpec(topic,n,q) {

@@ -1,8 +1,8 @@
 import { numberSyntax } from './numeric-expression.js?v=trig-kernel-1';
 import { normalise, readValues } from './trig-practice-model.js?v=trig-diagrams-1';
 
-import { release } from './trig-credit.js';
-export { certified, stamp } from './trig-credit.js';
+import { release, proofRelease } from './trig-credit.js?v=trig-alternatives-2';
+export { certified, stamp } from './trig-credit.js?v=trig-alternatives-2';
 const list=xs=>'['+xs.join(', ')+']';
 const funcs=new Set('sqrt abs ln exp sin cos tan asin acos atan sind cosd tand asind acosd atand rad deg'.split(' '));
 const binary={'+':'add','*':'mul','/':'div','^':'pow'};
@@ -72,7 +72,7 @@ function loadRuntime(){
   return runtime??=import(url.href).catch(e=>{runtime=null;attempt++;throw e;});
 }
 export async function verify(job,guess){
-  const version=job.independent?'independent-1':release;
+  const version=job.independent||job.table?proofRelease:release;
   const [core,proof,independent,{runLean}]=await Promise.all([fetchLibrary('Check',version),job.table||job.independent?fetchLibrary('Proof',version):'',job.independent?fetchLibrary('Independent',version):'',loadRuntime()]);
   const src=[core,proof,independent].join('\n');
   let expected=maskOf(guess);

@@ -411,7 +411,15 @@ function parseGeometryClaim(input, ctx) {
   if (L.deg || R.deg) types.add('ang');
   // A question marked mixedUnits (a price: 30 per m² of cloth plus 10 per m of ribbon) may add
   // lengths and areas; angles never mix with lengths.
-  const mixOk = parseCtx && parseCtx.mixedUnits && !types.has('ang');
+  // A measured area or length can supply the coefficient after substitution
+  // in a trig formula, for example S△ABC = 60 sin(A). The algebra checker
+  // still needs the original formula and the cited measurements.
+  const scaledTrig = (measurement, coefficient) => measurement.terms.length === 1 &&
+    ['seg','area'].includes(measurement.terms[0].t.kind) && coefficient.terms.length === 1 &&
+    coefficient.terms[0].t.kind === 'trig' && !measurement.k && !coefficient.k;
+  const trigSubstitution = op === '=' && parseCtx?.stage === 'L11' && !types.has('ang') &&
+    (scaledTrig(L,R) || scaledTrig(R,L));
+  const mixOk = trigSubstitution || (parseCtx && parseCtx.mixedUnits && !types.has('ang'));
   if (types.size > 1 && !mixOk) {
     if (types.has('ang') && types.has('L1')) return fail('lengthAndAngle');
     if (types.size === 2 && types.has('L1') && types.has('L2')) return fail('lengthAndArea');

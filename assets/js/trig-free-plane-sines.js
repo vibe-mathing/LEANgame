@@ -19,6 +19,8 @@ function acute(q,angle,sideA,sideB) {
 }
 function allAngles(q,alpha,beta,gamma,sideA) {
   const p=proof(q);triangle(p);p.g('A',A,alpha);p.g('B',B,beta);p.g('C',C,gamma);p.g('a',a,sideA);
+  p.f('diameter','D|2R|קוטר המעגל החוסם|circumdiameter',sideA+'/sind('+alpha+')');
+  p.by('diameter','extended','tri a A');p.by('b','extended','tri diameter B');p.by('c','extended','tri diameter C');
   p.s('b',b,0);p.by('b','sines','tri a A B');p.f('c',c,sideA+'*sind('+gamma+')/sind('+alpha+')');p.by('c','sines','tri a A C');
   p.s('P',perimeterNames,1);p.by('P','perimeter','a b c');return p.end('b P');
 }

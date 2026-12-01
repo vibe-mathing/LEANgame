@@ -4,10 +4,11 @@ export const release='trig-kernel-1';
 const converted = /^(?:right-triangles|surveying|slopes|sine-rule|cosine-rule|areas|circles|unit-circle|identities|equations|graphs|models|derivatives|integrals|space|complex)-[1-5]$/;
 export const stamp=(key,answers)=>JSON.stringify([converted.test(key)?'trig-paired-2':release,key,answers]);
 export const certified=(key,s)=>!!s?.solved && Array.isArray(s.answers) && s.kernelProof===stamp(key,s.answers);
-export const independentStamp=(key,rows,marks)=>JSON.stringify(['independent-trig-1',key,rows.map(r=>[r.text,r.reason,r.refs]),marks]);
+export const proofRelease='trig-alternatives-2';
+export const independentStamp=(key,rows,marks)=>JSON.stringify([proofRelease,key,rows.map(r=>[r.text,r.reason,r.refs]),marks]);
 export const independentCertified=(key,s)=>!!s?.solved && Array.isArray(s.independentRows) && s.independentRows.length>0 &&
   s.independentProof===independentStamp(key,s.independentRows,Array(s.independentRows.length+1).fill(true));
-export const freeStamp=(key,rows)=>stamp(key,rows.map(r=>[r?.text,r?.reason||null,r?.refs||[],r?.cons||null]));
+export const freeStamp=(key,rows)=>JSON.stringify([proofRelease,key,rows.map(r=>[r?.text,r?.reason||null,r?.refs||[],r?.cons||null])]);
 export const freeCertified=(key,s)=>!!s?.solved && Array.isArray(s.rows) && s.kernelProof===freeStamp(key,s.rows);
 export function earned(key,record){
   if(!record?.solved)return false;

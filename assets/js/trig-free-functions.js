@@ -1,6 +1,6 @@
 import {proofSpec} from './trig-free-functions-model.js';
 import {originalSpec} from './trig-free-functions-originals.js';
-import {circleExercise,angleIdentity,addition,equation,period,differentiate,integrate} from './trig-free-functions-families.js';
+import {circleExercise,angleIdentity,addition,equation,period,differentiate,integrate} from './trig-free-functions-families.js?v=trig-alternatives-2';
 
 function special(id) {
   const p=proofSpec();
@@ -72,8 +72,8 @@ const identities=[
   ['complement',7,24,25],['tan',8,15,17],['sin',8,15,17],['complement',20,21,29]
 ];
 const equations=[
-  null,['sin','6sin x=3'],['cos','cos x+3=3+√3/2'],['tan','tan(x−15°)=1',15],['sin','4sin x=2√2'],
-  ['cos','cos x+4=4+√2/2'],['tan','tan(x−30°)=1',30],['sin','2sin x=√3'],['cos','cos x+5=11/2']
+  null,['sin','6sin x=3',30],['cos','cos x+3=3+√3/2',30],['tan','tan(x−15°)=1',15],['sin','4sin x=2√2',45],
+  ['cos','cos x+4=4+√2/2',45],['tan','tan(x−30°)=1',30],['sin','2sin x=√3',60],['cos','cos x+5=11/2',60]
 ];
 const periods=[['both',4,-2,3],['max',1,2,3],['range',-3,5],['min',8,-2,2],['max',2,3,4],
   ['range',-2,8],['min',9,-3,3],['max',3,4,5],['range',-1,11]];
@@ -83,7 +83,7 @@ const integrals=[['area',4,2],['above',3,2],['initial',5,2,1],['below',2,2],['ab
 const mixedFamilies={
   'unit-circle':[circleExercise,[['ccw',225],['arc',90,9],['clockwise',150],['ccw',300],['arc',120,10]]],
   identities:[addition,[['double',triples[3]],['sum',triples[3],triples[4]],['diff',triples[3]],['double',triples[4]],['sum',triples[4],triples[0]]]],
-  equations:[equation,[['sin','8sin x=−4'],['cos','cos x+6=11/2'],['tan','tan(x−60°)=1',60],['sin','6sin x=−3√2'],['cos','cos x+7=7−√2/2']]],
+  equations:[equation,[['sin','8sin x=−4',30],['cos','cos x+6=11/2',60],['tan','tan(x−60°)=1',60],['sin','6sin x=−3√2',45],['cos','cos x+7=7−√2/2',45]]],
   graphs:[period,[['max',4,5,6],['range',0,14],['min',11,-5,5],['max',5,6,7],['range',1,17]]],
   derivatives:[differentiate,[['sin',5,6],['cos',7,5],['peak',6,5],['sin',6,7],['cos',8,6]]],
   integrals:[integrate,[['above',6,5],['initial',8,5,4],['below',5,5],['above',7,6],['initial',9,6,5]]]

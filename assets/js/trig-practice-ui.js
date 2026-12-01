@@ -4,13 +4,13 @@ import { icon } from './icons.js';
 import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { numberValue } from './numeric-expression.js';
 import { correct, width, editorHref, proofAnswers } from './trig-practice-model.js?v=trig-diagrams-1';
-import { guidedJob, verify } from './trig-lean.js';
-import { certified, stamp } from './trig-credit.js?v=trig-paired-2';
+import { guidedJob, verify } from './trig-lean.js?v=trig-alternatives-2';
+import { certified, stamp } from './trig-credit.js?v=trig-alternatives-2';
 import { isStaff } from './auth.js';
 import { showFigure } from './trig-drawing.js';
-import { exerciseSpec } from './trig-free-spec.js';
-import { prepareSpec } from './trig-free-model.js';
-import { mountIndependent } from './trig-free-ui.js';
+import { exerciseSpec } from './trig-free-spec.js?v=trig-alternatives-2';
+import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
+import { mountIndependent } from './trig-free-ui.js?v=trig-alternatives-2';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
 export const label = value => value?.[getLang()] || value?.he || '';

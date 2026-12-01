@@ -1,4 +1,4 @@
-import { earned } from './trig-credit.js?v=independent-1';
+import { earned } from './trig-credit.js?v=trig-alternatives-2';
 // LEANgame accounts: username + password, one study track per student, roles, and admin tools.
 //
 // Backend: Firebase Auth + Firestore (settings in firebase-config.js, rules in firebase/firestore.rules).

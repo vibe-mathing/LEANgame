@@ -1,5 +1,5 @@
 import { numberSyntax, variableSyntax } from './numeric-expression.js?v=independent-1';
-import { expr, term } from './trig-lean.js?v=independent-1';
+import { expr, term } from './trig-lean.js?v=trig-alternatives-2';
 import { readValues } from './trig-practice-model.js?v=trig-diagrams-1';
 
 const list = values => '['+values.join(',')+']';
@@ -96,6 +96,16 @@ export function prepareSpec(spec,q) {
     const terms=sides.map(x=>expression(x,prepared));
     return terms.includes('.bad') || !terms.join('').includes('(.var ') ? [] : [{id:f.id,terms}];
   }));
+  // A stated difference or sum is an equation between its two segments even
+  // when the student adds it under its verbal name (e.g. "leg difference").
+  prepared.compound=[];
+  for(const f of facts){
+    if(f.values.length!==1)continue;
+    const parts=f.names.map(notation).map(n=>/^([A-Z]{2})\s*([+-])\s*([A-Z]{2})$/.exec(n)).find(Boolean);
+    if(!parts||!symbols.has(parts[1])||!symbols.has(parts[3]))continue;
+    const lhs=expression('('+parts[1]+')'+parts[2]+'('+parts[3]+')',prepared);
+    if(lhs!=='.bad')prepared.compound.push('('+f.id+',('+lhs+','+expr(f.values[0])+'))');
+  }
   return prepared;
 }
 
@@ -197,7 +207,7 @@ export function proofJob(spec,rows) {
   const nonnegative=spec.facts.filter(f=>f.nonnegative===true).map(f=>f.id);
   const mayFinish=spec.goalSets.some(set=>set.every(k=>proposed.has(k)));
   return {independent:true,mayFinish,count:rows.length+1,definition:'open IndependentTrig\n'+
-    'def exercise : Exercise := ⟨'+list(data)+','+list(spec.givens)+','+list(rules)+','+list(spec.goalSets.map(list))+','+list(unique(forms))+','+list(nonnegative)+'⟩\n'+
+    'def exercise : Exercise := ⟨'+list(data)+','+list(spec.givens)+','+list(rules)+','+list(spec.goalSets.map(list))+','+list(unique(forms))+','+list(nonnegative)+','+list(spec.compound)+'⟩\n'+
     'def verdicts := IndependentTrig.check exercise ('+list(inputs)+' : List IndependentTrig.Row)'};
 }
 

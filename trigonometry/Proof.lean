@@ -64,6 +64,32 @@ def equalPoly (p q : Polynomial) : Bool :=
     let a := (p.lookup k).getD (whole 0)
     let b := (q.lookup k).getD (whole 0)
     a == b || (a.lo ≤ b.hi && b.lo ≤ a.hi && withinPrecision a b)
+
+-- Nonzero scalar multiples describe the same equation. Require exact
+-- coefficients when comparing cross products (including a missing term).
+def exactProportional (p q : Polynomial) : Bool := Id.run do
+  let (k,a) :: _ := p | return false
+  let some b := q.lookup k | return false
+  if a.lo == 0 || b.lo == 0 || a.lo != a.hi || b.lo != b.hi then return false
+  return (p.map Prod.fst ++ q.map Prod.fst).all fun t =>
+    let u := (p.lookup t).getD (whole 0)
+    let v := (q.lookup t).getD (whole 0)
+    u.lo == u.hi && v.lo == v.hi && u.lo*b.lo == v.lo*a.lo
+
+-- A nondegenerate side is positive, so an equality can be multiplied or
+-- divided by its length. Never cancel an unknown trigonometric value.
+def clearLengths (positive : List Nat) (p : Polynomial) : Polynomial := Id.run do
+  let mut result := p
+  for k in positive do
+    let exponent := fun (m : Product) => (m.filter (fun t => t.1 == k)).foldl (fun s t => s + t.2) (0:Int)
+    let head :: rest := result | return []
+    let common := rest.foldl (fun lo t => min lo (exponent t.1)) (exponent head.1)
+    if common != 0 then
+      result := result.map fun (m,v) =>
+        let e := exponent m - common
+        let others := m.filter fun t => t.1 != k
+        (if e == 0 then others else sortedBy (fun a b => a.1 ≤ b.1) ((k,e)::others),v)
+  return result
 def same (a b : Claim) : Bool := Id.run do
   match a,b with
   | .fact x,.fact y => return x == y
@@ -102,7 +128,8 @@ def follows (fig : Figure) (cs : List Claim) (c : Claim) : Bool := Id.run do
   return cs.any fun premise => Id.run do
     let .eqn a b := premise | return false
     let some p := polynomial a b pairs env | return false
-    return equalPoly goal p || equalPoly goal (p.map fun (k,x) => (k,neg x))
+    if equalPoly goal p || equalPoly goal (p.map fun (k,x) => (k,neg x)) then return true
+    return exactProportional (clearLengths fig.positive goal) (clearLengths fig.positive p)
 def roundedGoal (goal claim : Claim) (places : Nat) : Bool := Id.run do
   if places < 2 then return false
   let .eqn a [([],b)] := goal | return false

@@ -1,5 +1,5 @@
 import { claimKey, parseClaim, termKey } from './geo.js';
-import { expr } from './trig-lean.js';
+import { expr } from './trig-lean.js?v=trig-alternatives-2';
 
 const list=xs=>'['+xs.join(', ')+']';
 // These incidences specify the nondegenerate triangles in each diagram. Metric
@@ -15,7 +15,7 @@ const figures={
   'trig-trails-cosine':['ABC'],'trig-chord-radius':['ABC'],'trig-area-to-sine':['ABC']
 };
 export const freeTrig=key=>Object.hasOwn(figures,key);
-export { freeCertified, freeStamp } from './trig-credit.js';
+export { freeCertified, freeStamp } from './trig-credit.js?v=trig-alternatives-2';
 export function tableJob(p,rows){
   const key=p.key || `${p.stage}-${p.n}`;
   if(!freeTrig(key))throw Error('Unknown trigonometry diagram');

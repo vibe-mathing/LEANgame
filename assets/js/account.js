@@ -1,4 +1,4 @@
-import { earned } from './trig-credit.js?v=independent-1';
+import { earned } from './trig-credit.js?v=trig-alternatives-2';
 // LEANgame accounts UI: the topbar slot and the pages
 //   #/login            log in
 //   #/join             choose a track

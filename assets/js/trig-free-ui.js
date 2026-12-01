@@ -2,9 +2,9 @@ import { esc } from './i18n.js';
 import { icon } from './icons.js';
 import { copyAnswerAfter, proofLine } from './copy-answer.js';
 import { proofAnswers } from './trig-practice-model.js?v=trig-diagrams-1';
-import { factName, factText, proofJob } from './trig-free-model.js';
-import { independentStamp } from './trig-credit.js?v=independent-1';
-import { verify } from './trig-lean.js?v=independent-1';
+import { factName, factText, proofJob } from './trig-free-model.js?v=trig-alternatives-2';
+import { independentStamp } from './trig-credit.js?v=trig-alternatives-2';
+import { verify } from './trig-lean.js?v=trig-alternatives-2';
 
 export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next,format,translate}) {
   const w=translate, lang=()=>document.documentElement.lang==='en'?'en':'he';

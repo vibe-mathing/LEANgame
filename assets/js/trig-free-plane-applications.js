@@ -13,6 +13,8 @@ function survey(q,kind,param,core) {
       p.f('rise','h-e|גובה מעל העין|height above the eye',run+'*tand('+deg+')');
     } else p.s('rise','h-e|גובה מעל העין|גובה מעל גובה העיניים|height above the eye'+(core?'|ED':''),0);
     p.by('rise','tangent','level run theta');
+    p.f('sightLength','L|אורך קו הראייה|line of sight',run+'/cosd('+deg+')');p.by('sightLength','cosine','level run theta');
+    p.by('rise','sine','level theta sightLength');
     p.s('h',height+(core?'|CD':''),1);p.by('h','add','eye rise');
     if(justHeight)p.by('h','calculation','eye method');
     return p.end(justHeight?'h':'rise h');
@@ -56,7 +58,8 @@ function survey(q,kind,param,core) {
     p.g('h','h|העלייה|rise',1.2);p.g('run','d|אורך אופקי|run',14);p.g('max','α_max|זווית מרבית|maximum allowed angle',5);
     p.s('angle','α|זווית השיפוע|inclination',0);p.by('angle','tangent','level h run');
     p.f('ok','הכבש עומד בדרישה|The ramp meets the limit|α≤5°|α<5°');p.by('ok','compare','angle max');
-    p.s('maxRise','h_max|גובה מרבי|maximum rise',2);p.by('maxRise','tangent','level run max');return p.end('ok maxRise');
+    p.s('maxRise','h_max|גובה מרבי|maximum rise',2);p.by('maxRise','tangent','level run max');
+    p.by('ok','compare','level run h maxRise');return p.end('ok maxRise');
   }
   if(kind==='shadow'){
     p.g('pole','h₁|h1|גובה המוט|pole height',2);p.g('shadow1','s₁|s1|צל המוט|pole shadow',1.5);p.g('shadow2','s₂|s2|צל העץ|tree shadow',9);
@@ -67,7 +70,8 @@ function survey(q,kind,param,core) {
   }
   p.g('h','AB|גובה|height',14);p.g('dep','∠HAC|זווית הנמכה|depression angle',35);
   p.s('angle','∠ACB|זווית הגבהה|elevation',0);p.by('angle','parallel','level dep');
-  p.s('d','BC|CB|d|מרחק אופקי',1);p.by('d','tangent','level angle h');return p.end('angle d');
+  p.s('d','BC|CB|d|מרחק אופקי',1);p.by('d','tangent','level angle h');
+  p.f('hyp','AC|אורך קו הראייה|line of sight','14/sind(35)');p.by('hyp','sine','level angle h');p.by('d','pythagoras','level hyp h');return p.end('angle d');
 }
 const slopeNames='m|שיפוע|slope', inc='α|θ|זווית נטייה|inclination';
 function slopes(q,kind,args) {
@@ -89,8 +93,12 @@ function slopes(q,kind,args) {
   if(kind==='line'){
     const [deg,x,y,wantIntercept]=args;p.g('angle',inc,deg);p.g('P','P=('+x+','+y+')|('+x+','+y+') lies on the line|הישר עובר בנקודה ('+x+','+y+')');
     p.s('m',slopeNames,0);p.by('m','inclination','angle');
-    if(wantIntercept){p.s('b','b|y(0)|גובה החיתוך|intercept',1);p.by('b','line','P m');return p.end('m b');}
-    p.g('target','x',2);p.s('y','y|y(2)',1);p.by('y','line','P m target');return p.end('m y');
+    if(!wantIntercept)p.g('target','x',2);
+    const run=(wantIntercept?0:2)-x, target=wantIntercept?'b':'y';
+    p.f('run','Δx|שינוי אופקי|horizontal change',run);p.by('run','calculation',wantIntercept?'P':'P target');
+    p.f('rise','Δy|שינוי אנכי|vertical change',run+'*tand('+deg+')');p.by('rise','slope','m run');
+    p.s(target,wantIntercept?'b|y(0)|גובה החיתוך|intercept':'y|y(2)',1);
+    p.by(target,'line',wantIntercept?'P m':'P m target');p.by(target,'calculation','P rise');return p.end('m '+target);
   }
   if(kind==='intercept'){
     p.g('P','P=(3,-2)|(3,-2) על הישר|(3,-2) lies on the line');p.g('angle',inc,150);
@@ -105,7 +113,9 @@ function slopes(q,kind,args) {
   }
   if(kind==='ray'){
     p.g('P','P=(2,1)|נקודת ההתחלה (2,1)|Start at (2,1)');p.g('ang',inc,120);p.g('L','L|אורך|distance',6);
-    p.s('v','Δ|v|(Δx,Δy)|העתק|displacement',0);p.by('v','component','ang L');p.s('Q','Q|P_final|נקודת הסיום|endpoint',1);p.by('Q','calculation','P v');return p.end('Q');
+    p.s('v','Δ|v|(Δx,Δy)|העתק|displacement',0);p.by('v','component','ang L');p.s('Q','Q|P_final|נקודת הסיום|endpoint',1);p.by('Q','calculation','P v');
+    p.f('qx','x_Q|xQ',-1);p.f('qy','y_Q|yQ','1+3*sqrt(3)');
+    p.by('qx','component','P ang L');p.by('qy','component','P ang L');p.by('Q','calculation','qx qy');return p.end('Q');
   }
   p.g('o','O=(0,0)|הישרים עוברים בראשית|Both lines pass through the origin');p.g('angle','β|זווית עם ציר y|angle to y-axis',30);
   p.g('y','y',6);p.f('alpha','α|הזווית החדה עם ציר x|acute angle to x-axis',60);p.by('alpha','complement','angle');

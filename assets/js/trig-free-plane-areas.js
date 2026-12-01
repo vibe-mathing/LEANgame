@@ -23,6 +23,8 @@ function inverse(q,sideB,sideC,area) {
   const p=proof(q);triangle(p);p.g('b',b,sideB);p.g('c',c,sideC);p.g('area',areaNames,area);
   p.g('obtuse','90°<A<180°|A>90°|A קהה|A is obtuse');
   p.s('sin',trig('sin','A'),0);p.by('sin','area','tri b c area');
+  p.f('height','h|גובה לצלע AB|altitude to AB','2*('+area+')/'+sideC);
+  p.by('height','baseHeight','tri area c');p.by('sin','sine','tri height b');
   p.s('A',A,1);p.by('A','inverse','obtuse sin');return p.end('sin A');
 }
 function cases(q,n) {

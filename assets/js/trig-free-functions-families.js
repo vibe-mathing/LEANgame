@@ -17,8 +17,18 @@ export function circleExercise(mode,amount,radius) {
     return p.finish('x','y');
   }
   p.step('theta',0,'θ|θ_rad|angle in radians|זווית ברדיאנים');p.rule('theta',mode==='fraction'?'radians':'convert','rotation');
+  if(mode==='fraction'){
+    p.fact('degrees','θ_deg|זווית במעלות|angle in degrees','360*('+amount+')');
+    p.rule('degrees',['סיבוב שלם הוא 360 מעלות','A full turn is 360 degrees'],'rotation');p.rule('theta','convert','degrees');
+  } else {
+    p.fact('turns','k|חלק הסיבוב|fraction of a turn',amount+'/360');
+    p.rule('turns',['סיבוב שלם הוא 360 מעלות','A full turn is 360 degrees'],'rotation');p.rule('theta','radians','turns');
+  }
   if(mode==='arc') {
     p.step('s',1,'s|L|אורך קשת|arc length');
+    p.fact('circumference','C|היקף המעגל|circumference','2*pi*'+radius);
+    p.rule('circumference',['היקף מעגל','Circle circumference'],'radius');
+    p.rule('s','algebra','turns','circumference');
     p.rule('s','arc','radius','theta');p.rule('s','arc','radius','rotation');return p.finish('theta','s');
   }
   const coordinates=amount==='1/3', vertical=amount==='11/12';
@@ -48,6 +58,8 @@ export function angleIdentity(mode,a,b,c) {
     p.given('tan','tan A',a+'/'+b);p.given('form','sin A=k cos A|sin A=k·cos A');
     p.step('k',0,'k');p.step('cos',1,'cos A');
     p.rule('k','tangent','tan','form');p.rule('cos','squares','tan','acute');
+    p.fact('secSquared','1/cos(A)^2|1/cos²A','1+('+a+'/'+b+')^2');
+    p.rule('secSquared','squares','tan','acute');p.rule('cos','algebra','secSquared','acute');
     p.rule('cos','squares','k','form','acute');return p.finish('k','cos');
   }
   p.given('sin','sin A',s);p.step('cos',0,'cos A');p.step('tan',1,'tan A');
@@ -64,9 +76,14 @@ export function addition(mode,parts,other) {
     const [d,e,f]=other;
     p.given('sinB','sin B',d+'/'+f);p.given('cosB','cos B',e+'/'+f);
     p.rule('sin','sumSin','sinA','cosB','cosA','sinB');p.rule('cos','sumCos','cosA','cosB','sinA','sinB');
+    p.fact('sinSum','sin(A+B)=sin(A)*cos(B)+cos(A)*sin(B)');p.rule('sinSum','sumSin');
+    p.fact('cosSum','cos(A+B)=cos(A)*cos(B)-sin(A)*sin(B)');p.rule('cosSum','sumCos');
+    p.rule('sin','algebra','sinSum','sinA','cosB','cosA','sinB');p.rule('cos','algebra','cosSum','cosA','cosB','sinA','sinB');
   } else if(mode==='double') {
     p.rule('sin','doubleSin','sinA','cosA');p.rule('cos','doubleCos','sinA','cosA');
     p.rule('cos','doubleCos','sinA');p.rule('cos','doubleCos','cosA');
+    p.fact('tangent','tan A|tan(A)',a+'/'+b);p.rule('tangent','tangent','sinA','cosA');
+    p.rule('sin','doubleSin','tangent');p.rule('cos','doubleCos','tangent');
   } else {
     p.fact('sin45','sin(45°)|sin 45°','sqrt(2)/2');p.fact('cos45','cos(45°)|cos 45°','sqrt(2)/2');
     p.rule('sin45','special');p.rule('cos45','special');
@@ -88,6 +105,8 @@ export function equation(mode,formula,reference) {
     p.rule('first','roots','eq','known','domain');p.rule('next','tanPeriod','first','eq','domain');return p.finish('first','next');
   }
   p.step('ratio',0,mode+' x');p.step('roots',1,'x|פתרונות|solutions');
+  p.fact('reference','β|זווית הייחוס החדה|acute reference angle',reference);
+  p.rule('reference','special','ratio');p.rule('roots','quadrant','reference','ratio','domain');
   p.rule('ratio','algebra','eq');p.rule('roots','roots','ratio','domain');p.rule('roots','roots','eq','domain');
   return p.finish('ratio','roots');
 }
@@ -98,6 +117,8 @@ export function period(mode,d,A,k) {
     p.given('lo','min f|ערך מינימלי|minimum',d);p.given('hi','max f|ערך מקסימלי|maximum',A);
     p.step('amp',0,'a|A|משרעת|amplitude');p.step('mid',1,'d|y|קו אמצע|midline');
     p.rule('amp','amplitude','lo','hi');p.rule('mid','amplitude','lo','hi');
+    p.fact('span','Δy|טווח התנודה|peak-to-trough change',A-d);p.rule('span','algebra','hi','lo');
+    p.rule('amp','amplitude','span');
     p.rule('mid','algebra','amp','lo');p.rule('mid','algebra','amp','hi');return p.finish('amp','mid');
   }
   const name=mode==='min'?'sin':'cos';

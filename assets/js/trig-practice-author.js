@@ -6,9 +6,9 @@ import { stages } from './trig-stages.js';
 import { types,validExercise,validFigure,loadPractice } from './trig-practice-model.js?v=trig-diagrams-1';
 import { editCollectionDrawing } from './author.js';
 import { showFigure, resolveFigure } from './trig-drawing.js';
-import { exerciseSpec } from './trig-free-spec.js';
-import { prepareSpec } from './trig-free-model.js';
-import { label,w,practiceStyles } from './trig-practice-ui.js?v=independent-1';
+import { exerciseSpec } from './trig-free-spec.js?v=trig-alternatives-2';
+import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=trig-alternatives-2';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});
