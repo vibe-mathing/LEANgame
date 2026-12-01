@@ -5,6 +5,7 @@ import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, 
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount } from '../../analytic/topics.js';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
+import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -1168,7 +1169,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
   let leanTimer = 0;
   const leanStatusEl = $('#leanStatus', root);
   const rowsKey = () => JSON.stringify(state.rows.map((r) => [r.text, r.reason || null, r.refs || [], r.cons || null]));
-  let examJudge, examKey, examDone = false;
+  let examJudge, examKey, examDone = false, citationStates = [];
   let trigKey=null,trigMarks=null,trigTimer=0,trigGeneration=0,trigState='draft';
   const browserContext = examContext || schoolContext;
   const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
@@ -1216,19 +1217,21 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     if (examKey === key && !force) return;
     examKey = key;
     examDone = false;
-    if (!state.rows.length || (schoolContext && local.solvedAt < 0 && !force)) {
+    citationStates = [];
+    if (!state.rows.length || (schoolContext && local.solvedAt < 0 && !force && !state.rows.some(r => geometryKernelInput.isCurriculumReason(r.reason)))) {
       examJudge?.then(judge => { if (rowsKey() === key) judge.reset(); }).catch(() => {});
       return;
     }
     const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
     const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
     const route = new URL('../../../bagrut/assets/js/exam-lean.js', import.meta.url);
-    examJudge ??= import(route).then(m => m.examLean({ parseClaim, checkProof }, [browserContext], examStatus));
+    examJudge ??= import(route).then(m => m.examLean(geometryKernelInput, [browserContext], examStatus));
     examJudge.then(judge => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
-      return judge.check(snapshot, evidence, true, 0, ([done]) => {
-        if (!examStatus.isConnected || rowsKey() !== key || done === examDone) return;
+      return judge.check(snapshot, evidence, true, 0, ([done], states = []) => {
+        if (!examStatus.isConnected || rowsKey() !== key || (done === examDone && JSON.stringify(states) === JSON.stringify(citationStates))) return;
         examDone = done;
+        citationStates = states;
         queueMicrotask(() => { if (examStatus.isConnected && rowsKey() === key) renderRows(); });
       });
     }).catch(() => {
@@ -1322,8 +1325,10 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
     const openGroups = new Set([...rowsEl.querySelectorAll('details[data-straight-group][open]')].map(el => el.dataset.straightGroup));
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
-      const pending=trigTable && !trigMarks;
-      const rowOK=r.ok && (!trigTable || trigMarks?.[i]===true);
+      const state = (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (geometryKernelInput.isCurriculumReason(row.reason) && 'pending'));
+      const waiting = r.ok && state && !['verified','local'].includes(state);
+      const pending=waiting || (trigTable && !trigMarks);
+      const rowOK=r.ok && !waiting && (!trigTable || trigMarks?.[i]===true);
       const cls = pending?'is-pending':rowOK?'ok':'bad';
       const claimHTML = r.parsed.ok ? mathSpan(variables.display(row, r.parsed.notation || fmtClaim(r.parsed.claim))) : `<span class="raw" dir="ltr">${esc(row.text)}</span>`;
       return `<li class="prow ${cls}${r.goal && rowOK ? ' is-goal' : ''}${r.byLean || (trigTable && rowOK) ? ' by-lean' : ''}${state.editing === i ? ' is-editing' : ''}" data-i="${i}" tabindex="0">

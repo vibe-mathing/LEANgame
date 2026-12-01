@@ -3,6 +3,7 @@
 // be supplied by the question's diagram.
 import { citableGeometry, appendixUrl } from './geometry-list.js';
 import { applications } from './listed-rules.js';
+import { curriculumPatterns } from './curriculum-patterns.js';
 
 const legacy = {
   par_alt: 'alt_angles',
@@ -58,6 +59,12 @@ function position(condition, env, p, api) {
       return Math.abs(side(a, b, c)) === 1;
     case 'convex':
       return api.convexQuad(p, pts);
+    case 'polygon':
+      return convex(p, pts, api);
+    case 'sameSide':
+      return oneSide(a, b, c, d);
+    case 'oppositeSide':
+      return side(a, b, c) * side(a, b, d) < 0;
     case 'circle':
       return p.config.some(
         (q) => q.type === 'circle' && q.o === a && pts.slice(1).every((x) => q.on.includes(x)),
@@ -88,7 +95,7 @@ function convex(p, pts, api) {
     return Math.abs(side) === 1 && other.every((x) => api.sideOf(p, a, b, x) === side);
   });
 }
-function polygonSum(p, claim, api) {
+function polygonBoundary(claim) {
   if (claim.type !== 'eq') return false;
   const angles = [...claim.L.terms, ...claim.R.terms].map((x) => x.t);
   if (angles.length < 3 || angles.some((t) => t.kind !== 'ang')) return false;
@@ -105,7 +112,11 @@ function polygonSum(p, claim, api) {
     if (path.includes(next)) return false;
     path.push(next);
   }
-  if (!convex(p, path, api)) return false;
+  return path;
+}
+function polygonSum(p, claim, api) {
+  const path = polygonBoundary(claim);
+  if (!path || !convex(p, path, api)) return false;
   const terms = path.map(
     (v, i) => '∢' + path[(i + path.length - 1) % path.length] + v + path[(i + 1) % path.length],
   );
@@ -124,22 +135,24 @@ export function installListed(api) {
     }
     return m.get(text) === normKey(candidate);
   }
-  function apply(pattern, claim, refs, p) {
+  function apply(pattern, claim, refs, p, witness) {
     if (pattern.refs.length !== refs.length) return false;
     const goals = [pattern.goal, ...pattern.refs];
     // Two triangles can share vertices, as can two chords of the same circle.
     // Each triangle and each chord still has distinct points of its own.
-    const groups = pattern.refs.includes('△ABC∼△DEF')
+    const groups = (pattern.refs.includes('△ABC∼△DEF') || pattern.position.includes('tri DEF'))
       ? ['ABCHO', 'DEFKP']
       : pattern.position.some((pos) => pos.startsWith('circle OABCD')) && !pattern.goal.includes('המעגל')
         ? ['ABVH', 'CDWK']
         : [];
-    function resolve(i, env, unused) {
+    function resolve(i, env, unused, order) {
       if (i === goals.length) {
         const vars = letters(pattern.position.map((pos) => pos.split(' ')[1]).join(''));
-        return bind(vars, p.pointNames, env, groups, (v) =>
-          pattern.position.every((pos) => position(pos, v, p, api)),
-        );
+        return bind(vars, p.pointNames, env, groups, (v) => {
+          if (!pattern.position.every(pos => position(pos,v,p,api))) return false;
+          if (witness) witness(v, order);
+          return true;
+        });
       }
       const template = goals[i];
       const candidates = i === 0 ? [{ claim }] : unused;
@@ -162,11 +175,38 @@ export function installListed(api) {
           groups,
           (v) =>
             matchesText(p, c, fill(template, v)) &&
-            resolve(i + 1, v, i === 0 ? unused : unused.filter((x) => x !== row)),
+            resolve(i + 1, v, i === 0 ? unused : unused.filter((x) => x !== row), i ? [...order, row.n] : order),
         );
       });
     }
-    return resolve(0, {}, refs);
+    return resolve(0, {}, refs, []);
+  }
+  function citationWitness(p, id, claim, refs) {
+    let found;
+    for (const pattern of curriculumPatterns[id] || []) {
+      if (pattern.refs.length !== refs.length) continue;
+      const vars = letters([pattern.goal,...pattern.refs,...pattern.position.map(s=>s.split(' ')[1])].join(' '));
+      if (vars.every(v=>p.pointNames.includes(v)) && matchesText(p,claim,pattern.goal) &&
+          pattern.refs.every((text,i)=>matchesText(p,refs[i].claim,text))) {
+        const identity = Object.fromEntries(vars.map(v=>[v,v]));
+        if (pattern.position.every(s=>position(s,identity,p,api)))
+          return {pattern,env:identity,order:refs.map(r=>r.n)};
+      }
+      // A polygon may have 26 vertices. Its cyclic boundary gives the binding
+      // directly, without enumerating all permutations of its point names.
+      const polygon = pattern.position.find(s => s.startsWith('polygon '))?.slice(8);
+      if (polygon) {
+        const vertices = claim.vertices || polygonBoundary(claim);
+        if (vertices?.length !== polygon.length || refs.length !== pattern.refs.length) continue;
+        const env = Object.fromEntries([...polygon].map((v,i) => [v,vertices[i]]));
+        if (position(pattern.position[0],env,p,api) && matchesText(p,claim,fill(pattern.goal,env)) &&
+            refs.every((r,i) => matchesText(p,r.claim,fill(pattern.refs[i],env))))
+          return {pattern, env, order: refs.map(r => r.n)};
+        continue;
+      }
+      if (apply(pattern,claim,refs,p,(env,order) => { found = {pattern,env,order}; })) return found;
+    }
+    return null;
   }
   for (const entry of citableGeometry) {
     const id = listedReasonId(entry.id);
@@ -247,4 +287,5 @@ export function installListed(api) {
     reason.statement = { he: entry.he, en: entry.en };
     if (entry.n === 87 || entry.n === 94) reason.name = reason.statement;
   }
+  return citationWitness;
 }

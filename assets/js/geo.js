@@ -2657,4 +2657,6 @@ export function leanTheorem(problem, results, upto, picture = []) {
 // More reasons (tangent–chord, area ratios, chords, law of sines with 2R, quadrilateral tests, analytic
 // geometry …), named parameters, more claim types and the numeric fallback for "חשבון": geo-more.js.
 installMore({ CHECKS, REASONS, matches, fail2, gives, refNames, circles, tangents, triples, sideOf, between, degenerate, eqVec, parseClaim, QUADS, claimKey, lineKey });
-installListed({ CHECKS, REASONS, matches, normKey, claimPoints, sideOf, between, convexQuad, parseClaim });
+export const citationWitness = installListed({ CHECKS, REASONS, matches, normKey, claimPoints, sideOf, between, convexQuad, parseClaim });
+export const isCurriculumReason = id => REASONS[id]?.kind === 'theorem';
+export { curriculumApplication, exactFact } from './curriculum-certificate.js';
