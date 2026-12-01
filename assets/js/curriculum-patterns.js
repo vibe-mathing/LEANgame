@@ -30,6 +30,10 @@ add('SAS',congruent,['AB=DE','∢ABC=∢DEF','BC=EF'],triangles);
 add('ASA',congruent,['∢ABC=∢DEF','AB=DE','∢BAC=∢EDF'],triangles);
 add('SSS',congruent,['AB=DE','BC=EF','AC=DF'],triangles);
 add('SSA',congruent,['AB=DE','BC=EF','∢ACB=∢DFE','AB>BC'],triangles);
+// With equal right angles the opposite sides are hypotenuses. Their
+// comparison with the legs follows without measuring the drawing.
+add('SSA',congruent,['AB=DE','BC=EF','∢ACB=90','∢DFE=90'],triangles);
+add('SSA','△ABC≅△ADC',['∢ABC=90','∢ADC=90','AB=AD'],['tri ABC','tri ADC']);
 add('iso_base',base,[eq],tri);
 add('iso_converse',eq,[base],tri);
 for (const a of [mid,alt,bis]) for (const b of [mid,alt,bis])
@@ -37,6 +41,7 @@ for (const a of [mid,alt,bis]) for (const b of [mid,alt,bis])
 add('pythagoras',pyth,[right],tri);
 add('pyth_conv',right,[pyth],tri);
 add('median_hyp','2CH=AB',[right,'AH=HB'],[...tri,'between AHB']);
+add('median_hyp','CH=AH',[right,'AH=HB'],[...tri,'between AHB']);
 add('tri_30','2BC=AB',[right,'∢BAC=30'],tri);
 for (const goal of ['AC⊥BD','∢BAC=∢CAD','∢BCA=∢ACD'])
   add('kite_diag',goal,['ABCD דלתון']);
@@ -69,6 +74,43 @@ add('tangent_chord','∢PTX=∢TYX',[],['tangent PTO','circle OTXY','oppositeSid
 add('tangents_eq','PA=PB',[],['tangent PAO','tangent PBO']);
 add('cyclic_quad','∢ABC+∢CDA=180',['ABCD חסום במעגל'],['convex ABCD']);
 add('cyclic_quad','∢ABC+∢CDA=180',[],['circle OABCD','convex ABCD']);
+// Definitions and intermediate facts may themselves be cited by a listed rule.
+// These patterns do not add new entries to the Ministry catalog.
+add('segment_add','AB+BC=AC',[],['between ABC']);
+add('angle_add','∢ABD+∢DBC=∢ABC',[],['tri ABC','insideAngle ABDC']);
+add('straight_angle','∢ABC=180',[],['between ABC']);
+add('perp_def','∢ABC=90',['AB⊥BC'],['tri ABC']);
+add('perp_def','AB⊥BC',['∢ABC=90'],['tri ABC']);
+add('para_def',quad,['AB∥DC','AD∥BC'],['convex ABCD']);
+for(const shape of [quad,'ABCD מלבן','ABCD מעוין','ABCD ריבוע']){
+  for(const id of ['para_def','quad_props'])add(id,'AB∥DC',[shape]);
+  add('quad_props','AB=DC',[shape]);
+  if(shape!==quad)add('quad_props',quad,[shape]);
+}
+for(const shape of ['ABCD מלבן','ABCD ריבוע']){
+  add('quad_props','∢ABC=90',[shape]);add('quad_props','AB⊥BC',[shape]);
+}
+for(const shape of ['ABCD מעוין','ABCD ריבוע']){
+  add('rh_diag_bisect','∢BAC=∢CAD',[shape]);
+  add('quad_props','AB=BC',[shape]);
+}
+add('quad_test','ABCD מלבן',[quad,'∢ABC=90']);
+add('quad_test','ABCD מלבן',[quad,'AB⊥BC']);
+add('quad_test','ABCD מלבן',['∢DAB=90','∢ABC=90','∢BCD=90','∢CDA=90'],['convex ABCD']);
+add('quad_props','AD=BC',['ABCD טרפז שווה שוקיים']);
+add('kite_diag','∢AOB=90',['ABCD דלתון'],['between AOC','between BOD']);
+add('sim_parts','∢ABC=∢DEF',[similar],triangles);
+add('sim_parts','AB/DE=BC/EF',[similar],triangles);
+add('cpct_angle','∢ABC=∢DEF',[congruent],triangles);
+add('cpct_side','AB=DE',[congruent],triangles);
+add('sim_aa',similar,['∢BAC=∢EDF','∢ABC=90','∢DEF=90'],triangles);
+add('sim_aa','△ABC∼△ACD',['∢ACB=∢ADC'],['tri ABC','tri ACD','ray ABD']);
+add('iso_median',mid,[eq,'∢AHB=90'],[...tri,'between BHC']);
+add('iso_median',bis,[eq,'∢AHB=90'],[...tri,'between BHC']);
+add('iso_median','∢AHB=90',[eq,mid],[...tri,'between BHC']);
+add('iso_median','∢AHB=90',[eq,bis],[...tri,'between BHC']);
+add('tangent_radius','∢ATP=90',[],['tangent PTO','line ATO','tri ATP']);
+add('tangent_chord','2∢PTX=∢TOX',[],['tangent PTO','circle OTX','sameSide OTPX']);
 // The parser accepts polygons of three to twenty-six named vertices.
 for (let n=3; n<=26; n++) {
   const vertices = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,n);

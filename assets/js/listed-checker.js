@@ -70,7 +70,8 @@ function position(condition, env, p, api) {
         (q) => q.type === 'circle' && q.o === a && pts.slice(1).every((x) => q.on.includes(x)),
       );
     case 'tangent':
-      return p.config.some((q) => q.type === 'tangent' && q.p === a && q.t === b && q.o === c);
+      return p.config.some((q) => q.type === 'tangent' && q.t === b && q.o === c &&
+        a!==b && (q.p===a || side(q.p,b,a)===0));
     case 'between':
       return api.between(p, a, b, c);
     case 'line':
@@ -193,9 +194,20 @@ export function installListed(api) {
           return false;
         }
         const vars = letters(template);
+        const pool=new Set([...claimPoints(c),...(c.type==='tangentc'?[c.o]:[])]);
+        // A template may need the endpoint used by the other row, e.g. a
+        // radius named by a collinear point, or the side of a whole rectangle.
+        if(witness && (c.type==='perp'||c.type==='par')){
+          for(const name of [c.la,c.lb])for(const q of name.slice(2))pool.add(q);
+        }
+        if(witness && c.L)for(const part of [...c.L.terms,...c.R.terms]){
+          if(part.t.kind!=='ang')continue;
+          const [a,b,d]=part.t.p;
+          for(const q of p.pointNames)if(q!==b && (p.rays[b][q]===p.rays[b][a] || p.rays[b][q]===p.rays[b][d]))pool.add(q);
+        }
         return bind(
           vars,
-          [...new Set([...claimPoints(c), ...(c.type === 'tangentc' ? [c.o] : [])])],
+          [...pool],
           env,
           groups,
           (v) =>

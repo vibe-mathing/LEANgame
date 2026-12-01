@@ -12,7 +12,7 @@ import * as alg from './algebra.js';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
 import { installListed } from './listed-checker.js';
 import { listedClaim } from './listed-claims.js';
-import { sheetByReason, checkSheetFormula } from './sheet-formulas.js';
+import { sheetByReason, checkSheetFormula, referenceClaim, sheetCertificate } from './sheet-formulas.js';
 export { expandNames };
 
 const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
@@ -337,6 +337,12 @@ function simpleTerm(side, of) {
 
 // ctx is a prepared problem (or just a list of point names).
 export function parseClaim(input, ctx) {
+  const result=parseGeometryClaim(input,ctx);
+  if(result.ok)return result;
+  const formula=referenceClaim(input);
+  return formula?ok(formula):result;
+}
+function parseGeometryClaim(input, ctx) {
   const points = Array.isArray(ctx) ? ctx : ctx.pointNames;
   const rays = Array.isArray(ctx) ? null : ctx.rays;
   parseCtx = Array.isArray(ctx) || !ctx.points || !ctx.rays ? null : ctx;
@@ -718,6 +724,7 @@ function leanSide(side) {
 }
 
 export function leanClaim(c) {
+  if (c.type === 'formula') return 'ReferenceFormula '+JSON.stringify(c.extKey);
   if (c.extLean) return c.extLean;
   if (c.type === 'cong') return `Cong ${c.P.join(' ')} ${c.Q.join(' ')}`;
   if (c.type === 'sim') return `Sim ${c.P.join(' ')} ${c.Q.join(' ')}`;
@@ -2318,9 +2325,6 @@ export function checkProof(problem0, rows) {
     const formula = sheetByReason.has(row.reason);
     // Identities can contain compound angles outside the geometry grammar.
     // Preserve an ordinary geometry claim whenever it can be used by later rows.
-    if (formula && !parsed.ok && typeof row.text === 'string' && row.text.includes('=')) {
-      parsed = ok({type:'formula',extKey:'formula:'+row.text,extStr:row.text});
-    }
     const res = { n, parsed, ok: false, msg: null, lean: null, goal: false };
     results.push(res);
     if (!parsed.ok) { res.msg = parsed.error; return; }
@@ -2337,6 +2341,9 @@ export function checkProof(problem0, rows) {
     const late = claimPoints(claim).find((x) => problem.consBorn && problem.consBorn[x] >= i);
     if (late) { res.msg = { key: 'notBuiltYet', vars: { p: `$${late}$`, n: problem.consBorn[late] + 1 } }; res.lean = `${head} sorry`; return; }
     const rid = row.reason;
+    if(claim.type==='formula' && !formula && rid!=='given'){
+      res.msg={key:'reasonNoFit',vars:{rid}};return;
+    }
     if (!rid) { res.msg = { key: 'noReason' }; res.lean = `${head} sorry`; return; }
     if (!REASONS[rid] || !problem.allowed.includes(rid)) { res.msg = { key: 'reasonNotAllowed' }; res.lean = `${head} sorry`; return; }
     const refs = [...(row.refs || [])].sort((a, b) => a - b);
@@ -2346,8 +2353,9 @@ export function checkProof(problem0, rows) {
     }
     if (formula) {
       const expand = text => expandNames(text,{...problem,leanScalars:true});
+      const cited=refs.map(r=>rows[r-1].text);
       res.ok = refs.every(r => !results[r-1].rounded) &&
-        checkSheetFormula(rid,expand(row.text),problem,refs.map(r=>expand(rows[r-1].text)));
+        (checkSheetFormula(rid,expand(row.text),problem,cited.map(expand)) || checkSheetFormula(rid,row.text,problem,cited));
       // Device certificates are constructed in the exam player. Keep the
       // ordinary native proof sketch for statements its vocabulary can express.
       if (res.ok) res.lean = claim.type === 'formula'
@@ -2658,5 +2666,14 @@ export function leanTheorem(problem, results, upto, picture = []) {
 // geometry …), named parameters, more claim types and the numeric fallback for "חשבון": geo-more.js.
 installMore({ CHECKS, REASONS, matches, fail2, gives, refNames, circles, tangents, triples, sideOf, between, degenerate, eqVec, parseClaim, QUADS, claimKey, lineKey });
 export const citationWitness = installListed({ CHECKS, REASONS, matches, normKey, claimPoints, sideOf, between, convexQuad, parseClaim });
-export const isCurriculumReason = id => REASONS[id]?.kind === 'theorem';
-export { curriculumApplication, exactFact } from './curriculum-certificate.js';
+export const isCurriculumReason = id => REASONS[id]?.kind === 'theorem' || sheetByReason.has(id);
+import {curriculumApplication as geometryApplication} from './curriculum-certificate.js';
+export {exactFact} from './curriculum-certificate.js';
+export function curriculumApplication(geo,problem,row,referenced){
+  if(!sheetByReason.has(row.reason))return geometryApplication(geo,problem,row,referenced);
+  const cited=referenced.map(r=>r.text ?? (r.claim && fmtClaim(r.claim)));
+  if(cited.some(s=>typeof s!=='string'))return null;
+  const expand=s=>expandNames(s,{...problem,leanScalars:true});
+  return sheetCertificate(row.reason,expand(row.text),problem,cited.map(expand)) ||
+    sheetCertificate(row.reason,row.text,problem,cited);
+}
