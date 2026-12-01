@@ -4,6 +4,7 @@ import { t, L, getLang, setLang, rich, mathSpan, esc } from './i18n.js';
 import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, progressKey } from './data.js';
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount } from '../../analytic/topics.js';
+import { practiceTopics } from '../../curriculum/catalog.js';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
@@ -166,6 +167,9 @@ function currentRoute() {
     }
     return { name: 'topic' };
   }
+  if (parts[0] === 'hs' && (parts[1] === 'practice' || practiceTopics.some(group => group.subject === parts[1]))) {
+    return { name: 'curriculumPractice', parts };
+  }
   // teacher question bank: #/bank, #/author[/<id>] (author.js) and #/tq/<id> to solve one (qbank.js)
   if (parts[0] === 'tq' && parts[1]) return { name: 'tq', id: decodeURIComponent(parts[1]) };
   if (parts[0] === 'bank' || parts[0] === 'author') return { name: 'author', parts };
@@ -180,6 +184,19 @@ function render() {
   const route = currentRoute();
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
+  else if (route.name === 'curriculumPractice') {
+    app.innerHTML = '';
+    document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
+    after = root => {
+      let active = true;
+      import('./curriculum-practice.js').then(module => {
+        if (active) return module.mountPracticeBank(root, route.parts, () => active);
+      }).catch(() => {
+        if (active) root.innerHTML = `<p class="wrap" role="alert">${L({he:'טעינת התרגול נכשלה. אפשר לרענן ולנסות שוב.',en:'Practice could not be loaded. Refresh to try again.'})}</p>`;
+      });
+      return () => { active = false; };
+    };
+  }
   else if (route.name === 'topic') { app.innerHTML = viewTopic(); after = bindTopic; document.title = `${t('nav.geometry')} · LEANgame`; }
   else if (route.name === 'analytic') {
     app.innerHTML='';
@@ -403,7 +420,8 @@ function viewHome() {
     const attrs = open ? `href="#/hs/${tp.id}"` : 'aria-disabled="true"';
     const units = tp.practiceUnits || TOPIC_LEVELS[tp.id];
     const countLabel = tp.id === 'analytic' ? t('tp.problems', {n: analyticCount}) : tp.id === 'trigonometry' ?
-      t('tp.problems', {n: practiceCount + trigList().length}) : t('topic.levels', {n: tp.levels});
+      t('tp.problems', {n: practiceCount + trigList().length}) : tp.levels ? t('topic.levels', {n: tp.levels}) :
+      t('tp.problems', {n: practiceTopics.filter(group => group.subject === tp.id).reduce((n, group) => n + group.count, 0)});
     return `<${tag} class="topic-card st-${tp.status}${tp === featured ? ' featured' : ''}" ${attrs}>
       <div class="tc-top"><span class="tc-glyph">${glyph(tp.glyph, 'topic')}</span><span class="badge b-${tp.status}">${t('status.' + tp.status)}</span></div>
       <h3>${L(tp.name)}</h3>
@@ -490,7 +508,7 @@ function viewHome() {
         <div>
           <p class="kicker">${t('topics.kicker')}</p>
           <h2 class="h2">${t('topics.title')}</h2>
-          <p class="section-lead">${t('topics.text')}</p>
+            <p class="section-lead"><a href="#/hs/practice">${L({he:'כל שאלות התרגול לפי תוכנית הלימודים',en:'Browse all curriculum practice questions'})}</a></p>
         </div>
         <div class="tabs" role="tablist">
           <button type="button" role="tab" class="tab" aria-selected="true" data-track="hs">${L({ he: 'תיכון', en: 'High school' })}</button>
@@ -691,6 +709,7 @@ function viewTopic() {
         <nav class="crumbs" aria-label="breadcrumbs"><a href="#/">${t('nav.home')}</a><span>/</span><span>${L({ he: 'תיכון', en: 'High school' })}</span></nav>
         <h1 class="display">${t('nav.geometry')}</h1>
         <p class="lead">${t('tp.lead')}</p>
+          <a class="btn btn-ghost" href="#/hs/practice/geometry">${L({he:'תרגול נוסף בגאומטריה לפי יחידות לימוד',en:'More geometry practice by study level'})}</a>
       </div>
       <div class="progress-card paper">
         <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">

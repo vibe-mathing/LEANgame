@@ -1,0 +1,1328 @@
+{
+  "4-stats": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י׳, סטטיסטיקה והסתברות מעמ׳ 62",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        },
+        {
+          "label": "תוכנית כיתה י״א, סטטיסטיקה מעמ׳ 32",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 10 curriculum, statistics and probability from p. 62",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        },
+        {
+          "label": "Grade 11 curriculum, statistics from p. 32",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "עבור `1,2,2,3` חשבו סטיית תקן בחלוקה ב־n.",
+          "en": "Find the population standard deviation of `1,2,2,3`."
+        },
+        "solution": {
+          "he": "`μ=2, S=√[(1+0+0+1)/4]=√2/2`",
+          "en": "`μ=2, S=√[(1+0+0+1)/4]=√2/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "קבוצות של 15 ו־25 תלמידים קיבלו ממוצעים 80 ו־68. מצאו ממוצע מאוחד.",
+          "en": "Groups of 15 and 25 pupils averaged 80 and 68. Find the pooled mean."
+        },
+        "solution": {
+          "he": "`(15·80+25·68)/40=72.5`",
+          "en": "`(15·80+25·68)/40=72.5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ציון מותמר לפי `Y=1.2X−5`. אם ממוצע X הוא 65 וסטיית התקן 8, מה המדדים של Y?",
+          "en": "Scores follow `Y=1.2X−5`. X has mean 65 and SD 8. Find both measures for Y."
+        },
+        "solution": {
+          "he": "`μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`",
+          "en": "`μ_Y=1.2·65−5=73, S_Y=1.2·8=9.6`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ישר הרגרסיה של y על x עובר בנקודה `(x̄,ȳ)=(4,13)` ושיפועו 1.5. מצאו את משוואתו.",
+          "en": "The regression of y on x has slope 1.5 and means `(x̄,ȳ)=(4,13)`. Find the line."
+        },
+        "solution": {
+          "he": "`ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`",
+          "en": "`ŷ−13=1.5(x−4) ⇒ ŷ=1.5x+7`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור `r=−0.6, S_x=3, S_y=10` מצאו את שיפוע ישר הרגרסיה של y על x.",
+          "en": "For `r=−0.6, S_x=3, S_y=10`, find the slope in the regression of y on x."
+        },
+        "solution": {
+          "he": "`m=rS_y/S_x=−2`",
+          "en": "`m=rS_y/S_x=−2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הישר `ŷ=24−0.5x` חוזה זמן בדקות. ב־`x=10` נמדדו 22 דקות. מצאו שארית בתור נמדד פחות חזוי.",
+          "en": "The line `ŷ=24−0.5x` predicts time in minutes. At `x=10` the observation was 22. Find observed minus predicted."
+        },
+        "solution": {
+          "he": "`ŷ=19, e=22−19=3 min`",
+          "en": "`ŷ=19, e=22−19=3 min`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שיפוע הרגרסיה הוא 0.9 וסטיות התקן `S_x=4, S_y=6`. מצאו את המתאם.",
+          "en": "A regression has slope 0.9 and `S_x=4, S_y=6`. Find the correlation."
+        },
+        "solution": {
+          "he": "`r=0.9·4/6=0.6`",
+          "en": "`r=0.9·4/6=0.6`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מי מתאר קשר ליניארי חזק יותר, מדגם עם `r=−0.87` או עם `r=0.65`? ציינו גם את הכיוון.",
+          "en": "Which sample has the stronger linear association, `r=−0.87` or `r=0.65`? Give its direction too."
+        },
+        "solution": {
+          "he": "לראשון ערך מוחלט גדול יותר, `0.87>0.65`, וכיוון הקשר שלילי.",
+          "en": "The first has greater absolute correlation, `0.87>0.65`, and its direction is negative."
+        }
+      },
+      {
+        "prompt": {
+          "he": "לכל מדידה של x מוסיפים 3, וערכי y נשמרים. אם המשוואה המקורית `ŷ=2x+5`, מהי המשוואה במשתנה החדש u?",
+          "en": "Add 3 to every x and keep y unchanged. The original line is `ŷ=2x+5`. Rewrite it in the new variable u."
+        },
+        "solution": {
+          "he": "`u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`",
+          "en": "`u=x+3 ⇒ ŷ=2(u−3)+5=2u−1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ישר חזוי הוא `ŷ=5+0.8x`. במדגם נמדד x רק בין 10 ל־20. חשבו את התחזית ל־50 והסבירו מה מגביל אותה.",
+          "en": "A fitted line is `ŷ=5+0.8x`, using x values from 10 to 20. Predict at 50 and explain the limitation."
+        },
+        "solution": {
+          "he": "התחזית 45. המדגם אינו בודק אם הקשר הליניארי נמשך עד 50.",
+          "en": "The prediction is 45. The sample provides no observations to check that the linear pattern continues to 50."
+        }
+      }
+    ]
+  },
+  "4-normal": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א, סטטיסטיקה מעמ׳ 32",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        },
+        {
+          "label": "הנוסחאון, עמ׳ 4",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/4-MATH-Formula_NEW.pdf#page=4"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 11 curriculum, statistics from p. 32",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        },
+        {
+          "label": "Formula sheet, p. 4",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/4-MATH-Formula_EN.pdf#page=4"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "ציונים מתפלגים נורמלית עם ממוצע 72 וסטיית תקן 8. מהו שיעור הציונים שמתחת ל־78?",
+          "en": "Scores are normal with mean 72 and SD 8. What proportion lies below 78?"
+        },
+        "solution": {
+          "he": "`z=0.75 ⇒ Φ(0.75)≈0.7730`",
+          "en": "`z=0.75 ⇒ Φ(0.75)≈0.7730`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "משקל ממוצע 200 גרם וסטיית תקן 12. מה ההסתברות למשקל מעל 215 גרם?",
+          "en": "Mean mass is 200 g with SD 12. Find the probability of a mass above 215 g."
+        },
+        "solution": {
+          "he": "`1−Φ(1.25)≈0.1060`",
+          "en": "`1−Φ(1.25)≈0.1060`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "זמן ממוצע 32 דקות וסטיית תקן 4. איזה שיעור נמצא בין 30 ל־35 דקות?",
+          "en": "Times have mean 32 min and SD 4. What proportion is between 30 and 35?"
+        },
+        "solution": {
+          "he": "`Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`",
+          "en": "`Φ(0.75)−Φ(−0.50)≈0.7730−0.3080=0.4650`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במדגם מתוכנן של 2,000 נבחנים, כמה צפויים לקבל לפחות 84 אם הממוצע 70 וסטיית התקן 10? עגלו לאדם הקרוב.",
+          "en": "Among 2,000 candidates, about how many should score at least 84 with mean 70 and SD 10? Round to the nearest person."
+        },
+        "solution": {
+          "he": "`2000[1−Φ(1.4)]≈2000·0.0810≈162`",
+          "en": "`2000[1−Φ(1.4)]≈2000·0.0810≈162`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סף עובר נקבע כך שכ־15.9% מהציונים מתחתיו. הממוצע 65 וסטיית התקן 7. מצאו את הסף.",
+          "en": "About 15.9% fall below the pass mark. Mean is 65 and SD 7. Find the mark."
+        },
+        "solution": {
+          "he": "`Φ(−1)≈0.1590 ⇒ x=65−7=58`",
+          "en": "`Φ(−1)≈0.1590 ⇒ x=65−7=58`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כ־89.4% מהגדלים קטנים מ־55. סטיית התקן 4. מצאו את הממוצע לפי הטבלה.",
+          "en": "About 89.4% of sizes are below 55 and SD is 4. Use the table to recover the mean."
+        },
+        "solution": {
+          "he": "`Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`",
+          "en": "`Φ(1.25)≈0.8940 ⇒ μ=55−1.25·4=50`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ממוצע עומק הוא 18 מ׳ וכ־69.2% מהמדידות קטנות מ־20 מ׳. מה סטיית התקן?",
+          "en": "Mean depth is 18 m and about 69.2% of readings are below 20 m. Find the SD."
+        },
+        "solution": {
+          "he": "`Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`",
+          "en": "`Φ(0.50)≈0.6920 ⇒ S=(20−18)/0.5=4 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בפס ייצור הממוצע 100 מ״מ וסטיית תקן 2 מ״מ. התקן מקבל פריט בין 97 ל־103 מ״מ. איזה שיעור נפסל?",
+          "en": "A production line has mean 100 mm and SD 2 mm. Parts between 97 and 103 mm pass. Find the rejected proportion."
+        },
+        "solution": {
+          "he": "`2[1−Φ(1.50)]≈0.1340`",
+          "en": "`2[1−Φ(1.50)]≈0.1340`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כ־22.7% מהציונים נמוכים מ־62 וכ־77.3% נמוכים מ־74. חשבו את הממוצע ואת סטיית התקן.",
+          "en": "About 22.7% of scores are below 62 and 77.3% below 74. Find the mean and SD."
+        },
+        "solution": {
+          "he": "`μ−0.75S=62, μ+0.75S=74 ⇒ μ=68, S=8`",
+          "en": "`μ−0.75S=62, μ+0.75S=74 ⇒ μ=68, S=8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "באוכלוסייה נורמלית כמה אחוזים מהערכים שמעל הממוצע נמצאים גם מעל סטיית תקן אחת מעליו?",
+          "en": "Among values above the mean of a normal population, what percentage is also more than one SD above the mean?"
+        },
+        "solution": {
+          "he": "`100[1−Φ(1)]/0.5≈31.8%`",
+          "en": "`100[1−Φ(1)]/0.5≈31.8%`"
+        }
+      }
+    ],
+    "note": {
+      "he": "הניחו שההתפלגות נורמלית. הסימון Φ(z) מייצג את השטח משמאל ל־z. השתמשו בטבלה או במחשבון. ערכי הטבלה מעוגלים. המפתח משתמש בדיוק המודפס בנוסחאון. חישוב ישיר במחשבון עשוי לשנות את הספרה האחרונה.",
+      "en": "Assume normal distributions. Φ(z) denotes area to the left of z. Use the table or a calculator. Tabulated values are rounded. The key uses the printed table values. A calculator can differ in the final digit."
+    }
+  },
+  "4-prob": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י׳, סטטיסטיקה והסתברות מעמ׳ 62",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 10 curriculum, statistics and probability from p. 62",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "במועדון 60 חברים, 35 רצים, 25 שוחים ו־12 עושים את שניהם. נבחר שחיין באקראי. מה ההסתברות שהוא רץ?",
+          "en": "A club has 60 members, 35 runners, 25 swimmers and 12 doing both. Find the probability a randomly selected swimmer runs."
+        },
+        "solution": {
+          "he": "`P(R/S)=12/25`",
+          "en": "`P(R/S)=12/25`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "קו א מייצר 70% מהפריטים ושיעור הפגומים בו 2%. ביתר הייצור שיעור הפגומים 5%. מה ההסתברות לפגם בפריט אקראי?",
+          "en": "Line A makes 70% of items with a 2% defect rate. The remaining output has a 5% defect rate. Find the overall defect probability."
+        },
+        "solution": {
+          "he": "`0.7·0.02+0.3·0.05=0.029`",
+          "en": "`0.7·0.02+0.3·0.05=0.029`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בשני שקים יש בהתאמה 2 אדומים ו־1 כחול, ו־1 אדום ו־3 כחולים. בוחרים שק בהסתברות שווה ואז כדור באקראי. נמצא אדום. מה ההסתברות שנבחר השק הראשון?",
+          "en": "Bags contain respectively 2 red and 1 blue, and 1 red and 3 blue. Pick a bag with equal probability, then a random ball. Given red, find the probability of the first bag."
+        },
+        "solution": {
+          "he": "`(2/3)/(2/3+1/4)=8/11`",
+          "en": "`(2/3)/(2/3+1/4)=8/11`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם מאורעות עם `P(A)=0.4, P(B)=0.5, P(A∩B)=0.18` בלתי תלויים?",
+          "en": "Are events with `P(A)=0.4, P(B)=0.5, P(A∩B)=0.18` independent?"
+        },
+        "solution": {
+          "he": "`0.4·0.5=0.20≠0.18`, ולכן קיימת תלות.",
+          "en": "`0.4·0.5=0.20≠0.18`, so they are dependent."
+        }
+      },
+      {
+        "prompt": {
+          "he": "לשתי שחקניות סיכויי קליעה 0.6 ו־0.75, בזריקות בלתי תלויות. מה ההסתברות שבדיוק אחת תקלע?",
+          "en": "Two independent players score with probabilities 0.6 and 0.75. What is the probability exactly one scores?"
+        },
+        "solution": {
+          "he": "`0.6·0.25+0.4·0.75=0.45`",
+          "en": "`0.6·0.25+0.4·0.75=0.45`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מארגז ובו 5 עטים כחולים ו־4 שחורים מוציאים שניים ללא החזרה. מה הסיכוי ששני הצבעים שונים?",
+          "en": "Draw two pens without replacement from 5 blue and 4 black. Find the probability of different colours."
+        },
+        "solution": {
+          "he": "`2·(5/9)(4/8)=5/9`",
+          "en": "`2·(5/9)(4/8)=5/9`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `P(A)=0.6, P(B)=0.45, P(A∪B)=0.8`. מה ההסתברות ל־B בהינתן A?",
+          "en": "Given `P(A)=0.6, P(B)=0.45, P(A∪B)=0.8`, find the probability of B given A."
+        },
+        "solution": {
+          "he": "`P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`",
+          "en": "`P(A∩B)=0.25 ⇒ P(B/A)=0.25/0.6=5/12`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "20% מהנוסעים רוכבים לעבודה. מבין הרוכבים 75% חובשים כובע ומבין האחרים 25%. איזה שיעור מחובשי הכובע רוכב?",
+          "en": "Of all commuters, 20% cycle. Hats are worn by 75% of cyclists and 25% of others. What proportion of hat wearers cycle?"
+        },
+        "solution": {
+          "he": "`0.20·0.75/(0.20·0.75+0.80·0.25)=3/7`",
+          "en": "`0.20·0.75/(0.20·0.75+0.80·0.25)=3/7`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "למאורעות בלתי תלויים `P(A)=0.3, P(A∪B)=0.65`. מצאו את `P(B)`.",
+          "en": "For independent events `P(A)=0.3, P(A∪B)=0.65`. Find `P(B)`."
+        },
+        "solution": {
+          "he": "`0.3+p−0.3p=0.65 ⇒ p=0.5`",
+          "en": "`0.3+p−0.3p=0.65 ⇒ p=0.5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בכד שלושה כחולים ועוד n אדומים. ההסתברות ששתי הוצאות ללא החזרה יניבו שני כחולים היא 1/7. כמה אדומים בכד?",
+          "en": "A bag has three blue and n red balls. Drawing twice without replacement gives two blue with probability 1/7. Find n."
+        },
+        "solution": {
+          "he": "`3·2/[(n+3)(n+2)]=1/7 ⇒ (n+3)(n+2)=42 ⇒ n=4`",
+          "en": "`3·2/[(n+3)(n+2)]=1/7 ⇒ (n+3)(n+2)=42 ⇒ n=4`"
+        }
+      }
+    ]
+  },
+  "4-lines": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י׳, הגישה המשולבת והקווים המיוחדים, עמ׳ 2–9",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 10, integrated geometry and special lines, pp. 2–9",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "במשולש ABC הנקודה D אמצע BC, ומפגש התיכונים G על AD. אם `GD=3.5` ס״מ, מה אורך AD?",
+          "en": "In triangle ABC, D is the midpoint of BC and centroid G lies on AD. If `GD=3.5` cm, find AD."
+        },
+        "solution": {
+          "he": "`AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`",
+          "en": "`AG:GD=2:1 ⇒ AD=3·3.5=10.5 cm`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש קודקודים `(1,1),(7,1),(1,10)`. מצאו את מפגש התיכונים.",
+          "en": "Find the centroid of the triangle with vertices `(1,1),(7,1),(1,10)`."
+        },
+        "solution": {
+          "he": "אמצע הצלע שבין שני הקודקודים האחרונים הוא `M=(4,5.5)`. מפגש התיכונים נמצא בשני שלישים מהדרך מהקודקוד הראשון אל M, ולכן `G=(1,1)+(2/3)(3,4.5)=(3,4)`.",
+          "en": "The last two vertices have midpoint `M=(4,5.5)`. The centroid lies two thirds of the way from the first vertex to M, so `G=(1,1)+(2/3)(3,4.5)=(3,4)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש ישר זווית אורך היתר 26 ס״מ. היכן נמצא מרכז המעגל החוסם ומה רדיוסו?",
+          "en": "A right triangle has hypotenuse 26 cm. Locate its circumcenter and find the radius."
+        },
+        "solution": {
+          "he": "אמצע היתר שווה־מרחק משלושת הקודקודים, והרדיוס 13 ס״מ.",
+          "en": "The hypotenuse midpoint is equidistant from the vertices. The radius is 13 cm."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `A(−3,1), B(5,1), C(0,7)`. מצאו את משוואת האנך האמצעי ל־AB.",
+          "en": "Given `A(−3,1), B(5,1), C(0,7)`, find the perpendicular bisector of AB."
+        },
+        "solution": {
+          "he": "האמצע הוא `(1,1)` והקטע אופקי, ולכן `x=1`.",
+          "en": "The midpoint is `(1,1)` and AB is horizontal, giving `x=1`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש `A(0,0), B(8,0), C(2,4)` מצאו את מפגש הגבהים בעזרת שני גבהים.",
+          "en": "Find the orthocentre of `A(0,0), B(8,0), C(2,4)` using two altitudes."
+        },
+        "solution": {
+          "he": "הגובה מ־C הוא `x=2`. שיפוע AC הוא 2, ולכן הגובה מ־B הוא `y=−(x−8)/2`. מתקבל `H=(2,3)`.",
+          "en": "The C-altitude is `x=2`. AC has slope 2, so the B-altitude is `y=−(x−8)/2`, giving `H=(2,3)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש שווה שוקיים AB=AC, הנקודה D אמצע BC. הוכיחו ש־AD גם גובה.",
+          "en": "In isosceles ABC with AB=AC, D is midpoint of BC. Prove AD is an altitude."
+        },
+        "solution": {
+          "he": "המשולשים ABD ו־ACD חופפים לפי צ.צ.צ. הזוויות ב־D שוות וצמודות ולכן בנות 90°.",
+          "en": "ABD and ACD are congruent by SSS. Their equal adjacent angles at D sum to 180°, so each is 90°."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש קהה זווית נתון `A(0,0), B(4,0), C(−2,3)`. מצאו את עקב הגובה מ־C והסבירו מדוע הוא מחוץ לצלע.",
+          "en": "For `A(0,0), B(4,0), C(−2,3)`, find the foot of the altitude from C and explain why it is outside the side."
+        },
+        "solution": {
+          "he": "האנך לישר AB אנכי. העקב `(−2,0)` ומשמאל לקטע `0≤x≤4`.",
+          "en": "The perpendicular to AB is vertical. Its foot `(−2,0)` is left of the segment `0≤x≤4`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש ABC שני אנכים אמצעיים נפגשים ב־O. הסבירו מדוע גם האנך האמצעי השלישי עובר ב־O.",
+          "en": "Two perpendicular bisectors of triangle ABC meet at O. Prove the third one also passes through O."
+        },
+        "solution": {
+          "he": "משני האנכים מתקבל `OA=OB=OC`. מכאן O שווה־מרחק גם מקצות הצלע השלישית.",
+          "en": "The first two bisectors give `OA=OB=OC`. O is thus equidistant from the third side's endpoints as well."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מפגש התיכונים הוא `G(2,3)`, ושני קודקודים הם `A(−1,1), B(4,2)`. מצאו את הקודקוד השלישי.",
+          "en": "The centroid is `G(2,3)` and two vertices are `A(−1,1), B(4,2)`. Find C."
+        },
+        "solution": {
+          "he": "אמצע AB הוא `M=(1.5,1.5)`. מפגש התיכונים מחלק את CM ביחס `CG:GM=2:1`, ולכן `C=G+2(G−M)=(3,6)`.",
+          "en": "AB has midpoint `M=(1.5,1.5)`. The centroid divides CM in the ratio `CG:GM=2:1`, so `C=G+2(G−M)=(3,6)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם כל גובה הוא גם תיכון? בדקו במשולש `A(0,0), B(6,0), C(2,5)` את הקו מ־C.",
+          "en": "Is every altitude also a median? Test the line from C in `A(0,0), B(6,0), C(2,5)`."
+        },
+        "solution": {
+          "he": "עקב הגובה `(2,0)` שונה מאמצע AB שהוא `(3,0)`. זוהי דוגמה נגדית.",
+          "en": "The altitude foot `(2,0)` differs from midpoint `(3,0)`, giving a counterexample."
+        }
+      }
+    ]
+  },
+  "4-combined": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י׳, הגישה המשולבת והקווים המיוחדים, עמ׳ 2–9",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        },
+        {
+          "label": "תוכנית כיתה י״א, גאומטריה, עמ׳ 11–31",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 10, integrated geometry and special lines, pp. 2–9",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/10th-4-yachal-22.pdf"
+        },
+        {
+          "label": "Grade 11 geometry, pp. 11–31",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "נתון `A(0,0), B(8,0), C(4,3)`. הוכיחו שהמשולש שווה שוקיים וחשבו את היקפו.",
+          "en": "For `A(0,0), B(8,0), C(4,3)`, prove the triangle is isosceles and find its perimeter."
+        },
+        "solution": {
+          "he": "`AC=BC=√(4²+3²)=5 ⇒ P=5+5+8=18`",
+          "en": "`AC=BC=√(4²+3²)=5 ⇒ P=5+5+8=18`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `A(1,1), B(7,1), C(7,9)`. הוכיחו שהזווית B ישרה ומצאו את רדיוס המעגל החוסם.",
+          "en": "For `A(1,1), B(7,1), C(7,9)`, prove B is a right angle and find the circumradius."
+        },
+        "solution": {
+          "he": "AB אופקי ו־BC אנכי. היתר הוא קוטר, ולכן `R=√(6²+8²)/2=5`.",
+          "en": "AB is horizontal and BC vertical. The hypotenuse is a diameter, so `R=√(6²+8²)/2=5`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במקבילית ABCD נתון `A(−1,2), B(3,3), D(1,6)`. חשבו את נקודת מפגש האלכסונים והראו בעזרתה שהקודקוד הרביעי הוא `C(5,7)`.",
+          "en": "In parallelogram ABCD, `A(−1,2), B(3,3), D(1,6)`. Locate the diagonal intersection and use it to prove the fourth vertex is `C(5,7)`."
+        },
+        "solution": {
+          "he": "אלכסוני מקבילית חוצים זה את זה. אמצע BD הוא `M=(2,4.5)` והוא גם אמצע AC. לכן `C=2M−A=(4,9)−(−1,2)=(5,7)`.",
+          "en": "Parallelogram diagonals bisect each other. The midpoint of BD, `M=(2,4.5)`, is also the midpoint of AC. Hence `C=2M−A=(4,9)−(−1,2)=(5,7)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש `A(0,0), B(8,2), C(2,6)` הנקודות M,N אמצעי AB,AC. הוכיחו `MN∥BC` וחשבו את MN.",
+          "en": "In `A(0,0), B(8,2), C(2,6)`, M,N bisect AB,AC. Prove `MN∥BC` and find MN."
+        },
+        "solution": {
+          "he": "קטע אמצעים מקביל לצלע השלישית ואורכו מחציתה, `MN=√(6²+4²)/2=√13`.",
+          "en": "The midsegment is parallel to the third side and half its length, so `MN=√(6²+4²)/2=√13`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מעגל שמרכזו `O(2,3)` עובר ב־`T(5,7)`. הוכיחו שהישר `3x+4y=43` משיק ב־T וחשבו את הרדיוס.",
+          "en": "A circle centred at `O(2,3)` passes through `T(5,7)`. Prove `3x+4y=43` is tangent at T and find the radius."
+        },
+        "solution": {
+          "he": "T על הישר. שיפועי הרדיוס והישר `4/3,−3/4` הופכיים ונגדיים. האנך לרדיוס בקצהו משיק, `OT=5`.",
+          "en": "T lies on the line. Its slope `−3/4` is perpendicular to the radius slope `4/3`. A perpendicular at the radius endpoint is tangent, and `OT=5`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "קודקודי מרובע הם `(0,0),(4,2),(2,6),(−2,4)` לפי הסדר. הוכיחו שהוא ריבוע ומצאו את שטחו.",
+          "en": "A quadrilateral has successive vertices `(0,0),(4,2),(2,6),(−2,4)`. Prove it is a square and find its area."
+        },
+        "solution": {
+          "he": "ארבע הצלעות באורך `√20`. השיפועים העוקבים `1/2,−2` נותנים זווית ישרה. שטח הריבוע 20.",
+          "en": "All four sides have length `√20`. Adjacent slopes `1/2,−2` give a right angle. The square has area 20."
+        }
+      },
+      {
+        "prompt": {
+          "he": "קצות קוטר הם `A(−2,0), B(6,0)`. הוכיחו כי `C(2,4)` על המעגל וחשבו את שטח ABC.",
+          "en": "A diameter has ends `A(−2,0), B(6,0)`. Prove `C(2,4)` is on the circle and find the area of ABC."
+        },
+        "solution": {
+          "he": "המרכז `(2,0)` והרדיוס 4, כמרחק C מהמרכז. `S=8·4/2=16`.",
+          "en": "The centre `(2,0)` is 4 units from C, equal to the radius. `S=8·4/2=16`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בטרפז `A(0,0), B(10,0), C(7,4), D(3,4)` הוכיחו שזוויות הבסיס AB שוות וחשבו את היקפו.",
+          "en": "For trapezoid `A(0,0), B(10,0), C(7,4), D(3,4)`, prove the base angles on AB are equal and find the perimeter."
+        },
+        "solution": {
+          "he": "הבסיסים אופקיים והשוקיים באורך 5, לכן זהו טרפז שווה שוקיים וזוויות הבסיס שוות. `P=10+4+5+5=24`.",
+          "en": "The bases are horizontal and both legs have length 5. An isosceles trapezoid has equal base angles. `P=10+4+5+5=24`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש `A(0,0), B(9,0), C(0,6)` הישר `x=3` חותך את AB ב־D ואת BC ב־E. הוכיחו דמיון בין BDE ל־BAC ומצאו את DE.",
+          "en": "In `A(0,0), B(9,0), C(0,6)`, `x=3` meets AB at D and BC at E. Prove BDE and BAC similar and find DE."
+        },
+        "solution": {
+          "he": "DE מקביל ל־AC והזווית B משותפת, לכן יש דמיון ז.ז. `DE/6=BD/BA=6/9 ⇒ DE=4`.",
+          "en": "DE is parallel to AC and angle B is common, giving AA similarity. `DE/6=BD/BA=6/9 ⇒ DE=4`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ממרכז המעגל `O(1,2)` שרדיוסו 5 מורידים אנך למיתר שעל הישר `y=5`. הסבירו למה האנך חוצה את המיתר וחשבו את אורכו המלא של המיתר.",
+          "en": "A circle centred at `O(1,2)` has radius 5. Drop a perpendicular to its chord on `y=5`. Explain why it bisects the chord and find the full chord length."
+        },
+        "solution": {
+          "he": "אנך ממרכז מעגל למיתר חוצה אותו. מרחק המרכז מהישר 3, ומפיתגורס האורך `2√(25−9)=8`.",
+          "en": "A perpendicular from the centre bisects a chord. Its distance to the line is 3, so Pythagoras gives `2√(25−9)=8`."
+        }
+      }
+    ]
+  },
+  "4-diff": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א, פונקציות וחדו״א, עמ׳ 1–10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 11 functions and calculus, pp. 1–10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "מצאו את נגזרת `f(x)=2x³−3x²+5` ואת שיפוע הגרף ב־`x=2`.",
+          "en": "Differentiate `f(x)=2x³−3x²+5` and find the slope at `x=2`."
+        },
+        "solution": {
+          "he": "`f′=6x²−6x, f′(2)=12`",
+          "en": "`f′=6x²−6x, f′(2)=12`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המשיק ל־`y=(x−3)²` ב־`x=1`.",
+          "en": "Find the tangent to `y=(x−3)²` at `x=1`."
+        },
+        "solution": {
+          "he": "`m=−4, y−4=−4(x−1) ⇒ y=−4x+8`",
+          "en": "`m=−4, y−4=−4(x−1) ⇒ y=−4x+8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סווגו את נקודות הקיצון של `f(x)=x³−12x`.",
+          "en": "Classify the extrema of `f(x)=x³−12x`."
+        },
+        "solution": {
+          "he": "`f′=3(x−2)(x+2), f″=6x`. מקסימום `(−2,16)` ומינימום `(2,−16)`.",
+          "en": "`f′=3(x−2)(x+2), f″=6x`. Local maximum `(−2,16)` and minimum `(2,−16)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את תחום ההגדרה של `f(x)=√(2x−6)` ואת השיפוע ב־`x=5`.",
+          "en": "Find the domain of `f(x)=√(2x−6)` and slope at `x=5`."
+        },
+        "solution": {
+          "he": "`x≥3, f′=1/√(2x−6), f′(5)=1/2`",
+          "en": "`x≥3, f′=1/√(2x−6), f′(5)=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`f(x)=(3x+2)/(x−1)` מצאו אסימפטוטות ואת תחומי הירידה.",
+          "en": "Find the asymptotes and decreasing intervals of `f(x)=(3x+2)/(x−1)`."
+        },
+        "solution": {
+          "he": "`f=3+5/(x−1); x=1, y=3; f′=−5/(x−1)²<0` בכל אחד מהתחומים `(−∞,1),(1,∞)`.",
+          "en": "`f=3+5/(x−1); x=1, y=3; f′=−5/(x−1)²<0` on each of `(−∞,1),(1,∞)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`g(x)=x²+ax+4` משיק אופקי ב־`x=−3`. מצאו את a ואת גובה הנקודה.",
+          "en": "The graph of `g(x)=x²+ax+4` has a horizontal tangent at `x=−3`. Find a and the point's height."
+        },
+        "solution": {
+          "he": "`−6+a=0 ⇒ a=6, g(−3)=−5`",
+          "en": "`−6+a=0 ⇒ a=6, g(−3)=−5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ידוע כי `f′(x)=(x−2)²(x+1)`. באילו מאפסי הנגזרת משתנה כיוון המונוטוניות?",
+          "en": "Given `f′(x)=(x−2)²(x+1)`, at which derivative zeros does monotonicity change?"
+        },
+        "solution": {
+          "he": "הסימן משתנה משלילי לחיובי ב־`−1`. הגורם הריבועי מתאפס ב־2 בלי שינוי סימן.",
+          "en": "The sign changes from negative to positive at `−1`. The squared factor vanishes at 2 without a sign change."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את הערך הגדול ואת הקטן של `f(x)=x²−4x+1` בקטע `[0,5]`.",
+          "en": "Find the greatest and least values of `f(x)=x²−4x+1` on `[0,5]`."
+        },
+        "solution": {
+          "he": "`f(0)=1, f(2)=−3, f(5)=6 ⇒ min=−3, max=6`",
+          "en": "`f(0)=1, f(2)=−3, f(5)=6 ⇒ min=−3, max=6`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `h(x)=(x²−4)/(x−2)`. האם יש אסימפטוטה אנכית ב־2? תארו את הגרף.",
+          "en": "Does `h(x)=(x²−4)/(x−2)` have a vertical asymptote at 2? Describe its graph."
+        },
+        "solution": {
+          "he": "בצמצום מתקבל `y=x+2, x≠2`. בגרף חור בנקודה `(2,4)`.",
+          "en": "Cancellation gives `y=x+2, x≠2`. There is a hole at `(2,4)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`f(x)=x³` מצאו את כל הנקודות שבהן המשיק מקביל לישר `y=12x−5`.",
+          "en": "Find all points of `f(x)=x³` whose tangents are parallel to `y=12x−5`."
+        },
+        "solution": {
+          "he": "`3x²=12 ⇒ (−2,−8),(2,8)`",
+          "en": "`3x²=12 ⇒ (−2,−8),(2,8)`"
+        }
+      }
+    ]
+  },
+  "4-integral": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א, פונקציות וחדו״א, עמ׳ 1–10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Grade 11 functions and calculus, pp. 1–10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/curriculum-4units.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "חשבו את `∫₁³(2x+1) dx`.",
+          "en": "Evaluate `∫₁³(2x+1) dx`."
+        },
+        "solution": {
+          "he": "`[x²+x]₁³=12−2=10`",
+          "en": "`[x²+x]₁³=12−2=10`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את השטח מתחת ל־`y=6−2x` ומעל ציר x ברביע הראשון.",
+          "en": "Find the area below `y=6−2x` and above the x-axis in the first quadrant."
+        },
+        "solution": {
+          "he": "`x₀=3, A=3·6/2=9`",
+          "en": "`x₀=3, A=3·6/2=9`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את האינטגרל של `x³` מ־`−2` עד 2 ואת השטח הכולל בין הגרף לציר x באותו קטע.",
+          "en": "Find the integral of `x³` from `−2` to 2 and the total area between graph and axis there."
+        },
+        "solution": {
+          "he": "הפונקציה אי־זוגית ולכן האינטגרל 0. השטח `2∫₀²x³dx=8`.",
+          "en": "Odd symmetry gives integral 0. The total area is `2∫₀²x³dx=8`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "איזו מהפונקציות `x³+x` או `x³−x` היא קדומה של `3x²−1`? נמקו.",
+          "en": "Which of `x³+x` and `x³−x` is an antiderivative of `3x²−1`? Explain."
+        },
+        "solution": {
+          "he": "`(x³−x)′=3x²−1`",
+          "en": "`(x³−x)′=3x²−1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את השטח הכלוא בין `y=4x` ל־`y=x²`.",
+          "en": "Find the enclosed area between `y=4x` and `y=x²`."
+        },
+        "solution": {
+          "he": "`x=0,4; ∫₀⁴(4x−x²)dx=32/3`",
+          "en": "`x=0,4; ∫₀⁴(4x−x²)dx=32/3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "אם `∫₀³f(x)dx=8` ו־`∫₀⁵f(x)dx=3`, חשבו `∫₃⁵f(x)dx`.",
+          "en": "If `∫₀³f(x)dx=8` and `∫₀⁵f(x)dx=3`, find `∫₃⁵f(x)dx`."
+        },
+        "solution": {
+          "he": "`3−8=−5`",
+          "en": "`3−8=−5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את השטח הגאומטרי בין `y=x−1` לציר x מ־0 עד 3.",
+          "en": "Find the geometric area between `y=x−1` and the x-axis from 0 to 3."
+        },
+        "solution": {
+          "he": "`A=(1·1)/2+(2·2)/2=5/2`",
+          "en": "`A=(1·1)/2+(2·2)/2=5/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הגרפים `y=x²+1` ו־`y=x²−2` נחתכים על ידי `x=−1, x=3`. מה השטח ביניהם בתחום זה?",
+          "en": "Find the area between `y=x²+1` and `y=x²−2` from `x=−1` to `x=3`."
+        },
+        "solution": {
+          "he": "`∫₋₁³3 dx=12`",
+          "en": "`∫₋₁³3 dx=12`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מהירות חתומה היא `v(t)=4−2t` מ׳ לשנייה בקטע `0≤t≤4`. חשבו את ההעתק ואת הדרך הכוללת.",
+          "en": "Signed velocity is `v(t)=4−2t` m/s on `0≤t≤4`. Find displacement and total distance."
+        },
+        "solution": {
+          "he": "ההעתק `∫₀⁴v=0`. הדרך היא סכום שני שטחי משולשים, `4+4=8 m`.",
+          "en": "Displacement is `∫₀⁴v=0`. Distance is the sum of the two triangular areas, `4+4=8 m`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "הוכיחו בלי לחשב קדומה כי `∫₁²(x²+2)dx>3`.",
+          "en": "Without finding an antiderivative, prove `∫₁²(x²+2)dx>3`."
+        },
+        "solution": {
+          "he": "בקטע אורך 1 הפונקציה לפחות 3 וגדולה ממש מ־3 לכל `x>1`, ולכן השטח גדול מ־3.",
+          "en": "On this unit interval the integrand is at least 3 and strictly greater for every `x>1`, so the area exceeds 3."
+        }
+      }
+    ]
+  },
+  "4-growth": {
+    "sources": {
+      "he": [
+        {
+          "label": "פונקציות מעריכיות וגדילה ודעיכה, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/dif-4yachal-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Exponential functions, growth and decay, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/dif-4yachal-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "אוכלוסייה גדלה מ־2,000 ל־2,420 בשנתיים. מה שיעור הגדילה השנתי הקבוע?",
+          "en": "A population rises from 2,000 to 2,420 in two years. Find its constant annual percentage growth."
+        },
+        "solution": {
+          "he": "`q=√(2420/2000)=1.1 ⇒ 10%`",
+          "en": "`q=√(2420/2000)=1.1 ⇒ 10%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חומר מאבד 12% ממשקלו בכל יום. כתבו ביטוי מדויק לזמן שבו יישאר חצי ממשקלו, במודל מעריכי רציף.",
+          "en": "A material loses 12% of its mass per day. Find its exact half-life under continuous exponential modelling."
+        },
+        "solution": {
+          "he": "`0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` ימים.",
+          "en": "`0.88ᵗ=1/2 ⇒ t=ln(1/2)/ln(0.88)` days."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מנוי שנתי התייקר ב־8% ואז הוזל ב־8%. מהו מקדם השינוי הכולל?",
+          "en": "An annual subscription rises 8% and then falls 8%. Find the combined factor."
+        },
+        "solution": {
+          "he": "`1.08·0.92=0.9936`",
+          "en": "`1.08·0.92=0.9936`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "אחרי 3 שעות יש בתרבית 240 יחידות ואחרי 7 שעות 960. מצאו את זמן ההכפלה.",
+          "en": "A culture measures 240 units after 3 hours and 960 after 7. Find its doubling time assuming exponential growth."
+        },
+        "solution": {
+          "he": "`960/240=4=2² ⇒ T=4/2=2 h`",
+          "en": "`960/240=4=2² ⇒ T=4/2=2 h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מחיר מכונה יורד ב־10% לשנה. ההפרש בין ערכה היום לערכה בעוד שנתיים הוא 3,800 ₪. מה ערכה היום?",
+          "en": "A machine loses 10% of its value annually. Its loss over the next two years is ₪3,800. Find its current value."
+        },
+        "solution": {
+          "he": "`V(1−0.9²)=3800 ⇒ V=20000 ₪`",
+          "en": "`V(1−0.9²)=3800 ⇒ V=20000 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ריבית של 2% לרבעון נצברת בכל רבעון. כתבו את שיעור הריבית השנתי האפקטיבי באחוזים.",
+          "en": "Interest of 2% per quarter is compounded quarterly. Find the effective annual rate as a percentage."
+        },
+        "solution": {
+          "he": "`100(1.02⁴−1)=8.243216%`",
+          "en": "`100(1.02⁴−1)=8.243216%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני מאגרים מתוארים על ידי `A=320·1.1ᵗ` ו־`B=605·0.8ᵗ`. מתי הם שווים?",
+          "en": "Reservoirs follow `A=320·1.1ᵗ` and `B=605·0.8ᵗ`. When are they equal?"
+        },
+        "solution": {
+          "he": "`(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`",
+          "en": "`(1.1/0.8)ᵗ=605/320=(11/8)² ⇒ t=2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מעבדה מדדה 90, 72 ו־57.6 גרם בהפרשים של שעה. איזה מודל בקצב קבוע מתאים, ליניארי או מעריכי? חזו את המדידה הבאה.",
+          "en": "A lab records 90, 72 and 57.6 g hourly. Which constant-rate model fits, linear or exponential? Predict the next reading."
+        },
+        "solution": {
+          "he": "המנות שוות ל־0.8 וההפרשים משתנים. `57.6·0.8=46.08 g`.",
+          "en": "The ratios equal 0.8 while differences change. `57.6·0.8=46.08 g`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בחשבון 5,000 ₪ בריבית שנתית 4%. בסוף השנה השנייה מושכים 1,000 ₪. מה הסכום בסוף השנה השלישית?",
+          "en": "₪5,000 earns 4% annually. Withdraw ₪1,000 at the end of year two. Find the balance at the end of year three."
+        },
+        "solution": {
+          "he": "`(5000·1.04²−1000)·1.04=4584.32 ₪`",
+          "en": "`(5000·1.04²−1000)·1.04=4584.32 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נפח מזהם יורד לרבע בתוך 6 שעות. מה שיעורו מתוך הכמות המקורית אחרי 9 שעות?",
+          "en": "A pollutant falls to one quarter in 6 hours. What fraction remains after 9 hours at the same exponential rate?"
+        },
+        "solution": {
+          "he": "`(1/4)^(9/6)=1/8`",
+          "en": "`(1/4)^(9/6)=1/8`"
+        }
+      }
+    ]
+  },
+  "4-exp": {
+    "sources": {
+      "he": [
+        {
+          "label": "חדו״א של פונקציות מעריכיות ולוגריתמיות, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/dif-4yachal-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Exponential and logarithmic calculus, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/dif-4yachal-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "פתרו `3^(2x−1)=27`.",
+          "en": "Solve `3^(2x−1)=27`."
+        },
+        "solution": {
+          "he": "`2x−1=3 ⇒ x=2`",
+          "en": "`2x−1=3 ⇒ x=2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את התחום ואת האסימפטוטה האנכית של `f(x)=ln(3x−6)`.",
+          "en": "Find the domain and vertical asymptote of `f(x)=ln(3x−6)`."
+        },
+        "solution": {
+          "he": "`3x−6>0 ⇒ x>2; x=2`",
+          "en": "`3x−6>0 ⇒ x>2; x=2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "פתרו `ln(x−2)+ln(2)=ln(10)` ובדקו את התחום.",
+          "en": "Solve `ln(x−2)+ln(2)=ln(10)` and check the domain."
+        },
+        "solution": {
+          "he": "`x>2, 2(x−2)=10 ⇒ x=7`",
+          "en": "`x>2, 2(x−2)=10 ⇒ x=7`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לגרף `y=eˣ−4` מצאו את נקודת החיתוך עם ציר x ואת האסימפטוטה האופקית.",
+          "en": "For `y=eˣ−4` find the x-intercept and horizontal asymptote."
+        },
+        "solution": {
+          "he": "`(ln 4,0); eˣ→0` כאשר `x→−∞`, ולכן `y=−4`.",
+          "en": "`(ln 4,0); eˣ→0` as `x→−∞`, giving `y=−4`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את משוואת המשיק ל־`y=e^(2x)+1` בנקודה שבה `x=0`.",
+          "en": "Find the tangent to `y=e^(2x)+1` at `x=0`."
+        },
+        "solution": {
+          "he": "`y(0)=2, y′(0)=2 ⇒ y=2x+2`",
+          "en": "`y(0)=2, y′(0)=2 ⇒ y=2x+2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "פתרו `e^(2x)−5eˣ+6=0`.",
+          "en": "Solve `e^(2x)−5eˣ+6=0`."
+        },
+        "solution": {
+          "he": "`(eˣ−2)(eˣ−3)=0 ⇒ x=ln 2, ln 3`",
+          "en": "`(eˣ−2)(eˣ−3)=0 ⇒ x=ln 2, ln 3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "קבעו מתי `f(x)=ln x−x/4` עולה ומתי היא יורדת.",
+          "en": "Where does `f(x)=ln x−x/4` increase and decrease?"
+        },
+        "solution": {
+          "he": "`f′=(4−x)/(4x)`. עולה ב־`(0,4)`, יורדת ב־`(4,∞)`.",
+          "en": "`f′=(4−x)/(4x)`. Increasing on `(0,4)`, decreasing on `(4,∞)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את השטח שבין `y=eˣ`, ציר x והישרים `x=0, x=ln 5`.",
+          "en": "Find the area between `y=eˣ`, the x-axis and `x=0, x=ln 5`."
+        },
+        "solution": {
+          "he": "`∫₀^(ln 5) eˣ dx=5−1=4`",
+          "en": "`∫₀^(ln 5) eˣ dx=5−1=4`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את ערך המינימום של `g(x)=eˣ−2x`.",
+          "en": "Find the minimum value of `g(x)=eˣ−2x`."
+        },
+        "solution": {
+          "he": "`g′=eˣ−2=0 ⇒ x=ln 2; g″=eˣ>0 ⇒ g_min=2−2ln 2`",
+          "en": "`g′=eˣ−2=0 ⇒ x=ln 2; g″=eˣ>0 ⇒ g_min=2−2ln 2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "פתרו `ln(2x−1)>ln(x+2)`. תנו את תחום ההגדרה לפני ההשוואה.",
+          "en": "Solve `ln(2x−1)>ln(x+2)`, stating the domain first."
+        },
+        "solution": {
+          "he": "`x>1/2; 2x−1>x+2 ⇒ x>3`",
+          "en": "`x>1/2; 2x−1>x+2 ⇒ x>3`"
+        }
+      }
+    ]
+  },
+  "4-sequences": {
+    "sources": {
+      "he": [
+        {
+          "label": "סדרות, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/sdarot-4units.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Sequences, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/sdarot-4units.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "בסדרה חשבונית `a₃=11, a₇=27`. מצאו את האיבר הראשון.",
+          "en": "In an arithmetic sequence `a₃=11, a₇=27`. Find the first term."
+        },
+        "solution": {
+          "he": "`d=(27−11)/4=4, a₁=11−8=3`",
+          "en": "`d=(27−11)/4=4, a₁=11−8=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "באולם 20 שורות. בראשונה 14 מקומות ובכל שורה נוספים 2. כמה מקומות בסך הכול?",
+          "en": "A hall has 20 rows starting with 14 seats and gaining 2 per row. Find total capacity."
+        },
+        "solution": {
+          "he": "`a₂₀=52, S₂₀=20(14+52)/2=660`",
+          "en": "`a₂₀=52, S₂₀=20(14+52)/2=660`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה הנדסית חיובית `a₂=6, a₅=162`. מצאו את המנה ואת `a₁`.",
+          "en": "A positive geometric sequence has `a₂=6, a₅=162`. Find the ratio and first term."
+        },
+        "solution": {
+          "he": "`q³=27 ⇒ q=3, a₁=2`",
+          "en": "`q³=27 ⇒ q=3, a₁=2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה `96,48,24,…` מצאו את סכום ששת האיברים הראשונים.",
+          "en": "Find the first-six-term sum of `96,48,24,…`."
+        },
+        "solution": {
+          "he": "`S₆=96(1−2⁻⁶)/(1−1/2)=189`",
+          "en": "`S₆=96(1−2⁻⁶)/(1−1/2)=189`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סכום סדרה הנדסית אינסופית הוא 18 ומנתה `−1/3`. מצאו את האיבר הראשון.",
+          "en": "An infinite geometric series sums to 18 and has ratio `−1/3`. Find the first term."
+        },
+        "solution": {
+          "he": "`a₁=18(1+1/3)=24`",
+          "en": "`a₁=18(1+1/3)=24`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה חשבונית שסכום תשעת איבריה הראשונים 81, מה האיבר החמישי?",
+          "en": "An arithmetic sequence's first nine terms sum to 81. Find its fifth term."
+        },
+        "solution": {
+          "he": "האמצעי הוא ממוצע תשעת האיברים, `a₅=81/9=9`.",
+          "en": "The middle term equals the nine-term average, `a₅=81/9=9`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור הכלל `a₁=2, aₙ₊₁=2aₙ+1` מצאו את ארבעת האיברים הראשונים ובדקו אם הם הנדסיים.",
+          "en": "For `a₁=2, aₙ₊₁=2aₙ+1` find the first four terms and test whether they are geometric."
+        },
+        "solution": {
+          "he": "`2,5,11,23; 5/2≠11/5` ולכן הסדרה אינה הנדסית.",
+          "en": "`2,5,11,23; 5/2≠11/5`, so it is not geometric."
+        }
+      },
+      {
+        "prompt": {
+          "he": "כמה איברים ראשונים בסדרה `5,8,11,…` מסתכמים ב־185?",
+          "en": "How many initial terms of `5,8,11,…` sum to 185?"
+        },
+        "solution": {
+          "he": "`n(3n+7)/2=185 ⇒ n=10`",
+          "en": "`n(3n+7)/2=185 ⇒ n=10`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתונים שלושה איברים חשבוניים עוקבים `x−4,x,x+4`. אם מוסיפים 2 לאחרון בלבד מתקבלת סדרה הנדסית. מצאו את x.",
+          "en": "Consecutive arithmetic terms are `x−4,x,x+4`. Adding 2 only to the last makes them geometric. Find x."
+        },
+        "solution": {
+          "he": "`x²=(x−4)(x+6) ⇒ x=12; 8,12,18`",
+          "en": "`x²=(x−4)(x+6) ⇒ x=12; 8,12,18`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חוסכת מפקידה 100 ₪ בשבוע הראשון ומוסיפה 10 ₪ לסכום ההפקדה בכל שבוע. אחרי כמה שבועות שלמים לראשונה יגיע הסכום המצטבר ל־1,000 ₪ לפחות?",
+          "en": "Weekly deposits start at ₪100 and rise by ₪10 each week. After how many complete weeks has at least ₪1,000 been deposited for the first time?"
+        },
+        "solution": {
+          "he": "`S₇=7·260/2=910, S₈=8·270/2=1080 ⇒ n=8`",
+          "en": "`S₇=7·260/2=910, S₈=8·270/2=1080 ⇒ n=8`"
+        }
+      }
+    ]
+  },
+  "4-space": {
+    "sources": {
+      "he": [
+        {
+          "label": "גאומטריה במרחב ווקטורים, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/geo-vector-4y-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Solid geometry and vectors, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/geo-vector-4y-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "מצאו וקטור מ־`A(2,−1,4)` אל `B(5,3,4)` ואת אורכו.",
+          "en": "Find the vector from `A(2,−1,4)` to `B(5,3,4)` and its length."
+        },
+        "solution": {
+          "he": "`AB=(3,4,0), |AB|=5`",
+          "en": "`AB=(3,4,0), |AB|=5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור `u=(1,2,−1), v=(3,0,2)` מצאו `2u−v`.",
+          "en": "For `u=(1,2,−1), v=(3,0,2)` find `2u−v`."
+        },
+        "solution": {
+          "he": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`",
+          "en": "`(2,4,−2)−(3,0,2)=(−1,4,−4)`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו k שעבורו `(2,k,−1)` מאונך ל־`(1,3,5)`.",
+          "en": "Find k making `(2,k,−1)` perpendicular to `(1,3,5)`."
+        },
+        "solution": {
+          "he": "`2+3k−5=0 ⇒ k=1`",
+          "en": "`2+3k−5=0 ⇒ k=1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את הזווית בין `(1,1,0)` ו־`(0,1,1)`.",
+          "en": "Find the angle between `(1,1,0)` and `(0,1,1)`."
+        },
+        "solution": {
+          "he": "`cos θ=1/(√2·√2)=1/2 ⇒ θ=60°`",
+          "en": "`cos θ=1/(√2·√2)=1/2 ⇒ θ=60°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הנקודה P היא אמצע הקטע מ־`(−2,1,0)` אל `(4,5,8)`. חשבו את מרחקה מהראשית.",
+          "en": "P is the midpoint of the segment from `(−2,1,0)` to `(4,5,8)`. Find its distance from the origin."
+        },
+        "solution": {
+          "he": "`P=(1,3,4), OP=√26`",
+          "en": "`P=(1,3,4), OP=√26`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תיבה שמקצועותיה 3, 4 ו־12 ס״מ ניצבת על הפאה 3 על 4. מצאו את אורך אלכסון הגוף ואת סינוס זוויתו עם הבסיס.",
+          "en": "A 3 by 4 by 12 cm box rests on its 3 by 4 face. Find its space diagonal and the sine of its angle with the base."
+        },
+        "solution": {
+          "he": "`d=√(3²+4²+12²)=13 cm, sin θ=12/13`",
+          "en": "`d=√(3²+4²+12²)=13 cm, sin θ=12/13`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בפירמידה ישרה בעלת בסיס ריבועי שצלעו 6 ס״מ הגובה הוא 4 ס״מ. מצאו את גובה הפאה המשולשת ואת שטח המעטפת.",
+          "en": "A right square pyramid has base side 6 cm and vertical height 4 cm. Find a face's slant height and the lateral area."
+        },
+        "solution": {
+          "he": "`s=√(4²+3²)=5 cm, A=4·6·5/2=60 cm²`",
+          "en": "`s=√(4²+3²)=5 cm, A=4·6·5/2=60 cm²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מקצועות בסיס מקבילית מיוצגים בווקטורים u,v שאורכיהם 5 ו־8 והזווית ביניהם 30°. גובה מנסרה לבסיס 7. חשבו את נפחה.",
+          "en": "A prism has a parallelogram base spanned by vectors of lengths 5 and 8 meeting at 30°. The perpendicular height is 7. Find its volume."
+        },
+        "solution": {
+          "he": "`V=5·8·sin(30°)·7=140`",
+          "en": "`V=5·8·sin(30°)·7=140`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני וקטורים בלתי מקבילים u,v פורשים מישור דרך O. לישר דרך O כיוון w המאונך לשניהם. מה הזווית בין הישר לכל ישר במישור העובר ב־O? נמקו.",
+          "en": "Nonparallel vectors u,v span a plane through O. A line through O has direction w perpendicular to both. Find its angle with every line in the plane through O. Justify."
+        },
+        "solution": {
+          "he": "`w·(au+bv)=a(w·u)+b(w·v)=0`, ולכן הזווית 90°.",
+          "en": "`w·(au+bv)=a(w·u)+b(w·v)=0`, so the angle is 90°."
+        }
+      },
+      {
+        "prompt": {
+          "he": "הווקטורים u,v מקיימים `|u|=3, |v|=4, |u+v|=√37`. מצאו את המכפלה הסקלרית ואת `|u−v|`.",
+          "en": "Vectors satisfy `|u|=3, |v|=4, |u+v|=√37`. Find their dot product and `|u−v|`."
+        },
+        "solution": {
+          "he": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`",
+          "en": "`37=9+16+2u·v ⇒ u·v=6, |u−v|=√(25−12)=√13`"
+        }
+      }
+    ]
+  }
+}

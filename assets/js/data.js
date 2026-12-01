@@ -36,32 +36,32 @@ export const TOPICS = [
     blurb: { he: 'מקטעים וישרים במערכת צירים ועד מעגלים, חתכי חרוט ומקומות גאומטריים.', en: 'Explore segments and lines on the coordinate plane, circles, conic sections and loci.' },
   },
   {
-    id: 'algebra', track: 'hs', status: 'planned', glyph: 'algebra',
+    id: 'algebra', track: 'hs', status: 'open', glyph: 'algebra',
     name: { he: 'פונקציות ומודלים', en: 'Functions and models' },
     blurb: { he: 'מודל ליניארי ומודל ריבועי, תכנון ליניארי, גדילה ודעיכה, ופונקציות מעריכיות ולוגריתמיות.', en: 'Linear and quadratic models, linear programming, growth and decay, and exponential and logarithmic functions.' },
   },
   {
-    id: 'statistics', track: 'hs', status: 'planned', glyph: 'probability',
+    id: 'statistics', track: 'hs', status: 'open', glyph: 'probability',
     name: { he: 'הסתברות וסטטיסטיקה', en: 'Probability and statistics' },
     blurb: { he: 'הסתברות, מדדי מרכז ופיזור, והתפלגות נורמלית. רגרסיה ב-4 יח"ל, ונוסחת ברנולי ב-5 יח"ל.', en: 'Probability, measures of center and spread, and the normal distribution. Regression at 4 units, Bernoulli\'s formula at 5 units.' },
   },
   {
-    id: 'space', track: 'hs', status: 'planned', glyph: 'space',
+    id: 'space', track: 'hs', status: 'open', glyph: 'space',
     name: { he: 'גאומטריה במרחב ווקטורים', en: 'Solid geometry and vectors' },
     blurb: { he: 'גופים וראייה מרחבית ב-3 יח"ל. גופים ווקטורים ב-4 וב-5 יח"ל, וב-5 יח"ל גם ישרים ומישורים במרחב.', en: 'Solids and spatial vision at 3 units. Solids and vectors at 4 and 5 units, and lines and planes in space at 5 units.' },
   },
   {
-    id: 'sequences', track: 'hs', status: 'planned', glyph: 'sequences',
+    id: 'sequences', track: 'hs', status: 'open', glyph: 'sequences',
     name: { he: 'סדרות ואינדוקציה', en: 'Sequences and induction' },
     blurb: { he: 'סדרות חשבוניות והנדסיות ב-4 וב-5 יח"ל. אינדוקציה מתמטית ב-5 יח"ל.', en: 'Arithmetic and geometric sequences at 4 and 5 units. Mathematical induction at 5 units.' },
   },
   {
-    id: 'calculus', track: 'hs', status: 'planned', glyph: 'calculus',
+    id: 'calculus', track: 'hs', status: 'open', glyph: 'calculus',
     name: { he: 'חשבון דיפרנציאלי ואינטגרלי', en: 'Calculus' },
     blurb: { he: 'נגזרות, חקירה ואינטגרלים ב-4 וב-5 יח"ל. ב-5 יח"ל גם פונקציות טריגונומטריות, והאינטגרל כפונקציית ההצטברות.', en: 'Derivatives, curve sketching and integrals at 4 and 5 units. At 5 units also trigonometric functions, and the integral as an accumulation function.' },
   },
   {
-    id: 'complex', track: 'hs', status: 'planned', glyph: 'complex',
+    id: 'complex', track: 'hs', status: 'open', glyph: 'complex',
     name: { he: 'מספרים מרוכבים', en: 'Complex numbers' },
     blurb: { he: 'הצגה אלגברית וקוטבית, משפט דה-מואבר ומקומות גאומטריים במישור המרוכב. 5 יח"ל.', en: 'Algebraic and polar form, De Moivre\'s theorem and loci in the complex plane. 5 units.' },
   },

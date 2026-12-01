@@ -114,6 +114,7 @@ export async function mountAnalytic(host,parts,{alive,progress,save}) {
         <h2>${word('שאלות המקור לפי יחידות לימוד','Original questions by study units')}</h2>
         ${unit?`<a class="tool-btn" href="${sourceHref(unit)}">${word('כל 30 שאלות המקור','All 30 original questions')} · ${level(unit)}</a>`:sourceLinks()}
         <h2>${word('תרגול לפי נושא','Practice by topic')}</h2><ol class="journey in">${groups.filter(g=>g.list.length).map(({topic,list},i)=>mapCard(topic,list,i,mapProgress,unit)).join('')}</ol>
+        ${!unit || unit==='5' ? `<p><a class="btn btn-ghost" href="#/hs/practice/5/loci">${word('מקומות גאומטריים · 10 שאלות לתרגול ב־5 יח״ל','Geometric loci · 10 five-unit practice questions')}</a></p>` : ''}
         <details><summary>${word('תוכנית הלימודים של משרד החינוך','Ministry of Education curriculum')}</summary><ul>${curriculumSources.filter(s=>!unit||s.unit===unit).map(s=>`<li><a href="${s.href}" target="_blank" rel="noopener">${level(s.unit)} · ${esc(L(s))}</a></li>`).join('')}</ul></details>
         <div class="ag-actions"><a class="btn btn-ghost" href="${editor}">${word('עורך שאלות אנך אמצעי','Perpendicular bisector editor')}</a>
         <a class="tool-btn" href="${editor}/example">${word('עריכת עותק של שאלת האנך האמצעי','Edit a copy of the perpendicular bisector question')}</a></div>

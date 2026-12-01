@@ -1,0 +1,1600 @@
+{
+  "3-graphs": {
+    "sources": {
+      "he": [
+        {
+          "label": "אשכול חברה ומדע, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Society and science, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "כמה ליטרים היו במכל בתחילת המדידה ובתום 7 דקות? קראו מהגרף.",
+          "en": "Read the tank graph. How much water was present at the start and after 7 minutes?"
+        },
+        "solution": {
+          "he": "`V(0)=12, V(7)=24` ליטר.",
+          "en": "`V(0)=12, V(7)=24` litres."
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשך כמה דקות ברציפות נשאר הנפח קבוע? ציינו את הזמנים.",
+          "en": "For how many consecutive minutes did the volume stay constant? Give the interval."
+        },
+        "solution": {
+          "he": "הקטע אופקי מדקה 3 עד דקה 5, במשך 2 דקות.",
+          "en": "The graph is horizontal from minute 3 to minute 5, for 2 minutes."
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "באילו שני זמנים היו במכל 24 ליטרים?",
+          "en": "At which two times did the tank contain 24 litres?"
+        },
+        "solution": {
+          "he": "`t=2, 7`",
+          "en": "`t=2, 7`"
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את קצב השינוי הממוצע בנפח בין הדקות 5 ו־9. מה משמעות הסימן?",
+          "en": "Find the mean rate of change from minute 5 to minute 9. Interpret the sign."
+        },
+        "solution": {
+          "he": "`(18−30)/4=−3`. בכל דקה יצאו בממוצע 3 ליטרים נטו.",
+          "en": "`(18−30)/4=−3`. The tank lost a net 3 litres per minute on average."
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "כתבו נוסחה לנפח בדקות 0 עד 3. הסבירו מה מייצג האיבר הקבוע.",
+          "en": "Write a volume formula for minutes 0 through 3. What does its constant term represent?"
+        },
+        "solution": {
+          "he": "`V=12+6t`. במכל היו בתחילה 12 ליטרים.",
+          "en": "`V=12+6t`. The tank initially held 12 litres."
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במדידה אחרת, בשעות 0, 1, 2, 3 נמדדו 9, 13, 17, 21 מעלות. בהנחת קצב קבוע, כתבו נוסחה וחזו את הטמפרטורה בשעה 5.",
+          "en": "Another sensor reads 9, 13, 17, 21 degrees at hours 0, 1, 2, 3. Assuming a constant rate, write a model and predict the reading at hour 5."
+        },
+        "solution": {
+          "he": "`T=9+4t, T(5)=29°`",
+          "en": "`T=9+4t, T(5)=29°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בגרף מרחק מהבית מול זמן, המרחק ירד מ־5 ק״מ ל־2 ק״מ. האם בהכרח הלכנו בדיוק 3 ק״מ? נמקו.",
+          "en": "A graph of distance from home falls from 5 km to 2 km. Must the walker have travelled exactly 3 km? Explain."
+        },
+        "solution": {
+          "he": "ההפרש הוא 3 ק״מ. מסלול עוקף יכול להיות ארוך יותר.",
+          "en": "The distance from home changed by 3 km. A detour could make the walk longer."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מד חום ממיר מעלות לפי `F=1.8C+32`. בטאו את C באמצעות F ומצאו איזו טמפרטורה מתאימה ל־59°F.",
+          "en": "A thermometer uses `F=1.8C+32`. Express C in terms of F and convert 59°F."
+        },
+        "solution": {
+          "he": "`C=(F−32)/1.8=15°C` כאשר `F=59`.",
+          "en": "`C=(F−32)/1.8=15°C` at `F=59`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "שטח טרפז הוא `A=(a+b)h/2`. בטאו את b וחשבו אותו אם השטח 42 סמ״ר, הגובה 6 ס״מ והבסיס a הוא 5 ס״מ.",
+          "en": "A trapezoid has area `A=(a+b)h/2`. Make b the subject, then use area 42 cm², height 6 cm and base a of 5 cm."
+        },
+        "solution": {
+          "he": "`b=2A/h−a=14−5=9 cm`",
+          "en": "`b=2A/h−a=14−5=9 cm`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בגרף המכל, תלמידה חישבה את הנפח בדקה 8 באמצעות ממוצע הנפחים בדקות 7 ו־9. האם השיטה תקפה גם לחישוב הנפח בדקה 5 ממדידות בדקות 4 ו־6? הסבירו.",
+          "en": "On the tank graph a student averages the readings at minutes 7 and 9 to find the reading at 8. Can she also average minutes 4 and 6 to find minute 5? Explain."
+        },
+        "solution": {
+          "he": "בין 7 ל־9 הגרף ישר. בדקה 5 משתנה השיפוע, והממוצע `(30+27)/2=28.5` שונה מהקריאה 30.",
+          "en": "The segment from 7 to 9 is straight. The slope changes at 5, where the actual reading is 30, while `(30+27)/2=28.5`."
+        },
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      }
+    ],
+    "note": {
+      "he": "בגרף מופיע נפח המים V בליטרים כפונקציה של הזמן t בדקות.",
+      "en": "The graph shows volume V in litres against time t in minutes."
+    }
+  },
+  "3-linear": {
+    "sources": {
+      "he": [
+        {
+          "label": "האשכול הפיננסי־כלכלי, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_financi_10.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Finance and economics, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_financi_10.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "קבוצת תיאטרון משלמת 180 ₪ לאולם ועוד 7 ₪ לצופה. כתבו פונקציית עלות וחשבו את עלות ההצגה ל־32 צופים.",
+          "en": "A theatre group pays ₪180 for a hall plus ₪7 per spectator. Model the cost and evaluate it for 32 spectators."
+        },
+        "solution": {
+          "he": "`C(n)=180+7n, C(32)=404 ₪`",
+          "en": "`C(n)=180+7n, C(32)=404 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סוללה מתרוקנת בקצב קבוע. אחרי 2 שעות נותרו 83%, ואחרי 5 שעות 65%. מה היה האחוז בהתחלה?",
+          "en": "A battery drains at a constant rate. It shows 83% at hour 2 and 65% at hour 5. What did it show initially?"
+        },
+        "solution": {
+          "he": "`m=(65−83)/3=−6, B(0)=83+12=95%`",
+          "en": "`m=(65−83)/3=−6, B(0)=83+12=95%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני בתי כריכה מציעים `C=28+2n` ו־`D=10+3n` בשקלים לכריכת n מחברות. מאיזו כמות שלמה C זולה יותר?",
+          "en": "Two binders quote `C=28+2n` and `D=10+3n` shekels for n notebooks. From what whole number is C cheaper?"
+        },
+        "solution": {
+          "he": "`28+2n<10+3n ⇒ n>18 ⇒ n≥19`",
+          "en": "`28+2n<10+3n ⇒ n>18 ⇒ n≥19`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שתי בריכות מכילות 75 ו־120 מ״ק ומתרוקנות כל אחת ב־3 מ״ק לשעה. האם הכמויות ישתוו לפני שאחת תתרוקן?",
+          "en": "Two pools contain 75 and 120 m³. Both drain at 3 m³ per hour. Will their volumes coincide before either empties?"
+        },
+        "solution": {
+          "he": "ההפרש קבוע, `(120−3t)−(75−3t)=45`.",
+          "en": "The gap stays constant, `(120−3t)−(75−3t)=45`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בעמדת מילוי נגבים 14 ₪ עבור 4 ליטרים ו־26 ₪ עבור 10 ליטרים. המחיר ליניארי. כמה עולה המילוי עצמו ומהו התשלום הקבוע?",
+          "en": "A refill station charges ₪14 for 4 litres and ₪26 for 10. Assuming linear pricing, find the unit price and fixed fee."
+        },
+        "solution": {
+          "he": "`m=(26−14)/6=2 ₪/L, b=14−2·4=6 ₪`",
+          "en": "`m=(26−14)/6=2 ₪/L, b=14−2·4=6 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נר שגובהו 24 ס״מ מתקצר ב־1.5 ס״מ לשעה. מתי גובהו פחות מ־9 ס״מ, כל עוד הוא דולק?",
+          "en": "A 24 cm candle burns down at 1.5 cm per hour. While it is burning, when is its height below 9 cm?"
+        },
+        "solution": {
+          "he": "`0<24−1.5t<9 ⇒ 10<t<16`",
+          "en": "`0<24−1.5t<9 ⇒ 10<t<16`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בשלוש עצירות במרחקים 1, 3 ו־7 ק״מ נמדדו מחירים 8, 14 ו־27 ₪. האם מודל ליניארי אחד מתאים בדיוק?",
+          "en": "At distances 1, 3 and 7 km the fares are ₪8, ₪14 and ₪27. Does one linear rule fit exactly?"
+        },
+        "solution": {
+          "he": "שני השיפועים שונים, `6/2=3` לעומת `13/4=3.25`.",
+          "en": "The slopes differ, `6/2=3` and `13/4=3.25`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מיכל מכיל 50 ליטר. במשך 3 דקות מוסיפים 4 ליטר לדקה, ואחר כך מוציאים 2 ליטר לדקה. מתי יחזור ל־50?",
+          "en": "A tank starts at 50 litres. It gains 4 litres per minute for 3 minutes, then loses 2 litres per minute. When is it back at 50?"
+        },
+        "solution": {
+          "he": "`V(3)=62, t=3+(62−50)/2=9 min`",
+          "en": "`V(3)=62, t=3+(62−50)/2=9 min`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מד גובה ישן מוסיף 1.2 ס״מ לכל קריאה נכונה. כיצד משתנים השיפוע והחיתוך עם הציר האנכי בגרף הגובה מול הגיל?",
+          "en": "An old height gauge adds 1.2 cm to every correct reading. How do the slope and vertical intercept of a linear height–age graph change?"
+        },
+        "solution": {
+          "he": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. השיפוע נשמר והחיתוך עולה ב־1.2.",
+          "en": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. The slope stays the same and the intercept increases by 1.2."
+        }
+      },
+      {
+        "prompt": {
+          "he": "תקציב של 250 ₪ מיועד ל־18 ערכות. המשלוח עולה 25 ₪. מהו המחיר המרבי לערכה שלמה בשקלים שלמים? כמה יישאר?",
+          "en": "A ₪250 budget must cover 18 kits and ₪25 delivery. Find the highest whole-shekel price per kit and the money left."
+        },
+        "solution": {
+          "he": "`18p+25≤250 ⇒ p≤12.5 ⇒ p=12, 250−241=9 ₪`",
+          "en": "`18p+25≤250 ⇒ p≤12.5 ⇒ p=12, 250−241=9 ₪`"
+        }
+      }
+    ]
+  },
+  "3-word": {
+    "sources": {
+      "he": [
+        {
+          "label": "האשכול הפיננסי־כלכלי, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_financi_10.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Finance and economics, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_financi_10.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "שלוש מחברות זהות ועט ב־9 ₪ עולים 48 ₪. מה מחיר מחברת?",
+          "en": "Three identical notebooks and a ₪9 pen cost ₪48. Find the price per notebook."
+        },
+        "solution": {
+          "he": "`(48−9)/3=13 ₪`",
+          "en": "`(48−9)/3=13 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לאחר הנחה של 15% מחיר תיק הוא 153 ₪. מה היה המחיר המקורי?",
+          "en": "A bag costs ₪153 after a 15% discount. What was its original price?"
+        },
+        "solution": {
+          "he": "`153/0.85=180 ₪`",
+          "en": "`153/0.85=180 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עובדת מקבלת 38 ₪ לשעה ועוד 22 ₪ לנסיעות ליום. היא קיבלה 250 ₪ ביום אחד. כמה שעות עבדה?",
+          "en": "An employee earns ₪38 an hour plus ₪22 travel allowance per day. She received ₪250 in one day. How many hours did she work?"
+        },
+        "solution": {
+          "he": "`(250−22)/38=6 h`",
+          "en": "`(250−22)/38=6 h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חנות קנתה 24 צנצנות ב־8 ₪ לאחת. שלוש נשברו, והשאר נמכרו ב־12 ₪ לאחת. מה הרווח הכולל?",
+          "en": "A shop buys 24 jars for ₪8 each. Three break and the rest sell for ₪12 each. Find the total profit."
+        },
+        "solution": {
+          "he": "`21·12−24·8=60 ₪`",
+          "en": "`21·12−24·8=60 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כרטיס מבוגר עולה 30 ₪ וכרטיס ילד 18 ₪. נמכרו 40 כרטיסים ב־936 ₪. כמה מהם כרטיסי ילד?",
+          "en": "Adult tickets cost ₪30 and child tickets ₪18. Forty tickets bring in ₪936. How many are child tickets?"
+        },
+        "solution": {
+          "he": "`30(40−c)+18c=936 ⇒ c=22`",
+          "en": "`30(40−c)+18c=936 ⇒ c=22`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מוצר של 240 ₪ הוזל ב־25% ואז התייקר ב־20%. כמה אחוזים מפרידים בין המחיר הסופי למקורי, ביחס למקורי?",
+          "en": "A ₪240 product is discounted by 25%, then marked up by 20%. Express its net change as a percentage of the original price."
+        },
+        "solution": {
+          "he": "`0.75·1.20=0.90 ⇒ −10%`",
+          "en": "`0.75·1.20=0.90 ⇒ −10%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני שותפים חילקו רווח ביחס 3 ל־5. השותף שקיבל יותר קיבל 340 ₪ יותר. מה היה הרווח הכולל?",
+          "en": "Two partners share profit in the ratio 3 to 5. The larger share exceeds the smaller by ₪340. Find their total profit."
+        },
+        "solution": {
+          "he": "`(5−3)u=340, 8u=1,360 ₪`",
+          "en": "`(5−3)u=340, 8u=1,360 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "באריזה אחת 750 גרם ב־18 ₪, ובאחרת 1.2 ק״ג ב־27 ₪. איזו זולה יותר לק״ג ובכמה?",
+          "en": "One pack contains 750 g for ₪18 and the other 1.2 kg for ₪27. Which is cheaper per kg, and by how much?"
+        },
+        "solution": {
+          "he": "`18/0.75=24, 27/1.2=22.5`. האריזה הגדולה זולה ב־1.5 ₪ לק״ג.",
+          "en": "The larger pack saves ₪1.50/kg since `18/0.75=24, 27/1.2=22.5`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "למקהלה הוצאות קבועות של 560 ₪ ועוד 8 ₪ לכל כרטיס שנמכר. מחיר כרטיס 24 ₪. כמה כרטיסים עליה למכור כדי להרוויח לפחות 100 ₪?",
+          "en": "A choir has ₪560 in fixed costs and pays ₪8 per ticket sold. Tickets sell for ₪24. How many sales give a profit of at least ₪100?"
+        },
+        "solution": {
+          "he": "`16n−560≥100 ⇒ n≥41.25 ⇒ n_min=42`",
+          "en": "`16n−560≥100 ⇒ n≥41.25 ⇒ n_min=42`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בחנות מציעים 30 ₪ הנחה או 12% הנחה על כל הקנייה. מאיזה סכום ההנחה באחוזים עדיפה? מה קורה בסכום הגבול?",
+          "en": "A shop offers either ₪30 off or 12% off the purchase. When is the percentage discount better, and what happens at the boundary?"
+        },
+        "solution": {
+          "he": "`0.12x>30 ⇒ x>250 ₪`. ב־250 ₪ ההנחות שוות.",
+          "en": "`0.12x>30 ⇒ x>250 ₪`. At ₪250 the discounts tie."
+        }
+      }
+    ]
+  },
+  "3-area": {
+    "sources": {
+      "he": [
+        {
+          "label": "התמצאות במישור ובמרחב, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_merhav_10.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Orientation in the plane and in space, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_merhav_10.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "היקף מלבן הוא 36 מ׳. מה שטחו המרבי?",
+          "en": "A rectangle has perimeter 36 m. Find its maximum area."
+        },
+        "solution": {
+          "he": "`A=x(18−x)=81−(x−9)² ⇒ 81 m²`",
+          "en": "`A=x(18−x)=81−(x−9)² ⇒ 81 m²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מגדרים שלוש צלעות של גינה מלבנית לצד קיר ב־32 מ׳ גדר. מצאו את המידות לשטח מרבי.",
+          "en": "With 32 m of fencing, enclose three sides of a rectangle against a wall. Find the dimensions giving greatest area."
+        },
+        "solution": {
+          "he": "`A=x(32−2x)=128−2(x−8)² ⇒ 8 m × 16 m`",
+          "en": "`A=x(32−2x)=128−2(x−8)² ⇒ 8 m × 16 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ממגרש ששטחו 150 מ״ר מקצים מלבן שצלעותיו x ו־`20−x` מטרים. מה השטח המזערי שנשאר? הניחו שהמלבן נכנס במגרש.",
+          "en": "A 150 m² plot can accommodate a rectangle with sides x and `20−x` metres. What is the least area left?"
+        },
+        "solution": {
+          "he": "`150−x(20−x)=50+(x−10)² ⇒ 50 m²`",
+          "en": "`150−x(20−x)=50+(x−10)² ⇒ 50 m²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מוט באורך 24 ס״מ נחתך לשני חלקים, וכל חלק מכופף לריבוע. מתי סכום השטחים מזערי?",
+          "en": "A 24 cm wire is cut into two pieces, each bent into a square. When is their total area smallest?"
+        },
+        "solution": {
+          "he": "`A=[x²+(24−x)²]/16=(x−12)²/8+18 ⇒ 12 cm + 12 cm`",
+          "en": "`A=[x²+(24−x)²]/16=(x−12)²/8+18 ⇒ 12 cm + 12 cm`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מסגרת מלבנית בהיקף 30 מ׳ חייבת להיות בעלת צלעות במטרים שלמים. מה השטח המרבי?",
+          "en": "A rectangular frame has perimeter 30 m and whole-metre sides. Find the maximum area."
+        },
+        "solution": {
+          "he": "`A=56.25−(x−7.5)² ⇒ 7·8=56 m²`",
+          "en": "`A=56.25−(x−7.5)² ⇒ 7·8=56 m²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ניצבי משולש ישר זווית מסתכמים ב־14 ס״מ. מהו שטחו המרבי?",
+          "en": "The legs of a right triangle sum to 14 cm. Find its greatest possible area."
+        },
+        "solution": {
+          "he": "`A=x(14−x)/2=24.5−(x−7)²/2 ⇒ 24.5 cm²`",
+          "en": "`A=x(14−x)/2=24.5−(x−7)²/2 ⇒ 24.5 cm²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני תאים מלבניים צמודים לאורך מחיצה פנימית שאורכה x. לכל הגידור, כולל המחיצה, 48 מ׳. מה השטח הכולל המרבי?",
+          "en": "Two adjoining rectangular pens share a divider of length x. There are 48 m for the outer fence and divider. Find the largest total area."
+        },
+        "solution": {
+          "he": "`3x+2y=48, A=x(48−3x)/2=96−1.5(x−8)² ⇒ 96 m²`",
+          "en": "`3x+2y=48, A=x(48−3x)/2=96−1.5(x−8)² ⇒ 96 m²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "היקף ערוגה מלבנית 28 מ׳, ואחת מצלעותיה חייבת להיות בין 2 ל־5 מ׳, כולל הקצוות. מהו השטח המרבי?",
+          "en": "A rectangular bed has perimeter 28 m and one side between 2 and 5 m inclusive. Find the maximum area."
+        },
+        "solution": {
+          "he": "`A=49−(x−7)²`. בתחום הנתון x=5 הקרוב ביותר ל־7, ולכן השטח 45 מ״ר.",
+          "en": "`A=49−(x−7)²`. The closest feasible x to 7 is 5, giving 45 m²."
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני ריבועי נייר בעלי צלעות x ו־`10−x` ס״מ. האם סכום שטחיהם יכול להיות 46 סמ״ר?",
+          "en": "Two paper squares have sides x and `10−x` cm. Can their total area equal 46 cm²?"
+        },
+        "solution": {
+          "he": "`A=2(x−5)²+50≥50>46`",
+          "en": "`A=2(x−5)²+50≥50>46`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מלבן בעל היקף 40 מ׳ צריך להכיל לפחות 96 מ״ר. באיזה תחום יכולה להיות אחת מצלעותיו?",
+          "en": "A rectangle with perimeter 40 m must enclose at least 96 m². Find the allowable range of a side."
+        },
+        "solution": {
+          "he": "`x(20−x)=100−(x−10)²≥96 ⇒ 8≤x≤12 m`",
+          "en": "`x(20−x)=100−(x−10)²≥96 ⇒ 8≤x≤12 m`"
+        }
+      }
+    ]
+  },
+  "3-routes": {
+    "sources": {
+      "he": [
+        {
+          "label": "התמצאות במישור ובמרחב, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_merhav_10.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Orientation in the plane and in space, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_merhav_10.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "רכב עובר 54 ק״מ ב־45 דקות. חשבו מהירות ממוצעת בקמ״ש.",
+          "en": "A car covers 54 km in 45 minutes. Find its average speed in km/h."
+        },
+        "solution": {
+          "he": "`54/(45/60)=72 km/h`",
+          "en": "`54/(45/60)=72 km/h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הולכת יוצאת ב־08:10, הולכת 3.6 ק״מ במהירות 4.8 קמ״ש ונחה 10 דקות. באיזו שעה היא ממשיכה?",
+          "en": "A walker sets off at 08:10, covers 3.6 km at 4.8 km/h and rests for 10 minutes. When does she resume?"
+        },
+        "solution": {
+          "he": "`3.6/4.8=0.75 h ⇒ 08:10+55 min=09:05`",
+          "en": "`3.6/4.8=0.75 h ⇒ 08:10+55 min=09:05`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שביל הולך 240 מ׳ מזרחה ואחר כך 180 מ׳ צפונה. כמה מטרים נחסכים בשביל ישר בין הקצוות?",
+          "en": "A path goes 240 m east then 180 m north. How much shorter is a straight shortcut?"
+        },
+        "solution": {
+          "he": "`240+180−√(240²+180²)=420−300=120 m`",
+          "en": "`240+180−√(240²+180²)=420−300=120 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "רוכב עובר 12 ק״מ בהלוך במהירות 18 קמ״ש וחוזר באותה דרך במהירות 12 קמ״ש. מה מהירותו הממוצעת לכל הרכיבה?",
+          "en": "A cyclist rides 12 km out at 18 km/h and the same distance back at 12 km/h. Find the overall average speed."
+        },
+        "solution": {
+          "he": "`24/(12/18+12/12)=14.4 km/h`",
+          "en": "`24/(12/18+12/12)=14.4 km/h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מפת שבילים בקנה מידה 1:25,000 מציגה מסלול של 7.2 ס״מ. כמה דקות יארך בקצב 4.5 קמ״ש?",
+          "en": "A route is 7.2 cm long on a 1:25,000 map. How many minutes does it take at 4.5 km/h?"
+        },
+        "solution": {
+          "he": "`7.2·25000 cm=1.8 km, 60·1.8/4.5=24 min`",
+          "en": "`7.2·25000 cm=1.8 km, 60·1.8/4.5=24 min`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני רצים יוצאים זה מול זה באותו זמן משני קצות מסלול של 11 ק״מ. מהירויותיהם 5 ו־6 קמ״ש. היכן ייפגשו ביחס לנקודת ההתחלה של הרץ האיטי?",
+          "en": "Two runners start simultaneously at opposite ends of an 11 km track at 5 and 6 km/h. How far from the slower runner's start do they meet?"
+        },
+        "solution": {
+          "he": "`t=11/(5+6)=1 h, d=5 km`",
+          "en": "`t=11/(5+6)=1 h, d=5 km`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "רכבת צעצוע משלימה הקפה של 4.5 מ׳ ב־18 שניות. כמה מטרים תעבור ב־7 דקות במהירות קבועה?",
+          "en": "A model train covers a 4.5 m lap in 18 seconds. How far does it travel in 7 minutes at that speed?"
+        },
+        "solution": {
+          "he": "`4.5·420/18=105 m`",
+          "en": "`4.5·420/18=105 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סיור של 8 ק״מ נמשך שעתיים ורבע, כולל הפסקה של 15 דקות. חשבו את מהירות ההליכה ואת מהירות הסיור כולל ההפסקה.",
+          "en": "An 8 km tour lasts 2 h 15 min, including a 15 min stop. Find the walking speed and the overall average speed."
+        },
+        "solution": {
+          "he": "`8/2=4 km/h, 8/2.25=32/9 km/h`",
+          "en": "`8/2=4 km/h, 8/2.25=32/9 km/h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בשליש הראשון של מסלול שאורכו 27 ק״מ המהירות היא 9 קמ״ש. נותרו 90 דקות להגיע בזמן. באיזו מהירות ממוצעת יש לעבור את היתרה?",
+          "en": "On the first third of a 27 km route the speed is 9 km/h. With 90 minutes remaining, what average speed is needed for the rest?"
+        },
+        "solution": {
+          "he": "`(27−9)/1.5=12 km/h`",
+          "en": "`(27−9)/1.5=12 km/h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "רצה יצאה במהירות 6 קמ״ש. רוכב יצא מאותה נקודה 20 דקות אחריה במהירות 14 קמ״ש באותו כיוון. כמה זמן ירכוב עד שישיג אותה?",
+          "en": "A runner starts at 6 km/h. A cyclist follows from the same point 20 minutes later at 14 km/h. How long does the cyclist ride before catching up?"
+        },
+        "solution": {
+          "he": "`6·(20/60)=2 km, 2/(14−6)=0.25 h=15 min`",
+          "en": "`6·(20/60)=2 km, 2/(14−6)=0.25 h=15 min`"
+        }
+      }
+    ]
+  },
+  "3-stats": {
+    "sources": {
+      "he": [
+        {
+          "label": "אשכול חברה ומדע, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        },
+        {
+          "label": "אשכול חברה ומדע, כיתה י״א",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Society and science, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        },
+        {
+          "label": "Society and science, Grade 11",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "בדקות המתנה נמדדו `2,3,3,4,8`. מצאו ממוצע, שכיח וחציון.",
+          "en": "Waiting times were `2,3,3,4,8` minutes. Find the mean, mode and median."
+        },
+        "solution": {
+          "he": "`mean=20/5=4, mode=3, median=3`",
+          "en": "`mean=20/5=4, mode=3, median=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסקר הוזמנו 0, 1 או 2 ספרים בשכיחויות 3, 4, 3. מהו שיעור המזמינים לפחות ספר אחד?",
+          "en": "Orders of 0, 1 or 2 books have frequencies 3, 4, 3. What proportion ordered at least one?"
+        },
+        "solution": {
+          "he": "`(4+3)/10=70%`",
+          "en": "`(4+3)/10=70%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בארבע מדידות הממוצע 14. שלוש מהן 10, 15 ו־16. מצאו את הרביעית.",
+          "en": "Four readings average 14. Three are 10, 15 and 16. Find the fourth."
+        },
+        "solution": {
+          "he": "`4·14−10−15−16=15`",
+          "en": "`4·14−10−15−16=15`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ממוצע של 12 תלמידים הוא 70 ושל 8 אחרים 85. מה הממוצע המשותף?",
+          "en": "Twelve pupils average 70 and eight others average 85. Find the combined average."
+        },
+        "solution": {
+          "he": "`(12·70+8·85)/20=76`",
+          "en": "`(12·70+8·85)/20=76`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במקום 51 הוקלד 15 באחת מ־18 מדידות. בכמה יעלה הממוצע עם תיקון השגיאה?",
+          "en": "One of 18 readings was entered as 15 instead of 51. By how much will correction increase the average?"
+        },
+        "solution": {
+          "he": "`(51−15)/18=2`",
+          "en": "`(51−15)/18=2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "השוו את הטווח ואת הממוצע של `4,4,8,8` ושל `5,5,7,7`.",
+          "en": "Compare the ranges and means of `4,4,8,8` and `5,5,7,7`."
+        },
+        "solution": {
+          "he": "שני הממוצעים 6. הטווחים הם `8−4=4` ו־`7−5=2`.",
+          "en": "Both means are 6. The ranges are `8−4=4` and `7−5=2`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "משקלי ארבע חבילות הם 7, 7, 11, 11 ק״ג. מהי סטיית התקן בחלוקה ב־n?",
+          "en": "Four parcels weigh 7, 7, 11, 11 kg. Find the population standard deviation."
+        },
+        "solution": {
+          "he": "`μ=9, S=√[(4+4+4+4)/4]=2 kg`",
+          "en": "`μ=9, S=√[(4+4+4+4)/4]=2 kg`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "זמן נסיעה ממוצע 32 דקות וסטיית תקן 4 דקות. לכל הנסיעות מוסיפים 6 דקות. מה המדדים החדשים?",
+          "en": "Journeys average 32 minutes with standard deviation 4. Add 6 minutes to every journey. Find both new measures."
+        },
+        "solution": {
+          "he": "הממוצע 38 דקות. כל סטייה מהממוצע נשמרת, ולכן סטיית התקן 4 דקות.",
+          "en": "The new mean is 38 minutes. Deviations from the mean stay the same, so the standard deviation is 4."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסקר נכחו 20 אנשים. ל־5 אפס חיות מחמד, ל־9 חיה אחת וליתר שתיים. מה החציון ומה הממוצע?",
+          "en": "Of 20 people, 5 have no pets, 9 have one, and the rest have two. Find the median and mean."
+        },
+        "solution": {
+          "he": "`Me=1, μ=(9+2·6)/20=1.05`",
+          "en": "`Me=1, μ=(9+2·6)/20=1.05`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תלמיד טוען שהוספת ערך מעל הממוצע מגדילה בהכרח גם את החציון. תנו דוגמה נגדית.",
+          "en": "A pupil says adding a value above the mean always increases the median too. Give a counterexample."
+        },
+        "solution": {
+          "he": "בסדרה `2,2,2` הוספת 10 מעלה את הממוצע ל־4 והחציון נשאר 2.",
+          "en": "Adding 10 to `2,2,2` raises the mean to 4 and leaves the median at 2."
+        }
+      }
+    ]
+  },
+  "3-prob": {
+    "sources": {
+      "he": [
+        {
+          "label": "אשכול חברה ומדע, כיתה י׳",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        },
+        {
+          "label": "אשכול חברה ומדע, כיתה י״א",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Society and science, Grade 10",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/eshkol_madaei_10.pdf"
+        },
+        {
+          "label": "Society and science, Grade 11",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "בשק 5 חרוזים ירוקים, 3 לבנים ו־2 סגולים. שולפים חרוז באקראי. מה ההסתברות שאינו ירוק?",
+          "en": "A bag has 5 green, 3 white and 2 purple beads. Find the probability a random bead is not green."
+        },
+        "solution": {
+          "he": "`(3+2)/10=1/2`",
+          "en": "`(3+2)/10=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בוחרים באקראי מספר שלם מ־1 עד 15. מה הסיכוי שהוא כפולה של 3 או של 5?",
+          "en": "Pick an integer uniformly from 1 to 15. Find the chance it is a multiple of 3 or 5."
+        },
+        "solution": {
+          "he": "`(5+3−1)/15=7/15`",
+          "en": "`(5+3−1)/15=7/15`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מטילים שתי קוביות תקינות באופן בלתי תלוי. מה הסיכוי שסכומן 5?",
+          "en": "Roll two fair independent dice. What is the probability their sum is 5?"
+        },
+        "solution": {
+          "he": "`(1,4),(2,3),(3,2),(4,1) ⇒ 4/36=1/9`",
+          "en": "`(1,4),(2,3),(3,2),(4,1) ⇒ 4/36=1/9`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מ־50 משתתפים, 28 מנגנים ו־21 שרים, מהם 9 עושים את שניהם. מה הסיכוי שמשתתף אקראי אינו עושה אף אחד מהם?",
+          "en": "Of 50 people, 28 play an instrument, 21 sing and 9 do both. Find the probability a random person does neither."
+        },
+        "solution": {
+          "he": "`[50−(28+21−9)]/50=1/5`",
+          "en": "`[50−(28+21−9)]/50=1/5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בכד 4 כדורים אדומים ו־2 כחולים. מוציאים שניים באקראי ללא החזרה. מה הסיכוי ששניהם כחולים?",
+          "en": "Draw twice without replacement from 4 red and 2 blue balls. Find the chance both are blue."
+        },
+        "solution": {
+          "he": "`(2/6)(1/5)=1/15`",
+          "en": "`(2/6)(1/5)=1/15`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "גלגל מחולק לגזרות בזוויות 90°, 120° ו־150°. מה הסיכוי שהמחוג, העוצר בכיוון אחיד באקראי, יעצור באחת משתי הגזרות הקטנות?",
+          "en": "A spinner has sectors of 90°, 120° and 150° and stops at a uniformly random angle. Find the chance it stops in either smaller sector."
+        },
+        "solution": {
+          "he": "`(90+120)/360=7/12`",
+          "en": "`(90+120)/360=7/12`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בכיתה א 18 מתוך 30 הביאו מים, ובכיתה ב 10 מתוך 20. בוחרים תלמיד באקראי מבין כולם. מה הסיכוי שהביא מים?",
+          "en": "In class A, 18 of 30 brought water. In B, 10 of 20 did. Choose uniformly from all pupils. Find the probability the pupil brought water."
+        },
+        "solution": {
+          "he": "`28/50=14/25`",
+          "en": "`28/50=14/25`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הסתברות לתקלה במנורה היא 0.1. בודקים שתי מנורות בלתי תלויות. מה הסיכוי שלפחות אחת תקינה?",
+          "en": "Two independent lamps each fail with probability 0.1. Find the probability at least one works."
+        },
+        "solution": {
+          "he": "`1−0.1²=0.99`",
+          "en": "`1−0.1²=0.99`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במעטפה כרטיסים הממוספרים 1 עד 12. נמסר שמספר הכרטיס שנבחר באקראי זוגי. מה הסיכוי שהוא גדול מ־7?",
+          "en": "Tickets are numbered 1 through 12. A uniformly selected ticket is known to be even. What is the probability it exceeds 7?"
+        },
+        "solution": {
+          "he": "`{8,10,12} ⇒ 3/6=1/2`",
+          "en": "`{8,10,12} ⇒ 3/6=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מתוך פתקים אדומים וכחולים בלבד, 6 אדומים. הסיכוי לבחור כחול באקראי הוא 0.6. כמה כחולים יש?",
+          "en": "Of some red and blue slips, 6 are red. A random slip is blue with probability 0.6. How many are blue?"
+        },
+        "solution": {
+          "he": "`6/(6+b)=0.4 ⇒ b=9`",
+          "en": "`6/(6+b)=0.4 ⇒ b=9`"
+        }
+      }
+    ]
+  },
+  "3-growth": {
+    "sources": {
+      "he": [
+        {
+          "label": "תהליכים מעריכיים, כיתה י״א",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Exponential processes, Grade 11",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/11th-social.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "משתלה מתחילה עם 800 שתילים. הכמות גדלה ב־5% בכל חודש. כמה יהיו כעבור חודשיים לפי המודל?",
+          "en": "A nursery has 800 seedlings and grows by 5% each month. Predict the number after two months."
+        },
+        "solution": {
+          "he": "`800·1.05²=882`",
+          "en": "`800·1.05²=882`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במדידה שבועית נותרו 495 גרם מתוך 550. מה שיעור הדעיכה השבועי?",
+          "en": "A 550 g sample weighs 495 g a week later. Find the weekly decay rate."
+        },
+        "solution": {
+          "he": "`1−495/550=0.10=10%`",
+          "en": "`1−495/550=0.10=10%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מלאי גדל ב־20% בשנה. אחרי שנתיים הוא מונה 432 פריטים. מה היה המלאי בתחילה?",
+          "en": "An inventory grows by 20% per year and contains 432 items after two years. Find the initial count."
+        },
+        "solution": {
+          "he": "`432/1.2²=300`",
+          "en": "`432/1.2²=300`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כמות אצות מוכפלת כל 3 ימים. בתחילה היו 45 גרם. כמה יהיו אחרי 12 יום?",
+          "en": "Algae mass doubles every 3 days from 45 g. What is its mass on day 12?"
+        },
+        "solution": {
+          "he": "`45·2⁴=720 g`",
+          "en": "`45·2⁴=720 g`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מקרר מאבד בכל שעה 20% מהפרש הטמפרטורות בינו לסביבה. ההפרש בתחילה 25 מעלות. מה יהיה ההפרש אחרי 3 שעות?",
+          "en": "A cooler loses 20% of its temperature difference from the surroundings per hour. The initial difference is 25 degrees. Find it after 3 hours."
+        },
+        "solution": {
+          "he": "`25·0.8³=12.8°`",
+          "en": "`25·0.8³=12.8°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ערך מכשיר יורד במחצית בכל שנתיים. מתי יגיע לראשונה לשמינית מערכו המקורי?",
+          "en": "A device halves in value every two years. When does it reach one eighth of its initial value?"
+        },
+        "solution": {
+          "he": "`(1/2)³=1/8 ⇒ 3·2=6` שנים.",
+          "en": "`(1/2)³=1/8 ⇒ 3·2=6` years."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בשני יישובים היו 400 תושבים. האחד מוסיף 40 בשנה, והשני גדל ב־10% בשנה. כמה תושבים מפרידים ביניהם כעבור שנתיים?",
+          "en": "Two villages start with 400 residents. One gains 40 a year and the other grows by 10% a year. Find the gap after two years."
+        },
+        "solution": {
+          "he": "`400·1.1²−(400+2·40)=4`",
+          "en": "`400·1.1²−(400+2·40)=4`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בשלושה חודשים יורדת כמות מ־1,000 ל־729 ביחס חודשי קבוע. מצאו את אחוז הירידה לחודש.",
+          "en": "A quantity falls from 1,000 to 729 in three months at a constant monthly factor. Find the monthly percentage loss."
+        },
+        "solution": {
+          "he": "`q³=0.729 ⇒ q=0.9 ⇒ 10%`",
+          "en": "`q³=0.729 ⇒ q=0.9 ⇒ 10%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חיסכון של 1,000 ₪ גדל ב־10% בשנה. בסוף השנה הראשונה מוסיפים 100 ₪. מה הסכום בסוף השנה השנייה?",
+          "en": "Savings of ₪1,000 grow by 10% annually. An extra ₪100 is deposited at the end of year one. Find the year-two closing balance."
+        },
+        "solution": {
+          "he": "`(1000·1.1+100)·1.1=1320 ₪`",
+          "en": "`(1000·1.1+100)·1.1=1320 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מסנן משאיר 75% מכמות החומר בכל מעבר. מתחילים ב־128 גרם. אחרי כמה מעברים שלמים לראשונה יישארו פחות מ־60 גרם?",
+          "en": "A filter leaves 75% of the material per pass, starting from 128 g. After how many complete passes is less than 60 g first left?"
+        },
+        "solution": {
+          "he": "`128·0.75²=72, 128·0.75³=54 ⇒ n=3`",
+          "en": "`128·0.75²=72, 128·0.75³=54 ⇒ n=3`"
+        }
+      }
+    ]
+  },
+  "3-quadratic": {
+    "sources": {
+      "he": [
+        {
+          "label": "מודל ריבועי, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/model-ribuei-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Quadratic models, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/model-ribuei-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "גובה כדור במטרים הוא `h(t)=−5t²+15t+2` עד לפגיעתו בקרקע, בזמן t בשניות. מאיזה גובה נזרק?",
+          "en": "A ball follows `h(t)=−5t²+15t+2` metres until impact, with t in seconds. Find its launch height."
+        },
+        "solution": {
+          "he": "`h(0)=2 m`",
+          "en": "`h(0)=2 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כמות ההזמנות ביום שמחירו x שקלים היא `80−2x`. כתבו את ההכנסה ומצאו באיזה מחיר היא מרבית.",
+          "en": "At price x shekels, daily orders number `80−2x`. Model revenue and find its maximum-revenue price."
+        },
+        "solution": {
+          "he": "`R=x(80−2x)=800−2(x−20)² ⇒ x=20 ₪`",
+          "en": "`R=x(80−2x)=800−2(x−20)² ⇒ x=20 ₪`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בחתך של שער, גובה הקשת במטרים הוא `y=9−x²`, והקרקע היא `y=0`. מה רוחב הפתח בקרקע?",
+          "en": "An arch has cross-section `y=9−x²` metres above ground `y=0`. Find its width at ground level."
+        },
+        "solution": {
+          "he": "`x=±3 ⇒ width=6 m`",
+          "en": "`x=±3 ⇒ width=6 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במהלך ניסוי `T(t)=(t−4)²+7` מעלות במשך 8 דקות. מתי התקבלה טמפרטורת המינימום ומה היא?",
+          "en": "During an eight-minute test `T(t)=(t−4)²+7` degrees. When and what was the minimum?"
+        },
+        "solution": {
+          "he": "`(t−4)²≥0 ⇒ T_min=T(4)=7°`",
+          "en": "`(t−4)²≥0 ⇒ T_min=T(4)=7°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "רווח דוכן בדגם נתון הוא `P(n)=−(n−18)²+81` שקלים. עבור אילו מספרים שלמים של מכירות הרווח חיובי?",
+          "en": "A stall models profit by `P(n)=−(n−18)²+81` shekels. For which integer sales counts is profit positive?"
+        },
+        "solution": {
+          "he": "`(n−18)²<81 ⇒ 9<n<27 ⇒ n=10,…,26`",
+          "en": "`(n−18)²<81 ⇒ 9<n<27 ⇒ n=10,…,26`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "משך נסיעה בדקות כתלות בשעת היציאה x הוא `T=2(x−8)²+16` בין השעות 6 ו־10. באילו שעות משך הנסיעה 18 דקות?",
+          "en": "Travel time is `T=2(x−8)²+16` minutes for departures between 6:00 and 10:00. When does a trip last 18 minutes?"
+        },
+        "solution": {
+          "he": "`(x−8)²=1 ⇒ x=7,9`",
+          "en": "`(x−8)²=1 ⇒ x=7,9`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מזרקה מתיזה מים לפי `h=−x²+6x` במטרים מעל הקרקע. איזה מרחק אופקי מפריד בין שתי הנקודות שבהן הגובה 5 מטרים?",
+          "en": "A fountain follows `h=−x²+6x` metres. How far apart horizontally are the two points at height 5 m?"
+        },
+        "solution": {
+          "he": "`(x−1)(x−5)=0 ⇒ 5−1=4 m`",
+          "en": "`(x−1)(x−5)=0 ⇒ 5−1=4 m`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במודל ריבועי סימטרי נמדד אותו גובה בדיוק בשניות 2 ו־8, והפרבולה פונה למטה. מתי היה השיא?",
+          "en": "A downward-opening quadratic height model gives equal heights at seconds 2 and 8. When did it peak?"
+        },
+        "solution": {
+          "he": "ציר הסימטריה באמצע, `t=(2+8)/2=5`.",
+          "en": "The axis of symmetry is halfway across, `t=(2+8)/2=5`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "פרבולה מתארת מכירות לפי `S=a(x−3)²+50`. ידוע כי `S(1)=42`. מצאו את a ואת המכירות ב־`x=6`.",
+          "en": "Sales follow `S=a(x−3)²+50`, with `S(1)=42`. Find a and sales at `x=6`."
+        },
+        "solution": {
+          "he": "`4a+50=42 ⇒ a=−2, S(6)=32`",
+          "en": "`4a+50=42 ⇒ a=−2, S(6)=32`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מספר הנרשמים לפי המודל `N=200−(d−16)²` מוגדר רק לימים השלמים 1 עד 12. באיזה יום מתקבל השיא בתחום זה?",
+          "en": "Enrolment follows `N=200−(d−16)²` only on integer days 1 through 12. On which of these days is it highest?"
+        },
+        "solution": {
+          "he": "היום הקרוב ביותר ל־16 הוא 12, ובו `N=184`.",
+          "en": "Day 12 is closest to 16 and gives `N=184`."
+        }
+      }
+    ]
+  },
+  "3-lp": {
+    "sources": {
+      "he": [
+        {
+          "label": "תכנון ליניארי, כיתה י״ב, עמ׳ 8–12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/linear-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Linear programming, Grade 12, pp. 8–12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/linear-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "שתי תערובות נמכרות בק״ג במחירים 4 ו־7 ₪. דרושים לפחות 12 ק״ג, מהם לפחות 3 מהיקרה. בנו מודל ומצאו עלות מזערית.",
+          "en": "Two blends cost ₪4 and ₪7 per kg. At least 12 kg are needed, including at least 3 kg of the dearer blend. Model and minimize cost."
+        },
+        "solution": {
+          "he": "`x,y≥0, x+y≥12, y≥3; C=4(x+y)+3y≥57`. שוויון ב־`(9,3)`.",
+          "en": "`x,y≥0, x+y≥12, y≥3; C=4(x+y)+3y≥57`, attained at `(9,3)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתחום `x≥0, y≥0, x+y≥6` האם יש מקסימום ל־`2x+y`? נמקו באמצעות נקודות אפשריות.",
+          "en": "On `x≥0, y≥0, x+y≥6`, does `2x+y` have a maximum? Justify using feasible points."
+        },
+        "solution": {
+          "he": "הנקודות `(6+t,0), t≥0` נותנות `12+2t` ללא חסם.",
+          "en": "Points `(6+t,0), t≥0` give `12+2t` without bound."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מזערו `5x+3y` בכפוף ל־`x,y≥0, x+y≥8, y≤4`. ציינו היכן מושג המינימום.",
+          "en": "Minimize `5x+3y` for `x,y≥0, x+y≥8, y≤4`. Give the minimizing point."
+        },
+        "solution": {
+          "he": "`5(x+y)−2y≥40−8=32` ב־`(4,4)`.",
+          "en": "`5(x+y)−2y≥40−8=32` at `(4,4)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתחום `x≥2, y≥3` מצאו את כל הנקודות הממזערות את `P=4x`.",
+          "en": "Find every minimizer of `P=4x` on `x≥2, y≥3`."
+        },
+        "solution": {
+          "he": "`P_min=8, (x,y)=(2,y), y≥3`",
+          "en": "`P_min=8, (x,y)=(2,y), y≥3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "דרושים `2x+y≥12, x+2y≥12, x,y≥0`. מצאו את המינימום של `x+y` באמצעות חיבור האילוצים.",
+          "en": "Given `2x+y≥12, x+2y≥12, x,y≥0`, minimize `x+y` by adding the constraints."
+        },
+        "solution": {
+          "he": "`3(x+y)≥24 ⇒ x+y≥8`. שוויון ב־`(4,4)`.",
+          "en": "`3(x+y)≥24 ⇒ x+y≥8`, attained at `(4,4)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "קודקודי תחום משולשי הם `(0,0),(8,0),(0,4)`. לאיזה k המטרה `kx+6y` מרבית בשני הקודקודים שעל הצירים החיוביים?",
+          "en": "A feasible triangle has vertices `(0,0),(8,0),(0,4)`. For which k does `kx+6y` attain its maximum at both positive axis intercepts?"
+        },
+        "solution": {
+          "he": "`8k=24 ⇒ k=3, P_max=24`",
+          "en": "`8k=24 ⇒ k=3, P_max=24`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתחום `x,y≥0, x+y≤10` הרווח הוא `px+4y`. מתי `(10,0)` המקסימום היחיד?",
+          "en": "On `x,y≥0, x+y≤10` profit is `px+4y`. When is `(10,0)` the unique maximizer?"
+        },
+        "solution": {
+          "he": "`10p>40 ⇒ p>4`",
+          "en": "`10p>40 ⇒ p>4`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון האילוץ `2x+3y≤b`. הנקודה `(4,5)` נמצאת על שפתו. מצאו את b ובדקו אם `(7,4)` מקיימת את האילוץ.",
+          "en": "The point `(4,5)` lies on the boundary of `2x+3y≤b`. Find b and test `(7,4)`."
+        },
+        "solution": {
+          "he": "`b=8+15=23, 2·7+3·4=26>23`. הנקודה השנייה בחוץ.",
+          "en": "`b=8+15=23, 2·7+3·4=26>23`. The second point is outside."
+        }
+      },
+      {
+        "prompt": {
+          "he": "עסק דורש לפחות 6 יחידות בסך הכול. העלות היא `kx+2y`, כאשר `x,y≥0, x+y≥6, k>0`. לאיזה k כדאי לבחור רק את הסוג הראשון, באופן יחיד?",
+          "en": "A firm needs at least 6 units and pays `kx+2y`, with `x,y≥0, x+y≥6, k>0`. For which k is buying only type x uniquely optimal?"
+        },
+        "solution": {
+          "he": "`0<k<2 ⇒ (x,y)=(6,0)`. במחיר שווה כל החלוקות של 6 יחידות מיטביות.",
+          "en": "`0<k<2 ⇒ (x,y)=(6,0)`. At equal prices every split of 6 is optimal."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ידוע שלתחום האפשרי קודקודים `(0,0),(0,5),(3,4),(5,0)` בלבד והוא מרובע מלא. עבור אילו ערכי k המטרה `kx+3y` מרבית ב־`(3,4)`, גם אם יש שוויון?",
+          "en": "A filled feasible quadrilateral has vertices `(0,0),(0,5),(3,4),(5,0)`. For which k is `(3,4)` a maximizer of `kx+3y`, allowing ties?"
+        },
+        "solution": {
+          "he": "`3k+12≥15, 3k+12≥5k, 3k+12≥0 ⇒ 1≤k≤6`",
+          "en": "`3k+12≥15, 3k+12≥5k, 3k+12≥0 ⇒ 1≤k≤6`"
+        }
+      }
+    ],
+    "note": {
+      "he": "הכמויות בתרגילים רציפות, אלא אם צוין אחרת.",
+      "en": "Quantities are continuous unless stated otherwise."
+    }
+  },
+  "3-normal": {
+    "sources": {
+      "he": [
+        {
+          "label": "התפלגות נורמלית, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/itpalgut-normalit-12.pdf"
+        },
+        {
+          "label": "הנוסחאון, עמ׳ 4",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/3-MATH-Formula_NEW.pdf#page=4"
+        }
+      ],
+      "en": [
+        {
+          "label": "Normal distribution, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/itpalgut-normalit-12.pdf"
+        },
+        {
+          "label": "Formula sheet, p. 4",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/3-MATH-Formula_EN.pdf#page=4"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "משקל ממוצע 80 גרם וסטיית תקן 8. איזה משקל נמצא חצי סטיית תקן מעל הממוצע?",
+          "en": "Mean mass is 80 g and standard deviation is 8 g. What mass is half a standard deviation above the mean?"
+        },
+        "solution": {
+          "he": "`80+0.5·8=84 g`",
+          "en": "`80+0.5·8=84 g`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "זמן ריצה ממוצע 40 דקות וסטיית תקן 4. מהו ציון התקן לזמן 34 דקות?",
+          "en": "Running times have mean 40 min and standard deviation 4 min. Find the standard score of 34 min."
+        },
+        "solution": {
+          "he": "`z=(34−40)/4=−1.5`",
+          "en": "`z=(34−40)/4=−1.5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "איזה אחוז מהמדידות נמצא בין הממוצע לסטיית תקן אחת מעליו?",
+          "en": "What percentage lies between the mean and one standard deviation above it?"
+        },
+        "solution": {
+          "he": "`19%+15%=34%`",
+          "en": "`19%+15%=34%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ציונים מתפלגים עם ממוצע 70 וסטיית תקן 10. איזה אחוז נמצא בין 55 ל־65?",
+          "en": "Scores have mean 70 and standard deviation 10. What percentage lies between 55 and 65?"
+        },
+        "solution": {
+          "he": "`−1.5≤z≤−0.5 ⇒ 9%+15%=24%`",
+          "en": "`−1.5≤z≤−0.5 ⇒ 9%+15%=24%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מתוך 800 מדידות, כמה צפויות להיות במרחק של עד חצי סטיית תקן מהממוצע?",
+          "en": "Among 800 measurements, how many are expected within half a standard deviation of the mean?"
+        },
+        "solution": {
+          "he": "`800·(0.19+0.19)=304`",
+          "en": "`800·(0.19+0.19)=304`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "אורך ממוצע 24 ס״מ וסטיית תקן 2 ס״מ. איזה אחוז מהאורכים גדול מ־27 ס״מ?",
+          "en": "Lengths have mean 24 cm and standard deviation 2 cm. What percentage exceeds 27 cm?"
+        },
+        "solution": {
+          "he": "`z=1.5 ⇒ 5%+1.5%+0.5%=7%`",
+          "en": "`z=1.5 ⇒ 5%+1.5%+0.5%=7%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "סף מסוים נמצא סטיית תקן אחת מתחת לממוצע. איזה אחוז מהערכים מעליו?",
+          "en": "A threshold is one standard deviation below the mean. What percentage lies above it?"
+        },
+        "solution": {
+          "he": "`50%+19%+15%=84%`",
+          "en": "`50%+19%+15%=84%`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במפעל הממוצע 120 שניות. משך 132 שניות מתאים לציון תקן 1.5. מצאו את סטיית התקן ואת הגבול התחתון של 38% המרכזיים לפי הדיאגרמה.",
+          "en": "At a factory the mean is 120 seconds. A time of 132 has standard score 1.5. Find the standard deviation and the lower boundary of the central 38% in the diagram."
+        },
+        "solution": {
+          "he": "`S=(132−120)/1.5=8 s, 120−0.5·8=116 s`",
+          "en": "`S=(132−120)/1.5=8 s, 120−0.5·8=116 s`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "במבחן א הממוצע 60 וסטיית התקן 8. במבחן ב הממוצע 72 וסטיית התקן 5. באיזה מבחן נמצא ציון גבוה יותר יחסית לקבוצה, 72 בא׳ או 77 בב׳?",
+          "en": "Test A has mean 60 and SD 8. Test B has mean 72 and SD 5. Which score is higher relative to its group, 72 in A or 77 in B?"
+        },
+        "solution": {
+          "he": "`z_A=12/8=1.5>z_B=5/5=1` ולכן א׳.",
+          "en": "`z_A=12/8=1.5>z_B=5/5=1`, so A."
+        }
+      },
+      {
+        "prompt": {
+          "he": "קוטר ממוצע של טבעת הוא 30 מ״מ וסטיית התקן 2 מ״מ. הקוטר המזערי לקבלה נקבע כך שכ־2% מהטבעות קטנות ממנו. מצאו את הסף.",
+          "en": "Ring diameters have mean 30 mm and SD 2 mm. Choose a lower acceptance boundary with about 2% of rings below it."
+        },
+        "solution": {
+          "he": "`1.5%+0.5%=2% ⇒ z=−2 ⇒ 30−2·2=26 mm`",
+          "en": "`1.5%+0.5%=2% ⇒ z=−2 ⇒ 30−2·2=26 mm`"
+        }
+      }
+    ],
+    "note": {
+      "he": "הניחו התפלגות נורמלית. לפי דיאגרמת המשרד, בכל צד של הממוצע הרצועות עד 0.5, 1, 1.5, 2 ו־2.5 סטיות תקן מכילות בהתאמה כ־19%, 15%, 9%, 5% ו־1.5% מהנתונים. מעבר ל־2.5 סטיות תקן באותו צד נמצאים כ־0.5%.",
+      "en": "Assume normal distributions. On each side of the mean, successive half-SD bands up to 2.5 SD contain about 19%, 15%, 9%, 5% and 1.5% of the data. The remaining tail on that side contains about 0.5%."
+    }
+  },
+  "3-solids": {
+    "sources": {
+      "he": [
+        {
+          "label": "גאומטריה במרחב, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/geometry-merhav-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Solid geometry, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/geometry-merhav-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "תיבה שמידותיה 25, 16 ו־30 ס״מ מלאה במים. כמה ליטרים יש בה?",
+          "en": "A 25 by 16 by 30 cm tank is full. How many litres does it hold?"
+        },
+        "solution": {
+          "he": "`25·16·30/1000=12 L`",
+          "en": "`25·16·30/1000=12 L`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לקובייה שטח פנים 150 סמ״ר. מה נפחה?",
+          "en": "A cube has surface area 150 cm². Find its volume."
+        },
+        "solution": {
+          "he": "`6a²=150 ⇒ a=5 ⇒ V=125 cm³`",
+          "en": "`6a²=150 ⇒ a=5 ⇒ V=125 cm³`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "גליל ברדיוס 3 ס״מ ובגובה 8 ס״מ נעטף רק סביב הדופן. מה שטח העטיפה?",
+          "en": "Only the curved wall of a cylinder of radius 3 cm and height 8 cm is wrapped. Find the wrapped area."
+        },
+        "solution": {
+          "he": "`2πrh=48π cm²`",
+          "en": "`2πrh=48π cm²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מנסרה ישרה שבסיסה משולש ישר זווית בעל ניצבים 6 ו־8 ס״מ היא באורך 15 ס״מ. מצאו נפח.",
+          "en": "A right prism 15 cm long has a right-triangular base with legs 6 and 8 cm. Find its volume."
+        },
+        "solution": {
+          "he": "`(6·8/2)·15=360 cm³`",
+          "en": "`(6·8/2)·15=360 cm³`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חרוט וגליל בעלי אותו בסיס וגובה. נפחם הכולל 240 סמ״ק. מה נפח החרוט?",
+          "en": "A cone and cylinder have equal base areas and heights. Their volumes sum to 240 cm³. Find the cone's volume."
+        },
+        "solution": {
+          "he": "`V_cyl=3V_cone ⇒ V_cone=240/4=60 cm³`",
+          "en": "`V_cyl=3V_cone ⇒ V_cone=240/4=60 cm³`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תיבה פתוחה מלמעלה בעלת בסיס 6 על 9 ס״מ וגובה 4 ס״מ. כמה סמ״ר חומר דרושים ללא חפיפה?",
+          "en": "An open-top box has a 6 by 9 cm base and height 4 cm. How much material is needed without overlap?"
+        },
+        "solution": {
+          "he": "`6·9+2·4·(6+9)=174 cm²`",
+          "en": "`6·9+2·4·(6+9)=174 cm²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כדור אחד ברדיוס 6 ס״מ מותך לכדורים ברדיוס 2 ס״מ. כמה יתקבלו ללא פחת?",
+          "en": "A sphere of radius 6 cm is melted into spheres of radius 2 cm without loss. How many result?"
+        },
+        "solution": {
+          "he": "`(6/2)³=27`",
+          "en": "`(6/2)³=27`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לפירמידה שטח בסיס 45 סמ״ר ונפח 180 סמ״ק. מצאו את הגובה המאונך לבסיס.",
+          "en": "A pyramid has base area 45 cm² and volume 180 cm³. Find its perpendicular height."
+        },
+        "solution": {
+          "he": "`h=3V/B=540/45=12 cm`",
+          "en": "`h=3V/B=540/45=12 cm`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תיבה בעלת בסיס 40 על 25 ס״מ מכילה מים בעומק 12 ס״מ. שופכים לתוכה 3 ליטרים. מה העומק החדש אם אין גלישה?",
+          "en": "A tank with a 40 by 25 cm base contains 12 cm of water. Add 3 litres without overflow. Find the new depth."
+        },
+        "solution": {
+          "he": "`12+3000/(40·25)=15 cm`",
+          "en": "`12+3000/(40·25)=15 cm`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני גלילים שווי נפח. רדיוס השני כפול מרדיוס הראשון. מה היחס בין גובה השני לגובה הראשון ובין שטחי המעטפת באותו סדר?",
+          "en": "Two cylinders have equal volume. The second has twice the radius of the first. Find second-to-first ratios of heights and lateral areas."
+        },
+        "solution": {
+          "he": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`",
+          "en": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`"
+        }
+      }
+    ]
+  },
+  "3-views": {
+    "sources": {
+      "he": [
+        {
+          "label": "גאומטריה במרחב, כיתה י״ב",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/geometry-merhav-12.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Solid geometry, Grade 12",
+          "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/geometry-merhav-12.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "בתרשים `[2,0,1] / [1,3,2]` כמה קוביות במבנה?",
+          "en": "How many cubes are in plan `[2,0,1] / [1,3,2]`?"
+        },
+        "solution": {
+          "he": "`2+0+1+1+3+2=9`",
+          "en": "`2+0+1+1+3+2=9`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[1,4,0] / [3,1,2]` מה הגבהים במבט מלפנים משמאל לימין?",
+          "en": "Find the front-view heights, left to right, for `[1,4,0] / [3,1,2]`."
+        },
+        "solution": {
+          "he": "`[max(1,3),max(4,1),max(0,2)]=[3,4,2]`",
+          "en": "`[max(1,3),max(4,1),max(0,2)]=[3,4,2]`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[1,0,2] / [3,2,1] / [0,1,1]` מה הגבהים במבט מן הצד, בסדר מהשורה הקדמית לאחורית?",
+          "en": "For `[1,0,2] / [3,2,1] / [0,1,1]`, give the side-view heights ordered front to back."
+        },
+        "solution": {
+          "he": "`[max(1,0,2),max(3,2,1),max(0,1,1)]=[2,3,1]`",
+          "en": "`[max(1,0,2),max(3,2,1),max(0,1,1)]=[2,3,1]`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[0,2,2] / [1,0,3]` שטח הפאה של כל קובייה 4 סמ״ר. מה שטח ההיטל במבט מלמעלה?",
+          "en": "Each cube face has area 4 cm². Find the top-view footprint of `[0,2,2] / [1,0,3]`."
+        },
+        "solution": {
+          "he": "`4·4=16 cm²`",
+          "en": "`4·4=16 cm²`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[1,2] / [3,1]` מוסיפים קובייה לערמה הקדמית־שמאלית. אילו מבין המבט מלפנים והמבט מלמעלה משתנים?",
+          "en": "Add a cube to the front-left stack of `[1,2] / [3,1]`. Which of the front and top views changes?"
+        },
+        "solution": {
+          "he": "שניהם נשמרים. הגובה 2 עדיין מוסתר בהיטל על ידי גובה 3, וטביעת הרגל זהה.",
+          "en": "Both stay the same. The new height 2 is below height 3 in its column, and the footprint is unchanged."
+        }
+      },
+      {
+        "prompt": {
+          "he": "יש 2 שורות ו־2 עמודות. הגבהים מלפנים הם `[2,1]`. האם די בכך לקבוע את מספר הקוביות? תנו שני תרשימים.",
+          "en": "A two-by-two plan has front heights `[2,1]`. Does this determine the number of cubes? Give two plans."
+        },
+        "solution": {
+          "he": "`[2,1]/[0,0]` ו־`[2,1]/[1,1]` נותנים אותו מבט עם 3 ו־5 קוביות.",
+          "en": "`[2,1]/[0,0]` and `[2,1]/[1,1]` give the same view with 3 and 5 cubes."
+        }
+      },
+      {
+        "prompt": {
+          "he": "התרשים `[2,x] / [1,2]` מכיל 9 קוביות. מצאו את x ואת הגבהים מלפנים.",
+          "en": "Plan `[2,x] / [1,2]` contains 9 cubes. Find x and the front heights."
+        },
+        "solution": {
+          "he": "`x=9−5=4, [2,4]`",
+          "en": "`x=9−5=4, [2,4]`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[3,2] / [2,1]` כמה קוביות צריך להוסיף כדי לקבל תיבה מלאה בגובה 3?",
+          "en": "How many cubes must be added to `[3,2] / [2,1]` to fill a rectangular block of height 3?"
+        },
+        "solution": {
+          "he": "`2·2·3−(3+2+2+1)=4`",
+          "en": "`2·2·3−(3+2+2+1)=4`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "למבנה שתי שורות. גובהי המבט מלפנים הם `[2,3,1]`. מה מספר הקוביות המרבי האפשרי? הסבירו כיצד משיגים אותו.",
+          "en": "A building has two rows and front heights `[2,3,1]`. What is the maximum possible number of cubes? Show how to attain it."
+        },
+        "solution": {
+          "he": "כל שורה יכולה להגיע לכל היותר ל־`2+3+1`. משכפלים אותה ומקבלים 12.",
+          "en": "Each row contributes at most `2+3+1`. Use that same row twice to attain 12."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתרשים `[2,1] / [0,1]` צובעים את כל פאות היחידה החיצוניות פרט לתחתית המונחת על הרצפה. כמה פאות יצבעו?",
+          "en": "For `[2,1] / [0,1]` paint every exposed unit face except those resting on the floor. How many faces are painted?"
+        },
+        "solution": {
+          "he": "ל־4 קוביות 24 פאות. יש 3 זוגות פאות במגע ו־3 פאות על הרצפה. `24−2·3−3=15`.",
+          "en": "Four cubes have 24 faces. Three face pairs touch and three faces rest on the floor, giving `24−2·3−3=15`."
+        }
+      }
+    ],
+    "note": {
+      "he": "כל מספר הוא גובה ערמה בקוביות יחידה. השורות כתובות מהחזית לאחור ומופרדות בלוכסן. בכל שורה העמודות כתובות משמאל לימין, ו־0 מציין תא ריק.",
+      "en": "Each entry is a stack height in unit cubes. Slashes separate rows from front to back. Entries run left to right, and 0 means empty."
+    }
+  }
+}

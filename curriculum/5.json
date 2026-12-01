@@ -1,0 +1,1194 @@
+{
+  "5-seq": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "בסדרה הנדסית `a₂=−6, a₅=48`. מצאו את המנה והאיבר הראשון.",
+          "en": "A geometric sequence has `a₂=−6, a₅=48`. Find the ratio and first term."
+        },
+        "solution": {
+          "he": "`q³=−8 ⇒ q=−2, a₁=3`",
+          "en": "`q³=−8 ⇒ q=−2, a₁=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתונה סדרה הנדסית אינסופית חיובית שסכומה 15 ואיברה הראשון 6. חשבו את סכום האיברים במקומות האי־זוגיים.",
+          "en": "A positive infinite geometric series sums to 15 and starts with 6. Find the sum of its odd-indexed terms."
+        },
+        "solution": {
+          "he": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`",
+          "en": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `Sₙ=4ⁿ−1` עבור סכום n האיברים הראשונים. מצאו נוסחה לאיבר הכללי והראו שהיא נכונה גם ל־1.",
+          "en": "The first-n sum is `Sₙ=4ⁿ−1`. Find the general term and check the first term separately."
+        },
+        "solution": {
+          "he": "`aₙ=Sₙ−Sₙ₋₁=3·4^(n−1), a₁=S₁=3`",
+          "en": "`aₙ=Sₙ−Sₙ₋₁=3·4^(n−1), a₁=S₁=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה `aₙ=2(−3)^(n−1)` מצאו כמה מבין 11 האיברים הראשונים שליליים ומה סכומם.",
+          "en": "In `aₙ=2(−3)^(n−1)`, count and sum the negative terms among the first 11."
+        },
+        "solution": {
+          "he": "האיברים במקומות 2,4,6,8,10. סכומם `−6(9⁵−1)/8=−44286`.",
+          "en": "Indices 2,4,6,8,10 give five terms summing to `−6(9⁵−1)/8=−44286`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה הנדסית עם `a₁=81, q=1/3` מצאו את n הקטן ביותר שעבורו `aₙ<1/2`.",
+          "en": "With `a₁=81, q=1/3`, find the least n satisfying `aₙ<1/2`."
+        },
+        "solution": {
+          "he": "`a₅=1, a₆=1/3 ⇒ n=6`",
+          "en": "`a₅=1, a₆=1/3 ⇒ n=6`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `a₁=1, aₙ₊₁=3aₙ+2`. מצאו קבוע c שעבורו `bₙ=aₙ+c` הנדסית, ואת `aₙ`.",
+          "en": "Given `a₁=1, aₙ₊₁=3aₙ+2`, find c making `bₙ=aₙ+c` geometric, then find `aₙ`."
+        },
+        "solution": {
+          "he": "`2+c=3c ⇒ c=1, bₙ=2·3^(n−1), aₙ=2·3^(n−1)−1`",
+          "en": "`2+c=3c ⇒ c=1, bₙ=2·3^(n−1), aₙ=2·3^(n−1)−1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שלושה איברים חיוביים עוקבים בסדרה הנדסית מסתכמים ב־26 ומכפלתם 216. מצאו אותם בשני סדריהם.",
+          "en": "Three consecutive positive geometric terms sum to 26 and multiply to 216. Find both orders."
+        },
+        "solution": {
+          "he": "האמצעי `∛216=6`. הקיצוניים בעלי סכום 20 ומכפלה 36, ולכן `(2,6,18)` או בסדר הפוך.",
+          "en": "The middle term is `∛216=6`. The outer pair has sum 20 and product 36, giving `(2,6,18)` or its reverse."
+        }
+      },
+      {
+        "prompt": {
+          "he": "בסדרה הנדסית אינסופית מתכנסת סכום האיברים מהמקום הרביעי ואילך הוא שמינית מהסכום הכולל, שאינו אפס. מצאו את המנה.",
+          "en": "In a convergent geometric series with nonzero sum, the tail starting at term four is one eighth of the full sum. Find the ratio."
+        },
+        "solution": {
+          "he": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`",
+          "en": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתונות `aₙ=2ⁿ, bₙ=3ⁿ`. האם `aₙ+bₙ` הנדסית? הוכיחו או הפריכו.",
+          "en": "Given `aₙ=2ⁿ, bₙ=3ⁿ`, is `aₙ+bₙ` geometric? Prove or refute."
+        },
+        "solution": {
+          "he": "שלושת האיברים הראשונים 5,13,35, אבל `13²≠5·35`.",
+          "en": "The first three terms are 5,13,35 and `13²≠5·35`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "סכום סדרה הנדסית אינסופית הוא 12 וסכום ריבועי איבריה הוא 48. מצאו את האיבר הראשון ואת המנה.",
+          "en": "An infinite geometric series sums to 12 and the sum of its squared terms is 48. Find the first term and ratio."
+        },
+        "solution": {
+          "he": "`a=12(1−q), a²/(1−q²)=48 ⇒ 3(1−q)=1+q ⇒ q=1/2, a=6`",
+          "en": "`a=12(1−q), a²/(1−q²)=48 ⇒ 3(1−q)=1+q ⇒ q=1/2, a=6`"
+        }
+      }
+    ]
+  },
+  "5-induction": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "נתון `a₁=3, aₙ₊₁=2aₙ+1`. הוכיחו `aₙ=2^(n+1)−1`.",
+          "en": "Given `a₁=3, aₙ₊₁=2aₙ+1`, prove `aₙ=2^(n+1)−1`."
+        },
+        "solution": {
+          "he": "`n=1: 4−1=3; 2[2^(n+1)−1]+1=2^(n+2)−1`",
+          "en": "`n=1: 4−1=3; 2[2^(n+1)−1]+1=2^(n+2)−1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `b₁=2, bₙ₊₁=bₙ+2n+1`. הוכיחו `bₙ=n²+1`.",
+          "en": "Given `b₁=2, bₙ₊₁=bₙ+2n+1`, prove `bₙ=n²+1`."
+        },
+        "solution": {
+          "he": "`n=1: 1²+1=2; n²+1+2n+1=(n+1)²+1`",
+          "en": "`n=1: 1²+1=2; n²+1+2n+1=(n+1)²+1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו כלל נסיגה מסדר ראשון ל־`cₙ=5·3^(n−1)−2` והוכיחו ששתי ההגדרות שקולות.",
+          "en": "Find a first-order recurrence for `cₙ=5·3^(n−1)−2` and prove equivalence."
+        },
+        "solution": {
+          "he": "`c₁=3, cₙ₊₁=3cₙ+4`. הנוסחה נותנת את ערך ההתחלה, ובהצבת הנחת האינדוקציה `3(5·3^(n−1)−2)+4=5·3ⁿ−2`.",
+          "en": "`c₁=3, cₙ₊₁=3cₙ+4`. The formula gives the initial value, and substitution of the induction hypothesis gives `3(5·3^(n−1)−2)+4=5·3ⁿ−2`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `a₁=1/2, aₙ₊₁=aₙ/ (1+aₙ)`. הוכיחו נוסחה ל־`aₙ` לאחר חישוב שלושת האיברים הראשונים.",
+          "en": "For `a₁=1/2, aₙ₊₁=aₙ/(1+aₙ)`, compute three terms, conjecture a formula and prove it."
+        },
+        "solution": {
+          "he": "`1/2,1/3,1/4 ⇒ aₙ=1/(n+1)`. הבסיס מתקיים והצעד הוא `[1/(n+1)]/[1+1/(n+1)]=1/(n+2)`.",
+          "en": "`1/2,1/3,1/4 ⇒ aₙ=1/(n+1)`. The base holds and the step is `[1/(n+1)]/[1+1/(n+1)]=1/(n+2)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`a₁=2, aₙ₊₁=−2aₙ+3` הוצעה הנוסחה `1+(−2)^(n−1)`. בדקו והוכיחו או הפריכו.",
+          "en": "For `a₁=2, aₙ₊₁=−2aₙ+3` test the proposed formula `1+(−2)^(n−1)` and prove or refute it."
+        },
+        "solution": {
+          "he": "`n=1: 1+1=2; −2[1+(−2)^(n−1)]+3=1+(−2)ⁿ`",
+          "en": "`n=1: 1+1=2; −2[1+(−2)^(n−1)]+3=1+(−2)ⁿ`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `S₁=2, Sₙ₊₁=Sₙ+2(n+1)`. הוכיחו `Sₙ=n(n+1)` והסבירו איזה סכום היא מייצגת.",
+          "en": "For `S₁=2, Sₙ₊₁=Sₙ+2(n+1)`, prove `Sₙ=n(n+1)` and identify the sum."
+        },
+        "solution": {
+          "he": "`1·2=2; n(n+1)+2(n+1)=(n+1)(n+2)`. בכל צעד מתווסף המספר הזוגי הבא, ולכן `Sₙ=2+4+⋯+2n`.",
+          "en": "`1·2=2; n(n+1)+2(n+1)=(n+1)(n+2)`. Each step appends the next even number, so `Sₙ=2+4+⋯+2n`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`. הוכיחו `uₙ=n³+3`.",
+          "en": "For `u₁=4, uₙ₊₁=uₙ+3n²+3n+1`, prove `uₙ=n³+3`."
+        },
+        "solution": {
+          "he": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`",
+          "en": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תלמיד הראה שהנוסחה `vₙ=2·3^(n−1)` מקיימת `vₙ₊₁=3vₙ`, והסיק שהיא מתאימה גם ל־`v₁=5`. מצאו את הטעות ותקנו את ההוכחה.",
+          "en": "A pupil checks that `vₙ=2·3^(n−1)` satisfies `vₙ₊₁=3vₙ` and concludes it also works for `v₁=5`. Identify the error and give the corrected proof."
+        },
+        "solution": {
+          "he": "הנוסחה נותנת 2 בבסיס. התיקון `vₙ=5·3^(n−1)` נותן 5 בהתחלה ומקיים `3vₙ=5·3ⁿ`.",
+          "en": "The proposed base value is 2. The correction `vₙ=5·3^(n−1)` starts at 5 and satisfies `3vₙ=5·3ⁿ`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `a₁=1, aₙ₊₁=((n+2)/n)aₙ`. חשבו שני איברים נוספים והוכיחו `aₙ=n(n+1)/2`.",
+          "en": "For `a₁=1, aₙ₊₁=((n+2)/n)aₙ`, compute two more terms and prove `aₙ=n(n+1)/2`."
+        },
+        "solution": {
+          "he": "`a₂=3, a₃=6; 1·2/2=1; [(n+2)/n]·n(n+1)/2=(n+1)(n+2)/2`",
+          "en": "`a₂=3, a₃=6; 1·2/2=1; [(n+2)/n]·n(n+1)/2=(n+1)(n+2)/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "תלמידה טוענת שכל שתי סדרות שמקיימות `aₙ₊₁=2aₙ−1` זהות. הפריכו ללא תנאי התחלה, והוכיחו את הטענה כשערכי ההתחלה שווים.",
+          "en": "Two sequences satisfy `aₙ₊₁=2aₙ−1`. Must they coincide? Refute without initial data and prove the claim for equal starting values."
+        },
+        "solution": {
+          "he": "אפשר להתחיל ב־1 או ב־2 ולקבל סדרות שונות. בבסיס שווה ובצעד `aₙ=bₙ ⇒ 2aₙ−1=2bₙ−1`, לכן הן שוות לכל n.",
+          "en": "Starting at 1 and 2 gives different sequences. With equal base values, `aₙ=bₙ ⇒ 2aₙ−1=2bₙ−1`, proving equality for every n."
+        }
+      }
+    ],
+    "note": {
+      "he": "בכל תרגיל n מספר טבעי החל מ־1. בהוכחת אינדוקציה ציינו את הבסיס, הניחו את הטענה עבור n והראו כיצד נובע ממנה הצעד הבא.",
+      "en": "Indices start at 1. For induction, check the base case, assume the statement at n and derive the next case."
+    }
+  },
+  "5-prob": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "חמישה ניסיונות בלתי תלויים מצליחים בהסתברות 0.4 כל אחד. מה ההסתברות לשלוש הצלחות בדיוק?",
+          "en": "Five independent trials each succeed with probability 0.4. Find the probability of exactly three successes."
+        },
+        "solution": {
+          "he": "`C(5,3)·0.4³·0.6²=0.2304`",
+          "en": "`C(5,3)·0.4³·0.6²=0.2304`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בארבע זריקות בלתי תלויות ההסתברות להחטאה היא 1/3. ידוע שהייתה לפחות פגיעה אחת. מה ההסתברות שהיו בדיוק שתי פגיעות?",
+          "en": "Four independent shots each miss with probability 1/3. Given at least one hit, find the probability of exactly two hits."
+        },
+        "solution": {
+          "he": "`[6·(2/3)²·(1/3)²]/[1−(1/3)⁴]=24/80=3/10`",
+          "en": "`[6·(2/3)²·(1/3)²]/[1−(1/3)⁴]=24/80=3/10`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "40% מהחבילות מגיעות ממחסן א והשאר מב׳. הסיכויים לאיחור הם 5% בא׳ ו־15% בב׳. חבילה איחרה. מה ההסתברות שהיא מב׳?",
+          "en": "Warehouse A supplies 40% of packages and B the rest. Late rates are 5% and 15% respectively. Given a late package, find the chance it came from B."
+        },
+        "solution": {
+          "he": "`(0.6·0.15)/(0.4·0.05+0.6·0.15)=9/11`",
+          "en": "`(0.6·0.15)/(0.4·0.05+0.6·0.15)=9/11`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מטבע בעל הסתברות p לעץ מוטל פעמיים באופן בלתי תלוי. הסיכוי לתוצאה שונה בשתי ההטלות הוא 0.32. מצאו את כל ערכי p.",
+          "en": "A coin has heads probability p. Two independent tosses differ with probability 0.32. Find all p."
+        },
+        "solution": {
+          "he": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`",
+          "en": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שלושה כרטיסים נשלפים ללא החזרה מתוך 5 זוכים ו־3 ריקים. מה ההסתברות ששניים בדיוק זוכים?",
+          "en": "Draw three tickets without replacement from 5 winning and 3 blank. Find the probability of exactly two winners."
+        },
+        "solution": {
+          "he": "`C(5,2)C(3,1)/C(8,3)=15/28`",
+          "en": "`C(5,2)C(3,1)/C(8,3)=15/28`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "שני מאורעות בלתי תלויים מקיימים `P(A∪B)=0.72, P(A)=0.3`. מצאו `P(B/Aᶜ)`.",
+          "en": "Independent events satisfy `P(A∪B)=0.72, P(A)=0.3`. Find `P(B/Aᶜ)`."
+        },
+        "solution": {
+          "he": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`",
+          "en": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הסיכוי להצלחה בניסיון הוא 1/4. כמה ניסיונות בלתי תלויים דרושים כדי שהסיכוי להצלחה אחת לפחות יעלה על 0.8?",
+          "en": "How many independent trials with success probability 1/4 are required for the chance of at least one success to exceed 0.8?"
+        },
+        "solution": {
+          "he": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`",
+          "en": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בוחרים באקראי מטבע תקין או מטבע עם שני צדדי עץ, בהסתברויות שוות. לאחר שתי הטלות שהניבו עץ, מה הסיכוי לעץ בהטלה הבאה של אותו מטבע?",
+          "en": "Choose equally between a fair and a double-headed coin. After two heads, what is the chance the next toss of that coin gives heads?"
+        },
+        "solution": {
+          "he": "`P(fair/HH)=(1/4)/(1+1/4)=1/5; P(H/HH)=1/5·1/2+4/5=9/10`",
+          "en": "`P(fair/HH)=(1/4)/(1+1/4)=1/5; P(H/HH)=1/5·1/2+4/5=9/10`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חוזרים על ניסיון בלתי תלוי 6 פעמים, עם הסתברות הצלחה p בין 0 ל־1 ממש. ההסתברות לשתי הצלחות שווה להסתברות לשלוש. מצאו p.",
+          "en": "In six independent trials, `0<p<1`. Exactly two successes and exactly three have equal probability. Find p."
+        },
+        "solution": {
+          "he": "`15p²(1−p)⁴=20p³(1−p)³ ⇒ 15(1−p)=20p ⇒ p=3/7`",
+          "en": "`15p²(1−p)⁴=20p³(1−p)³ ⇒ 15(1−p)=20p ⇒ p=3/7`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בתיבה א 2 אדומים וכחול, ובתיבה ב אדום ו־2 כחולים. מעבירים כדור באקראי מא׳ לב׳ ואז שולפים מב׳ כדור באקראי. הוא אדום. מה הסיכוי שהועבר כחול?",
+          "en": "Box A has 2 red and 1 blue, B has 1 red and 2 blue. Transfer a random ball from A to B, then draw randomly from B. Given a red draw, find the chance a blue ball was transferred."
+        },
+        "solution": {
+          "he": "`[(1/3)(1/4)]/[(1/3)(1/4)+(2/3)(2/4)]=1/5`",
+          "en": "`[(1/3)(1/4)]/[(1/3)(1/4)+(2/3)(2/4)]=1/5`"
+        }
+      }
+    ]
+  },
+  "5-diff": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "ל־`f(x)=x⁴−4x²` מצאו וסווגו את כל נקודות הקיצון.",
+          "en": "Find and classify all extrema of `f(x)=x⁴−4x²`."
+        },
+        "solution": {
+          "he": "`f′=4x(x²−2), f″=12x²−8`. מינימום ב־`(±√2,−4)` ומקסימום מקומי ב־`(0,0)`.",
+          "en": "`f′=4x(x²−2), f″=12x²−8`. Minima at `(±√2,−4)` and a local maximum at `(0,0)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "הוכיחו אם ל־`f(x)=x⁵−5x` יש פיתול ב־0 גם כשהנגזרת הראשונה שם אינה אפס.",
+          "en": "Decide whether `f(x)=x⁵−5x` has an inflection at zero even though its first derivative there is nonzero."
+        },
+        "solution": {
+          "he": "`f″=20x³` משנה סימן ב־0, ולכן `(0,0)` פיתול ושיפועו `f′(0)=−5`.",
+          "en": "`f″=20x³` changes sign at zero, so `(0,0)` is an inflection with slope `−5`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`y=√(9−x²)` קבעו תחום והיכן המשיק בשיפוע `−1`.",
+          "en": "For `y=√(9−x²)`, find the domain and where the tangent has slope `−1`."
+        },
+        "solution": {
+          "he": "`−3≤x≤3, y′=−x/√(9−x²)=−1 ⇒ x=y=3/√2`",
+          "en": "`−3≤x≤3, y′=−x/√(9−x²)=−1 ⇒ x=y=3/√2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`f(x)=x/(x²+1)` מצאו את תחומי העלייה ואת האסימפטוטה האופקית.",
+          "en": "For `f(x)=x/(x²+1)` find the intervals of increase and the horizontal asymptote."
+        },
+        "solution": {
+          "he": "`f′=(1−x²)/(x²+1)²>0 ⇔ −1<x<1; y=0`",
+          "en": "`f′=(1−x²)/(x²+1)²>0 ⇔ −1<x<1; y=0`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הישר `y=3x+b` משיק ל־`y=x³` בשתי בחירות שונות של b. מצאו אותן.",
+          "en": "For which two values of b is `y=3x+b` tangent to `y=x³`?"
+        },
+        "solution": {
+          "he": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`",
+          "en": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור `a>0` חקרו את מספר נקודות הקיצון של `f(x)=x³−3ax` ובטאו את שיעוריהן באמצעות a.",
+          "en": "For `a>0`, find the number and coordinates of the extrema of `f(x)=x³−3ax`."
+        },
+        "solution": {
+          "he": "`f′=3(x²−a), f″=6x`. מקסימום מקומי `(−√a,2a√a)`, מינימום מקומי `(√a,−2a√a)`.",
+          "en": "`f′=3(x²−a), f″=6x`. Local maximum `(−√a,2a√a)`, local minimum `(√a,−2a√a)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את הקיצון המוחלט של `f(x)=sin x+cos x` בקטע `[0,π]`, כולל הקצוות.",
+          "en": "Find the absolute extrema of `f(x)=sin x+cos x` on `[0,π]`, including endpoints."
+        },
+        "solution": {
+          "he": "`f′=cos x−sin x=0 ⇒ x=π/4; f(0)=1, f(π/4)=√2, f(π)=−1`. הגדול `√2` והקטן `−1`.",
+          "en": "`f′=cos x−sin x=0 ⇒ x=π/4; f(0)=1, f(π/4)=√2, f(π)=−1`. Maximum `√2`, minimum `−1`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `g(x)=f(2x−1)`, כאשר `f′(3)=7, f″(3)=−2`. מצאו את שתי הנגזרות של g ב־2.",
+          "en": "For `g(x)=f(2x−1)` with `f′(3)=7, f″(3)=−2`, find the first and second derivatives of g at 2."
+        },
+        "solution": {
+          "he": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`",
+          "en": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ל־`h(x)=(x²−1)/(x²−x)` מצאו את כל נקודות אי־ההגדרה וסווגו אותן.",
+          "en": "Find and classify all excluded points of `h(x)=(x²−1)/(x²−x)`."
+        },
+        "solution": {
+          "he": "`h=(x+1)/x, x≠0,1`. ב־0 אסימפטוטה אנכית, וב־1 חור בגובה 2.",
+          "en": "`h=(x+1)/x, x≠0,1`. Vertical asymptote at zero and a hole at `(1,2)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "כמה פתרונות יש למשוואה `x³−3x=c` כתלות ב־c?",
+          "en": "How many real solutions does `x³−3x=c` have as a function of c?"
+        },
+        "solution": {
+          "he": "הקיצונים `(−1,2),(1,−2)` מתקבלים מ־`3x²−3=0`. בין ערכי הקיצון יש שלושה פתרונות, ב־`|c|=2` שניים, וב־`|c|>2` אחד.",
+          "en": "`3x²−3=0` gives turning points `(−1,2),(1,−2)`. There are three solutions for `|c|<2`, two for `|c|=2` and one for `|c|>2`."
+        }
+      }
+    ]
+  },
+  "5-integral": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "נתון `F(x)=∫₁ˣ(3t²−2)dt`. מצאו F ו־`F′(2)`.",
+          "en": "For `F(x)=∫₁ˣ(3t²−2)dt`, find F and `F′(2)`."
+        },
+        "solution": {
+          "he": "`F=x³−2x+1, F′(2)=10`",
+          "en": "`F=x³−2x+1, F′(2)=10`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "`A(x)=∫₀ˣ(t−1)(t−3)dt`. באילו תחומים A יורדת? נמקו בלי לחשב קדומה.",
+          "en": "Where does `A(x)=∫₀ˣ(t−1)(t−3)dt` decrease? Justify without finding an antiderivative."
+        },
+        "solution": {
+          "he": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`",
+          "en": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `G(x)=∫₂ˣf(t)dt` ו־`∫₂⁵f(t)dt=−3`. מצאו את `G(2),G(5)` ואת האינטגרל מ־5 ל־2.",
+          "en": "Given `G(x)=∫₂ˣf(t)dt` and `∫₂⁵f(t)dt=−3`, find `G(2),G(5)` and the integral from 5 to 2."
+        },
+        "solution": {
+          "he": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`",
+          "en": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את השטח הכלוא בין `y=x³` ל־`y=4x` משני צדי הראשית יחד.",
+          "en": "Find the entire enclosed area between `y=x³` and `y=4x` on both sides of the origin."
+        },
+        "solution": {
+          "he": "`x=−2,0,2; A=2∫₀²(4x−x³)dx=8`",
+          "en": "`x=−2,0,2; A=2∫₀²(4x−x³)dx=8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו `∫₀^(π/2)(2sin x−cos x)dx`.",
+          "en": "Evaluate `∫₀^(π/2)(2sin x−cos x)dx`."
+        },
+        "solution": {
+          "he": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`",
+          "en": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הפונקציה f רציפה ואי־זוגית ונתון `∫₀³f(x)dx=5`. חשבו `∫₋₃⁰f(x)dx` ו־`∫₋₃³(f(x)+2)dx`.",
+          "en": "Continuous f is odd and `∫₀³f(x)dx=5`. Find `∫₋₃⁰f(x)dx` and `∫₋₃³(f(x)+2)dx`."
+        },
+        "solution": {
+          "he": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`",
+          "en": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `A(x)=∫₋₁ˣ(2t+4)dt`. באילו שני ערכי x מתקיים `A(x)=0`?",
+          "en": "For which two x values is `A(x)=∫₋₁ˣ(2t+4)dt` zero?"
+        },
+        "solution": {
+          "he": "`A=x²+4x+3=(x+1)(x+3) ⇒ x=−1,−3`",
+          "en": "`A=x²+4x+3=(x+1)(x+3) ⇒ x=−1,−3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "על הקטע `[0,4]` הגרף של f מורכב משני קטעים ישרים המחברים `(0,0),(1,2),(4,0)`. חשבו `∫₀⁴f` ואת השטח המצטבר עד `x=2.5`.",
+          "en": "On `[0,4]` the graph of f joins `(0,0),(1,2),(4,0)` by segments. Find `∫₀⁴f` and the area accumulated by `x=2.5`."
+        },
+        "solution": {
+          "he": "שטח המשולש 4. מ־2.5 עד 4 נשאר משולש בגובה 1 וברוחב 1.5, ולכן עד 2.5 הצטבר `4−0.75=3.25`.",
+          "en": "The full triangle has area 4. The remaining triangle from 2.5 to 4 has height 1 and base 1.5, so the accumulated area is `4−0.75=3.25`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "אם `∫₀²f(x)dx=7`, חשבו `∫₀¹f(2x)dx` והסבירו את גורם השינוי.",
+          "en": "If `∫₀²f(x)dx=7`, find `∫₀¹f(2x)dx` and explain the scale factor."
+        },
+        "solution": {
+          "he": "ההצבה `u=2x` נותנת `dx=du/2` וגבולות 0 ו־2, ולכן התוצאה `7/2`.",
+          "en": "With `u=2x`, `dx=du/2` and the limits become 0 and 2, giving `7/2`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם `∫₀¹f(x)dx=0` לפונקציה רציפה מחייב `f(1/2)=0`? הוכיחו או הפריכו.",
+          "en": "For continuous f, does `∫₀¹f(x)dx=0` force `f(1/2)=0`? Prove or refute."
+        },
+        "solution": {
+          "he": "דוגמה נגדית `f=x²−1/3`. האינטגרל `1/3−1/3=0` אבל `f(1/2)=−1/12`.",
+          "en": "Counterexample `f=x²−1/3` has integral `1/3−1/3=0` but `f(1/2)=−1/12`."
+        }
+      }
+    ]
+  },
+  "5-short": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״א ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 11 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodalef5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "הוכיחו או הפריכו. אם `f′(a)=0` אז ל־f קיצון מקומי ב־a.",
+          "en": "Prove or refute. If `f′(a)=0`, then f has a local extremum at a."
+        },
+        "solution": {
+          "he": "`f(x)=x³, a=0` דוגמה נגדית. השיפוע אפס והפונקציה עולה משני הצדדים.",
+          "en": "`f(x)=x³, a=0` is a counterexample. Its slope vanishes and it increases through zero."
+        }
+      },
+      {
+        "prompt": {
+          "he": "סדרה הנדסית ממשית מקיימת `a₁=2, a₃=8`. האם `a₂` נקבע ביחידות?",
+          "en": "A real geometric sequence has `a₁=2, a₃=8`. Is the second term unique?"
+        },
+        "solution": {
+          "he": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`",
+          "en": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לשני מאורעות זרים הסתברויות חיוביות. האם ייתכן שהם בלתי תלויים? נמקו.",
+          "en": "Can two disjoint events with positive probabilities be independent? Justify."
+        },
+        "solution": {
+          "he": "`P(A∩B)=0<P(A)P(B)`, בניגוד לתנאי אי־תלות.",
+          "en": "`P(A∩B)=0<P(A)P(B)`, violating independence."
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם במשולש ששטחו 12 ושתי צלעותיו 6 ו־4 הזווית שביניהן נקבעת ביחידות?",
+          "en": "A triangle has area 12 and two sides 6 and 4. Is their included angle determined uniquely?"
+        },
+        "solution": {
+          "he": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`",
+          "en": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "פונקציה גזירה מקיימת `f′(x)>0` לכל x. האם הגרף חייב לחתוך את ציר x? תנו נימוק או דוגמה נגדית.",
+          "en": "A differentiable function satisfies `f′(x)>0` for every real x. Must the graph cross the x-axis? Justify or counterexample."
+        },
+        "solution": {
+          "he": "קחו `f(x)=x/√(1+x²)+2`. הנגזרת `(1+x²)^(−3/2)>0` והערכים בין 1 ל־3.",
+          "en": "Take `f(x)=x/√(1+x²)+2`. Its derivative is `(1+x²)^(−3/2)>0` and its range lies between 1 and 3."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש אורכי הצלעות 5, 7 ו־8. האם הזווית שמול 8 חדה או קהה? הכריעו בלי לחשב את הזווית.",
+          "en": "In a triangle of sides 5, 7 and 8, is the angle opposite 8 acute or obtuse? Decide without computing the angle."
+        },
+        "solution": {
+          "he": "לפי משפט הקוסינוסים `cos γ=(25+49−64)/(2·5·7)>0`, ולכן הזווית חדה.",
+          "en": "The cosine rule gives `cos γ=(25+49−64)/(2·5·7)>0`, so it is acute."
+        }
+      },
+      {
+        "prompt": {
+          "he": "אם f אי־זוגית וגזירה בכל הממשיים, האם גם f′ אי־זוגית בהכרח?",
+          "en": "If f is odd and differentiable everywhere, must its derivative also be odd?"
+        },
+        "solution": {
+          "he": "`f(x)=x` אי־זוגית, אבל `f′(x)=1` זוגית ואינה אי־זוגית.",
+          "en": "`f(x)=x` is odd, but `f′(x)=1` is even and not odd."
+        }
+      },
+      {
+        "prompt": {
+          "he": "תלמיד הסיק מ־`sin u=sin v` כי `u=v`. תנו דוגמה נגדית בשתי זוויות שונות שבין 0° ל־180° והסבירו את השוויון.",
+          "en": "From `sin u=sin v` a student concludes `u=v`. Give two distinct angles between 0° and 180° as a counterexample and explain."
+        },
+        "solution": {
+          "he": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`",
+          "en": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "לשני משולשים דומים יחס שטחים `9:16`. האם גובה שאורכו 6 במשולש הקטן יכול להתאים לגובה 8 בגדול? נמקו.",
+          "en": "Two similar triangles have area ratio `9:16`. Can a height 6 in the smaller correspond to height 8 in the larger? Explain."
+        },
+        "solution": {
+          "he": "יחס הדמיון הוא שורש יחס השטחים, `3:4=6:8`, והוא גם יחס הגבהים המתאימים.",
+          "en": "The similarity ratio is the square root of the area ratio, `3:4=6:8`, also the ratio of corresponding heights."
+        }
+      },
+      {
+        "prompt": {
+          "he": "לכל n טבעי נתון `Sₙ=1−2⁻ⁿ`, סכום n האיברים הראשונים של סדרה. האם הסדרה עצמה שואפת ל־1? נמקו.",
+          "en": "The partial sums of a sequence are `Sₙ=1−2⁻ⁿ`. Do the terms themselves tend to 1? Explain."
+        },
+        "solution": {
+          "he": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. הסכומים הם השואפים ל־1.",
+          "en": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. The partial sums tend to 1."
+        }
+      }
+    ]
+  },
+  "5-exp": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״ב ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 12 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "קבעו את מספר הפתרונות הממשיים למשוואה `eˣ=x+2`. נמקו בעזרת חקירת פונקציה.",
+          "en": "Determine how many real solutions `eˣ=x+2` has, using curve analysis."
+        },
+        "solution": {
+          "he": "ל־`h=eˣ−x−2` מינימום יחיד `h(0)=−1` כי `h′=eˣ−1`. בשני הקצוות h שואפת לאינסוף, לכן יש שני פתרונות.",
+          "en": "`h=eˣ−x−2` has a unique minimum `h(0)=−1` since `h′=eˣ−1`. It tends to infinity at both ends, giving two solutions."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את תחום ההגדרה ואת תחומי העלייה והירידה של `f(x)=ln(x²−4)`.",
+          "en": "Find the domain and monotonicity intervals of `f(x)=ln(x²−4)`."
+        },
+        "solution": {
+          "he": "`|x|>2, f′=2x/(x²−4)`. יורדת משמאל ל־`−2` ועולה מימין ל־2.",
+          "en": "`|x|>2, f′=2x/(x²−4)`. It decreases to the left of −2 and increases to the right of 2."
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו במדויק את האינטגרל של `2x/(x²+4)` מ־0 עד 2.",
+          "en": "Evaluate the integral of `2x/(x²+4)` from 0 to 2 exactly."
+        },
+        "solution": {
+          "he": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`",
+          "en": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור `f(x)=xe^(−x)` מצאו את נקודת הפיתול. נמקו את שינוי הקעירות.",
+          "en": "Find the inflection point of `f(x)=xe^(−x)` and justify the concavity change."
+        },
+        "solution": {
+          "he": "`f″=(x−2)e^(−x)` משנה סימן משלילי לחיובי ב־2. הנקודה `(2,2/e²)`.",
+          "en": "`f″=(x−2)e^(−x)` changes from negative to positive at 2. The point is `(2,2/e²)`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "פתרו `ln(x+3)−ln(x−1)=ln 3`.",
+          "en": "Solve `ln(x+3)−ln(x−1)=ln 3`."
+        },
+        "solution": {
+          "he": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`",
+          "en": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "עבור אילו ערכי k הישר `y=k` חותך את `y=(ln x)²` בשתי נקודות שונות? מצאו את שיעורי ה־x.",
+          "en": "For which k does `y=k` meet `y=(ln x)²` twice? Find the x-coordinates."
+        },
+        "solution": {
+          "he": "`k>0 ⇒ ln x=±√k ⇒ x=e^(−√k), e^(√k)`",
+          "en": "`k>0 ⇒ ln x=±√k ⇒ x=e^(−√k), e^(√k)`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "כמות חומר יורדת מ־150 ל־96 תוך שעתיים בקצב מעריכי. כמה זמן מתחילת המדידה יעבור עד שתגיע ל־60? תנו ערך מדויק.",
+          "en": "An exponentially decaying amount falls from 150 to 96 in two hours. Find the exact elapsed time to reach 60."
+        },
+        "solution": {
+          "he": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`",
+          "en": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את הישר המשיק ל־`y=ln x` ומקביל לישר המחבר את הנקודות שעל הגרף ב־`x=1,e`.",
+          "en": "Find the tangent to `y=ln x` parallel to the chord between the graph points at `x=1,e`."
+        },
+        "solution": {
+          "he": "`m=1/(e−1)=1/x₀ ⇒ x₀=e−1; y=ln(e−1)+(x−e+1)/(e−1)`",
+          "en": "`m=1/(e−1)=1/x₀ ⇒ x₀=e−1; y=ln(e−1)+(x−e+1)/(e−1)`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את השטח שבין `y=eˣ` ו־`y=e^(−x)` בקטע `0≤x≤ln 2`.",
+          "en": "Find the area between `y=eˣ` and `y=e^(−x)` on `0≤x≤ln 2`."
+        },
+        "solution": {
+          "he": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`",
+          "en": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "בהינתן `a>0`, מצאו את a שעבורו לגרף `f(x)=ln x−ax` ערך מקסימלי 0.",
+          "en": "For `a>0`, find a such that `f(x)=ln x−ax` has maximum value 0."
+        },
+        "solution": {
+          "he": "`f′=1/x−a, f″=−1/x²<0; f(1/a)=−ln a−1=0 ⇒ a=1/e`",
+          "en": "`f′=1/x−a, f″=−1/x²<0; f(1/a)=−ln a−1=0 ⇒ a=1/e`"
+        }
+      }
+    ]
+  },
+  "5-vec": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״ב ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 12 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "מצאו הצגה פרמטרית של הישר דרך `(1,−2,0)` ו־`(3,1,4)`.",
+          "en": "Give a parametric representation of the line through `(1,−2,0)` and `(3,1,4)`."
+        },
+        "solution": {
+          "he": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`",
+          "en": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו משוואת מישור העובר ב־`(2,−1,3)` עם נורמל `(1,2,−1)`.",
+          "en": "Find a plane through `(2,−1,3)` with normal `(1,2,−1)`."
+        },
+        "solution": {
+          "he": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`",
+          "en": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם הישר `r=(0,2,1)+t(1,−1,0)` נמצא במישור `x+y+z=3`? נמקו.",
+          "en": "Does `r=(0,2,1)+t(1,−1,0)` lie in `x+y+z=3`? Justify."
+        },
+        "solution": {
+          "he": "בהצבה מתקבל `t+(2−t)+1=3` לכל t.",
+          "en": "Substitution yields `t+(2−t)+1=3` for every t."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את נקודת החיתוך של `r=(1,0,2)+t(2,1,−1)` עם `x+y+z=7`.",
+          "en": "Intersect `r=(1,0,2)+t(2,1,−1)` with `x+y+z=7`."
+        },
+        "solution": {
+          "he": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`",
+          "en": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "חשבו את המרחק מ־`(3,−1,4)` למישור `2x−y+2z=6`.",
+          "en": "Find the distance from `(3,−1,4)` to `2x−y+2z=6`."
+        },
+        "solution": {
+          "he": "`d=|6+1+8−6|/√(4+1+4)=3`",
+          "en": "`d=|6+1+8−6|/√(4+1+4)=3`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "ישר בעל כיוון `(1,1,√2)` חותך את מישור xy. מצאו את הזווית החדה בינו לבין המישור.",
+          "en": "A line of direction `(1,1,√2)` crosses the xy-plane. Find its acute angle with the plane."
+        },
+        "solution": {
+          "he": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`",
+          "en": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את הישר המשותף למישורים `x+y=3` ו־`y−z=1`.",
+          "en": "Find the intersection line of `x+y=3` and `y−z=1`."
+        },
+        "solution": {
+          "he": "`y=t ⇒ r=(3,0,−1)+t(−1,1,1), t∈ℝ`",
+          "en": "`y=t ⇒ r=(3,0,−1)+t(−1,1,1), t∈ℝ`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "האם הישרים `r=(t,0,0)` ו־`s=(0,1,u)` מקבילים, נחתכים או מצטלבים? חשבו גם את המרחק ביניהם.",
+          "en": "Classify `r=(t,0,0)` and `s=(0,1,u)` and find their distance."
+        },
+        "solution": {
+          "he": "הכיוונים אינם מקבילים וערכי y שונים. הישרים מצטלבים. הקטע מ־`(0,0,0)` ל־`(0,1,0)` מאונך לשניהם ואורכו 1.",
+          "en": "Their directions are not parallel and their y-coordinates differ. They are skew. The segment from `(0,0,0)` to `(0,1,0)` is perpendicular to both and has length 1."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את עקב האנך מהנקודה `P(2,3,4)` למישור `x+y+z=3`.",
+          "en": "Find the foot of the perpendicular from `P(2,3,4)` to `x+y+z=3`."
+        },
+        "solution": {
+          "he": "`H=P−t(1,1,1), 9−3t=3 ⇒ H=(0,1,2)`",
+          "en": "`H=P−t(1,1,1), 9−3t=3 ⇒ H=(0,1,2)`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "קודקודי פירמידה משולשת הם `(0,0,0),(6,0,0),(0,4,0),(1,1,5)`. מצאו את נפחה ואת מרחק הראש ממישור הבסיס שב־xy.",
+          "en": "A triangular pyramid has vertices `(0,0,0),(6,0,0),(0,4,0),(1,1,5)`. Find its volume and the apex distance from the xy-base plane."
+        },
+        "solution": {
+          "he": "`B=6·4/2=12, h=5, V=Bh/3=20`",
+          "en": "`B=6·4/2=12, h=5, V=Bh/3=20`"
+        }
+      }
+    ]
+  },
+  "5-complex": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״ב ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 12 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "כתבו את `(3+4i)/(2−i)` בצורה אלגברית.",
+          "en": "Write `(3+4i)/(2−i)` in Cartesian form."
+        },
+        "solution": {
+          "he": "`(3+4i)(2+i)/5=(2+11i)/5`",
+          "en": "`(3+4i)(2+i)/5=(2+11i)/5`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את החלק הממשי ואת החלק המדומה של `z=(1−i)⁶`.",
+          "en": "Find the real and imaginary parts of `z=(1−i)⁶`."
+        },
+        "solution": {
+          "he": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`",
+          "en": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "הציגו את `−√3+i` בצורה קוטבית וחשבו את חזקתו השישית.",
+          "en": "Express `−√3+i` in polar form and find its sixth power."
+        },
+        "solution": {
+          "he": "`z=2 cis(5π/6), z⁶=64 cis(5π)=−64`",
+          "en": "`z=2 cis(5π/6), z⁶=64 cis(5π)=−64`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "פתרו `z²−6z+13=0` ותארו את הסימטריה בין הפתרונות במישור.",
+          "en": "Solve `z²−6z+13=0` and describe the symmetry of the roots."
+        },
+        "solution": {
+          "he": "`(z−3)²=−4 ⇒ z=3±2i`. הנקודות סימטריות ביחס לציר הממשי.",
+          "en": "`(z−3)²=−4 ⇒ z=3±2i`. The points are reflections across the real axis."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את כל שורשי `z³=−8i` בצורה קוטבית.",
+          "en": "Find all roots of `z³=−8i` in polar form."
+        },
+        "solution": {
+          "he": "`z=2 cis(−π/6+2kπ/3), k=0,1,2`",
+          "en": "`z=2 cis(−π/6+2kπ/3), k=0,1,2`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "העתקה היא `w=(1+i)z`. מה קורה לאורך ולכיוון של וקטור המקום של נקודה שאינה הראשית?",
+          "en": "Under `w=(1+i)z`, how do the length and direction of a nonzero position vector change?"
+        },
+        "solution": {
+          "he": "`1+i=√2 cis(π/4)`. האורך מוכפל ב־`√2` והווקטור מסתובב נגד השעון ב־45°.",
+          "en": "`1+i=√2 cis(π/4)`. Length is multiplied by `√2` and the direction rotates 45° counterclockwise."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את כל z המקיימים גם `|z|=5` וגם `z+z̄=6`.",
+          "en": "Find all z satisfying both `|z|=5` and `z+z̄=6`."
+        },
+        "solution": {
+          "he": "`x=3, x²+y²=25 ⇒ z=3±4i`",
+          "en": "`x=3, x²+y²=25 ⇒ z=3±4i`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "קודקודי ריבוע הם ארבעת שורשי `z⁴=16`. חשבו את שטח הריבוע.",
+          "en": "The four roots of `z⁴=16` form a square. Find its area."
+        },
+        "solution": {
+          "he": "`z=±2,±2i`. שני האלכסונים באורך 4, ולכן `A=4·4/2=8`.",
+          "en": "`z=±2,±2i`. Both diagonals have length 4, hence `A=4·4/2=8`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את כל z שעבורם `(z−1)/(z+1)` מדומה טהור, כולל אפס לפי התנאי `Re=0`.",
+          "en": "Determine all z for which `(z−1)/(z+1)` has zero real part, including zero itself as a possible quotient."
+        },
+        "solution": {
+          "he": "בהכפלה בצמוד המכנה מתקבל `Re=(x²+y²−1)/[(x+1)²+y²]`. לכן `|z|=1, z≠−1`.",
+          "en": "Multiplying by the conjugate denominator gives `Re=(x²+y²−1)/[(x+1)²+y²]`. Hence `|z|=1, z≠−1`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "נתון `|z|=1`. הוכיחו כי `z+1/z` ממשי, ומצאו את תחום הערכים האפשריים.",
+          "en": "Given `|z|=1`, prove `z+1/z` is real and determine its entire range."
+        },
+        "solution": {
+          "he": "`1/z=z̄ ⇒ z+1/z=2Re z=2cos θ`. הקוסינוס מקבל כל ערך בין `−1` ל־1 ולכן הטווח `[−2,2]`.",
+          "en": "`1/z=z̄ ⇒ z+1/z=2Re z=2cos θ`. Cosine takes every value in `[−1,1]`, so the range is `[−2,2]`."
+        }
+      }
+    ],
+    "note": {
+      "he": "הסימון `cis θ=cos θ+i sin θ`.",
+      "en": "Use `cis θ=cos θ+i sin θ`."
+    }
+  },
+  "5-loci": {
+    "sources": {
+      "he": [
+        {
+          "label": "תוכנית כיתה י״ב ל־5 יח״ל",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ],
+      "en": [
+        {
+          "label": "Five-unit Grade 12 curriculum",
+          "url": "https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yodbet5.pdf"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "prompt": {
+          "he": "מצאו את המקום של כל הנקודות P השוות במרחקן מ־`A(−3,2)` ומ־`B(5,2)`.",
+          "en": "Find the locus of points P equidistant from `A(−3,2)` and `B(5,2)`."
+        },
+        "solution": {
+          "he": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`",
+          "en": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`"
+        }
+      },
+      {
+        "prompt": {
+          "he": "P נעה על מעגל רדיוס 6 שמרכזו בראשית. מצאו את מקום אמצע הקטע AP עבור `A(2,4)`.",
+          "en": "P moves on the circle of radius 6 centred at the origin. Find the locus of midpoint M of AP for `A(2,4)`."
+        },
+        "solution": {
+          "he": "`P=2M−A ⇒ |P|=6 ⇔ (x_M−1)²+(y_M−2)²=9`. לכל M על המעגל הנוסחה משחזרת P מתאימה.",
+          "en": "`P=2M−A ⇒ |P|=6 ⇔ (x_M−1)²+(y_M−2)²=9`. Every such M reconstructs a valid P."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את מקום הנקודות שמרחקן מן הנקודה `(0,3)` שווה למרחקן מהישר `y=−3`.",
+          "en": "Find the locus equidistant from `(0,3)` and the line `y=−3`."
+        },
+        "solution": {
+          "he": "`√(x²+(y−3)²)=|y+3| ⇔ x²=12y`. שני אגפי משוואת המרחקים אי־שליליים, ולכן העלאה בריבוע הפיכה.",
+          "en": "`√(x²+(y−3)²)=|y+3| ⇔ x²=12y`. Both distances are nonnegative, so squaring is reversible."
+        }
+      },
+      {
+        "prompt": {
+          "he": "הנקודות P מקיימות `PA=2PB` עבור `A(0,0), B(3,0)`. תארו את המקום.",
+          "en": "Determine the locus `PA=2PB` for `A(0,0), B(3,0)`."
+        },
+        "solution": {
+          "he": "`x²+y²=4[(x−3)²+y²] ⇔ (x−4)²+y²=4`. מרחקים אי־שליליים מבטיחים גם את הכיוון ההפוך.",
+          "en": "`x²+y²=4[(x−3)²+y²] ⇔ (x−4)²+y²=4`. Nonnegative distances give the reverse direction as well."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את מקום קודקודי P שעבורם המשולש עם `A(−2,0), B(4,0)` ישר זווית ב־P. התייחסו לקצוות.",
+          "en": "Find the locus of P making a triangle with `A(−2,0), B(4,0)` right-angled at P. Handle the endpoints."
+        },
+        "solution": {
+          "he": "`PA⃗·PB⃗=0 ⇔ (x+2)(x−4)+y²=0 ⇔ (x−1)²+y²=9`. משמיטים A,B כדי ששתי השוקיים יהיו לא אפס.",
+          "en": "`PA⃗·PB⃗=0 ⇔ (x+2)(x−4)+y²=0 ⇔ (x−1)²+y²=9`. Exclude A and B to keep both legs nonzero."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את מקום הנקודות שמרחקן מציר x כפול ממרחקן מציר y. האם הראשית כלולה?",
+          "en": "Find all points whose distance from the x-axis is twice their distance from the y-axis. Is the origin included?"
+        },
+        "solution": {
+          "he": "`|y|=2|x| ⇔ y=2x` או `y=−2x`. הראשית כלולה כי שני המרחקים אפס.",
+          "en": "`|y|=2|x| ⇔ y=2x` or `y=−2x`. The origin is included because both distances vanish."
+        }
+      },
+      {
+        "prompt": {
+          "he": "תארו את המקום של כל P שסכום מרחקיהן מ־`(−3,0)` ומ־`(3,0)` הוא 10.",
+          "en": "Describe all P whose distances from `(−3,0)` and `(3,0)` sum to 10."
+        },
+        "solution": {
+          "he": "לפי הגדרת האליפסה בשני הכיוונים `2a=10, c=3, b²=25−9=16`, ולכן `x²/25+y²/16=1`. לכל נקודה על אליפסה זו סכום המרחקים הוא `2a`.",
+          "en": "By the focal characterization in both directions, `2a=10, c=3, b²=25−9=16`, so `x²/25+y²/16=1`. Every point on this ellipse has distance sum `2a`."
+        }
+      },
+      {
+        "prompt": {
+          "he": "מצאו את המקום של נקודות שעבורן ההפרש המוחלט בין המרחקים מ־`(−5,0)` ומ־`(5,0)` הוא 6.",
+          "en": "Find the locus whose absolute difference of distances from `(−5,0)` and `(5,0)` is 6."
+        },
+        "solution": {
+          "he": "לפי הגדרת ההיפרבולה `a=3, c=5, b²=16 ⇔ x²/9−y²/16=1`. שני הענפים נותנים הפרש מוחלט 6.",
+          "en": "The hyperbola characterization gives `a=3, c=5, b²=16` and `x²/9−y²/16=1`. Both branches give absolute difference 6."
+        }
+      },
+      {
+        "prompt": {
+          "he": "במשולש שבסיסו `A(0,0), B(8,0)` השטח 12. מצאו את מקום הקודקוד השלישי C.",
+          "en": "A triangle with base `A(0,0), B(8,0)` has area 12. Find the locus of its third vertex C."
+        },
+        "solution": {
+          "he": "`8|y|/2=12 ⇔ y=3` או `y=−3`. כל x אפשרי בשני הישרים.",
+          "en": "`8|y|/2=12 ⇔ y=3` or `y=−3`. Every x on either line works."
+        }
+      },
+      {
+        "prompt": {
+          "he": "הנקודה T נעה על הישר `x=4` מלבד `(4,0)`. הנקודה P מחלקת את OT ביחס `OP:PT=1:3` בתוך הקטע, כאשר O הראשית. מה המקום של P?",
+          "en": "T ranges over `x=4` except `(4,0)`. With O the origin, P divides OT internally in the ratio `OP:PT=1:3`. Find the locus of P."
+        },
+        "solution": {
+          "he": "`T=(4,t), t≠0 ⇔ P=(1,t/4)`. מתקבל הישר `x=1` מלבד `(1,0)`. לכל נקודה מותרת `T=4P`.",
+          "en": "`T=(4,t), t≠0 ⇔ P=(1,t/4)`. This gives `x=1` except `(1,0)`. Every eligible P yields `T=4P`."
+        }
+      }
+    ],
+    "note": {
+      "he": "בכל שאלה הוכיחו שכל נקודה שמקיימת את התנאי שייכת למקום שתיארתם, וגם שכל נקודה במקום הזה מקיימת את התנאי.",
+      "en": "For each locus prove necessity and sufficiency. Check any excluded points."
+    }
+  }
+}
