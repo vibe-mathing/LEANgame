@@ -14,6 +14,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035172", "year": 2022, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35172.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -405,6 +406,102 @@
             "correct": 0
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בגרף המכל, כמה ליטרים נוספו בשלוש הדקות הראשונות? מצאו את קצב המילוי בדקה.",
+          "en": "From the tank graph, how much water was added in the first three minutes? Find the filling rate per minute."
+        },
+        "solution": {
+          "he": "הנפח עלה מ־`12` ל־`30` ליטר. נוספו `18` ליטר בשלוש דקות, כלומר `6` ליטרים בדקה.",
+          "en": "The volume rose from 12 to 30 litres. The gain of 18 litres over three minutes gives 6 litres per minute."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "תוספת בליטרים",
+              "en": "Gain in litres"
+            },
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "18"
+            ]
+          },
+          {
+            "label": {
+              "he": "קצב בליטרים לדקה",
+              "en": "Rate in L/min"
+            },
+            "reason": "practice-slope",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ],
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
+      },
+      {
+        "prompt": {
+          "he": "על מכל המים מסומן קו בגובה המתאים ל־`21` ליטר. היעזרו בגרף.\nא. באילו שתי דקות הגיע נפח המים בדיוק לקו?\nב. כמה זמן היה הנפח מעל הקו?\nג. לו המשיך המכל להתרוקן בקצב של הקטע האחרון, כמה דקות נוספות מתום המדידה היו נדרשות כדי לרוקן אותו?",
+          "en": "A mark on the tank corresponds to 21 litres. Use the graph.\n(a) At which two times was the water exactly at the mark?\n(b) For how long was it above the mark?\n(c) If the last draining rate continued, how many more minutes after the recording ended would it take to empty?"
+        },
+        "solution": {
+          "he": "בעלייה הקצב הוא `6` ליטרים בדקה ולכן תוספת של `9` ליטרים אורכת דקה וחצי. בירידה הקצב הוא `3` ליטרים בדקה ולכן מגיעים מ־`30` ל־`21` בדקה `8`. משך הזמן מעל הקו הוא `6.5` דקות. בדקה `9` נשארו `18` ליטר, שמתרוקנים בעוד `6` דקות.",
+          "en": "On the way up, gaining 9 litres at 6 L/min takes 1.5 minutes. On the way down, losing 9 litres at 3 L/min takes 3 minutes from minute 5. The crossings are at 1.5 and 8, so the duration is 6.5 minutes. At minute 9 there are 18 litres left, enough for another 6 minutes at 3 L/min."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "זמני החצייה בדקות",
+              "en": "Crossing times in minutes"
+            },
+            "reason": "practice-graph",
+            "kind": "set",
+            "targets": [
+              "1.5",
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן מעל הקו בדקות",
+              "en": "Minutes above the mark"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "דקות נוספות",
+              "en": "Additional minutes"
+            },
+            "reason": "practice-unitRate",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ],
+        "diagram": {
+          "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
+          "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
+        }
       }
     ],
     "note": {
@@ -427,6 +524,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035172", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35172.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -819,6 +917,111 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "סדנת הדפסה גבתה `94` ₪ בעד `8` עותקים ו־`130` ₪ בעד `14` עותקים. המחיר כולל תשלום קבוע ומחיר אחיד לעותק. מה המחיר לעותק ומהו התשלום הקבוע?",
+          "en": "A print shop charged ₪94 for 8 copies and ₪130 for 14. The bill includes a fixed fee and the same charge per copy. Find both charges."
+        },
+        "solution": {
+          "he": "שישה עותקים נוספים עלו `36` ₪, ולכן עותק עולה `6` ₪. מתוך `94` ₪ מפחיתים `48` ₪ ומקבלים תשלום קבוע של `46` ₪.",
+          "en": "Six extra copies cost ₪36, so one costs ₪6. Subtracting ₪48 from ₪94 leaves a fixed fee of ₪46."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר לעותק",
+              "en": "Charge per copy"
+            },
+            "reason": "practice-slope",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "תשלום קבוע",
+              "en": "Fixed fee"
+            },
+            "reason": "practice-intercept",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "46"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "להצגה אפשר לשכור שני אולמות. באולם א גובים `240` ₪ ועוד `6` ₪ לצופה. באולם ב הצעות המחיר ל־`20` ול־`50` צופים הן `360` ו־`660` ₪ בהתאמה, והמחיר ליניארי.\nא. כתבו ביטוי למחיר באולם ב עבור `n` צופים.\nב. לכמה צופים המחירים שווים?\nג. הוועד בחר באולם א ותקציבו `510` ₪. מה המספר הגדול ביותר של צופים שיוכל להזמין, והאם הבחירה זולה יותר עבור מספר זה?",
+          "en": "Two halls quote for a show. Hall A charges ₪240 plus ₪6 per spectator. Hall B quotes ₪360 for 20 spectators and ₪660 for 50, with a linear price.\n(a) Write B’s price for n spectators.\n(b) When do the prices coincide?\n(c) The committee chose A and has ₪510. What is the largest audience it can invite, and is A cheaper for that audience?"
+        },
+        "solution": {
+          "he": "באולם ב כל צופה נוסף עולה `10` ₪, והתשלום הקבוע הוא `160` ₪. השוויון מתקבל כאשר `240+6n=160+10n`, כלומר `n=20`. באולם א אפשר להזמין `45` צופים. המחירים עבורם הם `510` ו־`610` ₪, ולכן א זול יותר.",
+          "en": "Hall B gains ₪300 over 30 spectators, giving 10n+160. Solving 240+6n=160+10n gives 20. Hall A can seat 45 on this budget. At 45, A charges ₪510 and B charges ₪610."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "B(n)",
+            "reason": "practice-linear",
+            "kind": "expression",
+            "target": "160+10*n"
+          },
+          {
+            "label": {
+              "he": "מספר צופים בשוויון",
+              "en": "Audience at equal cost"
+            },
+            "reason": "practice-intersection",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "20"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר מרבי של צופים",
+              "en": "Maximum audience"
+            },
+            "reason": "practice-budget",
+            "kind": "numbers",
+            "targets": [
+              "45"
+            ]
+          },
+          {
+            "label": {
+              "he": "א זול יותר במספר המרבי?",
+              "en": "Is A cheaper at that maximum?"
+            },
+            "reason": "practice-compare",
+            "from": [
+              1,
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ]
   },
@@ -837,6 +1040,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035172", "year": 2025, "sitting": 6, "question": "6", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35172.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -1230,6 +1434,93 @@
             "correct": 0
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בחנות ציוד, `20%` הנחה על תיק שמחירו `150` ₪. אחר כך מוסיפים `12` ₪ למשלוח. כמה משלמים בסך הכול?",
+          "en": "An equipment shop discounts a ₪150 bag by 20%, then adds ₪12 delivery. What is the total bill?"
+        },
+        "solution": {
+          "he": "לאחר ההנחה מחיר התיק הוא `150·0.8=120` ₪. המשלוח מתווסף לאחר מכן ולכן משלמים `132` ₪.",
+          "en": "The discounted bag costs 150·0.8=₪120. Adding delivery gives ₪132."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר התיק אחרי הנחה",
+              "en": "Discounted bag price"
+            },
+            "reason": "practice-percent",
+            "kind": "numbers",
+            "targets": [
+              "120"
+            ]
+          },
+          {
+            "label": {
+              "he": "סך התשלום",
+              "en": "Total bill"
+            },
+            "reason": "practice-sum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "132"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "חוג מוכר `40` ערכות יצירה. הכנת כל ערכה עולה `18` ₪, והדוכן עולה `180` ₪. `30` ערכות נמכרו במחיר מלא של `36` ₪, והשאר בהנחה של `25%`.\nא. מה הפדיון?\nב. מה הרווח לאחר כל ההוצאות?\nג. אם רוצים להרוויח לפחות `400` ₪ ומוכרים שוב `30` במחיר מלא, מה המחיר הנמוך ביותר בשקלים שלמים לכל אחת מעשר הנותרות?",
+          "en": "A club sells 40 craft kits. Each costs ₪18 to make, and the stall costs ₪180. It sells 30 at the full price of ₪36 and the rest at a 25% discount.\n(a) Find the revenue.\n(b) Find the profit after all costs.\n(c) Next time 30 sell at full price again. What is the lowest whole-shekel price for each of the remaining ten that gives at least ₪400 profit?"
+        },
+        "solution": {
+          "he": "עשר הערכות הוזלו ל־`27` ₪ כל אחת, ולכן הפדיון `1080+270=1350` ₪. העלות `900` ₪ והרווח `450` ₪. כדי להרוויח `400` ₪ דרוש פדיון של `1300` ₪. חסרים `220` ₪ אחרי המכירה במחיר מלא, כלומר `22` ₪ לערכה.",
+          "en": "The ten discounted kits bring in ₪27 each. Revenue is 1080+270=₪1,350. Costs total ₪900, so profit is ₪450. The target requires revenue of ₪1,300. The ten kits must bring in another ₪220, or ₪22 each."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "פדיון בשקלים",
+              "en": "Revenue in shekels"
+            },
+            "reason": "practice-percent",
+            "kind": "numbers",
+            "targets": [
+              "1350"
+            ]
+          },
+          {
+            "label": {
+              "he": "רווח בשקלים",
+              "en": "Profit in shekels"
+            },
+            "reason": "practice-profit",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "450"
+            ]
+          },
+          {
+            "label": {
+              "he": "מחיר מזערי לערכה",
+              "en": "Minimum price per kit"
+            },
+            "reason": "practice-budget",
+            "kind": "numbers",
+            "targets": [
+              "22"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1248,6 +1539,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035172", "year": 2025, "sitting": 1, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35172.PDF#page=3"},
     "questions": [
       {
         "prompt": {
@@ -1629,6 +1921,93 @@
             "correct": 2
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "למלבן היקף של `28` מ׳. צלע אחת אורכה `5` מ׳. מה אורך הצלע הסמוכה ומה השטח?",
+          "en": "A rectangle has perimeter 28 m and one side of 5 m. Find the adjacent side and the area."
+        },
+        "solution": {
+          "he": "סכום צלעות סמוכות הוא `14`, ולכן הצלע השנייה באורך `9` מ׳ והשטח `45` מ״ר.",
+          "en": "Adjacent sides sum to 14. The other side is 9 m and the area is 45 m²."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "אורך במטרים",
+              "en": "Length in metres"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "9"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח במ״ר",
+              "en": "Area in m²"
+            },
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "45"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "לרשות גינה קהילתית `40` מ׳ גדר. קיר ישר משמש צלע של ערוגה מלבנית, וגודרים את שלוש הצלעות האחרות.\nא. סמנו ב־`x` את רוחב הערוגה בניצב לקיר וכתבו ביטוי לשטחה.\nב. מצאו את הרוחב ואת השטח המרבי.\nג. העירייה הגבילה את אורך הערוגה לאורך הקיר ל־`16` מ׳. מה השטח המרבי כעת? נמקו.",
+          "en": "A community garden has 40 m of fencing. A straight wall forms one side of a rectangular bed, and the other three sides are fenced.\n(a) Let x be the width perpendicular to the wall. Express the area.\n(b) Find the width giving maximum area and the area itself.\n(c) The council limits the side along the wall to 16 m. What is the new maximum area? Explain."
+        },
+        "solution": {
+          "he": "האורך לאורך הקיר הוא `40−2x` ולכן השטח `40x−2x²`. הקודקוד מתקבל ב־`x=10`, והשטח `200` מ״ר. המגבלה מחייבת `x≥12` אם משתמשים בכל הגדר. השטח יורד מכאן והלאה, ולכן בוחרים `12` על `16` ומקבלים `192` מ״ר. השארת גדר פנויה לא תגדיל את השטח כי אפשר להרחיב את הערוגה.",
+          "en": "The side along the wall is 40−2x. The quadratic area peaks at x=10 with 200 m². Using all the fence, the new restriction gives x≥12, where the area decreases. The optimum is 12 by 16, or 192 m². Any unused fence could instead increase the width."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "A(x)",
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "40*x-2*x^2"
+          },
+          {
+            "label": {
+              "he": "רוחב ושטח מרבי",
+              "en": "Width and maximum area"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10",
+              "200"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח מרבי לאחר ההגבלה",
+              "en": "Maximum under the restriction"
+            },
+            "reason": "practice-optimize",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "192"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1647,6 +2026,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035172", "year": 2022, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35172.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -2033,6 +2413,95 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "שביל ישר אורכו `1.8` ק״מ. בקצב של `4.5` קמ״ש, כמה דקות אורכת ההליכה?",
+          "en": "A straight path is 1.8 km long. How many minutes does the walk take at 4.5 km/h?"
+        },
+        "solution": {
+          "he": "מחלקים מרחק במהירות ומקבלים `0.4` שעות. מכפילים ב־`60` ומקבלים `24` דקות.",
+          "en": "Divide distance by speed to get 0.4 hours. Multiplication by 60 gives 24 minutes."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "זמן בדקות",
+              "en": "Time in minutes"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "24"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "שתי דרכים מובילות מתחנה למרכז מבקרים. השביל הסלול עובר `1.2` ק״מ מזרחה ואז `0.9` ק״מ צפונה. שביל העפר מחבר את אותן נקודות בקו ישר.\nא. מצאו את אורכי שתי הדרכים.\nב. על השביל הסלול הולכים במהירות `5.25` קמ״ש ועל שביל העפר במהירות `3` קמ״ש. בכמה דקות מהירה הדרך המהירה יותר?\nג. מה המהירות המזערית על שביל העפר שתאפשר להגיע בזמן שאורכת ההליכה בשביל הסלול?",
+          "en": "Two routes lead from a station to a visitor centre. The paved path goes 1.2 km east then 0.9 km north. A dirt path joins the same endpoints directly.\n(a) Find both lengths.\n(b) Walking speeds are 5.25 km/h on pavement and 3 km/h on dirt. How many minutes does the faster route save?\n(c) What minimum dirt-path speed would match or beat the paved time?"
+        },
+        "solution": {
+          "he": "הדרך הסלולה אורכה `2.1` ק״מ. לפי פיתגורס אורך האלכסון `1.5` ק״מ. הזמנים הם `24` ו־`30` דקות, כך שהסלול חוסך `6` דקות. בשביל העפר דרושה מהירות של לפחות `1.5/0.4=3.75` קמ״ש.",
+          "en": "The paved length is 2.1 km. Pythagoras gives a 1.5 km diagonal. The times are 24 and 30 minutes, so the paved path saves 6 minutes. Covering 1.5 km in 0.4 hours requires at least 3.75 km/h."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מרחק סלול בק״מ",
+              "en": "Paved distance in km"
+            },
+            "reason": "practice-sum",
+            "kind": "numbers",
+            "targets": [
+              "2.1"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרחק עפר בק״מ",
+              "en": "Dirt distance in km"
+            },
+            "reason": "practice-pythagoras",
+            "kind": "numbers",
+            "targets": [
+              "1.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "דקות שנחסכו",
+              "en": "Minutes saved"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "מהירות הסף בקמ״ש",
+              "en": "Threshold speed in km/h"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3.75"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2059,6 +2528,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035371", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35371.PDF#page=12"},
     "questions": [
       {
         "prompt": {
@@ -2434,6 +2904,104 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בשלושה ימי פתיחה ביקרו בספרייה `12`, `18` ו־`15` תלמידים. כמה תלמידים צריכים לבקר ביום הרביעי כדי שהממוצע יהיה `16`?",
+          "en": "A library recorded 12, 18 and 15 pupil visits on three opening days. How many visits on day four would bring the mean to 16?"
+        },
+        "solution": {
+          "he": "סך הביקורים הדרוש הוא `4·16=64`. בשלושת הימים היו `45`, ולכן דרושים עוד `19`.",
+          "en": "The four-day total must be 64. The first three days account for 45, leaving 19."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ביקורים ביום הרביעי",
+              "en": "Visits on day four"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "19"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "בסקר תיקוני אופניים נרשם מספר התיקונים לכל רוכב בשנה. לארבעה רוכבים היו `0` תיקונים, לארבעה היה תיקון אחד ולארבעה היו `2` תיקונים. לשאר היו `3` תיקונים. הממוצע היה `1.5`.\nא. כמה רוכבים דיווחו על `3` תיקונים?\nב. מצאו את החציון.\nג. התברר שאחד המדווחים על `3` התכוון ל־`7`. מצאו את הממוצע המתוקן והסבירו אם החציון השתנה.",
+          "en": "Cyclists reported their number of repairs last year. Four reported 0, four reported 1 and four reported 2. Everyone else reported 3. The mean was 1.5.\n(a) How many reported 3?\n(b) Find the median.\n(c) One report of 3 should have been 7. Find the revised mean and explain whether the median changed."
+        },
+        "solution": {
+          "he": "אם `k` רוכבים דיווחו על `3`, מתקיים `12+3k=1.5(12+k)`, ולכן `k=4`. מבין `16` הדיווחים, במקום השמיני מופיע `1` ובתשיעי `2`, ולכן החציון `1.5`. התיקון מגדיל את הסכום מ־`24` ל־`28` ואת הממוצע ל־`1.75`. שתי המדידות האמצעיות נשארות במקומן.",
+          "en": "Let k report 3 repairs. Then 12+3k=1.5(12+k), so k=4. Among 16 reports, the eighth is 1 and the ninth is 2, giving median 1.5. The correction raises the total from 24 to 28 and the mean to 1.75. Both middle positions stay the same."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הרוכבים שדיווחו על 3",
+              "en": "Number reporting 3"
+            },
+            "reason": "practice-weighted",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "חציון",
+              "en": "Median"
+            },
+            "reason": "practice-orderedData",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "ממוצע מתוקן",
+              "en": "Revised mean"
+            },
+            "reason": "practice-mean",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1.75"
+            ]
+          },
+          {
+            "label": {
+              "he": "החציון השתנה?",
+              "en": "Did the median change?"
+            },
+            "reason": "practice-orderedData",
+            "from": [
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -2460,6 +3028,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035371", "year": 2025, "sitting": 6, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35371.PDF#page=6"},
     "questions": [
       {
         "prompt": {
@@ -2840,6 +3409,96 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בקופסה `3` אסימונים כחולים ו־`2` לבנים. מוציאים שניים באקראי ללא החזרה. אם הראשון כחול, מה ההסתברות שהשני לבן?",
+          "en": "A box contains 3 blue and 2 white tokens. Two are drawn at random without replacement. If the first is blue, what is the probability the second is white?"
+        },
+        "solution": {
+          "he": "נשארו `4` אסימונים, ובהם `2` לבנים. ההסתברות היא חצי.",
+          "en": "Four tokens remain and two are white. The probability is one half."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P",
+            "reason": "practice-conditional",
+            "kind": "numbers",
+            "targets": [
+              "1/2"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "במגירה `4` מעטפות עם כרטיס זוגי ו־`6` עם כרטיס יחיד. בוחרים שתי מעטפות באקראי ללא החזרה.\nא. מה ההסתברות ששתי המעטפות מכילות כרטיס זוגי?\nב. מה ההסתברות שמתקבל כרטיס זוגי אחד בדיוק?\nג. המארגנת מציעה להחזיר את המעטפה הראשונה ולערבב לפני הבחירה השנייה. האם הדבר מגדיל את הסיכוי לקבל כרטיס זוגי אחד בדיוק? חשבו והשוו.",
+          "en": "Four envelopes contain a double ticket and six a single ticket. Two envelopes are selected at random without replacement.\n(a) Find the probability of two double tickets.\n(b) Find the probability of exactly one double ticket.\n(c) The organiser suggests replacing the first envelope and mixing before the second draw. Would this increase the probability in (b)? Calculate and compare."
+        },
+        "solution": {
+          "he": "לשני כרטיסים זוגיים ההסתברות `4/10·3/9=2/15`. כרטיס זוגי אחד יכול להיבחר ראשון או שני, ולכן ההסתברות `2·4·6/90=8/15`. עם החזרה מקבלים `2·0.4·0.6=0.48`, קטן מ־`8/15`.",
+          "en": "Two doubles have probability (4/10)(3/9)=2/15. Exactly one can occur in either order, giving 2·4·6/90=8/15. With replacement it becomes 2·0.4·0.6=0.48, which is smaller."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "שניים זוגיים",
+              "en": "Two double tickets"
+            },
+            "reason": "practice-product",
+            "kind": "numbers",
+            "targets": [
+              "2/15"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחד זוגי ללא החזרה",
+              "en": "Exactly one without replacement"
+            },
+            "reason": "practice-union",
+            "kind": "numbers",
+            "targets": [
+              "8/15"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחד זוגי עם החזרה",
+              "en": "Exactly one with replacement"
+            },
+            "reason": "practice-independent",
+            "kind": "numbers",
+            "targets": [
+              "0.48"
+            ]
+          },
+          {
+            "label": {
+              "he": "ההסתברות גדלה?",
+              "en": "Does the probability increase?"
+            },
+            "reason": "practice-compare",
+            "from": [
+              2,
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -2858,6 +3517,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035371", "year": 2025, "sitting": 1, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35371.PDF#page=12"},
     "questions": [
       {
         "prompt": {
@@ -3240,6 +3900,105 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "מלאי של `800` ליטר קטן ב־`5%` בכל שבוע. כמה ליטרים נשארים אחרי שבועיים?",
+          "en": "A stock of 800 litres falls by 5% each week. How much remains after two weeks?"
+        },
+        "solution": {
+          "he": "בכל שבוע נשארים `95%` מהכמות הקודמת. אחרי שבועיים הכמות היא `800·0.95²=722` ליטר.",
+          "en": "Each week preserves 95% of the previous quantity. After two weeks the stock is 800·0.95²=722 litres."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "כמות בליטרים",
+              "en": "Litres remaining"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "722"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "שני בתי ספר אוספים נייר למחזור. בחודש הראשון אסף ניצן `500` ק״ג ודרור `650` ק״ג. בכל חודש כמות האיסוף של ניצן גדלה ב־`10%`, ובדרור אוספים `650` ק״ג בכל חודש.\nא. כמה אסף ניצן בחודש השלישי?\nב. באיזה חודש לראשונה יאסוף ניצן יותר מדרור באותו חודש?\nג. בתום החודש הזה, האם גם הכמות המצטברת של ניצן גדולה יותר? נמקו במספרים.",
+          "en": "Two schools collect paper. In month one Nitzan collects 500 kg and Dror 650 kg. Nitzan’s monthly amount grows by 10% each month. Dror always collects 650 kg.\n(a) How much does Nitzan collect in month three?\n(b) In which month does Nitzan first collect more than Dror that month?\n(c) By then, has Nitzan also collected more in total? Support your answer with both totals."
+        },
+        "solution": {
+          "he": "הכמויות בניצן הן `500`, `550`, `605` ו־`665.5` ק״ג. החודש הרביעי הוא הראשון שבו עברו `650` ק״ג. במצטבר אסף ניצן `2320.5` ק״ג, לעומת `2600` ק״ג בדרור, ולכן דרור עדיין מוביל.",
+          "en": "Nitzan’s monthly amounts are 500, 550, 605 and 665.5 kg. Month four is the first above 650. Nitzan totals 2,320.5 kg and Dror totals 2,600 kg, so Dror still leads overall."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "כמות בחודש השלישי",
+              "en": "Month-three amount"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "605"
+            ]
+          },
+          {
+            "label": {
+              "he": "החודש הראשון שבו ניצן עובר את דרור",
+              "en": "First month Nitzan exceeds Dror"
+            },
+            "reason": "practice-compare",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכומים בק״ג, ניצן ואז דרור",
+              "en": "Totals in kg, Nitzan then Dror"
+            },
+            "reason": "practice-sum",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2320.5",
+              "2600"
+            ]
+          },
+          {
+            "label": {
+              "he": "ניצן מוביל במצטבר?",
+              "en": "Does Nitzan lead overall?"
+            },
+            "reason": "practice-compare",
+            "from": [
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -3258,6 +4017,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=10"},
     "questions": [
       {
         "prompt": {
@@ -3617,6 +4377,116 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בכניסה למנהרה, גובה הקשת במטרים הוא `h=4−x²`, כאשר `x` הוא המרחק האופקי המסומן ממרכז הפתח. מה רוחב הפתח בגובה הקרקע?",
+          "en": "A tunnel arch has height h=4−x² metres, where x is signed horizontal distance from the centre. How wide is the opening at ground level?"
+        },
+        "solution": {
+          "he": "הגובה מתאפס ב־`x=−2` וב־`x=2`, ולכן הרוחב הוא `4` מ׳.",
+          "en": "The height vanishes at x=−2 and x=2. Their separation is 4 m."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "נקודות אפס, ערכי x",
+              "en": "Zeros, x-values"
+            },
+            "reason": "practice-equation",
+            "kind": "set",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "רוחב במטרים",
+              "en": "Width in metres"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "לשער קשת שגובהה מעל הקרקע, במטרים, הוא `h(x)=5−0.2x²`. מרכז השער ב־`x=0`.\nא. מה רוחב הפתח בקרקע?\nב. חשבו את רוחב הפתח בגובה `3.2` מ׳.\nג. משאית ברוחב `5.8` מ׳ ובגובה `3.2` מ׳ עוברת במרכז השער. נדרש מרווח אופקי של `15` ס״מ לפחות מכל צד גם בגובה הגג. האם ניתן לאשר את המעבר?",
+          "en": "An arched gateway has height h(x)=5−0.2x² metres above ground, centred at x=0.\n(a) Find its ground-level width.\n(b) Find the width at height 3.2 m.\n(c) A truck 5.8 m wide and 3.2 m high drives through the centre. It needs at least 15 cm of horizontal clearance on each side, including at roof height. Can the crossing be approved?"
+        },
+        "solution": {
+          "he": "בקרקע `x²=25` ולכן הרוחב `10` מ׳. בגובה הגג `x²=9` והרוחב `6` מ׳. נשארים `0.2` מ׳ בסך הכול, כלומר `10` ס״מ מכל צד. המרווח הנדרש אינו מתקיים.",
+          "en": "At ground level x²=25, so the opening spans 10 m. At the roof x²=9, giving a width of 6 m. Only 0.2 m remains, or 10 cm on each side. This falls short of 15 cm."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "רוחב בקרקע במטרים",
+              "en": "Ground width in metres"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "רוחב בגובה הגג במטרים",
+              "en": "Roof-level width in metres"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרווח בס״מ מכל צד",
+              "en": "Clearance per side in cm"
+            },
+            "reason": "practice-difference",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "לאשר מעבר?",
+              "en": "Approve the crossing?"
+            },
+            "reason": "practice-compare",
+            "from": [
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -3635,6 +4505,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -4041,6 +4912,130 @@
             "correct": 1
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "חבילת מדבקות קטנה צורכת `2` גיליונות וחבילה גדולה `3`. יש `30` גיליונות. לאחר הכנת `6` חבילות קטנות, כמה חבילות גדולות שלמות ניתן להכין לכל היותר?",
+          "en": "A small sticker pack uses 2 sheets and a large pack uses 3. There are 30 sheets. After making 6 small packs, how many whole large packs can be made at most?"
+        },
+        "solution": {
+          "he": "הקטנות צורכות `12` גיליונות. ב־`18` הנותרים ניתן להכין `6` חבילות גדולות.",
+          "en": "The small packs use 12 sheets. The remaining 18 make 6 large packs."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספר חבילות גדולות",
+              "en": "Large packs"
+            },
+            "reason": "practice-constraints",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "בית מלאכה מייצר צעצועים משני סוגים. צעצוע א צורך `2` יחידות עץ ושעת עבודה ומניב רווח של `40` ₪. צעצוע ב צורך יחידת עץ ושתי שעות ומניב `50` ₪. זמינות `24` יחידות עץ ו־`24` שעות.\nא. כתבו שני אילוצים עבור מספרי הצעצועים `x` ו־`y`.\nב. כמה מכל סוג כדאי לייצר ומה הרווח המרבי? נמקו לפי קודקודי התחום.\nג. אם הרווח מצעצוע ב יעלה ל־`90` ₪, האם אותה תוכנית עדיין מיטבית? מצאו את הרווח החדש המרבי.",
+          "en": "A workshop makes two toys. Toy A uses 2 units of wood and 1 hour, earning ₪40. Toy B uses 1 unit of wood and 2 hours, earning ₪50. There are 24 wood units and 24 hours.\n(a) Write both resource constraints for x toys A and y toys B.\n(b) Which mix maximises profit, and what is that profit? Use the feasible vertices to justify it.\n(c) If toy B earns ₪90, is that mix still best? Find the new maximum."
+        },
+        "solution": {
+          "he": "האילוצים הם `2x+y≤24` ו־`x+2y≤24`, עם `x,y` שלמים ואי־שליליים. הקודקודים הם `(0,0),(12,0),(8,8),(0,12)`. הרווחים הם `0,480,720,600` ₪. כשהרווח מב עולה, מתקבלים `0,480,1040,1080` ₪ בהתאמה, ולכן כדאי לייצר `12` צעצועים מסוג ב בלבד.",
+          "en": "The constraints are 2x+y≤24 and x+2y≤24 for nonnegative integers x,y. At (0,0),(12,0),(8,8),(0,12) the profits are ₪0, 480, 720 and 600. After the change they become ₪0, 480, 1,040 and 1,080, so making only 12 of B is best."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ישר הגבול של אילוץ העץ",
+              "en": "Boundary equation for the wood constraint"
+            },
+            "reason": "practice-constraints",
+            "kind": "equation",
+            "target": "2*x+y=24"
+          },
+          {
+            "label": {
+              "he": "ישר הגבול של אילוץ העבודה",
+              "en": "Boundary equation for the time constraint"
+            },
+            "reason": "practice-constraints",
+            "kind": "equation",
+            "target": "x+2*y=24"
+          },
+          {
+            "label": {
+              "he": "האם הראשית בצד האפשרי של שני הישרים?",
+              "en": "Is the origin on the feasible side of both lines?"
+            },
+            "reason": "practice-constraints",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "קודקוד החיתוך (x,y)",
+              "en": "Resource intersection (x,y)"
+            },
+            "reason": "practice-intersection",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8",
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "תוכנית ורווח לפני השינוי (x,y,₪)",
+              "en": "Original optimum (x,y,₪)"
+            },
+            "reason": "practice-optimize",
+            "from": [
+              3,
+              4
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8",
+              "8",
+              "720"
+            ]
+          },
+          {
+            "label": {
+              "he": "תוכנית ורווח לאחר השינוי (x,y,₪)",
+              "en": "Revised optimum (x,y,₪)"
+            },
+            "reason": "practice-optimize",
+            "kind": "numbers",
+            "targets": [
+              "0",
+              "12",
+              "1080"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -4071,6 +5066,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=8"},
     "questions": [
       {
         "prompt": {
@@ -4404,6 +5400,79 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "זמני ריצה מתפלגים נורמלית עם ממוצע `50` שניות וסטיית תקן של `4` שניות. כמה סטיות תקן מתחת לממוצע נמצא זמן של `44` שניות?",
+          "en": "Race times are normally distributed with mean 50 s and standard deviation 4 s. How many standard deviations below the mean is 44 s?"
+        },
+        "solution": {
+          "he": "הפער הוא `6` שניות. מחלקים ב־`4` ומקבלים מרחק של `1.5` סטיות תקן מתחת לממוצע.",
+          "en": "The gap is 6 seconds. Dividing by 4 gives a distance of 1.5 standard deviations below the mean."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מרחק בסטיות תקן",
+              "en": "Distance in standard deviations"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "1.5"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "משקלי כיכרות לחם מתפלגים נורמלית סביב `500` גרם. משקל של `530` גרם נמצא סטיית תקן וחצי מעל הממוצע.\nא. מצאו את סטיית התקן.\nב. המאפייה אורזת בנפרד כיכרות שמשקלן מתחת ל־`480` גרם או מעל `520` גרם. לפי דיאגרמת חצאי סטיית התקן, כמה מתוך `600` כיכרות צפויות להיארז בנפרד?\nג. אם סטיית התקן תקטן ל־`10` גרם והממוצע יישאר בעינו, כמה צפויות להיארז בנפרד?",
+          "en": "Loaf weights are normally distributed around 500 g. A 530 g loaf is 1.5 standard deviations above the mean.\n(a) Find the standard deviation.\n(b) Loaves under 480 g or over 520 g are packed separately. Using the half-standard-deviation bands, estimate how many of 600 will be packed separately.\n(c) Estimate again if the standard deviation falls to 10 g while the mean stays fixed."
+        },
+        "solution": {
+          "he": "סטיית התקן היא `30/1.5=20` גרם. בין הגבולות נמצאים `2·(19%+15%)=68%`, ולכן מחוץ להם `32%`, כ־`192` כיכרות. לאחר השינוי הגבולות מרוחקים שתי סטיות תקן. בכל זנב נותרו כ־`2%`, ולכן כ־`24` כיכרות ייארזו בנפרד.",
+          "en": "The standard deviation is 30/1.5=20 g. The middle covers 2·(19%+15%)=68%, leaving 32%, or about 192 loaves. After the change the limits are two standard deviations away. Each tail contains about 2%, giving about 24 loaves in total."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "סטיית תקן בגרמים",
+              "en": "Standard deviation in grams"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "20"
+            ]
+          },
+          {
+            "label": {
+              "he": "אומדן לפני השינוי",
+              "en": "Estimate before the change"
+            },
+            "reason": "practice-normal",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "192"
+            ]
+          },
+          {
+            "label": {
+              "he": "אומדן אחרי השינוי",
+              "en": "Estimate after the change"
+            },
+            "reason": "practice-normal",
+            "kind": "numbers",
+            "targets": [
+              "24"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -4426,6 +5495,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "6", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=14"},
     "questions": [
       {
         "prompt": {
@@ -4791,6 +5861,76 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "מגירת אחסון פתוחה מלמעלה, באורך `30` ס״מ, ברוחב `20` ס״מ ובגובה `10` ס״מ (מידות פנימיות). איזה שטח מצפים אם מצפים מבפנים רק את התחתית ואת ארבע הדפנות?",
+          "en": "An open drawer is 30 cm long, 20 cm wide and 10 cm high. What area is lined if only the inner base and four walls are covered? Use the stated inner dimensions."
+        },
+        "solution": {
+          "he": "השטח הוא `30·20+2·30·10+2·20·10=1600` סמ״ר.",
+          "en": "Add the base and two pairs of walls: 30·20+2·30·10+2·20·10=1,600 cm²."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "שטח בסמ״ר",
+              "en": "Area in cm²"
+            },
+            "reason": "practice-surface",
+            "kind": "numbers",
+            "targets": [
+              "1600"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "תיבת תצוגה פתוחה מלמעלה, שמידותיה הפנימיות `50` על `30` ס״מ וגובהה `40` ס״מ, מצופה מבפנים בתחתית ובארבע הדפנות. מזניחים את עובי החומר.\nא. כמה סמ״ר ציפוי דרושים?\nב. ממלאים את התיבה במים עד שלושה רבעים מגובהה. כמה ליטרים יש בה?\nג. מכניסים גוף אטום שנפחו `3` ליטרים ושוקע כולו. בכמה ס״מ יעלו פני המים?",
+          "en": "An open display tank has inner base dimensions 50 by 30 cm and height 40 cm. Its base and four walls are lined. Ignore material thickness.\n(a) How many cm² of lining are needed?\n(b) The tank is filled to three quarters of its height. How many litres does it hold then?\n(c) A sealed object of volume 3 litres is fully submerged. By how many cm does the water rise?"
+        },
+        "solution": {
+          "he": "שטח הבסיס `1500` סמ״ר והדפנות יחד `2·40·(50+30)=6400` סמ״ר, סך הכול `7900`. גובה המים `30` ס״מ ולכן הנפח `45000` סמ״ק, שהם `45` ליטרים. הגוף דוחה `3000` סמ״ק מים. חלוקה בשטח הבסיס נותנת עלייה של `2` ס״מ.",
+          "en": "The base covers 1,500 cm² and the walls cover 2·40·(50+30)=6,400 cm², for 7,900 in all. Water depth is 30 cm, giving 45,000 cm³ or 45 litres. The object displaces 3,000 cm³. Dividing by 1,500 gives a 2 cm rise."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "שטח ציפוי בסמ״ר",
+              "en": "Lining area in cm²"
+            },
+            "reason": "practice-surface",
+            "kind": "numbers",
+            "targets": [
+              "7900"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח מים בליטרים",
+              "en": "Water volume in litres"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "45"
+            ]
+          },
+          {
+            "label": {
+              "he": "עלייה בס״מ",
+              "en": "Rise in cm"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4809,6 +5949,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=12"},
     "questions": [
       {
         "prompt": {
@@ -5179,6 +6320,99 @@
             "kind": "numbers",
             "targets": [
               "4*6-2*3-3"
+            ]
+          }
+        ]
+      },
+      {
+        "cubePlan": [[2, 1, 3], [1, 4, 0]],
+        "prompt": {
+          "he": "היעזרו בתרשים הגבהים. מהו גובה המבנה הנראה מלפנים בכל אחד משלושת הטורים, משמאל לימין?",
+          "en": "Use the height plan. From the front, what height is visible in each of the three columns from left to right?"
+        },
+        "solution": {
+          "he": "בכל טור בוחרים את הגובה הגדול מבין שתי הערמות, ולכן המבט הוא `2,4,3`.",
+          "en": "Each front column shows the taller of the two stacks behind it, giving 2,4,3."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "גבהים משמאל לימין",
+              "en": "Heights from left to right"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "4",
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "cubePlan": [[3, 1, 0], [2, 2, 1]],
+        "prompt": {
+          "he": "בונים מבנה קוביות לפי תרשים הגבהים שלפניכם.\nא. כמה קוביות יש בו ומהם גובהי המבט מלפנים?\nב. מוסיפים קובייה אחת מעל ערמה קיימת. בכמה מקומות שונים אפשר להניחה בלי לשנות את המבט מלפנים?\nג. בכמה מן המקומות האלה יישאר גם המבט מימין ללא שינוי? הסבירו כיצד בדקתם.",
+          "en": "A cube building is made according to the height plan shown.\n(a) How many cubes are there, and what are the front-view heights?\n(b) Add one cube on top of an existing stack. How many placements preserve the front view?\n(c) How many of those also preserve the right-side view? Explain how you checked."
+        },
+        "solution": {
+          "he": "יש `9` קוביות. המבט הקדמי הוא `3,2,1`. אפשר להגביה את הערמה הקדמית האמצעית מ־`1` ל־`2`, או את השמאלית האחורית מ־`2` ל־`3`. רק האפשרות הראשונה משאירה את גובה השורה האחורית `2` ואת הקדמית `3`, ולכן שומרת גם על המבט מימין.",
+          "en": "There are 9 cubes, and the front heights are 3,2,1. Raise the middle front stack from 1 to 2, or the left rear stack from 2 to 3. Only the first preserves both row maxima, 3 in front and 2 behind, so only it preserves the right view."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספר קוביות",
+              "en": "Cube count"
+            },
+            "reason": "practice-sum",
+            "kind": "numbers",
+            "targets": [
+              "9"
+            ]
+          },
+          {
+            "label": {
+              "he": "מבט מלפנים",
+              "en": "Front heights"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "2",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "מיקומים המשמרים מבט קדמי",
+              "en": "Placements preserving front view"
+            },
+            "reason": "practice-projection",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מיקומים המשמרים את שני המבטים",
+              "en": "Placements preserving both views"
+            },
+            "reason": "practice-projection",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
             ]
           }
         ]

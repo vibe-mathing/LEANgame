@@ -1,6 +1,7 @@
 import { rational, add, mul } from './analytic-math.js';
 import { exactSquareRoot, graphCoefficients, matchesAnswer } from './analytic-answer.js';
 import { numberSyntax, numberValue } from './numeric-expression.js';
+import { correct as checkNumericStep } from './trig-practice-model.js';
 
 const fail = () => {
   throw Error('unsupported');
@@ -157,6 +158,8 @@ function fieldResult(f, raw) {
       const precision = digits === null ? defaultPrecision(value) : Number(digits);
       ok = numOK(text, value, precision);
       if (!ok && numberValue(value) !== 0 && numOK(text, '-(' + value + ')')) return 'sign';
+    } else if (type === 'real') {
+      ok = checkNumericStep({ type: 'rounded', value: answer }, [text]);
     } else if (type === 'estimate') {
       ok = answer.split(';').some((target) => numOK(text, target, 2));
     } else if (['percent', 'prob', 'table', 'tablepct'].includes(type)) {

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="270" viewBox="0 0 540 270">
+  <title>12 m × 9 m · 17 m</title>
+  <rect width="540" height="270" fill="white"/>
+  <g fill="none" stroke="#314653" stroke-width="2.1" stroke-linejoin="round">
+    <path d="M75 208 H320 L414 152 V40 H169 L75 96 Z M75 96 H320 L414 40 M320 96 V208"/>
+    <path d="M169 40 V152 H414 M75 208 L169 152" stroke="#74838a" stroke-dasharray="5 4"/>
+    <path d="M75 208 L414 152" stroke="#8b6b47" stroke-dasharray="7 4"/>
+    <path d="M75 208 L414 40" stroke="#18756c" stroke-width="3"/>
+  </g>
+  <g fill="#233747" font-family="Arial,sans-serif" font-size="18">
+    <text x="178" y="235">12 m</text><text x="372" y="202">9 m</text><text x="198" y="130" fill="#12625a">17 m</text>
+  </g>
+</svg>

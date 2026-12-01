@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="270" viewBox="0 0 540 270">
+  <title>ABC · AH ⟂ BC</title>
+  <rect width="540" height="270" fill="white"/>
+  <g fill="none" stroke="#243b50" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M125 215 L365 215 L125 35 Z"/>
+    <path d="M125 215 L211.4 99.8" stroke="#18756c" stroke-dasharray="6 4"/>
+    <path d="M125 202 H138 V215 M204.8 108.6 l8.8 6.6 6.6 -8.8" stroke-width="1.5"/>
+  </g>
+  <g fill="#243b50" font-family="Arial,sans-serif" font-size="18">
+    <text x="95" y="239">A (0,0)</text><text x="348" y="239">B (12,0)</text>
+    <text x="77" y="27">C (0,9)</text><text x="216" y="91">H</text>
+  </g>
+</svg>

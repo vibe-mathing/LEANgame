@@ -9,7 +9,9 @@
     {"fields":[{"label":["האם מרחק ההליכה חייב להיות 3 ק״מ?","Must the walk be exactly 3 km?"],"type":"binary","answer":"no"}],"review":["הבחינו בין השינוי במרחק מהבית לבין אורך המסלול. תארו מסלול אפשרי.","Distinguish distance from home from distance travelled. Describe a possible route."]},
     {"fields":[{"label":["C(F)","C(F)"],"type":"poly","answer":"F:(F-32)/1.8"},{"label":["C(59) [°C]","C(59) [°C]"],"type":"num","answer":"15"}]},
     {"fields":[{"label":["b [cm]","b [cm]"],"type":"num","answer":"9"}],"review":["בדקו את הנוסחה הסמלית על ידי הצבה מחדש בנוסחת השטח.","Check the rearranged formula by substituting it back into the area formula."]},
-    {"fields":[{"label":["האם אפשר למצע גם בדקה 5?","Does averaging also work at minute 5?"],"type":"binary","answer":"no"}],"review":["השוו את השיפוע משני צדי כל נקודת אמצע.","Compare the slopes on the two sides of each midpoint."]}
+    {"fields":[{"label":["האם אפשר למצע גם בדקה 5?","Does averaging also work at minute 5?"],"type":"binary","answer":"no"}],"review":["השוו את השיפוע משני צדי כל נקודת אמצע.","Compare the slopes on the two sides of each midpoint."]},
+    {"fields":[{"label":["תוספת בליטרים","Gain in litres"],"type":"num","answer":"18"},{"label":["קצב בליטרים לדקה","Rate in L/min"],"type":"num","answer":"6"}]},
+    {"fields":[{"label":["זמני החצייה בדקות","Crossing times in minutes"],"type":"set","answer":"1.5;8"},{"label":["זמן מעל הקו בדקות","Minutes above the mark"],"type":"num","answer":"6.5"},{"label":["דקות נוספות","Additional minutes"],"type":"num","answer":"6"}]}
   ],
   "3-linear": [
     {"fields":[{"label":["C(n)","C(n)"],"type":"poly","answer":"n:180+7*n"},{"label":["C(32) [₪]","C(32) [₪]"],"type":"num","answer":"404"}]},
@@ -21,7 +23,9 @@
     {"fields":[{"label":["האם מתאים מודל ליניארי?","Does a linear model fit?"],"type":"binary","answer":"no"}]},
     {"fields":[{"label":["t [min]","t [min]"],"type":"num","answer":"9"}]},
     {"fields":[],"review":["בדקו מה משתנה בהפרש בין מדידות ומה משתנה בערך ההתחלתי.","Check the difference between two readings and the initial reading separately."]},
-    {"fields":[{"label":["p [₪]","p [₪]"],"type":"num","answer":"12"},{"label":["עודף","Money left [₪]"],"type":"num","answer":"9"}]}
+    {"fields":[{"label":["p [₪]","p [₪]"],"type":"num","answer":"12"},{"label":["עודף","Money left [₪]"],"type":"num","answer":"9"}]},
+    {"fields":[{"label":["מחיר לעותק","Charge per copy"],"type":"num","answer":"6"},{"label":["תשלום קבוע","Fixed fee"],"type":"num","answer":"46"}]},
+    {"fields":[{"label":["B(n)","B(n)"],"type":"poly","answer":"n:160+10*n"},{"label":["מספר צופים בשוויון","Audience at equal cost"],"type":"num","answer":"20"},{"label":["מספר מרבי של צופים","Maximum audience"],"type":"num","answer":"45"},{"label":["א זול יותר במספר המרבי?","Is A cheaper at that maximum?"],"type":"binary","answer":"yes"}]}
   ],
   "3-word": [
     {"fields":[{"label":["₪","₪"],"type":"num","answer":"13"}]},
@@ -33,7 +37,9 @@
     {"fields":[{"label":["₪","₪"],"type":"num","answer":"1360"}]},
     {"fields":[{"label":["גודל האריזה הזולה לק״ג [kg]","Pack size with lower unit price [kg]"],"type":"num","answer":"1.2"},{"label":["חיסכון [₪/kg]","Saving [₪/kg]"],"type":"num","answer":"1.5"}]},
     {"fields":[{"label":["n","n"],"type":"num","answer":"42"}]},
-    {"fields":[{"label":["x [₪]","x [₪]"],"type":"interval","answer":"(250,inf)"}],"review":["מה קורה לשתי ההנחות במחיר הגבול?","Compare the discounts at the boundary."]}
+    {"fields":[{"label":["x [₪]","x [₪]"],"type":"interval","answer":"(250,inf)"}],"review":["מה קורה לשתי ההנחות במחיר הגבול?","Compare the discounts at the boundary."]},
+    {"fields":[{"label":["מחיר התיק אחרי הנחה","Discounted bag price"],"type":"num","answer":"120"},{"label":["סך התשלום","Total bill"],"type":"num","answer":"132"}]},
+    {"fields":[{"label":["פדיון בשקלים","Revenue in shekels"],"type":"num","answer":"1350"},{"label":["רווח בשקלים","Profit in shekels"],"type":"num","answer":"450"},{"label":["מחיר מזערי לערכה","Minimum price per kit"],"type":"num","answer":"22"}]}
   ],
   "3-area": [
     {"fields":[{"label":["A [m²]","A [m²]"],"type":"num","answer":"81"}]},
@@ -45,7 +51,9 @@
     {"fields":[{"label":["A [m²]","A [m²]"],"type":"num","answer":"96"}]},
     {"fields":[{"label":["A [m²]","A [m²]"],"type":"num","answer":"45"}]},
     {"fields":[{"label":["האם השטח אפשרי?","Is the area possible?"],"type":"binary","answer":"no"}]},
-    {"fields":[{"label":["x [m]","x [m]"],"type":"interval","answer":"[8,12]"}]}
+    {"fields":[{"label":["x [m]","x [m]"],"type":"interval","answer":"[8,12]"}]},
+    {"fields":[{"label":["אורך במטרים","Length in metres"],"type":"num","answer":"9"},{"label":["שטח במ״ר","Area in m²"],"type":"num","answer":"45"}]},
+    {"fields":[{"label":["A(x)","A(x)"],"type":"poly","answer":"x:40*x-2*x^2"},{"label":["רוחב ושטח מרבי","Width and maximum area"],"type":"ordered","answer":"10;200"},{"label":["שטח מרבי לאחר ההגבלה","Maximum under the restriction"],"type":"num","answer":"192"}]}
   ],
   "3-routes": [
     {"fields":[{"label":["v [km/h]","v [km/h]"],"type":"num","answer":"72"}]},
@@ -57,7 +65,9 @@
     {"fields":[{"label":["d [m]","d [m]"],"type":"num","answer":"105"}]},
     {"fields":[{"label":["בהליכה [km/h]","While walking [km/h]"],"type":"num","answer":"4"},{"label":["כולל עצירה [km/h]","Including stop [km/h]"],"type":"round","answer":"2:32/9"}]},
     {"fields":[{"label":["v [km/h]","v [km/h]"],"type":"num","answer":"12"}]},
-    {"fields":[{"label":["t [min]","t [min]"],"type":"num","answer":"15"}]}
+    {"fields":[{"label":["t [min]","t [min]"],"type":"num","answer":"15"}]},
+    {"fields":[{"label":["זמן בדקות","Time in minutes"],"type":"num","answer":"24"}]},
+    {"fields":[{"label":["מרחק סלול בק״מ","Paved distance in km"],"type":"num","answer":"2.1"},{"label":["מרחק עפר בק״מ","Dirt distance in km"],"type":"num","answer":"1.5"},{"label":["דקות שנחסכו","Minutes saved"],"type":"num","answer":"6"},{"label":["מהירות הסף בקמ״ש","Threshold speed in km/h"],"type":"num","answer":"3.75"}]}
   ],
   "3-stats": [
     {"fields":[{"label":["ממוצע","Mean"],"type":"num","answer":"4"},{"label":["שכיח","Mode"],"type":"num","answer":"3"},{"label":["חציון","Median"],"type":"num","answer":"3"}]},
@@ -69,7 +79,9 @@
     {"fields":[{"label":["σ [kg]","σ [kg]"],"type":"num","answer":"2"}]},
     {"fields":[{"label":["μ [min]","μ [min]"],"type":"num","answer":"38"},{"label":["σ [min]","σ [min]"],"type":"num","answer":"4"}]},
     {"fields":[{"label":["חציון","Median"],"type":"num","answer":"1"},{"label":["ממוצע","Mean"],"type":"num","answer":"1.05"}]},
-    {"fields":[{"label":["נתונים לפני ההוספה","Original data"],"type":"data","answer":"list"},{"label":["הערך שנוסף","Added value"],"type":"data","answer":"added"}],"custom":"median"}
+    {"fields":[{"label":["נתונים לפני ההוספה","Original data"],"type":"data","answer":"list"},{"label":["הערך שנוסף","Added value"],"type":"data","answer":"added"}],"custom":"median"},
+    {"fields":[{"label":["ביקורים ביום הרביעי","Visits on day four"],"type":"num","answer":"19"}]},
+    {"fields":[{"label":["מספר הרוכבים שדיווחו על 3","Number reporting 3"],"type":"num","answer":"4"},{"label":["חציון","Median"],"type":"num","answer":"1.5"},{"label":["ממוצע מתוקן","Revised mean"],"type":"num","answer":"1.75"},{"label":["החציון השתנה?","Did the median change?"],"type":"binary","answer":"no"}]}
   ],
   "3-prob": [
     {"fields":[{"label":["P","P"],"type":"prob","answer":"1/2"}]},
@@ -81,7 +93,9 @@
     {"fields":[{"label":["P","P"],"type":"prob","answer":"14/25"}]},
     {"fields":[{"label":["P","P"],"type":"prob","answer":"99/100"}]},
     {"fields":[{"label":["P","P"],"type":"prob","answer":"1/2"}]},
-    {"fields":[{"label":["n","n"],"type":"num","answer":"9"}]}
+    {"fields":[{"label":["n","n"],"type":"num","answer":"9"}]},
+    {"fields":[{"label":["P","P"],"type":"prob","answer":"1/2"}]},
+    {"fields":[{"label":["שניים זוגיים","Two double tickets"],"type":"prob","answer":"2/15"},{"label":["אחד זוגי ללא החזרה","Exactly one without replacement"],"type":"prob","answer":"8/15"},{"label":["אחד זוגי עם החזרה","Exactly one with replacement"],"type":"prob","answer":"0.48"},{"label":["ההסתברות גדלה?","Does the probability increase?"],"type":"binary","answer":"no"}]}
   ],
   "3-growth": [
     {"fields":[{"label":["n","n"],"type":"num","answer":"882"}]},
@@ -93,7 +107,9 @@
     {"fields":[{"label":["Δ","Δ"],"type":"num","answer":"4"}]},
     {"fields":[{"label":["ירידה [%]","Decrease [%]"],"type":"percent","answer":"10"}]},
     {"fields":[{"label":["₪","₪"],"type":"num","answer":"1320"}]},
-    {"fields":[{"label":["n","n"],"type":"num","answer":"3"}]}
+    {"fields":[{"label":["n","n"],"type":"num","answer":"3"}]},
+    {"fields":[{"label":["כמות בליטרים","Litres remaining"],"type":"num","answer":"722"}]},
+    {"fields":[{"label":["כמות בחודש השלישי","Month-three amount"],"type":"num","answer":"605"},{"label":["החודש הראשון שבו ניצן עובר את דרור","First month Nitzan exceeds Dror"],"type":"num","answer":"4"},{"label":["סכומים בק״ג, ניצן ואז דרור","Totals in kg, Nitzan then Dror"],"type":"ordered","answer":"2320.5;2600"},{"label":["ניצן מוביל במצטבר?","Does Nitzan lead overall?"],"type":"binary","answer":"no"}]}
   ],
   "3-quadratic": [
     {"fields":[{"label":["h(0) [m]","h(0) [m]"],"type":"num","answer":"2"}]},
@@ -105,7 +121,9 @@
     {"fields":[{"label":["Δx [m]","Δx [m]"],"type":"num","answer":"4"}]},
     {"fields":[{"label":["t [s]","t [s]"],"type":"num","answer":"5"}]},
     {"fields":[{"label":["a","a"],"type":"num","answer":"-2"},{"label":["S(6)","S(6)"],"type":"num","answer":"32"}]},
-    {"fields":[{"label":["d","d"],"type":"num","answer":"12"}]}
+    {"fields":[{"label":["d","d"],"type":"num","answer":"12"}]},
+    {"fields":[{"label":["נקודות אפס, ערכי x","Zeros, x-values"],"type":"set","answer":"-2;2"},{"label":["רוחב במטרים","Width in metres"],"type":"num","answer":"4"}]},
+    {"fields":[{"label":["רוחב בקרקע במטרים","Ground width in metres"],"type":"num","answer":"10"},{"label":["רוחב בגובה הגג במטרים","Roof-level width in metres"],"type":"num","answer":"6"},{"label":["מרווח בס״מ מכל צד","Clearance per side in cm"],"type":"num","answer":"10"},{"label":["לאשר מעבר?","Approve the crossing?"],"type":"binary","answer":"no"}]}
   ],
   "3-lp": [
     {"fields":[{"label":["x · התערובת הזולה [kg]","x · cheaper blend [kg]"],"type":"num","answer":"9"},{"label":["y · התערובת היקרה [kg]","y · dearer blend [kg]"],"type":"num","answer":"3"},{"label":["C [₪]","C [₪]"],"type":"num","answer":"57"}],"review":["הגדירו את שני המשתנים (x לתערובת הזולה), את האילוצים ואת פונקציית העלות.","Define both variables (x for the cheaper blend), the constraints and the objective."]},
@@ -117,7 +135,9 @@
     {"fields":[{"label":["p","p"],"type":"interval","answer":"(4,inf)"}]},
     {"fields":[{"label":["b","b"],"type":"num","answer":"23"},{"label":["האם הנקודה אפשרית?","Is the point feasible?"],"type":"binary","answer":"no"}]},
     {"fields":[{"label":["k","k"],"type":"interval","answer":"(0,2)"}]},
-    {"fields":[{"label":["k","k"],"type":"interval","answer":"[1,6]"}]}
+    {"fields":[{"label":["k","k"],"type":"interval","answer":"[1,6]"}]},
+    {"fields":[{"label":["מספר חבילות גדולות","Large packs"],"type":"num","answer":"6"}]},
+    {"fields":[{"label":["ישר הגבול של אילוץ העץ","Boundary equation for the wood constraint"],"type":"eq","answer":"2*x+y=24"},{"label":["ישר הגבול של אילוץ העבודה","Boundary equation for the time constraint"],"type":"eq","answer":"x+2*y=24"},{"label":["האם הראשית בצד האפשרי של שני הישרים?","Is the origin on the feasible side of both lines?"],"type":"binary","answer":"yes"},{"label":["קודקוד החיתוך (x,y)","Resource intersection (x,y)"],"type":"ordered","answer":"8;8"},{"label":["תוכנית ורווח לפני השינוי (x,y,₪)","Original optimum (x,y,₪)"],"type":"ordered","answer":"8;8;720"},{"label":["תוכנית ורווח לאחר השינוי (x,y,₪)","Revised optimum (x,y,₪)"],"type":"ordered","answer":"0;12;1080"}]}
   ],
   "3-normal": [
     {"fields":[{"label":["m [g]","m [g]"],"type":"num","answer":"84"}]},
@@ -129,7 +149,9 @@
     {"fields":[{"label":["%","%"],"type":"percent","answer":"84"}]},
     {"fields":[{"label":["σ [s]","σ [s]"],"type":"num","answer":"8"},{"label":["גבול תחתון [s]","Lower boundary [s]"],"type":"num","answer":"116"}]},
     {"fields":[{"label":["ציון יחסי גבוה יותר","Higher relative score"],"type":"choices","answer":"A;B:A"}]},
-    {"fields":[{"label":["d [mm]","d [mm]"],"type":"num","answer":"26"}]}
+    {"fields":[{"label":["d [mm]","d [mm]"],"type":"num","answer":"26"}]},
+    {"fields":[{"label":["מרחק בסטיות תקן","Distance in standard deviations"],"type":"num","answer":"1.5"}]},
+    {"fields":[{"label":["סטיית תקן בגרמים","Standard deviation in grams"],"type":"num","answer":"20"},{"label":["אומדן לפני השינוי","Estimate before the change"],"type":"num","answer":"192"},{"label":["אומדן אחרי השינוי","Estimate after the change"],"type":"num","answer":"24"}]}
   ],
   "3-solids": [
     {"fields":[{"label":["V [L]","V [L]"],"type":"num","answer":"12"}]},
@@ -141,7 +163,9 @@
     {"fields":[{"label":["n","n"],"type":"num","answer":"27"}]},
     {"fields":[{"label":["h [cm]","h [cm]"],"type":"num","answer":"12"}]},
     {"fields":[{"label":["h [cm]","h [cm]"],"type":"num","answer":"15"}]},
-    {"fields":[{"label":["h₂/h₁","h₂/h₁"],"type":"num","answer":"1/4"},{"label":["A₂/A₁","A₂/A₁"],"type":"num","answer":"1/2"}]}
+    {"fields":[{"label":["h₂/h₁","h₂/h₁"],"type":"num","answer":"1/4"},{"label":["A₂/A₁","A₂/A₁"],"type":"num","answer":"1/2"}]},
+    {"fields":[{"label":["שטח בסמ״ר","Area in cm²"],"type":"num","answer":"1600"}]},
+    {"fields":[{"label":["שטח ציפוי בסמ״ר","Lining area in cm²"],"type":"num","answer":"7900"},{"label":["נפח מים בליטרים","Water volume in litres"],"type":"num","answer":"45"},{"label":["עלייה בס״מ","Rise in cm"],"type":"num","answer":"2"}]}
   ],
   "3-views": [
     {"fields":[{"label":["n","n"],"type":"num","answer":"9"}]},
@@ -153,7 +177,9 @@
     {"fields":[{"label":["x","x"],"type":"num","answer":"4"},{"label":["גובה בחזית","Front heights"],"type":"ordered","answer":"2;4"}]},
     {"fields":[{"label":["n","n"],"type":"num","answer":"4"}]},
     {"fields":[{"label":["מספר קוביות","Cube count"],"type":"num","answer":"12"},{"label":["תכנית (שורה אחר שורה)","Plan (row by row)"],"type":"data","answer":"plan"}],"custom":"building","review":["הסבירו גם מדוע שום תכנית עם מבט החזית הנתון אינה יכולה להכיל יותר קוביות.","Also justify the upper bound for any plan with this front view."]},
-    {"fields":[{"label":["מספר פאות","Face count"],"type":"num","answer":"15"}]}
+    {"fields":[{"label":["מספר פאות","Face count"],"type":"num","answer":"15"}]},
+    {"fields":[{"label":["גבהים משמאל לימין","Heights from left to right"],"type":"ordered","answer":"2;4;3"}]},
+    {"fields":[{"label":["מספר קוביות","Cube count"],"type":"num","answer":"9"},{"label":["מבט מלפנים","Front heights"],"type":"ordered","answer":"3;2;1"},{"label":["מיקומים המשמרים מבט קדמי","Placements preserving front view"],"type":"num","answer":"2"},{"label":["מיקומים המשמרים את שני המבטים","Placements preserving both views"],"type":"num","answer":"1"}]}
   ],
   "4-stats": [
     {"fields":[{"label":["σ","σ"],"type":"round","answer":"2:sqrt(2)/2"}]},
@@ -165,7 +191,9 @@
     {"fields":[{"label":["r","r"],"type":"num","answer":"0.6"}]},
     {"fields":[{"label":["r של המדגם החזק","r of stronger sample"],"type":"num","answer":"-0.87"},{"label":["כיוון","Direction"],"type":"choices","answer":"+;-:-"}]},
     {"fields":[{"label":["ŷ(u)","ŷ(u)"],"type":"poly","answer":"u:2*u-1"}]},
-    {"fields":[{"label":["ŷ(50)","ŷ(50)"],"type":"num","answer":"45"}],"review":["האם 50 בתוך טווח המדגם, ומה ההנחה הנדרשת להמשך הישר?","Is 50 within the sample range, and what assumption does extending the line require?"]}
+    {"fields":[{"label":["ŷ(50)","ŷ(50)"],"type":"num","answer":"45"}],"review":["האם 50 בתוך טווח המדגם, ומה ההנחה הנדרשת להמשך הישר?","Is 50 within the sample range, and what assumption does extending the line require?"]},
+    {"fields":[{"label":["b","b"],"type":"num","answer":"7"},{"label":["ŷ(8)","ŷ(8)"],"type":"num","answer":"23"}]},
+    {"fields":[{"label":["ישר הרגרסיה","Regression line"],"type":"eq","answer":"y=4*x+20"},{"label":["בפועל פחות הניבוי","Observed minus predicted"],"type":"num","answer":"4"},{"label":["ניבוי ל־14 שעות","Prediction at 14 hours"],"type":"num","answer":"76"},{"label":["האם 14 שעות בתחום המדגם?","Are 14 hours inside the observed range?"],"type":"binary","answer":"no"}]}
   ],
   "4-normal": [
     {"fields":[{"label":["P","P"],"type":"table","answer":"0.7730;0.7733726476"}]},
@@ -177,7 +205,9 @@
     {"fields":[{"label":["σ [m]","σ [m]"],"type":"estimate","answer":"4;3.98781802166086"}]},
     {"fields":[{"label":["P","P"],"type":"table","answer":"0.1340;0.1336144025"}]},
     {"fields":[{"label":["μ","μ"],"type":"num","answer":"68"},{"label":["σ","σ"],"type":"estimate","answer":"8;8.013215324036818"}]},
-    {"fields":[{"label":["%","%"],"type":"tablepct","answer":"31.8;31.73105079"}]}
+    {"fields":[{"label":["%","%"],"type":"tablepct","answer":"31.8;31.73105079"}]},
+    {"fields":[{"label":["z","z"],"type":"num","answer":"1.5"},{"label":["אחוז מעל 82","Percentage above 82"],"type":"percent","answer":"6.68"}]},
+    {"fields":[{"label":["ממוצע וסטיית תקן","Mean and standard deviation"],"type":"ordered","answer":"40;6"},{"label":["מספר כיולים משוער","Estimated calibration count"],"type":"num","answer":"1365"},{"label":["אחוז לאחר העדכון","Percentage after the update"],"type":"percent","answer":"15.87"}]}
   ],
   "4-prob": [
     {"fields":[{"label":["P","P"],"type":"prob","answer":"12/25"}]},
@@ -189,7 +219,9 @@
     {"fields":[{"label":["P","P"],"type":"prob","answer":"5/12"}]},
     {"fields":[{"label":["P","P"],"type":"prob","answer":"3/7"}]},
     {"fields":[{"label":["P","P"],"type":"prob","answer":"1/2"}]},
-    {"fields":[{"label":["n","n"],"type":"num","answer":"4"}]}
+    {"fields":[{"label":["n","n"],"type":"num","answer":"4"}]},
+    {"fields":[{"label":["P","P"],"type":"prob","answer":"2/5"}]},
+    {"fields":[{"label":["P(E)","P(E)"],"type":"prob","answer":"11/20"},{"label":["P(C given E)","P(C given E)"],"type":"prob","answer":"9/11"},{"label":["שני רוכבים","Two cyclists"],"type":"prob","answer":"90*89/(110*109)"}]}
   ],
   "4-lines": [
     {"fields":[{"label":["AD [cm]","AD [cm]"],"type":"num","answer":"10.5"}]},
@@ -201,7 +233,9 @@
     {"fields":[{"label":["H (x;y)","H (x;y)"],"type":"ordered","answer":"-2;0"}],"review":["השוו את מיקום עקב הגובה לטווח קצות הצלע.","Compare the foot's coordinate with the segment endpoints."]},
     {"fields":[],"review":["קבעו לאילו קודקודים המרחק שווה בכל אחד משני האנכים האמצעיים, והשתמשו בכיוון ההפוך של המשפט.","Combine the equal distances from the first two bisectors, then apply the converse."]},
     {"fields":[{"label":["C (x;y)","C (x;y)"],"type":"ordered","answer":"3;6"}]},
-    {"fields":[{"label":["עקב הגובה","Altitude foot"],"type":"ordered","answer":"2;0"},{"label":["אמצע הבסיס","Base midpoint"],"type":"ordered","answer":"3;0"},{"label":["האם כל גובה תיכון?","Is every altitude a median?"],"type":"binary","answer":"no"}]}
+    {"fields":[{"label":["עקב הגובה","Altitude foot"],"type":"ordered","answer":"2;0"},{"label":["אמצע הבסיס","Base midpoint"],"type":"ordered","answer":"3;0"},{"label":["האם כל גובה תיכון?","Is every altitude a median?"],"type":"binary","answer":"no"}]},
+    {"fields":[{"label":["M(x,y)","M(x,y)"],"type":"ordered","answer":"2;3"},{"label":["שיפוע האנך","Perpendicular slope"],"type":"num","answer":"-2"}]},
+    {"fields":[{"label":["אנך אמצעי ל־AB","Perpendicular bisector of AB"],"type":"eq","answer":"x=4"},{"label":["אנך אמצעי ל־AC","Perpendicular bisector of AC"],"type":"eq","answer":"y=-x/2+4.5"},{"label":["O(x,y)","O(x,y)"],"type":"ordered","answer":"4;2.5"},{"label":["OA², OD²","OA², OD²"],"type":"ordered","answer":"16.25;22.25"},{"label":["האם D מחוץ למעגל?","Is D outside the circle?"],"type":"binary","answer":"yes"}]}
   ],
   "4-combined": [
     {"fields":[{"label":["P","P"],"type":"num","answer":"18"}],"review":["הראו אילו שתי צלעות שוות וכיצד חישבתם אותן.","Show which sides are equal and how their lengths follow."]},
@@ -213,7 +247,9 @@
     {"fields":[{"label":["A","A"],"type":"num","answer":"16"}],"review":["בדקו שהמרחק ממרכז המעגל מתאים לרדיוס.","Compare the distance from C to the centre with the radius."]},
     {"fields":[{"label":["P","P"],"type":"num","answer":"24"}],"review":["הוכיחו שוויון שוקיים וקשרו אותו לזוויות הבסיס.","Prove the legs equal and relate this to the base angles."]},
     {"fields":[{"label":["DE","DE"],"type":"num","answer":"4"}],"review":["תנו את התאמת הקודקודים ושתי זוויות מתאימות.","Identify corresponding vertices and two equal angle pairs."]},
-    {"fields":[{"label":["אורך המיתר","Chord length"],"type":"num","answer":"8"}],"review":["איזה משפט מתיר לחשב חצי מיתר בעזרת פיתגורס?","Which theorem lets you use Pythagoras on half the chord?"]}
+    {"fields":[{"label":["אורך המיתר","Chord length"],"type":"num","answer":"8"}],"review":["איזה משפט מתיר לחשב חצי מיתר בעזרת פיתגורס?","Which theorem lets you use Pythagoras on half the chord?"]},
+    {"fields":[{"label":["יתר","Hypotenuse"],"type":"num","answer":"10"},{"label":["גובה","Altitude"],"type":"num","answer":"4.8"}]},
+    {"fields":[{"label":["BC","BC"],"type":"num","answer":"15"},{"label":["AH","AH"],"type":"num","answer":"7.2"},{"label":["האם ההתאמה A↔C, B↔B, H↔A נכונה?","Does A↔C, B↔B, H↔A match the angles?"],"type":"binary","answer":"yes"},{"label":["BH","BH"],"type":"num","answer":"9.6"},{"label":["S(AHC)","S(AHC)"],"type":"num","answer":"19.44"}]}
   ],
   "4-diff": [
     {"fields":[{"label":["f′(x)","f′(x)"],"type":"poly","answer":"x:6*x^2-6*x"},{"label":["f′(2)","f′(2)"],"type":"num","answer":"12"}]},
@@ -225,7 +261,9 @@
     {"fields":[{"label":["x","x"],"type":"num","answer":"-1"}]},
     {"fields":[{"label":["min","min"],"type":"num","answer":"-3"},{"label":["max","max"],"type":"num","answer":"6"}]},
     {"fields":[{"label":["יש אסימפטוטה אנכית ב־2?","Is there a vertical asymptote at 2?"],"type":"binary","answer":"no"},{"label":["ישר","Line"],"type":"eq","answer":"y=x+2"},{"label":["חור (x;y)","Hole (x;y)"],"type":"ordered","answer":"2;4"}]},
-    {"fields":[{"label":["נקודה עם x קטן יותר","Point with smaller x"],"type":"ordered","answer":"-2;-8"},{"label":["נקודה עם x גדול יותר","Point with larger x"],"type":"ordered","answer":"2;8"}]}
+    {"fields":[{"label":["נקודה עם x קטן יותר","Point with smaller x"],"type":"ordered","answer":"-2;-8"},{"label":["נקודה עם x גדול יותר","Point with larger x"],"type":"ordered","answer":"2;8"}]},
+    {"fields":[{"label":["נקודת השקה","Point of tangency"],"type":"ordered","answer":"2;5"},{"label":["שיפוע","Slope"],"type":"num","answer":"-2"}]},
+    {"fields":[{"label":["מקסימום (x,y)","Maximum (x,y)"],"type":"ordered","answer":"-1;13"},{"label":["מינימום (x,y)","Minimum (x,y)"],"type":"ordered","answer":"3;-19"},{"label":["מספר חיתוכים","Intersection count"],"type":"num","answer":"3"},{"label":["k","k"],"type":"num","answer":"19"}]}
   ],
   "4-integral": [
     {"fields":[{"label":["∫","∫"],"type":"num","answer":"10"}]},
@@ -237,7 +275,9 @@
     {"fields":[{"label":["A","A"],"type":"num","answer":"5/2"}]},
     {"fields":[{"label":["A","A"],"type":"num","answer":"12"}]},
     {"fields":[{"label":["העתק [m]","Displacement [m]"],"type":"num","answer":"0"},{"label":["דרך [m]","Distance [m]"],"type":"num","answer":"8"}]},
-    {"fields":[],"review":["השוו את הפונקציה לקבוע על כל הקטע והסבירו מדוע האי־שוויון באינטגרל חזק.","Bound the integrand by a constant and explain why the integral inequality is strict."]}
+    {"fields":[],"review":["השוו את הפונקציה לקבוע על כל הקטע והסבירו מדוע האי־שוויון באינטגרל חזק.","Bound the integrand by a constant and explain why the integral inequality is strict."]},
+    {"fields":[{"label":["אינטגרל","Integral"],"type":"num","answer":"0"},{"label":["שטח","Area"],"type":"num","answer":"4"}]},
+    {"fields":[{"label":["ערכי x בחיתוכים","Intersection x-values"],"type":"set","answer":"-3;3"},{"label":["שטח התחום","Enclosed area"],"type":"num","answer":"36"},{"label":["חלק מתחת לציר","Fraction below the axis"],"type":"num","answer":"8/27"},{"label":["שטח כלוא ושטח מתחת לציר אחרי ההזזה","Total and below-axis areas after translation"],"type":"ordered","answer":"36;0"}]}
   ],
   "4-growth": [
     {"fields":[{"label":["%","%"],"type":"percent","answer":"10"}]},
@@ -249,7 +289,9 @@
     {"fields":[{"label":["t","t"],"type":"num","answer":"2"}]},
     {"fields":[{"label":["האם המודל מעריכי?","Is the model exponential?"],"type":"binary","answer":"yes"},{"label":["m [g]","m [g]"],"type":"num","answer":"46.08"}]},
     {"fields":[{"label":["₪","₪"],"type":"num","answer":"4584.32"}]},
-    {"fields":[{"label":["תשובה","Answer"],"type":"num","answer":"1/8"}]}
+    {"fields":[{"label":["תשובה","Answer"],"type":"num","answer":"1/8"}]},
+    {"fields":[{"label":["גורם גדילה","Growth factor"],"type":"num","answer":"1.2"},{"label":["שיעור גדילה באחוזים","Daily percentage increase"],"type":"percent","answer":"20"}]},
+    {"fields":[{"label":["גורם שעתי של א","Hourly factor of A"],"type":"num","answer":"0.8"},{"label":["גורם השינוי השעתי של B/A","Hourly multiplier of B/A"],"type":"num","answer":"9/8"},{"label":["השעה השלמה הראשונה","First whole hour"],"type":"num","answer":"4"},{"label":["האם ב יישאר ביתרון?","Will B stay ahead?"],"type":"binary","answer":"yes"}]}
   ],
   "4-exp": [
     {"fields":[{"label":["x","x"],"type":"num","answer":"2"}]},
@@ -261,7 +303,9 @@
     {"fields":[{"label":["עלייה","Increasing"],"type":"interval","answer":"(0,4)","allowBoundary":["right"]},{"label":["ירידה","Decreasing"],"type":"interval","answer":"(4,inf)","allowBoundary":["left"]}]},
     {"fields":[{"label":["A","A"],"type":"num","answer":"4"}]},
     {"fields":[],"review":["אפסו את הנגזרת, נמקו שזהו מינימום והציבו בפונקציה כדי לקבל ערך מדויק.","Locate the stationary point, justify the minimum and substitute for the exact value."]},
-    {"fields":[{"label":["תחום","Domain"],"type":"interval","answer":"(1/2,inf)"},{"label":["פתרון","Solution"],"type":"interval","answer":"(3,inf)"}]}
+    {"fields":[{"label":["תחום","Domain"],"type":"interval","answer":"(1/2,inf)"},{"label":["פתרון","Solution"],"type":"interval","answer":"(3,inf)"}]},
+    {"fields":[{"label":["x בחיתוך","Intercept x-value"],"type":"num","answer":"2"},{"label":["y באסימפטוטה","Asymptote y-value"],"type":"num","answer":"-4"}]},
+    {"fields":[{"label":["ערכי x באפסים","Zero x-values"],"type":"set","answer":"0;2"},{"label":["t וערך הפונקציה במינימום","t and function value at minimum"],"type":"ordered","answer":"5/2;-9/4"},{"label":["שיעור x במינימום, לקירוב של 2 ספרות לפחות","Minimum x-coordinate, at least 2 decimal places"],"type":"real","answer":"ln(2.5)/ln(2)"},{"label":["מספר פתרונות ל־f(x)=4","Number of solutions to f(x)=4"],"type":"num","answer":"1"}]}
   ],
   "4-sequences": [
     {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"3"}]},
@@ -273,7 +317,9 @@
     {"fields":[{"label":["a₁…a₄","a₁…a₄"],"type":"ordered","answer":"2;5;11;23"},{"label":["סדרה הנדסית?","Geometric sequence?"],"type":"binary","answer":"no"}]},
     {"fields":[{"label":["n","n"],"type":"num","answer":"10"}]},
     {"fields":[{"label":["x","x"],"type":"num","answer":"12"}]},
-    {"fields":[{"label":["n","n"],"type":"num","answer":"8"}]}
+    {"fields":[{"label":["n","n"],"type":"num","answer":"8"}]},
+    {"fields":[{"label":["הפקדה ראשונה","First deposit"],"type":"num","answer":"80"},{"label":["סך ההפקדות","Total deposited"],"type":"num","answer":"285"}]},
+    {"fields":[{"label":["מספר שורה","Row number"],"type":"num","answer":"10"},{"label":["כל המושבים","Total seats"],"type":"num","answer":"360"},{"label":["הפרש בין השורות הפתוחות","Difference of open row sizes"],"type":"num","answer":"8"},{"label":["מושבים שנותרו","Seats on sale"],"type":"num","answer":"170"}]}
   ],
   "4-space": [
     {"fields":[{"label":["AB (x;y;z)","AB (x;y;z)"],"type":"ordered","answer":"3;4;0"},{"label":["אורך","Length"],"type":"num","answer":"5"}]},
@@ -285,7 +331,9 @@
     {"fields":[{"label":["s [cm]","s [cm]"],"type":"num","answer":"5"},{"label":["A [cm²]","A [cm²]"],"type":"num","answer":"60"}]},
     {"fields":[{"label":["V","V"],"type":"num","answer":"140"}]},
     {"fields":[{"label":["θ [°]","θ [°]"],"type":"num","answer":"90"}],"review":["נמקו מדוע המכפלה הסקלרית מתאפסת לכל צירוף ליניארי של שני הכיוונים.","Explain why the dot product vanishes for every linear combination of the two directions."]},
-    {"fields":[{"label":["u·v","u·v"],"type":"num","answer":"6"},{"label":["אורך ההפרש","Length of difference"],"type":"round","answer":"2:sqrt(13)"}]}
+    {"fields":[{"label":["u·v","u·v"],"type":"num","answer":"6"},{"label":["אורך ההפרש","Length of difference"],"type":"round","answer":"2:sqrt(13)"}]},
+    {"fields":[{"label":["אלכסון הרצפה","Floor diagonal"],"type":"num","answer":"10"},{"label":["אלכסון החדר","Room diagonal"],"type":"num","answer":"sqrt(109)"}]},
+    {"fields":[{"label":["אלכסון רצפה","Floor diagonal"],"type":"num","answer":"15"},{"label":["גובה החדר","Room height"],"type":"num","answer":"8"},{"label":["sin α","sin α"],"type":"num","answer":"8/17"},{"label":["תוספת אורך","Extra length"],"type":"num","answer":"6"}]}
   ],
   "5-seq": [
     {"fields":[{"label":["q","q"],"type":"num","answer":"-2"},{"label":["a₁","a₁"],"type":"num","answer":"3"}]},
@@ -297,7 +345,9 @@
     {"fields":[{"label":["סדר עולה","Increasing order"],"type":"ordered","answer":"2;6;18"},{"label":["סדר יורד","Decreasing order"],"type":"ordered","answer":"18;6;2"}]},
     {"fields":[{"label":["q","q"],"type":"num","answer":"1/2"}]},
     {"fields":[{"label":["האם הסדרה הנדסית?","Is the sequence geometric?"],"type":"binary","answer":"no"}],"review":["הפריכו בעזרת איברים עוקבים שמנותיהם אינן שוות.","Refute the claim by comparing successive ratios."]},
-    {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"6"},{"label":["q","q"],"type":"num","answer":"1/2"}]}
+    {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"6"},{"label":["q","q"],"type":"num","answer":"1/2"}]},
+    {"fields":[{"label":["q","q"],"type":"num","answer":"1/2"},{"label":["S∞","S∞"],"type":"num","answer":"48"}]},
+    {"fields":[{"label":["q","q"],"type":"num","answer":"2/3"},{"label":["a₁","a₁"],"type":"num","answer":"15"},{"label":["סכום במקומות המתחלקים ב־3","Sum at multiples of 3"],"type":"num","answer":"180/19"},{"label":["מקום ראשון","First index"],"type":"num","answer":"7"}]}
   ],
   "5-induction": [
     {"fields":[],"review":["בדקו את איבר הבסיס והציבו את הנחת האינדוקציה בכלל הנסיגה כדי לקבל את הנוסחה הבאה.","Verify the base, then substitute the induction hypothesis into the recurrence to obtain the next formula."]},
@@ -309,7 +359,9 @@
     {"fields":[],"review":["השתמשו בהפרש בין שני מעוקבים עוקבים כדי להוכיח את המעבר לאחר בדיקת הבסיס.","After checking the base, use the difference of consecutive cubes for the step."]},
     {"fields":[],"review":["מצאו איזה תנאי לא נבדק, תקנו את הנוסחה ובדקו מחדש בסיס ומעבר.","Identify the omitted condition, correct the formula and verify base and step again."]},
     {"fields":[{"label":["a₂;a₃","a₂;a₃"],"type":"ordered","answer":"3;6"}],"review":["הוכיחו את הנוסחה לכל n באמצעות הבסיס וכלל הנסיגה.","Prove the general formula using its base and recurrence."]},
-    {"fields":[],"review":["תנו ערכי התחלה שונים להפרכה, והוכיחו שוויון באינדוקציה עבור ערכי התחלה שווים.","Refute with distinct starting values and prove equality by induction for equal starts."]}
+    {"fields":[],"review":["תנו ערכי התחלה שונים להפרכה, והוכיחו שוויון באינדוקציה עבור ערכי התחלה שווים.","Refute with distinct starting values and prove equality by induction for equal starts."]},
+    {"fields":[{"label":["Sₙ₊₁","Sₙ₊₁"],"type":"poly","answer":"n:(n+1)*(n+3)"},{"label":["aₙ₊₁","aₙ₊₁"],"type":"poly","answer":"n:2*n+3"}]},
+    {"fields":[{"label":["a₁","a₁"],"type":"num","answer":"4"},{"label":["aₖ₊₁ לאחר הצבת ההנחה, לפי k","aₖ₊₁ after using the hypothesis, in k"],"type":"poly","answer":"k:3*(k+1)^2+(k+1)"},{"label":["מקום האיבר 310","Index giving 310"],"type":"num","answer":"10"},{"label":["האם כל ההפרשים חיוביים ולכן המקום יחיד?","Are all increments positive, making the index unique?"],"type":"binary","answer":"yes"}]}
   ],
   "5-prob": [
     {"fields":[{"label":["P","P"],"type":"prob","answer":"0.2304"}]},
@@ -321,7 +373,9 @@
     {"fields":[{"label":["n","n"],"type":"num","answer":"6"}]},
     {"fields":[{"label":["P","P"],"type":"prob","answer":"9/10"}]},
     {"fields":[{"label":["p","p"],"type":"prob","answer":"3/7"}]},
-    {"fields":[{"label":["P","P"],"type":"prob","answer":"1/5"}]}
+    {"fields":[{"label":["P","P"],"type":"prob","answer":"1/5"}]},
+    {"fields":[{"label":["P","P"],"type":"prob","answer":"3*0.8*0.2^2"}]},
+    {"fields":[{"label":["P(2 given A), P(2 given B)","P(2 given A), P(2 given B)"],"type":"ordered","answer":"27/64;9/64"},{"label":["P(2)","P(2)"],"type":"prob","answer":"9/32"},{"label":["P(A given 2)","P(A given 2)"],"type":"prob","answer":"3/4"},{"label":["הסתברות לזיהוי בבדיקה הרביעית","Fourth-test detection given the evidence"],"type":"prob","answer":"5/8"}]}
   ],
   "5-diff": [
     {"fields":[{"label":["מינימום שמאלי","Left minimum"],"type":"ordered","answer":"-sqrt(2);-4"},{"label":["מינימום ימני","Right minimum"],"type":"ordered","answer":"sqrt(2);-4"},{"label":["מקסימום מקומי","Local maximum"],"type":"ordered","answer":"0;0"}]},
@@ -333,7 +387,9 @@
     {"fields":[{"label":["מקסימום (x;y)","Maximum (x;y)"],"type":"ordered","answer":"pi/4;sqrt(2)"},{"label":["מינימום (x;y)","Minimum (x;y)"],"type":"ordered","answer":"pi;-1"}]},
     {"fields":[{"label":["g′(2)","g′(2)"],"type":"num","answer":"14"},{"label":["g″(2)","g″(2)"],"type":"num","answer":"-8"}]},
     {"fields":[{"label":["אסימפטוטה אנכית","Vertical asymptote"],"type":"eq","answer":"x=0"},{"label":["חור (x;y)","Hole (x;y)"],"type":"ordered","answer":"1;2"}]},
-    {"fields":[],"review":["חלקו את ערכי c לפי הגבהים של שתי נקודות הקיצון. כללו שוויון בכל גבול וספרו חיתוכים בכל מקרה.","Partition c by the two extremal heights, include equality at each boundary and count intersections in every case."]}
+    {"fields":[],"review":["חלקו את ערכי c לפי הגבהים של שתי נקודות הקיצון. כללו שוויון בכל גבול וספרו חיתוכים בכל מקרה.","Partition c by the two extremal heights, include equality at each boundary and count intersections in every case."]},
+    {"fields":[{"label":["ערכי x","Stationary x-values"],"type":"set","answer":"1;4"},{"label":["מספר נקודות קיצון","Number of extrema"],"type":"num","answer":"1"}]},
+    {"fields":[{"label":["a, x(min)","a, x(min)"],"type":"ordered","answer":"9;3"},{"label":["מקסימום בענף השמאלי","Left-branch maximum value"],"type":"num","answer":"-6"},{"label":["k","k"],"type":"num","answer":"6"}]}
   ],
   "5-integral": [
     {"fields":[{"label":["F′(2)","F′(2)"],"type":"num","answer":"10"}],"review":["מצאו גם את F(x) ובדקו את הקבוע בגבול התחתון.","Also derive F(x) and check its constant at the lower limit."]},
@@ -345,7 +401,9 @@
     {"fields":[{"label":["x","x"],"type":"set","answer":"-3;-1"}]},
     {"fields":[{"label":["∫₀⁴f","∫₀⁴f"],"type":"num","answer":"4"},{"label":["A(2.5)","A(2.5)"],"type":"num","answer":"3.25"}]},
     {"fields":[{"label":["∫","∫"],"type":"num","answer":"7/2"}],"review":["הסבירו כיצד ההצבה משנה את אורך הקטע ואת גורם האינטגרציה.","Explain how substitution changes the interval and the integration factor."]},
-    {"fields":[{"label":["f(x)=ax²+bx+c · a;b;c","f(x)=ax²+bx+c · a;b;c"],"type":"data","answer":"coeff"}],"custom":"integral"}
+    {"fields":[{"label":["f(x)=ax²+bx+c · a;b;c","f(x)=ax²+bx+c · a;b;c"],"type":"data","answer":"coeff"}],"custom":"integral"},
+    {"fields":[{"label":["F(4)","F(4)"],"type":"num","answer":"0"},{"label":["F′(4)","F′(4)"],"type":"num","answer":"2"}]},
+    {"fields":[{"label":["F′(x)","F′(x)"],"type":"poly","answer":"x:(x-1)*(x-5)"},{"label":["x(min)","x(min)"],"type":"num","answer":"5"},{"label":["F(min)","F(min)"],"type":"num","answer":"-32/3"},{"label":["ערך x הנוסף","Other zero x-value"],"type":"num","answer":"7"}]}
   ],
   "5-short": [
     {"fields":[{"label":["האם בהכרח יש קיצון?","Must there be a local extremum?"],"type":"binary","answer":"no"}],"review":["חפשו פונקציה עם משיק אופקי שאינה מחליפה כיוון. אמתו את שני התנאים בנקודה.","Exhibit a function with a horizontal tangent but no change of monotonicity, and verify both conditions."]},
@@ -357,7 +415,9 @@
     {"fields":[{"label":["האם הנגזרת חייבת להיות אי־זוגית?","Must the derivative be odd?"],"type":"binary","answer":"no"}],"review":["בדקו דוגמה לפונקציה אי־זוגית, וגזרו אותה כדי להכריע בטענה.","Test an odd function and differentiate it to decide the claim."]},
     {"fields":[{"label":["u [°]","u [°]"],"type":"data","answer":"angle"},{"label":["v [°]","v [°]"],"type":"data","answer":"angle"}],"review":["נמקו את שוויון הסינוסים בעזרת הזהות המתאימה.","Explain the equal sines using the appropriate identity."],"custom":"angles"},
     {"fields":[{"label":["האם הגבהים מתאימים?","Are the heights possible?"],"type":"binary","answer":"yes"}],"review":["קשרו בין יחס השטחים ליחס הדמיון והשוו ליחס הגבהים.","Relate area ratio to linear scale, then compare it with the heights."]},
-    {"fields":[{"label":["גבול האיבר","Limit of the terms"],"type":"num","answer":"0"}],"review":["חשבו את האיבר כהפרש בין סכומים והבדילו בין שני הגבולות.","Derive the term from successive sums and distinguish the two limits."]}
+    {"fields":[{"label":["גבול האיבר","Limit of the terms"],"type":"num","answer":"0"}],"review":["חשבו את האיבר כהפרש בין סכומים והבדילו בין שני הגבולות.","Derive the term from successive sums and distinguish the two limits."]},
+    {"fields":[{"label":["מספר פתרונות","Number of solutions"],"type":"num","answer":"2"},{"label":["סכום חלקי π","Sum divided by π"],"type":"num","answer":"1"}]},
+    {"fields":[{"label":["מספרי הפתרונות לפי הסדר","Counts in the given order"],"type":"ordered","answer":"2;4"},{"label":["האם הטענה נכונה?","Is the claim true?"],"type":"binary","answer":"no"},{"label":["k לשוויון הקבוצות","k giving equal sets"],"type":"num","answer":"0"}]}
   ],
   "5-exp": [
     {"fields":[{"label":["מספר פתרונות","Solution count"],"type":"num","answer":"2"}],"review":["חקרו את פונקציית ההפרש ואת התנהגותה בשני קצות הישר.","Analyse the difference function and its behaviour at both ends."]},
@@ -369,7 +429,9 @@
     {"fields":[],"review":["חשבו גורם דעיכה לשעה והשתמשו ביחס הכמויות כדי לבודד את הזמן המדויק.","Derive the hourly decay factor and use the mass ratio to isolate the exact time."]},
     {"fields":[],"review":["חשבו את שיפוע המיתר והשוו אותו לנגזרת. ודאו שמשוואת המשיק עוברת בנקודת ההשקה.","Equate the chord slope with the derivative and check the tangent passes through the point."]},
     {"fields":[{"label":["A","A"],"type":"num","answer":"1/2"}]},
-    {"fields":[],"review":["קשרו בין ערך הנגזרת בנקודת הקיצון לערך המקסימום, ופתרו בדיוק עבור a.","Use both the stationarity condition and the maximum value to solve exactly for a."]}
+    {"fields":[],"review":["קשרו בין ערך הנגזרת בנקודת הקיצון לערך המקסימום, ופתרו בדיוק עבור a.","Use both the stationarity condition and the maximum value to solve exactly for a."]},
+    {"fields":[{"label":["x","x"],"type":"real","answer":"exp(1)"},{"label":["f(x)","f(x)"],"type":"real","answer":"1/exp(1)"}]},
+    {"fields":[{"label":["x במקסימום","x at maximum"],"type":"num","answer":"1"},{"label":["ערך המקסימום","Maximum value"],"type":"real","answer":"1/exp(1)"},{"label":["משוואת המשיק","Tangent equation"],"type":"eq","answer":"y=x"},{"label":["מספר מפגשים עם המשיק","Intersections with the tangent"],"type":"num","answer":"1"},{"label":["מספר פתרונות למשוואה האחרונה","Solutions to the last equation"],"type":"num","answer":"2"}]}
   ],
   "5-vec": [
     {"fields":[],"review":["בדקו שנקודת המוצא על הישר ושווקטור הכיוון מקביל להפרש בין הנקודות ואינו אפס.","Check incidence of the base point and a nonzero direction parallel to the displacement."]},
@@ -381,7 +443,9 @@
     {"fields":[],"review":["בדקו נקודת מוצא השייכת לשני המישורים וכיוון לא־אפס המקביל לשניהם.","Check a base point in both planes and a nonzero direction parallel to both."]},
     {"fields":[{"label":["d","d"],"type":"num","answer":"1"}],"review":["סווגו את הישרים לפי המקביליות וקיום נקודת חיתוך.","Classify the lines using parallelism and existence of an intersection."]},
     {"fields":[{"label":["H (x;y;z)","H (x;y;z)"],"type":"ordered","answer":"0;1;2"}]},
-    {"fields":[{"label":["V","V"],"type":"num","answer":"20"},{"label":["h","h"],"type":"num","answer":"5"}]}
+    {"fields":[{"label":["V","V"],"type":"num","answer":"20"},{"label":["h","h"],"type":"num","answer":"5"}]},
+    {"fields":[{"label":["P(x,y,z)","P(x,y,z)"],"type":"ordered","answer":"5;0;6"}]},
+    {"fields":[{"label":["גובה","Height"],"type":"num","answer":"3"},{"label":["נפח","Volume"],"type":"num","answer":"18"},{"label":["עקב האנך (x,y,z)","Foot (x,y,z)"],"type":"ordered","answer":"3;2;1"},{"label":["האם הנפח משתנה?","Does the volume change?"],"type":"binary","answer":"no"}]}
   ],
   "5-complex": [
     {"fields":[{"label":["Re(z)","Re(z)"],"type":"num","answer":"2/5"},{"label":["Im(z)","Im(z)"],"type":"num","answer":"11/5"}]},
@@ -393,7 +457,9 @@
     {"fields":[{"label":["חלקים ממשיים (לפי סדר החלק המדומה)","Real parts (in ascending imaginary order)"],"type":"ordered","answer":"3;3"},{"label":["חלקים מדומים","Imaginary parts"],"type":"ordered","answer":"-4;4"}]},
     {"fields":[{"label":["A","A"],"type":"num","answer":"8"}]},
     {"fields":[],"review":["בדקו את תנאי החלק הממשי ואת הערך שמאפס את המכנה.","Check the real-part condition and the excluded denominator zero."]},
-    {"fields":[{"label":["תחום ערכים","Range"],"type":"interval","answer":"[-2,2]"}],"review":["הוכיחו שהביטוי ממשי ושכל ערך בתחום מתקבל.","Prove the expression is real and that every value in the interval is attained."]}
+    {"fields":[{"label":["תחום ערכים","Range"],"type":"interval","answer":"[-2,2]"}],"review":["הוכיחו שהביטוי ממשי ושכל ערך בתחום מתקבל.","Prove the expression is real and that every value in the interval is attained."]},
+    {"fields":[{"label":["מודול וארגומנט במעלות","Modulus and argument in degrees"],"type":"ordered","answer":"2;120"}]},
+    {"fields":[{"label":["מודול","Modulus"],"type":"num","answer":"2"},{"label":["ארבעת הארגומנטים במעלות","Four arguments in degrees"],"type":"set","answer":"45;135;225;315"},{"label":["שטח המרובע","Quadrilateral area"],"type":"num","answer":"8"},{"label":["שטח חדש וסיבוב במעלות נגד כיוון השעון","New area and anticlockwise angle in degrees"],"type":"ordered","answer":"16;45"}]}
   ],
   "5-loci": [
     {"fields":[{"label":["משוואת המקום","Locus equation"],"type":"eq","answer":"x=1"}],"review":["הוכיחו את השקילות בין המשוואה לשוויון המרחקים.","Prove the equation is equivalent to equal distances."]},
@@ -405,6 +471,8 @@
     {"fields":[{"label":["משוואת המקום","Locus equation"],"type":"eq","answer":"x^2/25+y^2/16=1"}],"review":["נמקו את שני כיווני האפיון המוקדי של האליפסה.","Justify both directions of the focal characterization."]},
     {"fields":[{"label":["משוואת המקום","Locus equation"],"type":"eq","answer":"x^2/9-y^2/16=1"}],"review":["בדקו את שני ענפי ההיפרבולה ואת שני הכיוונים.","Check both hyperbola branches and prove both directions."]},
     {"fields":[{"label":["משוואה לשני הישרים","One equation for both lines"],"type":"eq","answer":"y^2=9"}],"review":["הסבירו מדוע כל נקודה על שני הישרים מתאימה ומדוע הם ממצים את הפתרונות.","Show both that every point on the lines works and that no other point does."]},
-    {"fields":[{"label":["משוואת הישר","Line equation"],"type":"eq","answer":"x=1"},{"label":["נקודה שהוצאה","Excluded point"],"type":"ordered","answer":"1;0"}],"review":["הראו כיצד לשחזר את T ובדקו את הנקודה שהוצאה.","Reconstruct T and account for the excluded point."]}
+    {"fields":[{"label":["משוואת הישר","Line equation"],"type":"eq","answer":"x=1"},{"label":["נקודה שהוצאה","Excluded point"],"type":"ordered","answer":"1;0"}],"review":["הראו כיצד לשחזר את T ובדקו את הנקודה שהוצאה.","Reconstruct T and account for the excluded point."]},
+    {"fields":[{"label":["משוואת המקום","Locus equation"],"type":"eq","answer":"2*x+y=5"},{"label":["האם כל נקודה על הישר מתאימה?","Does every point on the line qualify?"],"type":"binary","answer":"yes"}]},
+    {"fields":[{"label":["משוואת הפרבולה","Parabola equation"],"type":"eq","answer":"y^2=8*(x-1)"},{"label":["האם שוויון הריבועים מספיק כאן לכיוון ההפוך?","Is equality of squares sufficient here for the converse?"],"type":"binary","answer":"yes"},{"label":["ערכי y בקצות המיתר","Endpoint y-values"],"type":"set","answer":"-4;4"},{"label":["אורך המיתר","Chord length"],"type":"num","answer":"8"},{"label":["מספר קצוות כשהתנאי נוסף","Endpoint count with the extra condition"],"type":"num","answer":"1"}]}
   ]
 }

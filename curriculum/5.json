@@ -14,6 +14,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35571.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -377,6 +378,100 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בסדרה הנדסית חיובית `a₂=12` ו־`a₄=3`. מצאו את המנה ואת סכום הסדרה האינסופית.",
+          "en": "A positive geometric sequence has a₂=12 and a₄=3. Find the ratio and the infinite sum."
+        },
+        "solution": {
+          "he": "מתקיים `q²=3/12`, ולכן מהחיוביות `q=1/2`. האיבר הראשון הוא `24` והסכום `24/(1−1/2)=48`.",
+          "en": "The ratio satisfies q²=3/12. Positivity gives q=1/2, so a₁=24 and the sum is 24/(1−1/2)=48."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "q",
+            "reason": "practice-geometric",
+            "kind": "numbers",
+            "targets": [
+              "1/2"
+            ]
+          },
+          {
+            "label": "S∞",
+            "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "48"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "סכום כל איברי סדרה הנדסית חיובית ומתכנסת הוא `45`. סכום האיברים במקומות הזוגיים הוא `18`.\nא. מצאו את המנה ואת האיבר הראשון.\nב. מהו סכום האיברים שמקומם מתחלק ב־`3`?\nג. מאיזה מקום ואילך סכום כל האיברים שנותרו, כולל האיבר במקום זה, קטן לראשונה מ־`4`?",
+          "en": "A convergent positive geometric series sums to 45. Its even-indexed terms sum to 18.\n(a) Find the ratio and first term.\n(b) Find the sum of terms whose indices are multiples of 3.\n(c) Find the first index from which the entire remaining tail, including that term, sums to less than 4."
+        },
+        "solution": {
+          "he": "סכום האיברים האי־זוגיים הוא `27`. הכפלה ב־`q` מעבירה כל איבר אי־זוגי לבא אחריו, ולכן `q=18/27=2/3` ו־`a₁=15`. האיברים שמקומם כפולה של `3` מתחילים ב־`20/3` ומנתם `8/27`. סכומם `180/19`. הזנב ממקום `n` הוא `45·(2/3)^(n−1)`. ממקום `6` הוא כ־`5.93` וממקום `7` כ־`3.95`, ולכן המקום הראשון הוא `7`.",
+          "en": "Odd-indexed terms total 27. Multiplication by q maps each odd term to the next even term, so q=18/27=2/3 and a₁=15. Every third term gives first term 20/3 and ratio 8/27, hence sum 180/19. The tail from n is 45·(2/3)^(n−1). It falls from about 5.93 at n=6 to 3.95 at n=7, so 7 is first."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "q",
+            "reason": "practice-geometric",
+            "kind": "numbers",
+            "targets": [
+              "2/3"
+            ]
+          },
+          {
+            "label": "a₁",
+            "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "15"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום במקומות המתחלקים ב־3",
+              "en": "Sum at multiples of 3"
+            },
+            "reason": "practice-geoSum",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "180/19"
+            ]
+          },
+          {
+            "label": {
+              "he": "מקום ראשון",
+              "en": "First index"
+            },
+            "reason": "practice-geometric",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -395,6 +490,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "1א", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -812,6 +908,102 @@
             "target": "2*u-1"
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "סכום `n` האיברים הראשונים הוא `Sₙ=n(n+2)`. כתבו את `Sₙ₊₁` כפולינום ב־`n` ומצאו את האיבר שמוסיפים במעבר מ־`Sₙ` ל־`Sₙ₊₁`.",
+          "en": "The sum of the first n terms is Sₙ=n(n+2). Write Sₙ₊₁ as a polynomial in n and find the term added between Sₙ and Sₙ₊₁."
+        },
+        "solution": {
+          "he": "בהצבה מתקבל `(n+1)(n+3)=n²+4n+3`. מחסרים `n²+2n` ומקבלים `2n+3`.",
+          "en": "Substitution gives (n+1)(n+3)=n²+4n+3. Subtracting n²+2n leaves 2n+3."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "Sₙ₊₁",
+            "reason": "practice-sub",
+            "kind": "expression",
+            "target": "(n+1)*(n+3)"
+          },
+          {
+            "label": "aₙ₊₁",
+            "reason": "practice-partialSum",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "2*n+3"
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מגדירים `a₁=4`, `aₙ₊₁=aₙ+6n+4`. תלמידה משערת ש־`aₙ=3n²+n` לכל `n` טבעי חיובי.\nא. בדקו את מקרה הבסיס.\nב. הוכיחו את ההשערה באינדוקציה. ציינו היכן הסתמכתם על ההנחה.\nג. היעזרו בנוסחה כדי להכריע אם `310` הוא איבר בסדרה. אם כן, מצאו את מקומו והראו שהוא היחיד.",
+          "en": "Define a₁=4 and aₙ₊₁=aₙ+6n+4. A pupil conjectures that aₙ=3n²+n for every positive integer n.\n(a) Check the base case.\n(b) Prove the conjecture by induction. Identify where you use the hypothesis.\n(c) Use the formula to decide whether 310 occurs. If it does, find its index and justify uniqueness."
+        },
+        "solution": {
+          "he": "ב־`n=1` הנוסחה נותנת `4`. מניחים `aₖ=3k²+k` עבור `k≥1`. מציבים במקום `aₖ` בכלל הנסיגה ומקבלים `3k²+7k+4`, השווה ל־`3(k+1)²+(k+1)`. זהו צעד האינדוקציה. בהצבת `n=10` מתקבל `310`. ההפרש `6n+4` חיובי לכל `n≥1`, ולכן זו ההופעה היחידה.",
+          "en": "At n=1 the formula gives 4. Assume aₖ=3k²+k for a fixed k≥1. Replacing aₖ in the recurrence yields 3k²+7k+4, equal to 3(k+1)²+(k+1). This proves the successor case. At n=10 the value is 310. Since 6n+4 is positive at every step, it occurs only once."
+        },
+        "proof": [
+          {
+            "label": "a₁",
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "aₖ₊₁ לאחר הצבת ההנחה, לפי k",
+              "en": "aₖ₊₁ after using the hypothesis, in k"
+            },
+            "reason": "practice-induction",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "3*(k+1)^2+(k+1)"
+          },
+          {
+            "label": {
+              "he": "מקום האיבר 310",
+              "en": "Index giving 310"
+            },
+            "reason": "practice-sub",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם כל ההפרשים חיוביים ולכן המקום יחיד?",
+              "en": "Are all increments positive, making the index unique?"
+            },
+            "reason": "practice-recurrence",
+            "from": [
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ],
     "note": {
@@ -834,6 +1026,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=5"},
     "questions": [
       {
         "prompt": {
@@ -1201,6 +1394,86 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "חיישן מזהה אות בכל ניסיון בהסתברות `0.8`. הניסיונות בלתי תלויים. מה הסיכוי לזיהוי אחד בדיוק בשלושה ניסיונות?",
+          "en": "A sensor detects a signal with probability 0.8 on each independent attempt. Find the probability of exactly one detection in three attempts."
+        },
+        "solution": {
+          "he": "יש שלושה מקומות אפשריים לזיהוי. ההסתברות היא `3·0.8·0.2²=0.096`.",
+          "en": "There are three positions for the one detection. The probability is 3·0.8·0.2²=0.096."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P",
+            "reason": "practice-binomial",
+            "kind": "numbers",
+            "targets": [
+              "3*0.8*0.2^2"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "בוחרים באקראי אחד משני דגמי חיישן בהסתברות שווה ומשתמשים באותו חיישן לכל הבדיקות. לדגם א הסתברות זיהוי `3/4` בכל בדיקה ולדגם ב `1/4`. בהינתן הדגם, הבדיקות בלתי תלויות.\nא. מה ההסתברות לשני זיהויים בדיוק בשלוש בדיקות?\nב. בהינתן שהתקבלו בדיוק שני זיהויים, מה ההסתברות שנבחר דגם א?\nג. באותו מצב, מה ההסתברות שהבדיקה הרביעית תזהה את האות? הסבירו מדוע המידע על שלוש הבדיקות משנה את התחזית.",
+          "en": "One of two sensor models is chosen with equal probability and kept throughout. A detects with probability 3/4 per test, B with 1/4. Tests are independent conditional on the model.\n(a) Find the probability of exactly two detections in three tests.\n(b) Given exactly two detections, how likely is model A?\n(c) Given the same evidence, how likely is a detection on the fourth test? Explain why the first three tests affect the prediction."
+        },
+        "solution": {
+          "he": "ההסתברויות המותנות לשני זיהויים הן `27/64` ו־`9/64`. הממוצע הוא `9/32`. לאחר שני זיהויים ההסתברות לדגם א היא `27/(27+9)=3/4`. משקללים כעת לפי ההסתברויות המעודכנות ומקבלים `(3/4)²+(1/4)²=5/8`. המידע שינה את ההסתברות לדגם, וזהו אותו חיישן גם בבדיקה הרביעית.",
+          "en": "The model-specific probabilities for exactly two detections are 27/64 and 9/64, averaging to 9/32. Given the evidence, A has probability 27/(27+9)=3/4. The fourth-test prediction is (3/4)²+(1/4)²=5/8. The evidence changes the model weights because the same sensor is used again."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P(2 given A), P(2 given B)",
+            "reason": "practice-binomial",
+            "kind": "numbers",
+            "targets": [
+              "27/64",
+              "9/64"
+            ]
+          },
+          {
+            "label": "P(2)",
+            "reason": "practice-totalProb",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9/32"
+            ]
+          },
+          {
+            "label": "P(A given 2)",
+            "reason": "practice-conditional",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות לזיהוי בבדיקה הרביעית",
+              "en": "Fourth-test detection given the evidence"
+            },
+            "reason": "practice-totalProb",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5/8"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1219,6 +1492,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=8"},
     "questions": [
       {
         "prompt": {
@@ -1692,6 +1966,92 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "נתון `f′(x)=(x−1)²(x−4)`. באילו ערכי `x` יש משיק אופקי? בכמה מהם יש קיצון מקומי? נמקו.",
+          "en": "Suppose f′(x)=(x−1)²(x−4). At which x-values is the tangent horizontal? How many of them are local extrema? Justify."
+        },
+        "solution": {
+          "he": "הנגזרת מתאפסת ב־`1` וב־`4`. הגורם הריבועי אינו משנה סימן, ולכן רק ב־`4` הנגזרת עוברת משלילית לחיובית.",
+          "en": "The derivative vanishes at 1 and 4. The squared factor keeps its sign, so only at 4 does the derivative switch from negative to positive."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x",
+              "en": "Stationary x-values"
+            },
+            "reason": "practice-stationary",
+            "kind": "set",
+            "targets": [
+              "1",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר נקודות קיצון",
+              "en": "Number of extrema"
+            },
+            "reason": "practice-sign",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "במשפחת הפונקציות `f(x)=x+a/x` נתון `a>0`. בנקודת המינימום בענף הימני ערך הפונקציה הוא `6`.\nא. מצאו את `a` ואת שיעור ה־`x` של נקודת המינימום.\nב. מצאו את ערך המקסימום המקומי בענף השמאלי.\nג. עבור איזה ערך חיובי של `k` יש למשוואה `|f(x)|=k` בדיוק שני פתרונות? נמקו לפי שני הענפים.",
+          "en": "In the family f(x)=x+a/x, a>0. The minimum on the right branch has value 6.\n(a) Find a and the x-coordinate of this minimum.\n(b) Find the local maximum value on the left branch.\n(c) For which positive k does |f(x)|=k have exactly two solutions? Justify using both branches."
+        },
+        "solution": {
+          "he": "הנגזרת היא `1−a/x²` עבור `x≠0`. המינימום הימני ב־`√a` וערכו `2√a=6`. מכאן `a=9` ו־`x=3`. הפונקציה אי־זוגית ולכן המקסימום השמאלי הוא `−6`. עבור `k=6` יש פתרון אחד בכל ענף. מתחת ל־`6` אין פתרונות ומעליו יש ארבעה לפי המונוטוניות והגבולות.",
+          "en": "For x≠0 the derivative is 1−a/x². The positive minimum occurs at √a and equals 2√a=6, so a=9 and x=3. Odd symmetry gives a left maximum of −6. At k=6 each branch contributes one solution. Below 6 there are none, and above 6 there are four by the branch limits and monotonicity."
+        },
+        "proof": [
+          {
+            "label": "a, x(min)",
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "9",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "מקסימום בענף השמאלי",
+              "en": "Left-branch maximum value"
+            },
+            "reason": "practice-symmetry",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-6"
+            ]
+          },
+          {
+            "label": "k",
+            "reason": "practice-monotone",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1710,6 +2070,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "1ד", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -2095,6 +2456,89 @@
             "correct": 1
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "נתון `F(x)=∫₀ˣ(t−2)dt`. מצאו את `F(4)` ואת `F′(4)`. הסבירו מה כל אחד מודד.",
+          "en": "Let F(x)=∫₀ˣ (t−2)dt. Find F(4) and F′(4). Explain what each measures."
+        },
+        "solution": {
+          "he": "השטחים החתומים עד `4` מתקזזים, ולכן `F(4)=0`. הנגזרת היא ערך הפונקציה הנצברת בקצה, ולכן `F′(4)=2`.",
+          "en": "The signed areas up to 4 cancel, so F(4)=0. Its derivative is the integrand at the endpoint, so F′(4)=2."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "F(4)",
+            "reason": "practice-integralSum",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": "F′(4)",
+            "reason": "practice-ftc",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "מגדירים `F(x)=∫₁ˣ(t−1)(t−5)dt` בקטע `1≤x≤7`.\nא. באיזה `x` מתקבל המינימום המוחלט? נמקו.\nב. חשבו את ערך המינימום.\nג. מצאו את הערך הנוסף של `x` שבו `F(x)=0`. הסבירו בשפת שטחים מדוע הוא נמצא מימין לנקודת המינימום.",
+          "en": "Define F(x)=∫₁ˣ (t−1)(t−5)dt on 1≤x≤7.\n(a) At which x is the absolute minimum attained? Justify.\n(b) Find its value.\n(c) Find the other x with F(x)=0. Explain in terms of areas why it lies to the right of the minimum."
+        },
+        "solution": {
+          "he": "הנגזרת `(x−1)(x−5)` שלילית עד `5` וחיובית אחריו, ולכן המינימום ב־`5`. אם `u=x−1`, מתקבל `F=u³/3−2u²`. במינימום `u=4` והערך `−32/3`. השורש הנוסף הוא `u=6`, כלומר `x=7`. השטח החיובי מ־`5` עד `7` בדיוק מפצה על השטח השלילי שנצבר קודם.",
+          "en": "The derivative (x−1)(x−5) is negative up to 5 and positive afterwards, so the minimum is at 5. Setting u=x−1 gives F=u³/3−2u² and F(5)=−32/3. The other zero is u=6 or x=7. The positive area from 5 to 7 exactly cancels the earlier negative accumulation."
+        },
+        "proof": [
+          {
+            "label": "F′(x)",
+            "reason": "practice-ftc",
+            "kind": "expression",
+            "target": "(x-1)*(x-5)"
+          },
+          {
+            "label": "x(min)",
+            "reason": "practice-sign",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5"
+            ]
+          },
+          {
+            "label": "F(min)",
+            "reason": "practice-ftc",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-32/3"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך x הנוסף",
+              "en": "Other zero x-value"
+            },
+            "reason": "practice-factor",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2113,6 +2557,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035571", "year": 2022, "sitting": 1, "question": "1ג", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35571.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -2542,6 +2987,105 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בקטע `0≤x≤π`, עבור כמה ערכי `x` מתקיים `sin(x)=1/2`? מהו סכום שני הערכים, ככפולה של `π`?",
+          "en": "On 0≤x≤π, how many x-values satisfy sin(x)=1/2? Give their sum as a multiple of π."
+        },
+        "solution": {
+          "he": "הערכים הם `π/6` ו־`5π/6`. הזוויות משלימות ל־`π` וסכומן `π`.",
+          "en": "The values are π/6 and 5π/6. These supplementary angles sum to π."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספר פתרונות",
+              "en": "Number of solutions"
+            },
+            "reason": "practice-trig",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום חלקי π",
+              "en": "Sum divided by π"
+            },
+            "reason": "practice-trig",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "נועם טוען שלכל קבוע `k` המקיים `0<k<1`, למשוואות `sin(x)=k` ו־`sin²(x)=k²` יש אותו מספר פתרונות בקטע הסגור `[0,2π]`.\nא. בדקו את הטענה עבור `k=1/2` ורשמו את מספר הפתרונות של כל משוואה.\nב. הכריעו אם הטענה נכונה והסבירו מה עושה ההעלאה בריבוע.\nג. עבור איזה ערך של `k` בקטע `[0,1]` שתי קבוצות הפתרונות שוות? בדקו גם את הקצוות.",
+          "en": "Noam claims that for every 0<k<1, sin(x)=k and sin²(x)=k² have the same number of solutions on [0,2π].\n(a) Test k=1/2 and give each count.\n(b) Decide the claim and explain the effect of squaring.\n(c) For which k in [0,1] are the two solution sets equal? Check the endpoints too."
+        },
+        "solution": {
+          "he": "עבור חצי, למשוואה הראשונה שני פתרונות, ולשנייה ארבעה כי גם ערך סינוס שלילי מתאים. לכן זו דוגמה נגדית. לכל `k` חיובי בתחום הנתון מתקבל גם `sin(x)=−k`, כולל `k=1`. רק ב־`k=0` שתי האפשרויות מתלכדות, והפתרונות הם `0,π,2π`.",
+          "en": "At one half the first equation has two solutions and the second has four because a negative sine also qualifies. This refutes the claim. Every positive k in the given range, including 1, adds solutions of sin(x)=−k. Only at k=0 do the two alternatives coincide, at 0,π,2π."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספרי הפתרונות לפי הסדר",
+              "en": "Counts in the given order"
+            },
+            "reason": "practice-trig",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הטענה נכונה?",
+              "en": "Is the claim true?"
+            },
+            "reason": "practice-counterexample",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "k לשוויון הקבוצות",
+              "en": "k giving equal sets"
+            },
+            "reason": "practice-absolute",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2560,6 +3104,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -3032,6 +3577,113 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "נתונה `f(x)=ln(x)/x` ל־`x>0`. מצאו את ערך ה־`x` שבו הנגזרת מתאפסת ואת ערך הפונקציה שם.",
+          "en": "For f(x)=ln(x)/x with x>0, find the stationary x-value and function value."
+        },
+        "solution": {
+          "he": "הנגזרת היא `(1−ln` `x)/x²`, והיא מתאפסת כאשר `ln` `x=1`. לכן `x=e` וערך הפונקציה `1/e`.",
+          "en": "The derivative (1−ln x)/x² vanishes at ln x=1. Hence x=e and f(x)=1/e."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "x",
+            "reason": "practice-stationary",
+            "kind": "numbers",
+            "targets": [
+              "exp(1)"
+            ]
+          },
+          {
+            "label": "f(x)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/exp(1)"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "נתונה `f(x)=x·exp(−x)` לכל `x` ממשי.\nא. מצאו את נקודת המקסימום והוכיחו שהיא מוחלטת.\nב. המשיק בנקודת החיתוך עם ציר `y` והגרף נפגשים שם. מצאו את משוואת המשיק והוכיחו שאין נקודת מפגש נוספת.\nג. כמה פתרונות יש ל־`f(x)=1/(2e)`? נמקו בעזרת המונוטוניות והגבול באינסוף.",
+          "en": "Let f(x)=x·exp(−x) for all real x.\n(a) Find the maximum point and show that it is absolute.\n(b) Find the tangent at the y-intercept and prove there is no second intersection with the curve.\n(c) How many solutions has f(x)=1/(2e)? Justify using monotonicity and the limit at infinity."
+        },
+        "solution": {
+          "he": "הנגזרת `exp(−x)(1−x)` מחליפה סימן מחיובי לשלילי ב־`1`, ולכן המקסימום המוחלט `(1,1/e)`. בראשית השיפוע `1` ולכן המשיק `y=x`. פותרים `x(exp(−x)−1)=0` ובשני המקרים מתקבל רק `x=0`. הערך `1/(2e)` בין `0` למקסימום. הוא מתקבל פעם ב־`(0,1)` ופעם ב־`(1,∞)`, שכן הפונקציה יורדת אל `0`. משמאל לאפס ערכיה שליליים.",
+          "en": "The derivative exp(−x)(1−x) changes from positive to negative at 1, giving the global maximum (1,1/e). At the origin the slope is 1, so the tangent is y=x. Factoring x(exp(−x)−1)=0 gives only x=0 in either case. The target lies between 0 and the maximum. There is one crossing on (0,1) and one on (1,∞), where f decreases to 0. For x<0 the function is negative."
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "x במקסימום",
+              "en": "x at maximum"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך המקסימום",
+              "en": "Maximum value"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/exp(1)"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המשיק",
+              "en": "Tangent equation"
+            },
+            "reason": "practice-tangentLine",
+            "kind": "equation",
+            "target": "y=x"
+          },
+          {
+            "label": {
+              "he": "מספר מפגשים עם המשיק",
+              "en": "Intersections with the tangent"
+            },
+            "reason": "practice-factor",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר פתרונות למשוואה האחרונה",
+              "en": "Solutions to the last equation"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -3050,6 +3702,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=3"},
     "questions": [
       {
         "prompt": {
@@ -3462,6 +4115,103 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "ישר עובר דרך `A(1,2,0)` בכיוון `(2,−1,3)`. מהי הנקודה על הישר ששיעור ה־`z` שלה הוא `6`?",
+          "en": "A line passes through A(1,2,0) with direction (2,−1,3). Find the point on it whose z-coordinate is 6."
+        },
+        "solution": {
+          "he": "מציבים `3t=6` ולכן `t=2`. מתקבלת הנקודה `(5,0,6)`.",
+          "en": "The z-coordinate gives 3t=6 and hence t=2. Substitution yields (5,0,6)."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P(x,y,z)",
+            "reason": "practice-line3d",
+            "kind": "numbers",
+            "targets": [
+              "5",
+              "0",
+              "6"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "בסיס פירמידה הוא מלבן במישור `x+2y+2z=9` ששטחו `18` יחידות שטח. קודקודה `S(4,4,3)`.\nא. מצאו את אורך גובה הפירמידה ואת נפחה.\nב. מצאו את עקב האנך מ־`S` למישור.\nג. מזיזים את `S` בווקטור `(2,−1,0)` בלי להזיז את הבסיס. האם הנפח משתנה? נמקו באמצעות משוואת המישור.",
+          "en": "The rectangular base of a pyramid has area 18 and lies in the plane x+2y+2z=9. Its apex is S(4,4,3).\n(a) Find the height and volume.\n(b) Find the foot of the perpendicular from S to the plane.\n(c) Move S by (2,−1,0) while keeping the base fixed. Does the volume change? Use the plane equation to justify your answer."
+        },
+        "solution": {
+          "he": "בהצבת `S` באגף השמאלי מתקבל `18`. המרחק מהמישור הוא `(18−9)/3=3`, והנפח `18·3/3=18`. לאורך הנורמל `(1,2,2)` מורידים מקודקוד `S` כפולה אחת של הנורמל ומקבלים `(3,2,1)`, שמקיימת את המשוואה. ההזזה משנה את `x+2y+2z` ב־`2−2=0` ולכן המרחק והנפח נשמרים.",
+          "en": "The left side at S equals 18. The distance is (18−9)/3=3 and the volume is 18·3/3=18. Subtract one normal vector (1,2,2) from S to reach (3,2,1), which satisfies the plane equation. Translation changes x+2y+2z by 2−2=0, preserving the distance and volume."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "גובה",
+              "en": "Height"
+            },
+            "reason": "practice-planeDist",
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח",
+              "en": "Volume"
+            },
+            "reason": "practice-volume",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "18"
+            ]
+          },
+          {
+            "label": {
+              "he": "עקב האנך (x,y,z)",
+              "en": "Foot (x,y,z)"
+            },
+            "reason": "practice-plane",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "2",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הנפח משתנה?",
+              "en": "Does the volume change?"
+            },
+            "reason": "practice-planeDist",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -3480,6 +4230,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=3"},
     "questions": [
       {
         "prompt": {
@@ -3871,6 +4622,99 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "מספר מרוכב שמודולו `2` והארגומנט שלו `30°` מוכפל ב־`i`. מה המודול החדש ומה הארגומנט בתחום `[0°,360°)`?",
+          "en": "A complex number of modulus 2 and argument 30° is multiplied by i. Find its new modulus and argument in [0°,360°)."
+        },
+        "solution": {
+          "he": "הכפלה ב־`i` שומרת על האורך ומסובבת ב־`90°` נגד כיוון השעון. התוצאה בעלת מודול `2` וארגומנט `120°`.",
+          "en": "Multiplication by i preserves length and rotates anticlockwise by 90°. The new modulus is 2 and argument is 120°."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מודול וארגומנט במעלות",
+              "en": "Modulus and argument in degrees"
+            },
+            "reason": "practice-complexProduct",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "120"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "פתרונות המשוואה `z⁴=−16` מסומנים במישור גאוס.\nא. מצאו את המודול המשותף ואת ארבעת הארגומנטים בתחום `[0°,360°)`.\nב. חברו את הפתרונות לפי סדר הארגומנטים. מה שטח המרובע שנוצר?\nג. מכפילים את כל הפתרונות ב־`1+i`. מה שטח המרובע החדש ומהי זווית הסיבוב?",
+          "en": "The solutions of z⁴=−16 are plotted in the complex plane.\n(a) Find their common modulus and four arguments in [0°,360°).\n(b) Join them in argument order. Find the area of the resulting quadrilateral.\n(c) Multiply every solution by 1+i. Find the new area and the angle of rotation."
+        },
+        "solution": {
+          "he": "המודול הוא `2` והזוויות הן `(180°+360°k)/4` עבור `k=0,1,2,3`, כלומר `45°,135°,225°,315°`. המרובע ריבוע שאלכסוניו קטרים באורך `4` ולכן שטחו `8`. המודול של `1+i` הוא `√2` והארגומנט `45°`. האורכים גדלים פי `√2`, השטח פי `2`, ולכן השטח החדש `16`.",
+          "en": "The modulus is 2. Angles (180°+360°k)/4 for k=0,1,2,3 give 45°,135°,225°,315°. The square has perpendicular diameters of length 4 as diagonals, hence area 8. The multiplier has modulus √2 and argument 45°. Lengths scale by √2 and areas by 2, giving area 16."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מודול",
+              "en": "Modulus"
+            },
+            "reason": "practice-roots",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "ארבעת הארגומנטים במעלות",
+              "en": "Four arguments in degrees"
+            },
+            "reason": "practice-roots",
+            "kind": "set",
+            "targets": [
+              "45",
+              "135",
+              "225",
+              "315"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח המרובע",
+              "en": "Quadrilateral area"
+            },
+            "reason": "practice-area",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח חדש וסיבוב במעלות נגד כיוון השעון",
+              "en": "New area and anticlockwise angle in degrees"
+            },
+            "reason": "practice-complexProduct",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "16",
+              "45"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -3893,6 +4737,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035572", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35572.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -4469,6 +5314,135 @@
               "T=(4,y/4)"
             ],
             "correct": 1
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "נקודה `P(x,y)` מרוחקת מרחק שווה מ־`A(0,0)` ומ־`B(4,2)`. מצאו את משוואת המקום והסבירו מדוע כל נקודה על הישר אכן מתאימה.",
+          "en": "A point P(x,y) is equally distant from A(0,0) and B(4,2). Find the locus equation and explain why every point on the line qualifies."
+        },
+        "solution": {
+          "he": "משוויון ריבועי המרחקים מקבלים `x²+y²=(x−4)²+(y−2)²` ולכן `2x+y=5`. כל הפיתוחים הפיכים ומרחקים אינם שליליים, ולכן גם הכיוון ההפוך מתקיים.",
+          "en": "Equating squared distances gives x²+y²=(x−4)²+(y−2)², hence 2x+y=5. The expansion is reversible, and distances are nonnegative, proving the converse."
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "משוואת המקום",
+              "en": "Locus equation"
+            },
+            "reason": "practice-locus",
+            "kind": "equation",
+            "target": "2*x+y=5"
+          },
+          {
+            "label": {
+              "he": "האם כל נקודה על הישר מתאימה?",
+              "en": "Does every point on the line qualify?"
+            },
+            "reason": "practice-nonnegative",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "נתון `A(3,0)`. נקודה `P(x,y)` נעה כך שמרחקה מ־`A` שווה למרחקה מהישר `x=−1`.\nא. הוכיחו בשני הכיוונים שמשוואת המקום היא פרבולה ומצאו את משוואתה.\nב. מצאו את האורך של המיתר של הפרבולה שנמצא על הישר `x=3`.\nג. אם דורשים בנוסף ש־`P` תהיה מעל ציר `x` ממש, כמה מקצות המיתר עדיין שייכים למקום? נמקו.",
+          "en": "Let A=(3,0). A point P(x,y) moves so that its distance from A equals its distance from the line x=−1.\n(a) Prove in both directions that the locus is a parabola and find its equation.\n(b) Find the length of its chord on x=3.\n(c) If P must also lie strictly above the x-axis, how many chord endpoints remain in the locus? Explain."
+        },
+        "solution": {
+          "he": "המרחקים הם `√((x−3)²+y²)` ו־`|x+1|`. ריבוע ופישוט נותנים `y²=8(x−1)`. להפך, מהמשוואה מקבלים שוויון ריבועים של שני מרחקים אי־שליליים, ולכן שוויון מרחקים. ב־`x=3` מתקבלים `y=±4` והאורך `8`. רק הקצה `(3,4)` עומד בדרישה `y>0`.",
+          "en": "The distances are √((x−3)²+y²) and |x+1|. Squaring and simplifying yields y²=8(x−1). Conversely that equation gives equal squares of nonnegative distances, so the distances agree. At x=3, y=±4 and the chord length is 8. Only (3,4) satisfies y>0."
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "משוואת הפרבולה",
+              "en": "Parabola equation"
+            },
+            "reason": "practice-focus",
+            "kind": "equation",
+            "target": "y^2=8*(x-1)"
+          },
+          {
+            "label": {
+              "he": "האם שוויון הריבועים מספיק כאן לכיוון ההפוך?",
+              "en": "Is equality of squares sufficient here for the converse?"
+            },
+            "reason": "practice-nonnegative",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "ערכי y בקצות המיתר",
+              "en": "Endpoint y-values"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-4",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "אורך המיתר",
+              "en": "Chord length"
+            },
+            "reason": "practice-distance",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר קצוות כשהתנאי נוסף",
+              "en": "Endpoint count with the extra condition"
+            },
+            "reason": "practice-domain",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
           }
         ]
       }

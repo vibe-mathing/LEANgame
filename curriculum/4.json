@@ -22,6 +22,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=3"},
     "questions": [
       {
         "prompt": {
@@ -367,6 +368,110 @@
             "correct": 0
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "ישר רגרסיה עובר דרך נקודת הממוצעים `(6,19)` ושיפועו `2`. מהו החיתוך עם ציר `y` ומה הניבוי עבור `x=8`?",
+          "en": "A regression line passes through the means (6,19) and has slope 2. Find its y-intercept and its prediction at x=8."
+        },
+        "solution": {
+          "he": "מציבים `19=2·6+b` ומקבלים `b=7`. הניבוי הוא `2·8+7=23`.",
+          "en": "Substituting the means gives 19=12+b, so b=7. The prediction at 8 is 23."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "b",
+            "reason": "practice-regression",
+            "kind": "numbers",
+            "targets": [
+              "7"
+            ]
+          },
+          {
+            "label": "ŷ(8)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "23"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "בחניון אופניים בדקו את הקשר בין שעות הפעילות `x` למספר ההשכרות `y`. התקבלו ממוצעים `6` ו־`44`, סטיות תקן `2` ו־`10`, ומקדם מתאם `0.8`. הנתונים נאספו בימים של `4` עד `9` שעות פעילות.\nא. מצאו את משוואת הרגרסיה לניבוי `y` לפי `x`.\nב. ביום של `8` שעות נרשמו `56` השכרות. בכמה עלה המספר בפועל על הניבוי?\nג. מה מנבא המודל ליום של `14` שעות ומדוע יש להתייחס לניבוי הזה בזהירות?",
+          "en": "A bicycle rental station records opening hours x and rentals y. Their means are 6 and 44, their standard deviations are 2 and 10, and the correlation is 0.8. Observed days cover 4 to 9 opening hours.\n(a) Find the regression line predicting y from x.\n(b) An eight-hour day had 56 rentals. By how much did the observation exceed the prediction?\n(c) Predict for a 14-hour day and explain why this prediction calls for caution."
+        },
+        "solution": {
+          "he": "השיפוע `0.8·10/2=4`. הצבת הממוצעים נותנת חיתוך `20`, ולכן `y=4x+20`. לשמונה שעות הניבוי `52` והפער `4`. ל־`14` שעות מתקבל `76`, אולם זו חריגה מטווח המדידות והקשר עשוי להשתנות בשעות הנוספות.",
+          "en": "The slope is 0.8·10/2=4. Passing through the means gives y=4x+20. At eight hours it predicts 52, so the residual is 4. At fourteen it predicts 76, an extrapolation beyond the observed hours where the relationship may change."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ישר הרגרסיה",
+              "en": "Regression line"
+            },
+            "reason": "practice-regression",
+            "kind": "equation",
+            "target": "y=4*x+20"
+          },
+          {
+            "label": {
+              "he": "בפועל פחות הניבוי",
+              "en": "Observed minus predicted"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "ניבוי ל־14 שעות",
+              "en": "Prediction at 14 hours"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "76"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם 14 שעות בתחום המדגם?",
+              "en": "Are 14 hours inside the observed range?"
+            },
+            "reason": "practice-extrapolate",
+            "from": [
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -393,6 +498,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -758,6 +864,94 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "ציוני מבחן מתפלגים נורמלית עם ממוצע `70` וסטיית תקן `8`. מצאו את ציון התקן של ציון `82` ואת אחוז התלמידים שציונם גבוה ממנו. נתון `Φ(1.5)=0.9332`.",
+          "en": "Test scores are normally distributed with mean 70 and SD 8. Find the z-score of 82 and the percentage above it. Use Φ(1.5)=0.9332."
+        },
+        "solution": {
+          "he": "ציון התקן הוא `(82−70)/8=1.5`. השטח מימין הוא `1−0.9332=0.0668`, כלומר `6.68%`.",
+          "en": "The z-score is (82−70)/8=1.5. The upper tail is 1−0.9332=0.0668, or 6.68%."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "z",
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "1.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחוז מעל 82",
+              "en": "Percentage above 82"
+            },
+            "reason": "practice-complement",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6.68"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "משך כיול של חיישן מתפלג נורמלית. `50%` מהכיולים מסתיימים בתוך `40` דקות ו־`84.13%` בתוך `46` דקות. השתמשו ב־`Φ(1)=0.8413`.\nא. מצאו את הממוצע ואת סטיית התקן.\nב. מתוך `2000` כיולים, כמה צפויים להימשך בין `34` ל־`46` דקות, בקירוב למספר השלם הקרוב?\nג. עדכון תוכנה מקצר כל כיול ב־`4` דקות. מהו כעת אחוז הכיולים שזמנם מעל `42` דקות?",
+          "en": "Sensor calibration times are normal. Half finish within 40 minutes and 84.13% within 46 minutes. Use Φ(1)=0.8413.\n(a) Find the mean and standard deviation.\n(b) Of 2,000 calibrations, approximately how many last between 34 and 46 minutes? Round to the nearest whole number.\n(c) A software update shortens every calibration by four minutes. What percentage now take over 42 minutes?"
+        },
+        "solution": {
+          "he": "החציון שווה לממוצע `40`, ו־`46` מרוחק סטיית תקן אחת ולכן `σ=6`. מסימטריה ההסתברות בתחום היא `0.8413−0.1587=0.6826`, כלומר כ־`1365` כיולים. לאחר ההזזה, מעל `42` דקות שקול למעל `46` דקות קודם לכן, כלומר `15.87%`.",
+          "en": "The median equals the mean, 40. Since 46 has z=1, the SD is 6. Symmetry gives 0.8413−0.1587=0.6826 between the limits, or about 1,365 calibrations. A new time above 42 corresponds to an old time above 46, a 15.87% upper tail."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ממוצע וסטיית תקן",
+              "en": "Mean and standard deviation"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "40",
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר כיולים משוער",
+              "en": "Estimated calibration count"
+            },
+            "reason": "practice-normal",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1365"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחוז לאחר העדכון",
+              "en": "Percentage after the update"
+            },
+            "reason": "practice-complement",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "15.87"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -780,6 +974,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -1150,6 +1345,73 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "בספרייה הוחזרו `80` ספרים, מהם `20` באיחור. מבין המאחרים `8` היו ספרי עיון. בוחרים ספר באקראי מבין המאחרים. מה ההסתברות שהוא ספר עיון?",
+          "en": "Of 80 library returns, 20 were late. Eight late returns were nonfiction. A book is chosen at random among the late returns. What is the probability it is nonfiction?"
+        },
+        "solution": {
+          "he": "קבוצת הבחירה כוללת `20` החזרות בלבד. לכן ההסתברות `8/20=0.4`.",
+          "en": "The selection pool consists of the 20 late returns, so the probability is 8/20=0.4."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P",
+            "reason": "practice-conditional",
+            "kind": "numbers",
+            "targets": [
+              "2/5"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "במרכז ספורט `60%` מן המנויים מגיעים באופניים. `75%` מהרוכבים ו־`25%` משאר המנויים מגיעים לפני שמונה. בוחרים מנוי באקראי.\nא. מה ההסתברות שהגיע לפני שמונה?\nב. ידוע שהגיע לפני שמונה. מה ההסתברות שהגיע באופניים?\nג. הגיעו לפני שמונה `110` מנויים, והשיעורים הנתונים התקיימו בדיוק. אם בוחרים שניים מהם באקראי ללא החזרה, מה הסיכוי ששניהם הגיעו באופניים?",
+          "en": "At a sports centre 60% of members cycle. Of the cyclists, 75% arrive before eight, as do 25% of the other members. A member is chosen at random.\n(a) What is the probability of an early arrival?\n(b) Given an early arrival, what is the probability the member cycled?\n(c) Exactly 110 members arrived early and the stated proportions held exactly. Two of them are chosen at random without replacement. What is the probability both cycled?"
+        },
+        "solution": {
+          "he": "ההסתברות להגעה מוקדמת היא `0.6·0.75+0.4·0.25=0.55`. מתוך המקדימים חלקם של הרוכבים הוא `0.45/0.55=9/11`. לכן `90` מתוך `110` רכבו, ובדגימה ללא החזרה ההסתברות היא `(90/110)·(89/109)`.",
+          "en": "The early probability is 0.6·0.75+0.4·0.25=0.55. Among early arrivals, 0.45/0.55=9/11 cycled. Thus 90 of 110 cycled. Without replacement the probability is (90/110)(89/109)."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "P(E)",
+            "reason": "practice-totalProb",
+            "kind": "numbers",
+            "targets": [
+              "11/20"
+            ]
+          },
+          {
+            "label": "P(C given E)",
+            "reason": "practice-conditional",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9/11"
+            ]
+          },
+          {
+            "label": {
+              "he": "שני רוכבים",
+              "en": "Two cyclists"
+            },
+            "reason": "practice-product",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "90*89/(110*109)"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1168,6 +1430,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35471.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -1595,6 +1858,117 @@
             "correct": 0
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "נתונים `A(−2,1)` ו־`B(6,5)`. מצאו את אמצע `AB` ואת שיפוע האנך האמצעי.",
+          "en": "Given A(−2,1) and B(6,5), find the midpoint of AB and the slope of its perpendicular bisector."
+        },
+        "solution": {
+          "he": "אמצע הקטע הוא `(2,3)`. שיפוע `AB` הוא `1/2`, ולכן השיפוע המאונך לו הוא `−2`.",
+          "en": "Averaging coordinates gives (2,3). AB has slope 1/2, so the perpendicular slope is −2."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": "M(x,y)",
+            "reason": "practice-midpoint",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיפוע האנך",
+              "en": "Perpendicular slope"
+            },
+            "reason": "practice-perp",
+            "kind": "numbers",
+            "targets": [
+              "-2"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "קודקודי משולש הם `A(0,2)`, `B(8,2)`, `C(2,6)`.\nא. מצאו את משוואת האנך האמצעי ל־`AB`.\nב. מצאו את משוואת האנך האמצעי ל־`AC` ואת מרכז המעגל החוסם.\nג. האם הנקודה `D(8,5)` נמצאת על המעגל, בתוכו או מחוצה לו? נמקו בהשוואת ריבועי מרחקים.",
+          "en": "A triangle has vertices A(0,2), B(8,2), C(2,6).\n(a) Find the perpendicular bisector of AB.\n(b) Find the perpendicular bisector of AC and the circumcentre.\n(c) Does D(8,5) lie on, inside or outside the circle? Compare squared distances to justify your answer."
+        },
+        "solution": {
+          "he": "הקטע `AB` אופקי ואמצעו `(4,2)`, ולכן האנך הוא `x=4`. אמצע `AC` הוא `(1,4)` ושיפוע האנך `−1/2`, ולכן `y=−x/2+4.5`. מרכז המעגל הוא `(4,2.5)`. ריבוע הרדיוס הוא `16.25` ואילו ריבוע המרחק ל־`D` הוא `22.25`, ולכן `D` מחוץ למעגל.",
+          "en": "AB is horizontal with midpoint (4,2), so its bisector is x=4. AC has midpoint (1,4) and perpendicular slope −1/2, giving y=−x/2+4.5. They meet at (4,2.5). The squared radius is 16.25 and the squared distance to D is 22.25, placing D outside."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "אנך אמצעי ל־AB",
+              "en": "Perpendicular bisector of AB"
+            },
+            "reason": "practice-perp",
+            "kind": "equation",
+            "target": "x=4"
+          },
+          {
+            "label": {
+              "he": "אנך אמצעי ל־AC",
+              "en": "Perpendicular bisector of AC"
+            },
+            "reason": "practice-perp",
+            "kind": "equation",
+            "target": "y=-x/2+4.5"
+          },
+          {
+            "label": "O(x,y)",
+            "reason": "practice-intersection",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "2.5"
+            ]
+          },
+          {
+            "label": "OA², OD²",
+            "reason": "practice-distance",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "16.25",
+              "22.25"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם D מחוץ למעגל?",
+              "en": "Is D outside the circle?"
+            },
+            "reason": "practice-compare",
+            "from": [
+              4
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ]
   },
@@ -1621,6 +1995,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=5"},
     "questions": [
       {
         "prompt": {
@@ -2087,6 +2462,120 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "במשולש ישר זווית הניצבים באורך `6` ו־`8` ס״מ. חשבו את היתר ואת הגובה אליו בעזרת שתי דרכים לחישוב שטח המשולש.",
+          "en": "A right triangle has legs of 6 and 8 cm. Find its hypotenuse and the altitude to it using two expressions for area."
+        },
+        "solution": {
+          "he": "פיתגורס נותן יתר `10` ס״מ. השטח הוא `24` סמ״ר, וגם חצי מכפלת היתר בגובה, ולכן הגובה `4.8` ס״מ.",
+          "en": "Pythagoras gives a 10 cm hypotenuse. The area is 24 cm², also half the hypotenuse times its altitude. The altitude is 4.8 cm."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "יתר",
+              "en": "Hypotenuse"
+            },
+            "reason": "practice-pythagoras",
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "גובה",
+              "en": "Altitude"
+            },
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4.8"
+            ]
+          }
+        ]
+      },
+      {
+        "image": {"file": "triangle-altitude.svg", "alt": {"he": "משולש ישר זווית ב־A על הצירים. H נמצאת על היתר BC, ו־AH מאונך לו.", "en": "Right triangle with A on the axes at the right angle. H lies on the hypotenuse BC and AH is perpendicular to it."}},
+        "prompt": {
+          "he": "במשולש `ABC` נתון `A(0,0)`, `B(12,0)`, `C(0,9)`. הנקודה `H` היא עקב האנך מ־`A` אל `BC`.\nא. מצאו את אורך `BC` ואת אורך `AH`.\nב. הוכיחו שהמשולשים `ABH` ו־`CBA` דומים, ומצאו את אורך `BH`.\nג. חשבו את שטח המשולש `AHC`.",
+          "en": "Triangle ABC has A(0,0), B(12,0), C(0,9). H is the foot of the perpendicular from A to BC.\n(a) Find BC and AH.\n(b) Prove triangles ABH and CBA similar and find BH.\n(c) Calculate the area of triangle AHC."
+        },
+        "solution": {
+          "he": "הצירים מאונכים ולכן `BC=15` ושטח `ABC` הוא `54`. מכאן `AH=108/15=7.2`. לשני המשולשים זווית ישרה וזווית `B` משותפת ולכן הם דומים בז״ז. מתקיים `BH/12=12/15` ולכן `BH=9.6`. מתקבל `HC=5.4` ושטח `AHC` הוא `5.4·7.2/2=19.44`.",
+          "en": "The axes are perpendicular, giving BC=15 and area 54, hence AH=108/15=7.2. Each triangle has a right angle and they share angle B, so AA gives similarity. BH/12=12/15 gives BH=9.6. Then HC=5.4 and area AHC is 5.4·7.2/2=19.44."
+        },
+        "proof": [
+          {
+            "label": "BC",
+            "reason": "practice-pythagoras",
+            "kind": "numbers",
+            "targets": [
+              "15"
+            ]
+          },
+          {
+            "label": "AH",
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7.2"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם ההתאמה A↔C, B↔B, H↔A נכונה?",
+              "en": "Does A↔C, B↔B, H↔A match the angles?"
+            },
+            "reason": "practice-aa",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          },
+          {
+            "label": "BH",
+            "reason": "practice-similarity",
+            "from": [
+              1,
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9.6"
+            ]
+          },
+          {
+            "label": "S(AHC)",
+            "reason": "practice-area",
+            "from": [
+              1,
+              2,
+              4
+            ],
+            "kind": "numbers",
+            "targets": [
+              "19.44"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2105,6 +2594,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=6"},
     "questions": [
       {
         "prompt": {
@@ -2497,6 +2987,106 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "משיק לגרף `f(x)=x²−6x+13` בנקודה שבה `x=2`. מצאו את נקודת ההשקה ואת שיפוע המשיק.",
+          "en": "Find the point of tangency and tangent slope for f(x)=x²−6x+13 at x=2."
+        },
+        "solution": {
+          "he": "מציבים ומקבלים `(2,5)`. הנגזרת `2x−6` ולכן השיפוע `−2`.",
+          "en": "Substitution gives (2,5). The derivative is 2x−6, so the slope is −2."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "נקודת השקה",
+              "en": "Point of tangency"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיפוע",
+              "en": "Slope"
+            },
+            "reason": "practice-derivative",
+            "kind": "numbers",
+            "targets": [
+              "-2"
+            ]
+          }
+        ]
+      },
+      {
+        "solutionImage": {"file": "cubic-intersections.svg", "alt": {"he": "הגרף עולה למקסימום, יורד למינימום ועולה שוב. הישר y=−5 חוצה את שלושת הענפים.", "en": "The curve rises to a maximum, falls to a minimum and rises again. The line y=−5 crosses all three branches."}},
+        "prompt": {
+          "he": "נתונה `f(x)=x³−3x²−9x+8`.\nא. מצאו את שיעורי נקודות הקיצון וקבעו את סוגן.\nב. כמה נקודות חיתוך יש לגרף עם הישר `y=−5`? נמקו בעזרת תחומי העלייה והירידה. אפשר לסרטט במחברת את הגרף והישר ולהשוות לסקיצה שבפתרון.\nג. מזיזים את הגרף כלפי מעלה ב־`k` יחידות. עבור איזה `k` חיובי יהיה ציר `x` משיק לגרף המוזז בנקודת המינימום?",
+          "en": "Let f(x)=x³−3x²−9x+8.\n(a) Find and classify its extrema.\n(b) How many times does the graph meet y=−5? Use monotonicity to justify the count. You can sketch the graph and line in your notebook and compare with the worked sketch.\n(c) Translate the graph up k units. For which positive k will the x-axis be tangent at the translated minimum?"
+        },
+        "solution": {
+          "he": "הנגזרת `3(x−3)(x+1)` חיובית מחוץ לקטע שבין השורשים ושלילית בתוכו. לכן יש מקסימום ב־`(−1,13)` ומינימום ב־`(3,−19)`. הערך `−5` נמצא ביניהם, וכל אחד משלושת ענפי המונוטוניות חוצה את הישר פעם אחת. הזזה של `19` יחידות מעבירה את המינימום לציר `x`.",
+          "en": "The derivative 3(x−3)(x+1) is positive outside its roots and negative between them. There is a maximum at (−1,13) and a minimum at (3,−19). Each of the three monotone branches crosses y=−5 once. Translating up 19 units puts the minimum on the x-axis."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מקסימום (x,y)",
+              "en": "Maximum (x,y)"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "-1",
+              "13"
+            ]
+          },
+          {
+            "label": {
+              "he": "מינימום (x,y)",
+              "en": "Minimum (x,y)"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "-19"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר חיתוכים",
+              "en": "Intersection count"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": "k",
+            "reason": "practice-sub",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "19"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2515,6 +3105,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=6"},
     "questions": [
       {
         "prompt": {
@@ -2893,6 +3484,109 @@
             "correct": 1
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "הגרף `y=x−2` חוצה את ציר `x` בין `0` ל־`4`. חשבו את האינטגרל המסוים בקטע ואת השטח הכולל בין הגרף לציר.",
+          "en": "The line y=x−2 crosses the x-axis between 0 and 4. Find the definite integral on that interval and the total area between line and axis."
+        },
+        "solution": {
+          "he": "מתקבלים שני משולשים חופפים ששטח כל אחד מהם `2`. באינטגרל השטחים מתקזזים ומתקבל `0`, ובשטח הגאומטרי מחברים ומקבלים `4`.",
+          "en": "The two congruent triangles each have area 2. They cancel in the signed integral, giving 0, and add in geometric area, giving 4."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "אינטגרל",
+              "en": "Integral"
+            },
+            "reason": "practice-integralSum",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח",
+              "en": "Area"
+            },
+            "reason": "practice-areaIntegral",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "גרף `f(x)=x²−4` והישר `y=5` סוגרים תחום.\nא. מצאו את ערכי `x` בנקודות החיתוך ואת שטח התחום.\nב. איזה חלק משטח התחום נמצא מתחת לציר `x`? תנו תשובה כשבר.\nג. מזיזים את שני הגרפים `4` יחידות למעלה. מה השטח הכלוא כעת וכמה ממנו מתחת לציר `x`? הסבירו.",
+          "en": "The graph f(x)=x²−4 and the line y=5 enclose a region.\n(a) Find the intersection x-values and the enclosed area.\n(b) What fraction of the region lies below the x-axis? Give a fraction.\n(c) Translate both graphs up 4 units. Find the new enclosed area and the area still below the x-axis. Explain."
+        },
+        "solution": {
+          "he": "החיתוכים ב־`x=±3`. אינטגרל ההפרש `9−x²` מ־`−3` עד `3` שווה `36`. מתחת לציר מתקבל האינטגרל של `4−x²` מ־`−2` עד `2`, כלומר `32/3`, ולכן החלק הוא `8/27`. ההזזה שומרת את ההפרש והשטח `36`. כעת הגרף התחתון הוא `x²` ולכן השטח מתחת לציר אפס.",
+          "en": "Intersections occur at ±3. Integrating 9−x² from −3 to 3 gives 36. Below the axis the area is the integral of 4−x² from −2 to 2, or 32/3, a fraction 8/27 of the total. Translation preserves the area 36. The lower curve is now x², so no area lies below the axis."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x בחיתוכים",
+              "en": "Intersection x-values"
+            },
+            "reason": "practice-intersection",
+            "kind": "set",
+            "targets": [
+              "-3",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח התחום",
+              "en": "Enclosed area"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "36"
+            ]
+          },
+          {
+            "label": {
+              "he": "חלק מתחת לציר",
+              "en": "Fraction below the axis"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8/27"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח כלוא ושטח מתחת לציר אחרי ההזזה",
+              "en": "Total and below-axis areas after translation"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "36",
+              "0"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2911,6 +3605,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035472", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35472.PDF#page=3"},
     "questions": [
       {
         "prompt": {
@@ -3312,6 +4007,119 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "כמות תרבית גדלה פי `1.44` ביומיים, בקצב אחוזי יומי קבוע. מצאו את גורם הגדילה היומי ואת שיעור הגידול היומי באחוזים.",
+          "en": "A culture grows by a factor of 1.44 in two days at a constant daily percentage rate. Find the daily factor and percentage increase."
+        },
+        "solution": {
+          "he": "גורם הגדילה חיובי וריבועו `1.44`, ולכן הוא `1.2`. כל יום נוסף חמישית מן הכמות, כלומר `20%`.",
+          "en": "The daily factor is the positive square root of 1.44, namely 1.2. The daily increase is 20%."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "גורם גדילה",
+              "en": "Growth factor"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "1.2"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיעור גדילה באחוזים",
+              "en": "Daily percentage increase"
+            },
+            "reason": "practice-percent",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "שני מצברים נבדקים בזמן פריקה רצופה. במצבר א היו בתחילה `800` יחידות מטען ואחרי שעתיים נשארו `512`. במצבר ב יש בתחילה `500` יחידות, ובכל שעה נשארים בו `90%` מהמטען הקודם. בשניהם קצב הדעיכה היחסי קבוע.\nא. מצאו את גורם הדעיכה השעתי של א.\nב. באיזו מבין המדידות השעתיות השלמות יהיה לראשונה במצבר ב יותר מטען מאשר במצבר א?\nג. הוכיחו שבכל המדידות הבאות יישאר היתרון של ב.",
+          "en": "Two batteries discharge continuously. A starts at 800 charge units and has 512 after two hours. B starts at 500 and retains 90% each hour. Both have constant fractional decay rates.\n(a) Find A’s hourly factor.\n(b) At which whole-hour reading will B first have more charge than A?\n(c) Show that B stays ahead at every subsequent reading."
+        },
+        "solution": {
+          "he": "הגורם של א הוא `√(512/800)=0.8`. היחס בין המטען במצבר ב למטען במצבר א הוא `(5/8)·(9/8)^t`. בשעה `3` הוא קטן מ־`1` ובשעה `4` הוא גדול מ־`1`. היחס מוכפל בכל שעה ב־`9/8>1` ולכן לא ירד עוד מתחת ל־`1`.",
+          "en": "A’s factor is √(512/800)=0.8. The ratio B/A is (5/8)·(9/8)^t. It is below 1 at hour 3 and above 1 at hour 4. Each further hour multiplies it by 9/8>1, so B keeps its lead."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "גורם שעתי של א",
+              "en": "Hourly factor of A"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "0.8"
+            ]
+          },
+          {
+            "label": {
+              "he": "גורם השינוי השעתי של B/A",
+              "en": "Hourly multiplier of B/A"
+            },
+            "reason": "practice-ratio",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9/8"
+            ]
+          },
+          {
+            "label": {
+              "he": "השעה השלמה הראשונה",
+              "en": "First whole hour"
+            },
+            "reason": "practice-inequality",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם ב יישאר ביתרון?",
+              "en": "Will B stay ahead?"
+            },
+            "reason": "practice-growth",
+            "from": [
+              2,
+              3
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ]
   },
@@ -3330,6 +4138,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=4"},
     "questions": [
       {
         "prompt": {
@@ -3703,6 +4512,103 @@
             "correct": 1
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "עבור `f(x)=2ˣ−4` מצאו את נקודת החיתוך עם ציר `x` ואת גובה האסימפטוטה האופקית.",
+          "en": "For f(x)=2ˣ−4, find the x-intercept and the height of the horizontal asymptote."
+        },
+        "solution": {
+          "he": "מתקיים `2ˣ=4` כאשר `x=2`. כש־`x` שואף למינוס אינסוף, `2ˣ` שואף לאפס, ולכן האסימפטוטה היא `y=−4`.",
+          "en": "Solving 2ˣ=4 gives x=2. As x tends to negative infinity, 2ˣ approaches zero, giving the asymptote y=−4."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "x בחיתוך",
+              "en": "Intercept x-value"
+            },
+            "reason": "practice-exp",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "y באסימפטוטה",
+              "en": "Asymptote y-value"
+            },
+            "reason": "practice-limit",
+            "kind": "numbers",
+            "targets": [
+              "-4"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "נתונה `f(x)=4ˣ−5·2ˣ+4`.\nא. מצאו את ערכי `x` בנקודות האפס.\nב. מצאו את נקודת המינימום בעזרת ההצבה `t=2ˣ`. אפשר לתת את שיעור ה־`x` בצורה לוגריתמית בפתרון הכתוב.\nג. כמה פתרונות ממשיים יש למשוואה `f(x)=4`? הסבירו מדוע אחד הפתרונות המתקבלים במשוואה עבור `t` נפסל.",
+          "en": "Let f(x)=4ˣ−5·2ˣ+4.\n(a) Find its zeros.\n(b) Find its minimum point by putting t=2ˣ. You may give the x-coordinate in logarithmic form in your written solution.\n(c) How many real solutions does f(x)=4 have? Explain why one candidate for t is inadmissible."
+        },
+        "solution": {
+          "he": "במשתנה `t` מתקבל `(t−1)(t−4)`, ולכן ערכי `x` הם `0` ו־`2`. הקודקוד ב־`t=5/2`, ושם הערך `−9/4`. נקודת המינימום היא `(log₂(5/2),−9/4)`. עבור `f=4` מקבלים `t(t−5)=0`. רק `t=5` חיובי, ולכן יש פתרון ממשי יחיד.",
+          "en": "In t the expression factors as (t−1)(t−4), so the zeros in x are 0 and 2. The vertex at t=5/2 has value −9/4, making the minimum point (log₂(5/2),−9/4). Setting f=4 gives t(t−5)=0. Only 5 is positive, hence exactly one real solution."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x באפסים",
+              "en": "Zero x-values"
+            },
+            "reason": "practice-exp",
+            "kind": "set",
+            "targets": [
+              "0",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "t וערך הפונקציה במינימום",
+              "en": "t and function value at minimum"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "5/2",
+              "-9/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיעור x במינימום, לקירוב של 2 ספרות לפחות",
+              "en": "Minimum x-coordinate, at least 2 decimal places"
+            },
+            "reason": "practice-exp",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "ln(2.5)/ln(2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר פתרונות ל־f(x)=4",
+              "en": "Number of solutions to f(x)=4"
+            },
+            "reason": "practice-domain",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -3721,6 +4627,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -4080,6 +4987,107 @@
             ]
           }
         ]
+      },
+      {
+        "prompt": {
+          "he": "סכום הכסף שמופקד מדי חודש גדל ב־`15` ₪ בכל חודש. בחודש השלישי הופקדו `110` ₪. כמה הופקד בחודש הראשון וכמה בסך הכול בשלושת החודשים?",
+          "en": "A monthly deposit increases by ₪15 each month. The third deposit is ₪110. Find the first deposit and the total deposited in the first three months."
+        },
+        "solution": {
+          "he": "שני צעדים אחורה נותנים `80` ₪. הסכום הוא `80+95+110=285` ₪.",
+          "en": "Two steps back gives ₪80. The three deposits total 80+95+110=₪285."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "הפקדה ראשונה",
+              "en": "First deposit"
+            },
+            "reason": "practice-arithmetic",
+            "kind": "numbers",
+            "targets": [
+              "80"
+            ]
+          },
+          {
+            "label": {
+              "he": "סך ההפקדות",
+              "en": "Total deposited"
+            },
+            "reason": "practice-arithSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "285"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "אולם מתחיל ב־`18` מושבים בשורה הראשונה, ובכל שורה יש `4` מושבים יותר מבקודמת.\nא. באיזו שורה יש `54` מושבים?\nב. כמה מושבים יש מתחילת האולם ועד שורה זו כולל?\nג. למופע סוגרים את כל השורות הזוגיות בעשר השורות הראשונות. כמה מושבים נשארים למכירה בשורות הפתוחות? הסבירו כיצד משתנה ההפרש בין שורות עוקבות שנותרו.",
+          "en": "A hall has 18 seats in its first row and 4 more in each successive row.\n(a) Which row has 54 seats?\n(b) How many seats are there from the first row through that row?\n(c) For a show, every even row among the first ten is closed. How many seats in the first ten rows remain on sale? Explain the spacing between the remaining row sizes."
+        },
+        "solution": {
+          "he": "מפתרון `18+4(n−1)=54` מתקבל `n=10`. סכום עשר השורות הוא `10·(18+54)/2=360`. השורות הפתוחות הן `1,3,5,7,9`, וההפרש ביניהן `8`. סכומן `5·(18+50)/2=170`.",
+          "en": "Solving 18+4(n−1)=54 gives row 10. The ten rows hold 10·(18+54)/2=360. Rows 1,3,5,7,9 remain, with difference 8. They hold 5·(18+50)/2=170 seats."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "מספר שורה",
+              "en": "Row number"
+            },
+            "reason": "practice-arithmetic",
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "כל המושבים",
+              "en": "Total seats"
+            },
+            "reason": "practice-arithSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "360"
+            ]
+          },
+          {
+            "label": {
+              "he": "הפרש בין השורות הפתוחות",
+              "en": "Difference of open row sizes"
+            },
+            "reason": "practice-arithmetic",
+            "kind": "numbers",
+            "targets": [
+              "8"
+            ]
+          },
+          {
+            "label": {
+              "he": "מושבים שנותרו",
+              "en": "Seats on sale"
+            },
+            "reason": "practice-arithSum",
+            "from": [
+              3
+            ],
+            "kind": "numbers",
+            "targets": [
+              "170"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4098,6 +5106,7 @@
         }
       ]
     },
+    "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=2"},
     "questions": [
       {
         "prompt": {
@@ -4474,6 +5483,109 @@
             "kind": "numbers",
             "targets": [
               "sqrt(9+16-2*6)"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": {
+          "he": "רצפת חדר מלבני היא `6` על `8` מ׳ וגובהו `3` מ׳. מצאו את אלכסון הרצפה ואת אורך הקטע מפינה ברצפה לפינת התקרה הנגדית.",
+          "en": "A rectangular room has a 6 by 8 m floor and height 3 m. Find the floor diagonal and the segment from one floor corner to the opposite ceiling corner."
+        },
+        "solution": {
+          "he": "פיתגורס ברצפה נותן `10` מ׳. בחתך האנכי מתקבל יתר באורך `√(10²+3²)=√109` מ׳.",
+          "en": "Pythagoras on the floor gives 10 m. In the vertical section the hypotenuse is √(10²+3²)=√109 m."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "אלכסון הרצפה",
+              "en": "Floor diagonal"
+            },
+            "reason": "practice-pythagoras",
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "אלכסון החדר",
+              "en": "Room diagonal"
+            },
+            "reason": "practice-pythagoras",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "sqrt(109)"
+            ]
+          }
+        ]
+      },
+      {
+        "image": {"file": "room-cable.svg", "alt": {"he": "אלכסון כבל מחבר פינה ברצפה לפינה הנגדית בתקרה. קו מקווקו מסמן את ההיטל על הרצפה.", "en": "The cable joins a floor corner to the opposite ceiling corner. Its floor projection is dashed."}},
+        "prompt": {
+          "he": "בחדר תיבתי שאורך רצפתו `12` מ׳ ורוחבה `9` מ׳, מותחים כבל מפינה ברצפה לפינה הנגדית בתקרה. אורכו הישר `17` מ׳.\nא. חשבו את גובה החדר.\nב. מצאו את הסינוס של הזווית בין הכבל לרצפה.\nג. מתקין אחר רוצה להעביר כבל לאורך אלכסון הרצפה ואז במאונך לאורך הקיר. בכמה מטרים יתארך המסלול?",
+          "en": "In a rectangular room with a 12 by 9 m floor, a straight cable of length 17 m joins one floor corner to the opposite ceiling corner.\n(a) Find the room height.\n(b) Find the sine of the angle between the cable and the floor.\n(c) Another installer proposes following the floor diagonal and then going vertically up the wall. How much length would this add?"
+        },
+        "solution": {
+          "he": "ההיטל של הכבל על הרצפה הוא אלכסון באורך `15` מ׳. הגובה הוא `√(17²−15²)=8` מ׳. זווית הכבל עם הרצפה היא הזווית בין הכבל להיטלו, ולכן הסינוס `8/17`. המסלול החלופי הוא `23` מ׳, תוספת של `6` מ׳.",
+          "en": "The projection on the floor has length 15 m. The height is √(17²−15²)=8 m. The angle to the floor is measured from that projection, so its sine is 8/17. The alternate route is 23 m, adding 6 m."
+        },
+        "writtenReason": true,
+        "proof": [
+          {
+            "label": {
+              "he": "אלכסון רצפה",
+              "en": "Floor diagonal"
+            },
+            "reason": "practice-pythagoras",
+            "kind": "numbers",
+            "targets": [
+              "15"
+            ]
+          },
+          {
+            "label": {
+              "he": "גובה החדר",
+              "en": "Room height"
+            },
+            "reason": "practice-pythagoras",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8"
+            ]
+          },
+          {
+            "label": "sin α",
+            "reason": "practice-trig",
+            "from": [
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8/17"
+            ]
+          },
+          {
+            "label": {
+              "he": "תוספת אורך",
+              "en": "Extra length"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
             ]
           }
         ]

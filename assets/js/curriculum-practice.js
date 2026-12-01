@@ -1,9 +1,9 @@
 import { esc, L, t } from './i18n.js';
 import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import { warmup, writtenGuidance } from './study-plan.js';
-import { practiceTopics } from '../../curriculum/catalog.js';
-import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-review-2';
-import { mountSelfCheck } from './curriculum-self-check.js?v=curriculum-review-2';
+import { practiceTopics } from '../../curriculum/catalog.js?v=exam-practice-1';
+import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=exam-practice-1';
+import { mountSelfCheck } from './curriculum-self-check.js?v=exam-practice-1';
 import { bindComparison, writtenReview } from './curriculum-written.js?v=curriculum-review-2';
 import { completed, progressKey } from './curriculum-credit.js';
 import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
@@ -17,6 +17,17 @@ const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
 function renderText(text) {
   return text.split('`').map((part, i) => i % 2
     ? `<bdi dir="ltr" class="wb-math">${esc(part)}</bdi>` : esc(part)).join('');
+}
+
+function workbookImage(image) {
+  const url = new URL('../../curriculum/' + image.file, import.meta.url);
+  return `<img class="wb-graph" src="${esc(url.href)}" alt="${esc(L(image.alt))}" width="540" height="270">`;
+}
+
+function cubePlan(rows) {
+  const labels = [word('חזית','Front'), word('עורף','Back')];
+  return `<div class="wb-table"><table dir="ltr"><caption>${word('גובהי הערמות, משמאל לימין','Stack heights, left to right')}</caption>
+    <tbody>${rows.map((row,i) => `<tr><th scope="row">${labels[i]}</th>${row.map(h => `<td>${esc(h)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function breadcrumbs(links) {
@@ -40,7 +51,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=curriculum-review-2', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=exam-practice-1', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -77,15 +88,18 @@ function questionPage(host, meta, group, n, subject, context) {
   const next = n === meta.count ? nextStage(meta,subject) : null;
   const title = t('tp.problems', {n:meta.count});
   const heading = word('שאלה ' + n + ' מתוך ' + meta.count, 'Question ' + n + ' of ' + meta.count);
+  const examPair = n >= meta.examPracticeStart && group.examExample;
+  const examLabel = n === meta.examPracticeStart ? word('שאלת הכנה','Warm-up') : word('שאלה בסגנון הבגרות','Bagrut-style question');
   document.title = heading + ' · ' + L(meta.name) + ' · LEANgame';
   const crumbs = [...groupCrumbs(meta,subject), link(groupHref(meta,subject), L(meta.name))];
   host.innerHTML = `<section class="wrap wb-page">${breadcrumbs(crumbs)}
-    <article class="paper wb-sheet"><header><p class="wb-meta">${esc(L(meta.name))} · ${units(meta.unit)}</p><h1>${heading}</h1></header>
-    ${group.note ? `<p class="wb-note">${renderText(L(group.note))}</p>` : ''}
+    <article class="paper wb-sheet"><header><p class="wb-meta">${esc(L(meta.name))} · ${units(meta.unit)}</p><h1>${heading}${examPair ? ' · ' + examLabel : ''}</h1></header>
+    ${group.note && !q.cubePlan && !(examPair && meta.id === '4-normal') ? `<p class="wb-note">${renderText(L(group.note))}</p>` : ''}
     ${warmup(meta.id,n)}
-    <p class="wb-prompt">${renderText(L(q.prompt))}</p>
-    ${q.diagram ? `<img class="wb-graph" src="${new URL('../../curriculum/tank-volume.svg', import.meta.url)}" alt="${esc(L(q.diagram))}" width="540" height="270">` : ''}
-    ${meta.id === '4-normal' ? zTable() : ''}
+    <p class="wb-prompt">${L(q.prompt).split('\n').map(renderText).join('<br>')}</p>
+    ${q.cubePlan ? cubePlan(q.cubePlan) : ''}
+    ${q.image ? workbookImage(q.image) : q.diagram ? workbookImage({file:'tank-volume.svg',alt:q.diagram}) : ''}
+    ${meta.id === '4-normal' && !examPair ? zTable() : ''}
     ${writtenGuidance(meta.id)}
     ${q.writtenReason ? `<section class="wb-self-check" aria-label="${word('תשובה סופית','Final answer')}"></section>
     <section class="wb-written">
@@ -95,6 +109,7 @@ function questionPage(host, meta, group, n, subject, context) {
       <div data-written-ai></div>
       <details class="lean-peek wb-solution wb-comparison"><summary>${word('הצגת נימוק לדוגמה להשוואה', 'Show example reasoning to compare')}</summary>
         <p>${renderText(L(q.writtenReason === true ? q.solution : q.writtenReason))}</p>
+        ${q.solutionImage ? workbookImage(q.solutionImage) : ''}
         <button type="button" class="btn btn-ghost">${word('השוויתי את הנימוקים', 'I compared the explanations')}</button></details>
       <p class="wb-verdict" role="status" aria-live="polite"></p>
     </section>
@@ -112,7 +127,7 @@ function questionPage(host, meta, group, n, subject, context) {
     ${n < meta.count ? link(questionHref(meta,n+1,subject),word('השאלה הבאה','Next question')) :
       next ? link(questionHref(next,1,subject),word('לשלב הבא · ','Next stage · ') + L(next.name)) :
       link(subjectHref(subject) + '/' + meta.unit,t('tp.journey'))}
-    </nav>${references(group)}</section>`;
+    </nav>${examPair ? examReference(examPair) : ''}${references(group)}</section>`;
   const field = host.querySelector('#wbDraft');
   copyAnswerAfter(field.closest('details'), () => {
     const lines = Array.from(host.querySelectorAll('.wb-self-check [data-answer], #wbOpenAnswer'), el =>
@@ -149,6 +164,12 @@ function questionPage(host, meta, group, n, subject, context) {
     } catch { /* The answer remains editable in memory. */ }
   };
   mountCurriculumPlayer(host.querySelector('#wbProof'),meta,group,n,context);
+}
+
+function examReference(ref) {
+  const sitting = ref.sitting === 1 ? word('חורף','Winter') : word('קיץ מועד א׳','Summer A');
+  const label = word('שאלה מבחינה באותו נושא', 'Past exam question on this topic');
+  return `<p class="wb-sources"><a href="${esc(ref.url)}" target="_blank" rel="noopener">${label} · <bdi>${esc(ref.paper)}</bdi> · ${sitting} ${esc(ref.year)} · ${word('שאלה','Q')} <bdi>${esc(ref.question)}</bdi></a></p>`;
 }
 
 function zTable() {

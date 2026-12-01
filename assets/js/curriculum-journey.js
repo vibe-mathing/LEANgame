@@ -2,7 +2,7 @@ import { esc, L, t } from './i18n.js';
 import { studyPlan } from './study-plan.js';
 import { glyph } from './icons.js';
 import { TOPICS } from './data.js';
-import { practiceTopics } from '../../curriculum/catalog.js';
+import { practiceTopics } from '../../curriculum/catalog.js?v=exam-practice-1';
 import { journeyCompleted, progressKey } from './curriculum-credit.js';
 import { writtenReview } from './curriculum-written.js?v=curriculum-review-2';
 
@@ -54,7 +54,8 @@ function stageCard(group, index, subject, records) {
     <p class="stage-blurb">${!subject ? esc(subjectTitle(group.subject)) + ' · ' : ''}${esc(grade)} · ${esc(word('שאלון ', 'Paper '))}<bdi>${esc(group.paper)}</bdi> · ${esc(count)}</p>
     <div class="stage-foot"><div class="pips">${pips}</div>
     <a class="btn btn-primary btn-small" href="${questionHref(group,firstDraft || firstOpen || 1,subject)}">${firstDraft ? word('המשיכו מהטיוטה','Resume draft') : t(finished===group.count?'tp.review':finished?'tp.continue':'tp.start')}</a>
-    <a class="wb-card" href="${groupHref(group,subject)}">${word('רשימת השאלות','Question list')}</a></div>
+    <a class="wb-card" href="${groupHref(group,subject)}">${word('רשימת השאלות','Question list')}</a>
+    ${group.examPracticeStart ? `<a href="${questionHref(group,group.examPracticeStart,subject)}">${word('הכנה ושאלה בסגנון הבגרות','Bagrut warm-up and exam-style question')}</a>` : ''}</div>
     </div></article></li>`;
 }
 

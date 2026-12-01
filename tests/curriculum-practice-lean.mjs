@@ -42,7 +42,7 @@ for(const unit of [3,4,5]){
     }
   }
 }
-assert.equal(count,340);
+assert.equal(count,408);
 assert.throws(()=>symbolic('x + foo(x)',['x']));
 assert.throws(()=>symbolic('x; #eval 0',['x']));
 assert.throws(()=>symbolic('x^100',['x']));

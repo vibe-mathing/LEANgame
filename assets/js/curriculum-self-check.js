@@ -1,5 +1,5 @@
 import { esc, getLang, L } from './i18n.js';
-import { assess } from './curriculum-answers.js';
+import { assess } from './curriculum-answers.js?v=exam-practice-1';
 
 const word = (he, en) => L({ he, en });
 const localized = (pair) => pair[getLang() === 'he' ? 0 : 1];
@@ -7,7 +7,7 @@ let catalogue;
 
 function loadCatalogue() {
   if (!catalogue) {
-    catalogue = fetch(new URL('../../curriculum/self-check.json?v=curriculum-review-2', import.meta.url))
+    catalogue = fetch(new URL('../../curriculum/self-check.json?v=exam-practice-1', import.meta.url))
       .then((response) => {
         if (!response.ok) throw Error('Self-check catalogue unavailable');
         return response.json();
@@ -42,6 +42,8 @@ function saveField(key, index, value) {
 
 function hint(field) {
   switch (field.type) {
+    case 'real':
+      return word('אפשר להזין ביטוי כמו ln(3)/ln(2) או קירוב בשתי ספרות לפחות אחרי הנקודה.', 'Enter an expression such as ln(3)/ln(2), or a decimal with at least two places.');
     case 'data':
       if (field.answer === 'plan')
         return word(
