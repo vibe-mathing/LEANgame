@@ -1,6 +1,7 @@
 import { esc, L, t } from './i18n.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
-import { home, groupHref, questionHref, draftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-rows-1';
+import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=self-check-1';
+import { mountSelfCheck } from './curriculum-self-check.js';
 import { completed, progressKey } from './curriculum-credit.js';
 import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
 
@@ -76,6 +77,9 @@ function questionPage(host, meta, group, n, subject, context) {
     <p class="wb-prompt">${renderText(L(q.prompt))}</p>
     ${q.diagram ? `<img class="wb-graph" src="${new URL('../../curriculum/tank-volume.svg', import.meta.url)}" alt="${esc(L(q.diagram))}" width="540" height="270">` : ''}
     ${meta.id === '4-normal' ? zTable() : ''}
+    <details class="lean-peek wb-quick-check"><summary>${word('בדיקה עצמית של התשובה','Quick answer check')}</summary>
+      <section class="wb-self-check" aria-label="${word('בדיקה עצמית','Self-check')}"></section>
+    </details>
     <div id="wbProof"></div>
     <details class="lean-peek wb-scratch"><summary>${word('טיוטה חופשית','Scratch work')}</summary><label class="wb-label" for="wbDraft">${word('החישובים שלי','My working')}</label><textarea id="wbDraft" rows="4" dir="auto"></textarea></details>
     <details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>
@@ -89,6 +93,10 @@ function questionPage(host, meta, group, n, subject, context) {
     </nav>${references(group)}</section>`;
   const field = host.querySelector('#wbDraft');
   const key = draftKey(meta, n);
+  const quickCheck = host.querySelector('.wb-quick-check');
+  const answerKey = selfCheckDraftKey(meta, n);
+  try { quickCheck.open = !!localStorage.getItem(answerKey); } catch { /* Drafts are optional. */ }
+  mountSelfCheck(quickCheck.querySelector('.wb-self-check'), meta.id, n, answerKey);
   try { field.value = localStorage.getItem(key) || ''; } catch { /* Storage may be unavailable. */ }
   field.closest('details').open=!!field.value;
   field.oninput = () => {

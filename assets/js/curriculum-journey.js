@@ -11,6 +11,7 @@ const subjectHref = id => !id ? home : ['geometry','analytic','mixed'].includes(
 const groupHref = (group, subject) => subjectHref(subject) + '/' + group.id.replace('-', '/');
 const questionHref = (group, n, subject) => groupHref(group,subject) + '/' + n;
 const draftKey = (group, n) => 'lg.curriculum-draft.' + group.id + '.' + n;
+export const selfCheckDraftKey = (group, n) => draftKey(group, n) + '.answers';
 const subjectTitle = id => id === 'mixed' ? word('שאלות קצרות משולבות', 'Mixed short questions') :
   L(TOPICS.find(topic => topic.id === id)?.name);
 
@@ -28,7 +29,9 @@ function stageCard(group, index, subject, records) {
     const n = i + 1;
     const key=progressKey(group.id,n), record=records[key], done=journeyCompleted(key,record);
     let draft=Array.isArray(record?.entries) && record.entries.some(e=>e?.reason || (Array.isArray(e?.values)&&e.values.some(v=>typeof v==='string'&&v.trim())));
-    try { draft ||= Boolean(localStorage.getItem(draftKey(group, n))?.trim()); } catch { /* Drafts are optional. */ }
+    try {
+      draft ||= Boolean(localStorage.getItem(draftKey(group, n))?.trim() || localStorage.getItem(selfCheckDraftKey(group, n)));
+    } catch { /* Drafts are optional. */ }
     if(done) finished++;
     else {
       if(!firstOpen) firstOpen=n;
