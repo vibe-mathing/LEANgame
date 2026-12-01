@@ -1376,7 +1376,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     const openGroups = new Set([...rowsEl.querySelectorAll('details[data-straight-group][open]')].map(el => el.dataset.straightGroup));
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
-      const citation = (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (geometryKernelInput.isCurriculumReason(row.reason) && 'pending'));
+      const citation = !trigTable && (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (geometryKernelInput.isCurriculumReason(row.reason) && 'pending'));
       const waiting = r.ok && citation && !['verified','local'].includes(citation);
       const pending=(waiting && citation === 'pending') || (trigTable && !trigMarks);
       const citationMessage = !waiting || pending ? '' : citation === 'unsupported'
