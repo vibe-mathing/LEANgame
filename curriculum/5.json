@@ -23,7 +23,29 @@
         "solution": {
           "he": "`q³=−8 ⇒ q=−2, a₁=3`",
           "en": "`q³=−8 ⇒ q=−2, a₁=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": "q³",
+            "reason": "practice-geometric",
+            "kind": "numbers",
+            "targets": [
+              "48/(-6)"
+            ]
+          },
+          {
+            "label": "q, a₁",
+            "reason": "practice-geometric",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-2",
+              "(-6)/(-2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -33,7 +55,31 @@
         "solution": {
           "he": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`",
           "en": "`q=1−6/15=3/5, S_odd=6/[1−(3/5)²]=75/8`"
-        }
+        },
+        "proof": [
+          {
+            "label": "q",
+            "reason": "practice-geoSum",
+            "kind": "numbers",
+            "targets": [
+              "1-6/15"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכום האיברים במקומות האי־זוגיים",
+              "en": "Sum of the odd-indexed terms"
+            },
+            "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6/(1-(3/5)^2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -43,7 +89,30 @@
         "solution": {
           "he": "`aₙ=Sₙ−Sₙ₋₁=3·4^(n−1), a₁=S₁=3`",
           "en": "`aₙ=Sₙ−Sₙ₋₁=3·4^(n−1), a₁=S₁=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "כתבו את aₙ לפי u=4^(n−1)",
+              "en": "Express aₙ using u=4^(n−1)"
+            },
+            "reason": "practice-partialSum",
+            "kind": "expression",
+            "target": "4*u-u",
+            "symbols": {
+              "4^(n-1)": "u",
+              "4^n": "4*u"
+            }
+          },
+          {
+            "label": "a₁",
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "4-1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -53,7 +122,31 @@
         "solution": {
           "he": "האיברים במקומות 2,4,6,8,10. סכומם `−6(9⁵−1)/8=−44286`.",
           "en": "Indices 2,4,6,8,10 give five terms summing to `−6(9⁵−1)/8=−44286`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר האיברים השליליים",
+              "en": "Number of negative terms"
+            },
+            "reason": "practice-sign",
+            "kind": "numbers",
+            "targets": [
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "סכומם",
+              "en": "Sum of the negative terms"
+            },
+            "reason": "practice-geoSum",
+            "kind": "numbers",
+            "targets": [
+              "-6*(9^5-1)/(9-1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -63,7 +156,32 @@
         "solution": {
           "he": "`a₅=1, a₆=1/3 ⇒ n=6`",
           "en": "`a₅=1, a₆=1/3 ⇒ n=6`"
-        }
+        },
+        "proof": [
+          {
+            "label": "a₅, a₆",
+            "reason": "practice-geometric",
+            "kind": "numbers",
+            "targets": [
+              "81*(1/3)^4",
+              "81*(1/3)^5"
+            ]
+          },
+          {
+            "label": {
+              "he": "n המזערי",
+              "en": "Least n"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -73,7 +191,32 @@
         "solution": {
           "he": "`2+c=3c ⇒ c=1, bₙ=2·3^(n−1), aₙ=2·3^(n−1)−1`",
           "en": "`2+c=3c ⇒ c=1, bₙ=2·3^(n−1), aₙ=2·3^(n−1)−1`"
-        }
+        },
+        "proof": [
+          {
+            "label": "c",
+            "reason": "practice-recurrence",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "כתבו aₙ לפי u=3^(n−1)",
+              "en": "Write aₙ in terms of u=3^(n−1)"
+            },
+            "reason": "practice-geometric",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "2*u-1",
+            "symbols": {
+              "3^(n-1)": "u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -83,7 +226,39 @@
         "solution": {
           "he": "האמצעי `∛216=6`. הקיצוניים בעלי סכום 20 ומכפלה 36, ולכן `(2,6,18)` או בסדר הפוך.",
           "en": "The middle term is `∛216=6`. The outer pair has sum 20 and product 36, giving `(2,6,18)` or its reverse."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האיבר האמצעי",
+              "en": "Middle term"
+            },
+            "reason": "practice-geometric",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "האיברים בסדר עולה, ואז בסדר יורד",
+              "en": "Terms in increasing order, then decreasing order"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "6",
+              "18",
+              "18",
+              "6",
+              "2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -93,7 +268,29 @@
         "solution": {
           "he": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`",
           "en": "`S_tail=q³S ⇒ q³=1/8 ⇒ q=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יחס הזנב לסכום הכולל כביטוי ב־q",
+              "en": "Tail divided by full sum in terms of q"
+            },
+            "reason": "practice-geoSum",
+            "kind": "expression",
+            "target": "q^3"
+          },
+          {
+            "label": "q",
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -103,7 +300,44 @@
         "solution": {
           "he": "שלושת האיברים הראשונים 5,13,35, אבל `13²≠5·35`.",
           "en": "The first three terms are 5,13,35 and `13²≠5·35`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שלושת האיברים הראשונים של סדרת הסכומים",
+              "en": "First three terms of the sum sequence"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "2+3",
+              "2^2+3^2",
+              "2^3+3^3"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הסדרה הנדסית?",
+              "en": "Is the sequence geometric?"
+            },
+            "reason": "practice-geometric",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -113,7 +347,30 @@
         "solution": {
           "he": "`a=12(1−q), a²/(1−q²)=48 ⇒ 3(1−q)=1+q ⇒ q=1/2, a=6`",
           "en": "`a=12(1−q), a²/(1−q²)=48 ⇒ 3(1−q)=1+q ⇒ q=1/2, a=6`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האיבר הראשון כביטוי ב־q",
+              "en": "First term as an expression in q"
+            },
+            "reason": "practice-geoSum",
+            "kind": "expression",
+            "target": "12*(1-q)"
+          },
+          {
+            "label": "q, a₁",
+            "reason": "practice-geoSum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/2",
+              "6"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -141,7 +398,33 @@
         "solution": {
           "he": "`n=1: 4−1=3; 2[2^(n+1)−1]+1=2^(n+2)−1`",
           "en": "`n=1: 4−1=3; 2[2^(n+1)−1]+1=2^(n+2)−1`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הנוסחה ב־n=1",
+              "en": "Formula at n=1"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "2^2-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "בהנחה u=2^(n+1), כתבו את aₙ₊₁ לפי u",
+              "en": "With u=2^(n+1), express aₙ₊₁ using the hypothesis"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "2*(u-1)+1",
+            "symbols": {
+              "2^(n+1)": "u",
+              "2^(n+2)": "2*u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -151,7 +434,29 @@
         "solution": {
           "he": "`n=1: 1²+1=2; n²+1+2n+1=(n+1)²+1`",
           "en": "`n=1: 1²+1=2; n²+1+2n+1=(n+1)²+1`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הבסיס",
+              "en": "Base value"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "1^2+1"
+            ]
+          },
+          {
+            "label": {
+              "he": "bₙ₊₁ כביטוי ב־n לפי הנחת האינדוקציה",
+              "en": "bₙ₊₁ in terms of n after applying the hypothesis"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "(n+1)^2+1"
+          }
+        ]
       },
       {
         "prompt": {
@@ -161,7 +466,42 @@
         "solution": {
           "he": "`c₁=3, cₙ₊₁=3cₙ+4`. הנוסחה נותנת את ערך ההתחלה, ובהצבת הנחת האינדוקציה `3(5·3^(n−1)−2)+4=5·3ⁿ−2`.",
           "en": "`c₁=3, cₙ₊₁=3cₙ+4`. The formula gives the initial value, and substitution of the induction hypothesis gives `3(5·3^(n−1)−2)+4=5·3ⁿ−2`."
-        }
+        },
+        "proof": [
+          {
+            "label": "c₁",
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "5-2"
+            ]
+          },
+          {
+            "label": {
+              "he": "כתבו cₙ₊₁ לפי u=cₙ",
+              "en": "Write cₙ₊₁ using u=cₙ"
+            },
+            "reason": "practice-recurrence",
+            "kind": "expression",
+            "target": "3*u+4"
+          },
+          {
+            "label": {
+              "he": "כעת הציבו v=3^(n−1) וכתבו את תוצאת הצעד",
+              "en": "Now use v=3^(n−1) and give the result of the step"
+            },
+            "reason": "practice-induction",
+            "from": [
+              2
+            ],
+            "kind": "expression",
+            "target": "3*(5*v-2)+4",
+            "symbols": {
+              "3^(n-1)": "v",
+              "3^n": "3*v"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -171,7 +511,40 @@
         "solution": {
           "he": "`1/2,1/3,1/4 ⇒ aₙ=1/(n+1)`. הבסיס מתקיים והצעד הוא `[1/(n+1)]/[1+1/(n+1)]=1/(n+2)`.",
           "en": "`1/2,1/3,1/4 ⇒ aₙ=1/(n+1)`. The base holds and the step is `[1/(n+1)]/[1+1/(n+1)]=1/(n+2)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שלושת האיברים הראשונים",
+              "en": "First three terms"
+            },
+            "reason": "practice-recurrence",
+            "kind": "numbers",
+            "targets": [
+              "1/2",
+              "1/3",
+              "1/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "aₙ לפי n",
+              "en": "aₙ in terms of n"
+            },
+            "reason": "practice-pattern",
+            "kind": "expression",
+            "target": "1/(n+1)"
+          },
+          {
+            "label": {
+              "he": "aₙ₊₁ לאחר הצבת ההנחה",
+              "en": "aₙ₊₁ after substituting the hypothesis"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "1/(n+2)"
+          }
+        ]
       },
       {
         "prompt": {
@@ -181,7 +554,33 @@
         "solution": {
           "he": "`n=1: 1+1=2; −2[1+(−2)^(n−1)]+3=1+(−2)ⁿ`",
           "en": "`n=1: 1+1=2; −2[1+(−2)^(n−1)]+3=1+(−2)ⁿ`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הנוסחה ב־n=1",
+              "en": "Formula at n=1"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "1+(-2)^0"
+            ]
+          },
+          {
+            "label": {
+              "he": "צעד האינדוקציה לפי u=(−2)^(n−1)",
+              "en": "Induction step in terms of u=(−2)^(n−1)"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "-2*(1+u)+3",
+            "symbols": {
+              "(-2)^(n-1)": "u",
+              "(-2)^n": "-2*u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -191,7 +590,43 @@
         "solution": {
           "he": "`1·2=2; n(n+1)+2(n+1)=(n+1)(n+2)`. בכל צעד מתווסף המספר הזוגי הבא, ולכן `Sₙ=2+4+⋯+2n`.",
           "en": "`1·2=2; n(n+1)+2(n+1)=(n+1)(n+2)`. Each step appends the next even number, so `Sₙ=2+4+⋯+2n`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הבסיס",
+              "en": "Base value"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "1*(1+1)"
+            ]
+          },
+          {
+            "label": {
+              "he": "Sₙ₊₁ לאחר הצבת ההנחה",
+              "en": "Sₙ₊₁ after substituting the hypothesis"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "n*(n+1)+2*(n+1)"
+          },
+          {
+            "label": {
+              "he": "איזה סכום התקבל?",
+              "en": "Which sum is this?"
+            },
+            "reason": "practice-recurrence",
+            "kind": "choice",
+            "options": [
+              "1+3+⋯+(2n−1)",
+              "2+4+⋯+2n",
+              "1+2+⋯+n"
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -201,7 +636,29 @@
         "solution": {
           "he": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`",
           "en": "`1³+3=4; (n³+3)+3n²+3n+1=(n+1)³+3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הבסיס",
+              "en": "Base value"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "1^3+3"
+            ]
+          },
+          {
+            "label": {
+              "he": "uₙ₊₁ לאחר צעד האינדוקציה",
+              "en": "uₙ₊₁ after the induction step"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "(n+1)^3+3"
+          }
+        ]
       },
       {
         "prompt": {
@@ -211,7 +668,51 @@
         "solution": {
           "he": "הנוסחה נותנת 2 בבסיס. התיקון `vₙ=5·3^(n−1)` נותן 5 בהתחלה ומקיים `3vₙ=5·3ⁿ`.",
           "en": "The proposed base value is 2. The correction `vₙ=5·3^(n−1)` starts at 5 and satisfies `3vₙ=5·3ⁿ`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך ההצעה ב־n=1",
+              "en": "Proposed formula at n=1"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הנוסחה המתוקנת לפי u=3^(n−1)",
+              "en": "Corrected formula using u=3^(n−1)"
+            },
+            "reason": "practice-geometric",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "5*u",
+            "symbols": {
+              "3^(n-1)": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "האיבר הבא לפי אותו u",
+              "en": "Next term using the same u"
+            },
+            "reason": "practice-induction",
+            "from": [
+              2
+            ],
+            "kind": "expression",
+            "target": "3*(5*u)",
+            "symbols": {
+              "3^(n-1)": "u",
+              "3^n": "3*u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -221,7 +722,38 @@
         "solution": {
           "he": "`a₂=3, a₃=6; 1·2/2=1; [(n+2)/n]·n(n+1)/2=(n+1)(n+2)/2`",
           "en": "`a₂=3, a₃=6; 1·2/2=1; [(n+2)/n]·n(n+1)/2=(n+1)(n+2)/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": "a₂, a₃",
+            "reason": "practice-recurrence",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך הבסיס של הנוסחה",
+              "en": "Base value of the formula"
+            },
+            "reason": "practice-base",
+            "kind": "numbers",
+            "targets": [
+              "1*2/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "aₙ₊₁ לאחר צמצום, לפי n",
+              "en": "Simplified aₙ₊₁ in terms of n"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "(n+1)*(n+2)/2"
+          }
+        ]
       },
       {
         "prompt": {
@@ -231,7 +763,49 @@
         "solution": {
           "he": "אפשר להתחיל ב־1 או ב־2 ולקבל סדרות שונות. בבסיס שווה ובצעד `aₙ=bₙ ⇒ 2aₙ−1=2bₙ−1`, לכן הן שוות לכל n.",
           "en": "Starting at 1 and 2 gives different sequences. With equal base values, `aₙ=bₙ ⇒ 2aₙ−1=2bₙ−1`, proving equality for every n."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האם נסיגה זהה לבדה קובעת סדרה יחידה?",
+              "en": "Does the recurrence alone determine a unique sequence?"
+            },
+            "reason": "practice-counterexample",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "התחילו ב־1 וב־2. מהם האיברים השניים?",
+              "en": "Start at 1 and 2. What are the respective second terms?"
+            },
+            "reason": "practice-recurrence",
+            "kind": "numbers",
+            "targets": [
+              "2*1-1",
+              "2*2-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "אם האיבר הנוכחי המשותף הוא u, מהו הבא בשתי הסדרות?",
+              "en": "If the common current term is u, what is next in both?"
+            },
+            "reason": "practice-induction",
+            "kind": "expression",
+            "target": "2*u-1"
+          }
+        ]
       }
     ],
     "note": {
@@ -263,7 +837,34 @@
         "solution": {
           "he": "`C(5,3)·0.4³·0.6²=0.2304`",
           "en": "`C(5,3)·0.4³·0.6²=0.2304`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הסדרים עם שלוש הצלחות",
+              "en": "Orders with three successes"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "10"
+            ]
+          },
+          {
+            "label": {
+              "he": "ההסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-binomial",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10*0.4^3*0.6^2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -273,7 +874,34 @@
         "solution": {
           "he": "`[6·(2/3)²·(1/3)²]/[1−(1/3)⁴]=24/80=3/10`",
           "en": "`[6·(2/3)²·(1/3)²]/[1−(1/3)⁴]=24/80=3/10`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי לפגיעה אחת לפחות",
+              "en": "Probability of at least one hit"
+            },
+            "reason": "practice-complement",
+            "kind": "numbers",
+            "targets": [
+              "1-(1/3)^4"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסיכוי המותנה לשתי פגיעות",
+              "en": "Conditional probability of two hits"
+            },
+            "reason": "practice-conditional",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6*(2/3)^2*(1/3)^2/(1-(1/3)^4)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -283,7 +911,34 @@
         "solution": {
           "he": "`(0.6·0.15)/(0.4·0.05+0.6·0.15)=9/11`",
           "en": "`(0.6·0.15)/(0.4·0.05+0.6·0.15)=9/11`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסתברות לאיחור",
+              "en": "Probability of a late delivery"
+            },
+            "reason": "practice-totalProb",
+            "kind": "numbers",
+            "targets": [
+              "0.4*0.05+0.6*0.15"
+            ]
+          },
+          {
+            "label": {
+              "he": "ההסתברות למשלוח מ־B בהינתן איחור",
+              "en": "Probability of B given a late delivery"
+            },
+            "reason": "practice-conditional",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "0.6*0.15/(0.4*0.05+0.6*0.15)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -293,7 +948,33 @@
         "solution": {
           "he": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`",
           "en": "`2p(1−p)=0.32 ⇒ p=0.2,0.8`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ההסתברות לתוצאות שונות לפי p",
+              "en": "Probability of different results in terms of p"
+            },
+            "reason": "practice-independent",
+            "kind": "expression",
+            "target": "2*p*(1-p)"
+          },
+          {
+            "label": {
+              "he": "כל ערכי p",
+              "en": "All possible p"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "0.2",
+              "0.8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -303,7 +984,34 @@
         "solution": {
           "he": "`C(5,2)C(3,1)/C(8,3)=15/28`",
           "en": "`C(5,2)C(3,1)/C(8,3)=15/28`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הבחירות המתאימות מתוך 8 הכרטיסים",
+              "en": "Number of favourable selections"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "10*3"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10*3/56"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -313,7 +1021,28 @@
         "solution": {
           "he": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`",
           "en": "`0.72=0.3+0.7p ⇒ p=0.6; P(B/Aᶜ)=p`"
-        }
+        },
+        "proof": [
+          {
+            "label": "P(B)",
+            "reason": "practice-union",
+            "kind": "numbers",
+            "targets": [
+              "((0.72-0.3)/(1-0.3))"
+            ]
+          },
+          {
+            "label": "P(B∣Aᶜ)",
+            "reason": "practice-independent",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "0.6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -323,7 +1052,35 @@
         "solution": {
           "he": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`",
           "en": "`(3/4)⁵≈0.2373>0.2, (3/4)⁶≈0.1780<0.2 ⇒ n=6`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי לאפס הצלחות בחמישה ובשישה ניסויים",
+              "en": "Probabilities of zero successes in five and six trials"
+            },
+            "reason": "practice-independent",
+            "kind": "numbers",
+            "targets": [
+              "(3/4)^5",
+              "(3/4)^6"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הניסויים המזערי",
+              "en": "Minimum trial count"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -333,7 +1090,34 @@
         "solution": {
           "he": "`P(fair/HH)=(1/4)/(1+1/4)=1/5; P(H/HH)=1/5·1/2+4/5=9/10`",
           "en": "`P(fair/HH)=(1/4)/(1+1/4)=1/5; P(H/HH)=1/5·1/2+4/5=9/10`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי למטבע הוגן בהינתן שתי הצלחות",
+              "en": "Probability of fair coin after two heads"
+            },
+            "reason": "practice-conditional",
+            "kind": "numbers",
+            "targets": [
+              "(1/4)/(1+1/4)"
+            ]
+          },
+          {
+            "label": {
+              "he": "ההסתברות לעץ בהטלה הבאה",
+              "en": "Probability of heads next"
+            },
+            "reason": "practice-totalProb",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(1/5)*(1/2)+4/5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -343,7 +1127,32 @@
         "solution": {
           "he": "`15p²(1−p)⁴=20p³(1−p)³ ⇒ 15(1−p)=20p ⇒ p=3/7`",
           "en": "`15p²(1−p)⁴=20p³(1−p)³ ⇒ 15(1−p)=20p ⇒ p=3/7`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מקדמי הבינום עבור שתי ושלוש הצלחות",
+              "en": "Binomial coefficients for two and three successes"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "15",
+              "20"
+            ]
+          },
+          {
+            "label": "p",
+            "reason": "practice-binomial",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "15/(15+20)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -353,7 +1162,34 @@
         "solution": {
           "he": "`[(1/3)(1/4)]/[(1/3)(1/4)+(2/3)(2/4)]=1/5`",
           "en": "`[(1/3)(1/4)]/[(1/3)(1/4)+(2/3)(2/4)]=1/5`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי להעברת כחול ואז להוצאת אדום",
+              "en": "Chance of transferring blue and then drawing red"
+            },
+            "reason": "practice-product",
+            "kind": "numbers",
+            "targets": [
+              "(1/3)*(1/4)"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסיכוי להעברת כחול בהינתן הוצאת אדום",
+              "en": "Chance of blue transfer given red draw"
+            },
+            "reason": "practice-conditional",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(1/12)/(1/12+(2/3)*(2/4))"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -381,7 +1217,53 @@
         "solution": {
           "he": "`f′=4x(x²−2), f″=12x²−8`. מינימום ב־`(±√2,−4)` ומקסימום מקומי ב־`(0,0)`.",
           "en": "`f′=4x(x²−2), f″=12x²−8`. Minima at `(±√2,−4)` and a local maximum at `(0,0)`."
-        }
+        },
+        "proof": [
+          {
+            "label": "f′(x)",
+            "reason": "practice-derivative",
+            "kind": "expression",
+            "target": "4*x^3-8*x"
+          },
+          {
+            "label": {
+              "he": "ערכי x של נקודות המינימום",
+              "en": "x-values of the minima"
+            },
+            "reason": "practice-extrema",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-sqrt(2)",
+              "sqrt(2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך המינימום וערך המקסימום המקומי, לפי הסדר",
+              "en": "Minimum value then local maximum value"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "-4",
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך x במקסימום המקומי",
+              "en": "x at local maximum"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -391,7 +1273,45 @@
         "solution": {
           "he": "`f″=20x³` משנה סימן ב־0, ולכן `(0,0)` פיתול ושיפועו `f′(0)=−5`.",
           "en": "`f″=20x³` changes sign at zero, so `(0,0)` is an inflection with slope `−5`."
-        }
+        },
+        "proof": [
+          {
+            "label": "f″(x)",
+            "reason": "practice-derivative",
+            "kind": "expression",
+            "target": "20*x^3"
+          },
+          {
+            "label": {
+              "he": "השיפוע בראשית",
+              "en": "Slope at the origin"
+            },
+            "reason": "practice-derivative",
+            "kind": "numbers",
+            "targets": [
+              "-5"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם יש פיתול בראשית?",
+              "en": "Is there an inflection at the origin?"
+            },
+            "reason": "practice-concavity",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -401,7 +1321,35 @@
         "solution": {
           "he": "`−3≤x≤3, y′=−x/√(9−x²)=−1 ⇒ x=y=3/√2`",
           "en": "`−3≤x≤3, y′=−x/√(9−x²)=−1 ⇒ x=y=3/√2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תחום ההגדרה",
+              "en": "Domain"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              "x≥3",
+              "−3≤x≤3",
+              "−3<x<3"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "נקודת המגע (x,y) בשיפוע המבוקש",
+              "en": "Point (x,y) with the requested tangent slope"
+            },
+            "reason": "practice-chain",
+            "kind": "numbers",
+            "targets": [
+              "3/sqrt(2)",
+              "3/sqrt(2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -411,7 +1359,46 @@
         "solution": {
           "he": "`f′=(1−x²)/(x²+1)²>0 ⇔ −1<x<1; y=0`",
           "en": "`f′=(1−x²)/(x²+1)²>0 ⇔ −1<x<1; y=0`"
-        }
+        },
+        "proof": [
+          {
+            "label": "f′(x)",
+            "reason": "practice-derivative",
+            "kind": "expression",
+            "target": "(1-x^2)/(x^2+1)^2"
+          },
+          {
+            "label": {
+              "he": "תחום שבו הנגזרת חיובית",
+              "en": "Interval of positive derivative"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "x<−1 או x>1",
+                "en": "x<−1 or x>1"
+              },
+              "−1<x<1",
+              "x>1"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "ערך y של האסימפטוטה",
+              "en": "Horizontal asymptote y"
+            },
+            "reason": "practice-limit",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -421,7 +1408,36 @@
         "solution": {
           "he": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`",
           "en": "`3x²=3 ⇒ x=±1; b=x³−3x=∓2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שיעורי x בנקודות ההשקה",
+              "en": "Tangency x-values"
+            },
+            "reason": "practice-stationary",
+            "kind": "set",
+            "targets": [
+              "-1",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "כל ערכי b",
+              "en": "All values of b"
+            },
+            "reason": "practice-tangentLine",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -431,7 +1447,75 @@
         "solution": {
           "he": "`f′=3(x²−a), f″=6x`. מקסימום מקומי `(−√a,2a√a)`, מינימום מקומי `(√a,−2a√a)`.",
           "en": "`f′=3(x²−a), f″=6x`. Local maximum `(−√a,2a√a)`, local minimum `(√a,−2a√a)`."
-        }
+        },
+        "proof": [
+          {
+            "label": "f′(x)",
+            "reason": "practice-derivative",
+            "kind": "expression",
+            "target": "3*(x^2-a)"
+          },
+          {
+            "label": {
+              "he": "כתבו לפי u=√a את שיעור ה־x במקסימום",
+              "en": "Using u=√a, give the x-coordinate of the maximum"
+            },
+            "reason": "practice-extrema",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "-u",
+            "symbols": {
+              "sqrt(a)": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "ערך המקסימום לפי a,u",
+              "en": "Maximum value in terms of a,u"
+            },
+            "reason": "practice-sub",
+            "from": [
+              2
+            ],
+            "kind": "expression",
+            "target": "2*a*u",
+            "symbols": {
+              "sqrt(a)": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "שיעור x במינימום לפי u",
+              "en": "Minimum x in terms of u"
+            },
+            "reason": "practice-extrema",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "u",
+            "symbols": {
+              "sqrt(a)": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "ערך המינימום לפי a,u",
+              "en": "Minimum value in terms of a,u"
+            },
+            "reason": "practice-sub",
+            "from": [
+              4
+            ],
+            "kind": "expression",
+            "target": "-2*a*u",
+            "symbols": {
+              "sqrt(a)": "u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -441,7 +1525,44 @@
         "solution": {
           "he": "`f′=cos x−sin x=0 ⇒ x=π/4; f(0)=1, f(π/4)=√2, f(π)=−1`. הגדול `√2` והקטן `−1`.",
           "en": "`f′=cos x−sin x=0 ⇒ x=π/4; f(0)=1, f(π/4)=√2, f(π)=−1`. Maximum `√2`, minimum `−1`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "נקודת החשד הפנימית, ערך x",
+              "en": "Interior critical x-value"
+            },
+            "reason": "practice-stationary",
+            "kind": "numbers",
+            "targets": [
+              "pi/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערכים בקצות הקטע לפי הסדר",
+              "en": "Values at the left and right endpoints"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך מרבי ואז מזערי",
+              "en": "Absolute maximum then minimum"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(2)",
+              "-1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -451,7 +1572,25 @@
         "solution": {
           "he": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`",
           "en": "`g′(2)=2f′(3)=14, g″(2)=4f″(3)=−8`"
-        }
+        },
+        "proof": [
+          {
+            "label": "g′(2)",
+            "reason": "practice-chain",
+            "kind": "numbers",
+            "targets": [
+              "2*7"
+            ]
+          },
+          {
+            "label": "g″(2)",
+            "reason": "practice-chain",
+            "kind": "numbers",
+            "targets": [
+              "4*(-2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -461,7 +1600,44 @@
         "solution": {
           "he": "`h=(x+1)/x, x≠0,1`. ב־0 אסימפטוטה אנכית, וב־1 חור בגובה 2.",
           "en": "`h=(x+1)/x, x≠0,1`. Vertical asymptote at zero and a hole at `(1,2)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x האסורים",
+              "en": "Excluded x-values"
+            },
+            "reason": "practice-domain",
+            "kind": "set",
+            "targets": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך x של האסימפטוטה האנכית",
+              "en": "Vertical asymptote x"
+            },
+            "reason": "practice-limit",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "החור (x,y)",
+              "en": "Hole (x,y)"
+            },
+            "reason": "practice-factor",
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -471,7 +1647,37 @@
         "solution": {
           "he": "הקיצונים `(−1,2),(1,−2)` מתקבלים מ־`3x²−3=0`. בין ערכי הקיצון יש שלושה פתרונות, ב־`|c|=2` שניים, וב־`|c|>2` אחד.",
           "en": "`3x²−3=0` gives turning points `(−1,2),(1,−2)`. There are three solutions for `|c|<2`, two for `|c|=2` and one for `|c|>2`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x של נקודות המפנה",
+              "en": "x-values of the turning points"
+            },
+            "reason": "practice-stationary",
+            "kind": "set",
+            "targets": [
+              "-1",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הפתרונות לפי הסדר עבור abs(c)<2, =2, >2",
+              "en": "Solution counts for abs(c)<2, =2, >2, respectively"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "2",
+              "1"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -499,7 +1705,26 @@
         "solution": {
           "he": "`F=x³−2x+1, F′(2)=10`",
           "en": "`F=x³−2x+1, F′(2)=10`"
-        }
+        },
+        "proof": [
+          {
+            "label": "F(x)",
+            "reason": "practice-ftc",
+            "kind": "expression",
+            "target": "x^3-2*x+1"
+          },
+          {
+            "label": "F′(2)",
+            "reason": "practice-ftc",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3*2^2-2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -509,7 +1734,35 @@
         "solution": {
           "he": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`",
           "en": "`A′(x)=(x−1)(x−3)<0 ⇔ 1<x<3`"
-        }
+        },
+        "proof": [
+          {
+            "label": "A′(x)",
+            "reason": "practice-ftc",
+            "kind": "expression",
+            "target": "(x-1)*(x-3)"
+          },
+          {
+            "label": {
+              "he": "תחום הירידה",
+              "en": "Decreasing interval"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              "1<x<3",
+              "x>3",
+              {
+                "he": "x<1 או x>3",
+                "en": "x<1 or x>3"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -519,7 +1772,32 @@
         "solution": {
           "he": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`",
           "en": "`G(2)=0, G(5)=−3, ∫₅²f(t)dt=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": "G(2), G(5)",
+            "reason": "practice-ftc",
+            "kind": "numbers",
+            "targets": [
+              "0",
+              "-3"
+            ]
+          },
+          {
+            "label": {
+              "he": "האינטגרל מ־5 ל־2",
+              "en": "Integral from 5 to 2"
+            },
+            "reason": "practice-reverse",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -529,7 +1807,36 @@
         "solution": {
           "he": "`x=−2,0,2; A=2∫₀²(4x−x³)dx=8`",
           "en": "`x=−2,0,2; A=2∫₀²(4x−x³)dx=8`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x בכל החיתוכים",
+              "en": "All intersection x-values"
+            },
+            "reason": "practice-intersection",
+            "kind": "set",
+            "targets": [
+              "-2",
+              "0",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "השטח הכלוא כולו",
+              "en": "Total enclosed area"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2*(2*2^2-2^4/4)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -539,7 +1846,37 @@
         "solution": {
           "he": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`",
           "en": "`[−2cos x−sin x]₀^(π/2)=−1−(−2)=1`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "קדומה עם קבוע אפס",
+              "en": "Antiderivative with zero constant"
+            },
+            "reason": "practice-antiderivative",
+            "kind": "choice",
+            "options": [
+              "2cos(x)−sin(x)",
+              "−2cos(x)−sin(x)",
+              "−2cos(x)+sin(x)"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "ערך האינטגרל",
+              "en": "Integral value"
+            },
+            "reason": "practice-ftc",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-1-(-2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -549,7 +1886,31 @@
         "solution": {
           "he": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`",
           "en": "`∫₋₃⁰f=−5, ∫₋₃³(f+2)=0+2·6=12`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האינטגרל מ־‎−3 עד 0",
+              "en": "Integral from −3 to 0"
+            },
+            "reason": "practice-odd",
+            "kind": "numbers",
+            "targets": [
+              "-5"
+            ]
+          },
+          {
+            "label": {
+              "he": "האינטגרל של f+2 על כל הקטע",
+              "en": "Integral of f+2 on the full interval"
+            },
+            "reason": "practice-integralSum",
+            "kind": "numbers",
+            "targets": [
+              "0+2*6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -559,7 +1920,30 @@
         "solution": {
           "he": "`A=x²+4x+3=(x+1)(x+3) ⇒ x=−1,−3`",
           "en": "`A=x²+4x+3=(x+1)(x+3) ⇒ x=−1,−3`"
-        }
+        },
+        "proof": [
+          {
+            "label": "A(x)",
+            "reason": "practice-ftc",
+            "kind": "expression",
+            "target": "x^2+4*x+3"
+          },
+          {
+            "label": {
+              "he": "כל ערכי x",
+              "en": "All x-values"
+            },
+            "reason": "practice-factor",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-1",
+              "-3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -569,7 +1953,37 @@
         "solution": {
           "he": "שטח המשולש 4. מ־2.5 עד 4 נשאר משולש בגובה 1 וברוחב 1.5, ולכן עד 2.5 הצטבר `4−0.75=3.25`.",
           "en": "The full triangle has area 4. The remaining triangle from 2.5 to 4 has height 1 and base 1.5, so the accumulated area is `4−0.75=3.25`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האינטגרל על הקטע המלא",
+              "en": "Integral on the full interval"
+            },
+            "reason": "practice-area",
+            "also": [
+              "practice-areaIntegral"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4*2/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "השטח שנצבר עד 2.5",
+              "en": "Area accumulated up to 2.5"
+            },
+            "reason": "practice-areaIntegral",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4-(4-2.5)*1/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -579,7 +1993,34 @@
         "solution": {
           "he": "ההצבה `u=2x` נותנת `dx=du/2` וגבולות 0 ו־2, ולכן התוצאה `7/2`.",
           "en": "With `u=2x`, `dx=du/2` and the limits become 0 and 2, giving `7/2`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "המכפיל של du בהצבה u=2x",
+              "en": "Coefficient of du under u=2x"
+            },
+            "reason": "practice-changeVar",
+            "kind": "numbers",
+            "targets": [
+              "1/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך האינטגרל",
+              "en": "Integral value"
+            },
+            "reason": "practice-changeVar",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -589,7 +2030,51 @@
         "solution": {
           "he": "דוגמה נגדית `f=x²−1/3`. האינטגרל `1/3−1/3=0` אבל `f(1/2)=−1/12`.",
           "en": "Counterexample `f=x²−1/3` has integral `1/3−1/3=0` but `f(1/2)=−1/12`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "עבור f=x²−1/3, חשבו את האינטגרל מ־0 ל־1",
+              "en": "For f=x²−1/3 find the integral from 0 to 1"
+            },
+            "reason": "practice-ftc",
+            "kind": "numbers",
+            "targets": [
+              "1/3-1/3"
+            ]
+          },
+          {
+            "label": "f(1/2)",
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "(1/2)^2-1/3"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הטענה הכרחית?",
+              "en": "Must the claim hold?"
+            },
+            "reason": "practice-counterexample",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       }
     ]
   },
@@ -617,7 +2102,43 @@
         "solution": {
           "he": "`f(x)=x³, a=0` דוגמה נגדית. השיפוע אפס והפונקציה עולה משני הצדדים.",
           "en": "`f(x)=x³, a=0` is a counterexample. Its slope vanishes and it increases through zero."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "עבור הדוגמה f(x)=x³, חשבו f′(0)",
+              "en": "For the example f(x)=x³, find f′(0)"
+            },
+            "reason": "practice-derivative",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "סיווג הראשית בדוגמה",
+              "en": "Classify the origin in this example"
+            },
+            "reason": "practice-sign",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "מקסימום מקומי",
+                "en": "Local maximum"
+              },
+              {
+                "he": "פיתול ללא קיצון",
+                "en": "Inflection without extremum"
+              },
+              {
+                "he": "מינימום מקומי",
+                "en": "Local minimum"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -627,7 +2148,36 @@
         "solution": {
           "he": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`",
           "en": "`q²=4 ⇒ q=±2 ⇒ a₂=±4`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "כל ערכי המנה",
+              "en": "All possible ratios"
+            },
+            "reason": "practice-geometric",
+            "kind": "set",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "כל ערכי האיבר השני",
+              "en": "All possible second terms"
+            },
+            "reason": "practice-geometric",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-4",
+              "4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -637,7 +2187,39 @@
         "solution": {
           "he": "`P(A∩B)=0<P(A)P(B)`, בניגוד לתנאי אי־תלות.",
           "en": "`P(A∩B)=0<P(A)P(B)`, violating independence."
-        }
+        },
+        "proof": [
+          {
+            "label": "P(A∩B)",
+            "reason": "practice-disjoint",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם תיתכן אי־תלות בהנחות אלה?",
+              "en": "Can the events be independent under these assumptions?"
+            },
+            "reason": "practice-independent",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -647,7 +2229,28 @@
         "solution": {
           "he": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`",
           "en": "`12=½·6·4·sin γ ⇒ sin γ=1 ⇒ γ=90°`"
-        }
+        },
+        "proof": [
+          {
+            "label": "sin γ",
+            "reason": "practice-area",
+            "kind": "numbers",
+            "targets": [
+              "12/(6*4/2)"
+            ]
+          },
+          {
+            "label": "γ [°]",
+            "reason": "practice-trig",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "90"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -657,7 +2260,49 @@
         "solution": {
           "he": "קחו `f(x)=x/√(1+x²)+2`. הנגזרת `(1+x²)^(−3/2)>0` והערכים בין 1 ל־3.",
           "en": "Take `f(x)=x/√(1+x²)+2`. Its derivative is `(1+x²)^(−3/2)>0` and its range lies between 1 and 3."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "בחרו דוגמה נגדית",
+              "en": "Choose a counterexample"
+            },
+            "reason": "practice-counterexample",
+            "kind": "choice",
+            "options": [
+              "f(x)=exp(x)",
+              "f(x)=x−1",
+              "f(x)=x"
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "מדוע היא מתאימה?",
+              "en": "Why does it work?"
+            },
+            "reason": "practice-exp",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "הפונקציה ונגזרתה חיוביות בכל הישר",
+                "en": "Both function and derivative are positive everywhere"
+              },
+              {
+                "he": "הנגזרת קבועה ואפסית",
+                "en": "The derivative is identically zero"
+              },
+              {
+                "he": "הפונקציה מתאפסת בראשית",
+                "en": "The function vanishes at zero"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -667,7 +2312,43 @@
         "solution": {
           "he": "לפי משפט הקוסינוסים `cos γ=(25+49−64)/(2·5·7)>0`, ולכן הזווית חדה.",
           "en": "The cosine rule gives `cos γ=(25+49−64)/(2·5·7)>0`, so it is acute."
-        }
+        },
+        "proof": [
+          {
+            "label": "cos γ",
+            "reason": "practice-cosine",
+            "kind": "numbers",
+            "targets": [
+              "(5^2+7^2-8^2)/(2*5*7)"
+            ]
+          },
+          {
+            "label": {
+              "he": "סיווג הזווית",
+              "en": "Angle classification"
+            },
+            "reason": "practice-trig",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "ישרה",
+                "en": "Right"
+              },
+              {
+                "he": "חדה",
+                "en": "Acute"
+              },
+              {
+                "he": "קהה",
+                "en": "Obtuse"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -677,7 +2358,42 @@
         "solution": {
           "he": "`f(x)=x` אי־זוגית, אבל `f′(x)=1` זוגית ואינה אי־זוגית.",
           "en": "`f(x)=x` is odd, but `f′(x)=1` is even and not odd."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "עבור הדוגמה f(x)=x, מהי הנגזרת?",
+              "en": "For f(x)=x, what is its derivative?"
+            },
+            "reason": "practice-derivative",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הנגזרת בדוגמה אי־זוגית?",
+              "en": "Is the derivative odd in this example?"
+            },
+            "reason": "practice-odd",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -687,7 +2403,31 @@
         "solution": {
           "he": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`",
           "en": "`u=30°, v=150°; sin(180°−u)=sin u=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "בדוגמה שזוויתה הראשונה 30°, מצאו את הזווית השנייה",
+              "en": "Complete the example starting with 30°: find the other angle"
+            },
+            "reason": "practice-symmetry",
+            "kind": "numbers",
+            "targets": [
+              "180-30"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך הסינוס המשותף",
+              "en": "Common sine value"
+            },
+            "reason": "practice-trig",
+            "kind": "numbers",
+            "targets": [
+              "1/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -697,7 +2437,42 @@
         "solution": {
           "he": "יחס הדמיון הוא שורש יחס השטחים, `3:4=6:8`, והוא גם יחס הגבהים המתאימים.",
           "en": "The similarity ratio is the square root of the area ratio, `3:4=6:8`, also the ratio of corresponding heights."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יחס הדמיון, קטן חלקי גדול",
+              "en": "Linear scale factor, smaller to larger"
+            },
+            "reason": "practice-similarity",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(9/16)"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הגבהים 6 ו־8 מתאימים?",
+              "en": "Can the heights 6 and 8 correspond?"
+            },
+            "reason": "practice-ratio",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -707,7 +2482,36 @@
         "solution": {
           "he": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. הסכומים הם השואפים ל־1.",
           "en": "`a₁=1/2, aₙ=Sₙ−Sₙ₋₁=2⁻ⁿ ⇒ aₙ→0`. The partial sums tend to 1."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "כתבו את aₙ לפי u=2^(−n)",
+              "en": "Express aₙ using u=2^(−n)"
+            },
+            "reason": "practice-partialSum",
+            "kind": "expression",
+            "target": "u",
+            "symbols": {
+              "2^(-n)": "u",
+              "2^-n": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "גבול האיברים",
+              "en": "Limit of the terms"
+            },
+            "reason": "practice-limit",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -735,7 +2539,49 @@
         "solution": {
           "he": "ל־`h=eˣ−x−2` מינימום יחיד `h(0)=−1` כי `h′=eˣ−1`. בשני הקצוות h שואפת לאינסוף, לכן יש שני פתרונות.",
           "en": "`h=eˣ−x−2` has a unique minimum `h(0)=−1` since `h′=eˣ−1`. It tends to infinity at both ends, giving two solutions."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך המינימום של h(x)=eˣ−x−2",
+              "en": "Minimum of h(x)=eˣ−x−2"
+            },
+            "reason": "practice-extrema",
+            "kind": "numbers",
+            "targets": [
+              "-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "הגבולות של h בשני קצות הישר",
+              "en": "Limits of h at both ends of the real line"
+            },
+            "reason": "practice-limit",
+            "kind": "choice",
+            "options": [
+              "+∞, −∞",
+              "+∞, +∞",
+              "−∞, +∞"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "מספר הפתרונות",
+              "en": "Number of solutions"
+            },
+            "reason": "practice-monotone",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -745,7 +2591,51 @@
         "solution": {
           "he": "`|x|>2, f′=2x/(x²−4)`. יורדת משמאל ל־`−2` ועולה מימין ל־2.",
           "en": "`|x|>2, f′=2x/(x²−4)`. It decreases to the left of −2 and increases to the right of 2."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תחום ההגדרה",
+              "en": "Domain"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              "−2<x<2",
+              "x>2",
+              {
+                "he": "x<−2 או x>2",
+                "en": "x<−2 or x>2"
+              }
+            ],
+            "correct": 2
+          },
+          {
+            "label": "f′(x)",
+            "reason": "practice-chain",
+            "kind": "expression",
+            "target": "2*x/(x^2-4)"
+          },
+          {
+            "label": {
+              "he": "כיוון משמאל ל־‎−2 ומימין ל־2",
+              "en": "Behaviour left of −2 and right of 2"
+            },
+            "reason": "practice-monotone",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "ירידה ואז עלייה",
+                "en": "Decreasing then increasing"
+              },
+              {
+                "he": "עלייה ואז ירידה",
+                "en": "Increasing then decreasing"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -755,7 +2645,38 @@
         "solution": {
           "he": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`",
           "en": "`[ln(x²+4)]₀²=ln 8−ln 4=ln 2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "קדומה עם קבוע אפס",
+              "en": "Antiderivative with zero constant"
+            },
+            "reason": "practice-changeVar",
+            "kind": "choice",
+            "options": [
+              "ln(x²+4)",
+              "1/(x²+4)",
+              "2ln(x²+4)"
+            ],
+            "correct": 0
+          },
+          {
+            "label": {
+              "he": "ערך האינטגרל",
+              "en": "Integral value"
+            },
+            "reason": "practice-ftc",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "ln(8)-ln(4)"
+            ],
+            "exact": true
+          }
+        ]
       },
       {
         "prompt": {
@@ -765,7 +2686,55 @@
         "solution": {
           "he": "`f″=(x−2)e^(−x)` משנה סימן משלילי לחיובי ב־2. הנקודה `(2,2/e²)`.",
           "en": "`f″=(x−2)e^(−x)` changes from negative to positive at 2. The point is `(2,2/e²)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "כתבו f″(x) לפי x ו־u=e^(−x)",
+              "en": "Write f″(x) using x and u=e^(−x)"
+            },
+            "reason": "practice-derivative",
+            "kind": "expression",
+            "target": "(x-2)*u",
+            "symbols": {
+              "exp(-x)": "u",
+              "e^(-x)": "u",
+              "e^-x": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "נקודת הפיתול (x,y)",
+              "en": "Inflection point (x,y)"
+            },
+            "reason": "practice-concavity",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "2*exp(-2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "סימן f″ משמאל ומימין לנקודה",
+              "en": "Sign of f″ to the left and right"
+            },
+            "reason": "practice-sign",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              "−, +",
+              "+, +",
+              "+, −"
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -775,7 +2744,34 @@
         "solution": {
           "he": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`",
           "en": "`x>1, (x+3)/(x−1)=3 ⇒ x=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תחום ההגדרה",
+              "en": "Domain"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              "x>1",
+              "x>−3",
+              "x≠1"
+            ],
+            "correct": 0
+          },
+          {
+            "label": "x",
+            "reason": "practice-log",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -785,7 +2781,56 @@
         "solution": {
           "he": "`k>0 ⇒ ln x=±√k ⇒ x=e^(−√k), e^(√k)`",
           "en": "`k>0 ⇒ ln x=±√k ⇒ x=e^(−√k), e^(√k)`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "התנאי לשני חיתוכים",
+              "en": "Condition for two intersections"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              "k<0",
+              "k>0",
+              "k≥0"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "שיעור x הקטן, אפשר לסמן u=exp(√k)",
+              "en": "Smaller x-coordinate, optionally use u=exp(√k)"
+            },
+            "reason": "practice-log",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "1/u",
+            "symbols": {
+              "exp(-sqrt(k))": "1/u",
+              "e^(-sqrt(k))": "1/u",
+              "exp(sqrt(k))": "u",
+              "e^(sqrt(k))": "u"
+            }
+          },
+          {
+            "label": {
+              "he": "שיעור x הגדול, באותו סימון",
+              "en": "Larger x-coordinate in the same notation"
+            },
+            "reason": "practice-log",
+            "kind": "expression",
+            "target": "u",
+            "symbols": {
+              "exp(-sqrt(k))": "1/u",
+              "e^(-sqrt(k))": "1/u",
+              "exp(sqrt(k))": "u",
+              "e^(sqrt(k))": "u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -795,7 +2840,35 @@
         "solution": {
           "he": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`",
           "en": "`q=√(96/150)=0.8 ⇒ t=ln(0.4)/ln(0.8) h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גורם דעיכה שעתי",
+              "en": "Hourly multiplier"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(96/150)"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן מדויק בשעות",
+              "en": "Exact time in hours"
+            },
+            "reason": "practice-log",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "ln(60/150)/ln(0.8)"
+            ],
+            "exact": true
+          }
+        ]
       },
       {
         "prompt": {
@@ -805,7 +2878,51 @@
         "solution": {
           "he": "`m=1/(e−1)=1/x₀ ⇒ x₀=e−1; y=ln(e−1)+(x−e+1)/(e−1)`",
           "en": "`m=1/(e−1)=1/x₀ ⇒ x₀=e−1; y=ln(e−1)+(x−e+1)/(e−1)`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שיפוע המיתר",
+              "en": "Chord slope"
+            },
+            "reason": "practice-slope",
+            "kind": "numbers",
+            "targets": [
+              "1/(e-1)"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיעור x בנקודת ההשקה",
+              "en": "Tangency x-coordinate"
+            },
+            "reason": "practice-derivative",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "e-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "כתבו y לפי x בעזרת u=e−1 ו־v=ln(u)",
+              "en": "Express tangent y in x using u=e−1 and v=ln(u)"
+            },
+            "reason": "practice-tangentLine",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "expression",
+            "target": "v+(x-u)/u",
+            "symbols": {
+              "ln(e-1)": "v",
+              "(e-1)": "u"
+            }
+          }
+        ]
       },
       {
         "prompt": {
@@ -815,7 +2932,37 @@
         "solution": {
           "he": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`",
           "en": "`A=[eˣ+e^(−x)]₀^(ln 2)=2+1/2−2=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "קדומה להפרש העליון פחות התחתון",
+              "en": "Antiderivative of upper minus lower"
+            },
+            "reason": "practice-antiderivative",
+            "kind": "choice",
+            "options": [
+              "exp(x)−exp(−x)",
+              "2exp(x)",
+              "exp(x)+exp(−x)"
+            ],
+            "correct": 2
+          },
+          {
+            "label": {
+              "he": "השטח",
+              "en": "Area"
+            },
+            "reason": "practice-ftc",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(2+1/2)-(1+1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -825,7 +2972,32 @@
         "solution": {
           "he": "`f′=1/x−a, f″=−1/x²<0; f(1/a)=−ln a−1=0 ⇒ a=1/e`",
           "en": "`f′=1/x−a, f″=−1/x²<0; f(1/a)=−ln a−1=0 ⇒ a=1/e`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שיעור x בנקודת המקסימום לפי a",
+              "en": "Maximising x in terms of a"
+            },
+            "reason": "practice-stationary",
+            "kind": "expression",
+            "target": "1/a"
+          },
+          {
+            "label": {
+              "he": "ערך a שעבורו המקסימום הוא אפס",
+              "en": "Value of a for which the maximum is zero"
+            },
+            "reason": "practice-log",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1/e"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -853,7 +3025,52 @@
         "solution": {
           "he": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`",
           "en": "`r=(1,−2,0)+t(2,3,4), t∈ℝ`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "וקטור הכיוון מהנקודה הראשונה לשנייה",
+              "en": "Direction vector from first point to second"
+            },
+            "reason": "practice-vector",
+            "kind": "numbers",
+            "targets": [
+              "3-1",
+              "1-(-2)",
+              "4-0"
+            ]
+          },
+          {
+            "label": {
+              "he": "x(t) דרך הנקודה הראשונה בכיוון שמצאתם",
+              "en": "x(t) from the first point in the direction you found"
+            },
+            "reason": "practice-line3d",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "1+2*t"
+          },
+          {
+            "label": "y(t)",
+            "reason": "practice-line3d",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "-2+3*t"
+          },
+          {
+            "label": "z(t)",
+            "reason": "practice-line3d",
+            "from": [
+              1
+            ],
+            "kind": "expression",
+            "target": "4*t"
+          }
+        ]
       },
       {
         "prompt": {
@@ -863,7 +3080,36 @@
         "solution": {
           "he": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`",
           "en": "`(x−2)+2(y+1)−(z−3)=0 ⇒ x+2y−z=−3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מקדמי x,y,z לפי הנורמל הנתון",
+              "en": "Coefficients of x,y,z from the given normal"
+            },
+            "reason": "practice-plane",
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "2",
+              "-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "אגף ימין במשוואת המישור",
+              "en": "Right side of the plane equation"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2+2*(-1)-3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -873,7 +3119,40 @@
         "solution": {
           "he": "בהצבה מתקבל `t+(2−t)+1=3` לכל t.",
           "en": "Substitution yields `t+(2−t)+1=3` for every t."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך x+y+z לאחר הצבת הישר לכל t",
+              "en": "Expression for x+y+z on the line for every t"
+            },
+            "reason": "practice-sub",
+            "kind": "expression",
+            "target": "t+(2-t)+1"
+          },
+          {
+            "label": {
+              "he": "האם כל הישר במישור?",
+              "en": "Is the whole line in the plane?"
+            },
+            "reason": "practice-plane",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -883,7 +3162,36 @@
         "solution": {
           "he": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`",
           "en": "`3+2t=7 ⇒ t=2 ⇒ (5,2,0)`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך הפרמטר בנקודת החיתוך",
+              "en": "Parameter at the intersection"
+            },
+            "reason": "practice-intersection",
+            "kind": "numbers",
+            "targets": [
+              "(7-3)/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "נקודת החיתוך (x,y,z)",
+              "en": "Intersection point (x,y,z)"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1+2*2",
+              "2",
+              "2-2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -893,7 +3201,34 @@
         "solution": {
           "he": "`d=|6+1+8−6|/√(4+1+4)=3`",
           "en": "`d=|6+1+8−6|/√(4+1+4)=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הערך המוחלט במונה",
+              "en": "Absolute numerator"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "abs(2*3-(-1)+2*4-6)"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרחק למישור",
+              "en": "Distance to plane"
+            },
+            "reason": "practice-planeDist",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9/sqrt(4+1+4)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -903,7 +3238,28 @@
         "solution": {
           "he": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`",
           "en": "`sin θ=√2/√(1+1+2)=√2/2 ⇒ θ=45°`"
-        }
+        },
+        "proof": [
+          {
+            "label": "sin θ",
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(2)/sqrt(1+1+2)"
+            ]
+          },
+          {
+            "label": "θ [°]",
+            "reason": "practice-trig",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "45"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -913,7 +3269,27 @@
         "solution": {
           "he": "`y=t ⇒ r=(3,0,−1)+t(−1,1,1), t∈ℝ`",
           "en": "`y=t ⇒ r=(3,0,−1)+t(−1,1,1), t∈ℝ`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "בהצבה y=t, כתבו את x לפי t",
+              "en": "With y=t, write x in terms of t"
+            },
+            "reason": "practice-intersection",
+            "kind": "expression",
+            "target": "3-t"
+          },
+          {
+            "label": {
+              "he": "כתבו את z לפי t",
+              "en": "Write z in terms of t"
+            },
+            "reason": "practice-intersection",
+            "kind": "expression",
+            "target": "t-1"
+          }
+        ]
       },
       {
         "prompt": {
@@ -923,7 +3299,43 @@
         "solution": {
           "he": "הכיוונים אינם מקבילים וערכי y שונים. הישרים מצטלבים. הקטע מ־`(0,0,0)` ל־`(0,1,0)` מאונך לשניהם ואורכו 1.",
           "en": "Their directions are not parallel and their y-coordinates differ. They are skew. The segment from `(0,0,0)` to `(0,1,0)` is perpendicular to both and has length 1."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מדוע הישרים מצטלבים?",
+              "en": "Why are the lines skew?"
+            },
+            "reason": "practice-line3d",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "וקטורי הכיוון מקבילים",
+                "en": "Their directions are parallel"
+              },
+              {
+                "he": "יש להם נקודת חיתוך אחת",
+                "en": "They meet once"
+              },
+              {
+                "he": "אינם מקבילים ואין נקודה משותפת",
+                "en": "Nonparallel and no common point"
+              }
+            ],
+            "correct": 2
+          },
+          {
+            "label": {
+              "he": "המרחק",
+              "en": "Distance"
+            },
+            "reason": "practice-perp",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -933,7 +3345,33 @@
         "solution": {
           "he": "`H=P−t(1,1,1), 9−3t=3 ⇒ H=(0,1,2)`",
           "en": "`H=P−t(1,1,1), 9−3t=3 ⇒ H=(0,1,2)`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך t בהצגה H=P−t(1,1,1)",
+              "en": "Value of t in H=P−t(1,1,1)"
+            },
+            "reason": "practice-intersection",
+            "kind": "numbers",
+            "targets": [
+              "(9-3)/3"
+            ]
+          },
+          {
+            "label": "H(x,y,z)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2-2",
+              "3-2",
+              "4-2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -943,7 +3381,46 @@
         "solution": {
           "he": "`B=6·4/2=12, h=5, V=Bh/3=20`",
           "en": "`B=6·4/2=12, h=5, V=Bh/3=20`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שטח הבסיס",
+              "en": "Base area"
+            },
+            "reason": "practice-area",
+            "kind": "numbers",
+            "targets": [
+              "6*4/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרחק הקודקוד ממישור הבסיס",
+              "en": "Apex distance from the base plane"
+            },
+            "reason": "practice-planeDist",
+            "kind": "numbers",
+            "targets": [
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח הפירמידה",
+              "en": "Pyramid volume"
+            },
+            "reason": "practice-volume",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "12*5/3"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -971,7 +3448,35 @@
         "solution": {
           "he": "`(3+4i)(2+i)/5=(2+11i)/5`",
           "en": "`(3+4i)(2+i)/5=(2+11i)/5`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "המכנה לאחר כפל בצמוד",
+              "en": "Denominator after multiplying by the conjugate"
+            },
+            "reason": "practice-conjugate",
+            "kind": "numbers",
+            "targets": [
+              "2^2+1"
+            ]
+          },
+          {
+            "label": {
+              "he": "חלק ממשי ואז מדומה של המנה",
+              "en": "Real then imaginary part of quotient"
+            },
+            "reason": "practice-complex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(6-4)/5",
+              "(3+8)/5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -981,7 +3486,33 @@
         "solution": {
           "he": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`",
           "en": "`(1−i)²=−2i ⇒ z=(−2i)³=8i ⇒ Re z=0, Im z=8`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "חלק ממשי ומדומה של (1−i)²",
+              "en": "Real and imaginary parts of (1−i)²"
+            },
+            "reason": "practice-complex",
+            "kind": "numbers",
+            "targets": [
+              "0",
+              "-2"
+            ]
+          },
+          {
+            "label": "Re z, Im z",
+            "reason": "practice-complex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "0",
+              "8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -991,7 +3522,36 @@
         "solution": {
           "he": "`z=2 cis(5π/6), z⁶=64 cis(5π)=−64`",
           "en": "`z=2 cis(5π/6), z⁶=64 cis(5π)=−64`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "רדיוס וארגומנט ברדיאנים בתחום [0,2π)",
+              "en": "Modulus and argument in radians in [0,2π)"
+            },
+            "reason": "practice-polar",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "5*pi/6"
+            ]
+          },
+          {
+            "label": {
+              "he": "חלק ממשי ומדומה של החזקה השישית",
+              "en": "Real and imaginary parts of the sixth power"
+            },
+            "reason": "practice-deMoivre",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-64",
+              "0"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1001,7 +3561,55 @@
         "solution": {
           "he": "`(z−3)²=−4 ⇒ z=3±2i`. הנקודות סימטריות ביחס לציר הממשי.",
           "en": "`(z−3)²=−4 ⇒ z=3±2i`. The points are reflections across the real axis."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "החלק הממשי המשותף",
+              "en": "Common real part"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "שני החלקים המדומים",
+              "en": "Both imaginary parts"
+            },
+            "reason": "practice-complex",
+            "kind": "set",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "ציר הסימטריה",
+              "en": "Axis of symmetry"
+            },
+            "reason": "practice-conjugate",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "הציר הממשי",
+                "en": "Real axis"
+              },
+              {
+                "he": "הישר y=x",
+                "en": "Line y=x"
+              },
+              {
+                "he": "הציר המדומה",
+                "en": "Imaginary axis"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -1011,7 +3619,33 @@
         "solution": {
           "he": "`z=2 cis(−π/6+2kπ/3), k=0,1,2`",
           "en": "`z=2 cis(−π/6+2kπ/3), k=0,1,2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "המודולוס המשותף",
+              "en": "Common modulus"
+            },
+            "reason": "practice-roots",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "שלוש הזוויות ברדיאנים בתחום [0,2π)",
+              "en": "Three arguments in radians in [0,2π)"
+            },
+            "reason": "practice-roots",
+            "kind": "set",
+            "targets": [
+              "11*pi/6",
+              "pi/2",
+              "7*pi/6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1021,7 +3655,31 @@
         "solution": {
           "he": "`1+i=√2 cis(π/4)`. האורך מוכפל ב־`√2` והווקטור מסתובב נגד השעון ב־45°.",
           "en": "`1+i=√2 cis(π/4)`. Length is multiplied by `√2` and the direction rotates 45° counterclockwise."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מכפיל האורך",
+              "en": "Length multiplier"
+            },
+            "reason": "practice-polar",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(1^2+1^2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "זווית הסיבוב במעלות, חיובי נגד כיוון השעון",
+              "en": "Rotation in degrees, positive counterclockwise"
+            },
+            "reason": "practice-complexProduct",
+            "kind": "numbers",
+            "targets": [
+              "45"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1031,7 +3689,35 @@
         "solution": {
           "he": "`x=3, x²+y²=25 ⇒ z=3±4i`",
           "en": "`x=3, x²+y²=25 ⇒ z=3±4i`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "החלק הממשי",
+              "en": "Real part"
+            },
+            "reason": "practice-conjugate",
+            "kind": "numbers",
+            "targets": [
+              "6/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "כל החלקים המדומים",
+              "en": "All possible imaginary parts"
+            },
+            "reason": "practice-norm",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-sqrt(25-9)",
+              "sqrt(25-9)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1041,7 +3727,35 @@
         "solution": {
           "he": "`z=±2,±2i`. שני האלכסונים באורך 4, ולכן `A=4·4/2=8`.",
           "en": "`z=±2,±2i`. Both diagonals have length 4, hence `A=4·4/2=8`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אורכי אלכסוני הריבוע",
+              "en": "Lengths of the two diagonals"
+            },
+            "reason": "practice-roots",
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח הריבוע",
+              "en": "Square area"
+            },
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4*4/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1051,7 +3765,30 @@
         "solution": {
           "he": "בהכפלה בצמוד המכנה מתקבל `Re=(x²+y²−1)/[(x+1)²+y²]`. לכן `|z|=1, z≠−1`.",
           "en": "Multiplying by the conjugate denominator gives `Re=(x²+y²−1)/[(x+1)²+y²]`. Hence `|z|=1, z≠−1`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "משוואת המקום של z=x+iy",
+              "en": "Locus equation for z=x+iy"
+            },
+            "reason": "practice-conjugate",
+            "kind": "equation",
+            "target": "x^2+y^2=1"
+          },
+          {
+            "label": {
+              "he": "החלקים הממשי והמדומה של הנקודה האסורה",
+              "en": "Real and imaginary parts of the excluded point"
+            },
+            "reason": "practice-domain",
+            "kind": "numbers",
+            "targets": [
+              "-1",
+              "0"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1061,7 +3798,33 @@
         "solution": {
           "he": "`1/z=z̄ ⇒ z+1/z=2Re z=2cos θ`. הקוסינוס מקבל כל ערך בין `−1` ל־1 ולכן הטווח `[−2,2]`.",
           "en": "`1/z=z̄ ⇒ z+1/z=2Re z=2cos θ`. Cosine takes every value in `[−1,1]`, so the range is `[−2,2]`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אם z=x+iy על מעגל היחידה, כתבו z+1/z בעזרת x",
+              "en": "For z=x+iy on the unit circle express z+1/z in terms of x"
+            },
+            "reason": "practice-conjugate",
+            "kind": "expression",
+            "target": "2*x"
+          },
+          {
+            "label": {
+              "he": "קצות טווח הערכים, מהקטן לגדול",
+              "en": "Endpoints of its range in ascending order"
+            },
+            "reason": "practice-range",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -1093,7 +3856,32 @@
         "solution": {
           "he": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`",
           "en": "`PA=PB ⇔ (x+3)²=(x−5)² ⇔ x=1`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מה מתקבל אחרי השוואת ריבועי המרחקים?",
+              "en": "Which equation follows from equating squared distances?"
+            },
+            "reason": "practice-distance",
+            "kind": "equation",
+            "target": "(x+3)^2=(x-5)^2"
+          },
+          {
+            "label": {
+              "he": "הערך הקבוע של x",
+              "en": "Fixed x-value"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1103,7 +3891,46 @@
         "solution": {
           "he": "`P=2M−A ⇒ |P|=6 ⇔ (x_M−1)²+(y_M−2)²=9`. לכל M על המעגל הנוסחה משחזרת P מתאימה.",
           "en": "`P=2M−A ⇒ |P|=6 ⇔ (x_M−1)²+(y_M−2)²=9`. Every such M reconstructs a valid P."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מרכז המקום (x,y)",
+              "en": "Locus centre (x,y)"
+            },
+            "reason": "practice-midpoint",
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "רדיוס המקום",
+              "en": "Locus radius"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "6/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "השחזור שמוכיח את הכיוון ההפוך",
+              "en": "Reconstruction proving the converse"
+            },
+            "reason": "practice-midpoint",
+            "kind": "choice",
+            "options": [
+              "P=2M−A",
+              "P=2A−M",
+              "P=M+A"
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -1113,7 +3940,37 @@
         "solution": {
           "he": "`√(x²+(y−3)²)=|y+3| ⇔ x²=12y`. שני אגפי משוואת המרחקים אי־שליליים, ולכן העלאה בריבוע הפיכה.",
           "en": "`√(x²+(y−3)²)=|y+3| ⇔ x²=12y`. Both distances are nonnegative, so squaring is reversible."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "איזו משוואה מתארת את המקום?",
+              "en": "Which equation describes the locus?"
+            },
+            "reason": "practice-locus",
+            "kind": "equation",
+            "target": "x^2=12y"
+          },
+          {
+            "label": {
+              "he": "מדוע ההעלאה בריבוע הפיכה?",
+              "en": "Why is squaring reversible here?"
+            },
+            "reason": "practice-nonnegative",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "שיעור x תמיד חיובי",
+                "en": "The x-coordinate is always positive"
+              },
+              {
+                "he": "שני המרחקים אי־שליליים",
+                "en": "Both distances are nonnegative"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1123,7 +3980,52 @@
         "solution": {
           "he": "`x²+y²=4[(x−3)²+y²] ⇔ (x−4)²+y²=4`. מרחקים אי־שליליים מבטיחים גם את הכיוון ההפוך.",
           "en": "`x²+y²=4[(x−3)²+y²] ⇔ (x−4)²+y²=4`. Nonnegative distances give the reverse direction as well."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "כשמעלים את PA=2PB בריבוע, מה מקדם PB²?",
+              "en": "After squaring PA=2PB, what multiplies PB²?"
+            },
+            "reason": "practice-nonnegative",
+            "kind": "numbers",
+            "targets": [
+              "2^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרכז ורדיוס בסדר x,y,r",
+              "en": "Centre and radius in order x,y,r"
+            },
+            "reason": "practice-locus",
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "0",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מדוע כל נקודה במעגל מתאימה?",
+              "en": "Why does every circle point qualify?"
+            },
+            "reason": "practice-nonnegative",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "שתי הנקודות A ו־B הן המרכז",
+                "en": "Both A and B are the centre"
+              },
+              {
+                "he": "לקיחת שורשים אי־שליליים משחזרת את היחס",
+                "en": "Nonnegative roots recover the ratio"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1133,7 +4035,42 @@
         "solution": {
           "he": "`PA⃗·PB⃗=0 ⇔ (x+2)(x−4)+y²=0 ⇔ (x−1)²+y²=9`. משמיטים A,B כדי ששתי השוקיים יהיו לא אפס.",
           "en": "`PA⃗·PB⃗=0 ⇔ (x+2)(x−4)+y²=0 ⇔ (x−1)²+y²=9`. Exclude A and B to keep both legs nonzero."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מרכז ורדיוס בסדר x,y,r",
+              "en": "Centre and radius in order x,y,r"
+            },
+            "reason": "practice-circumcircle",
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "0",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "אילו נקודות יש להוציא?",
+              "en": "Which points must be excluded?"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "רק A",
+                "en": "Only A"
+              },
+              "A, B",
+              {
+                "he": "אף נקודה",
+                "en": "None"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1143,7 +4080,40 @@
         "solution": {
           "he": "`|y|=2|x| ⇔ y=2x` או `y=−2x`. הראשית כלולה כי שני המרחקים אפס.",
           "en": "`|y|=2|x| ⇔ y=2x` or `y=−2x`. The origin is included because both distances vanish."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי השיפוע בשני הישרים",
+              "en": "Slopes of both locus lines"
+            },
+            "reason": "practice-absolute",
+            "kind": "set",
+            "targets": [
+              "-2",
+              "2"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הראשית כלולה?",
+              "en": "Is the origin included?"
+            },
+            "reason": "practice-sub",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1153,7 +4123,30 @@
         "solution": {
           "he": "לפי הגדרת האליפסה בשני הכיוונים `2a=10, c=3, b²=25−9=16`, ולכן `x²/25+y²/16=1`. לכל נקודה על אליפסה זו סכום המרחקים הוא `2a`.",
           "en": "By the focal characterization in both directions, `2a=10, c=3, b²=25−9=16`, so `x²/25+y²/16=1`. Every point on this ellipse has distance sum `2a`."
-        }
+        },
+        "proof": [
+          {
+            "label": "a², b²",
+            "reason": "practice-focus",
+            "kind": "numbers",
+            "targets": [
+              "25",
+              "25-9"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המקום",
+              "en": "Locus equation"
+            },
+            "reason": "practice-ellipse",
+            "from": [
+              1
+            ],
+            "kind": "equation",
+            "target": "x^2/25+y^2/16=1"
+          }
+        ]
       },
       {
         "prompt": {
@@ -1163,7 +4156,30 @@
         "solution": {
           "he": "לפי הגדרת ההיפרבולה `a=3, c=5, b²=16 ⇔ x²/9−y²/16=1`. שני הענפים נותנים הפרש מוחלט 6.",
           "en": "The hyperbola characterization gives `a=3, c=5, b²=16` and `x²/9−y²/16=1`. Both branches give absolute difference 6."
-        }
+        },
+        "proof": [
+          {
+            "label": "a², b²",
+            "reason": "practice-focus",
+            "kind": "numbers",
+            "targets": [
+              "9",
+              "25-9"
+            ]
+          },
+          {
+            "label": {
+              "he": "משוואת המקום עם שני הענפים",
+              "en": "Locus equation including both branches"
+            },
+            "reason": "practice-hyperbola",
+            "from": [
+              1
+            ],
+            "kind": "equation",
+            "target": "x^2/9-y^2/16=1"
+          }
+        ]
       },
       {
         "prompt": {
@@ -1173,7 +4189,35 @@
         "solution": {
           "he": "`8|y|/2=12 ⇔ y=3` או `y=−3`. כל x אפשרי בשני הישרים.",
           "en": "`8|y|/2=12 ⇔ y=3` or `y=−3`. Every x on either line works."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גובה המשולש",
+              "en": "Triangle height"
+            },
+            "reason": "practice-area",
+            "kind": "numbers",
+            "targets": [
+              "2*12/8"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערכי y המותרים לכל x",
+              "en": "Allowed y-values for any x"
+            },
+            "reason": "practice-absolute",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "-3",
+              "3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1183,7 +4227,45 @@
         "solution": {
           "he": "`T=(4,t), t≠0 ⇔ P=(1,t/4)`. מתקבל הישר `x=1` מלבד `(1,0)`. לכל נקודה מותרת `T=4P`.",
           "en": "`T=(4,t), t≠0 ⇔ P=(1,t/4)`. This gives `x=1` except `(1,0)`. Every eligible P yields `T=4P`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שיעור x של P",
+              "en": "x-coordinate of P"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "4/(1+3)"
+            ]
+          },
+          {
+            "label": {
+              "he": "שיעור y של P לפי t כאשר T=(4,t)",
+              "en": "y-coordinate of P in terms of t for T=(4,t)"
+            },
+            "reason": "practice-ratio",
+            "kind": "expression",
+            "target": "t/4"
+          },
+          {
+            "label": {
+              "he": "הנקודה המוצאת מן הישר (x,y)",
+              "en": "Point excluded from the line (x,y)"
+            },
+            "reason": "practice-domain",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1",
+              "0"
+            ]
+          }
+        ]
       }
     ],
     "note": {

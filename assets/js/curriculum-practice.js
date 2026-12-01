@@ -1,6 +1,8 @@
 import { esc, L, t } from './i18n.js';
 import { practiceTopics } from '../../curriculum/catalog.js';
-import { home, groupHref, questionHref, draftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js';
+import { home, groupHref, questionHref, draftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=curriculum-rows-1';
+import { completed, progressKey } from './curriculum-credit.js';
+import { mountCurriculumPlayer } from './curriculum-player.js?v=curriculum-rows-1';
 
 const unitBooks = new Map();
 const word = (he, en) => L({he, en});
@@ -34,7 +36,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=curriculum-rows-1', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -51,17 +53,17 @@ function groupCrumbs(meta, subject) {
     (subject ? subjectTitle(subject) : t('tp.journey')) + ' · ' + units(meta.unit))];
 }
 
-function groupPage(meta, group, subject) {
+function groupPage(meta, group, subject, progress) {
   const title = L(meta.name);
   document.title = title + ' · LEANgame';
   return `<section class="wrap wb-page">${breadcrumbs(groupCrumbs(meta,subject))}<h1>${esc(title)}</h1>
     <p class="wb-meta">${units(meta.unit)} · ${word('כיתה ', 'Grade ') + esc(L(meta.grade))} · ${word('שאלון ', 'Paper ') + esc(meta.paper)}</p>
     <ol class="wb-questions">${group.questions.map((q, i) =>
-      `<li><a href="${questionHref(meta, i+1,subject)}">${renderText(L(q.prompt))}</a></li>`).join('')}</ol>
+      `<li><a href="${questionHref(meta, i+1,subject)}">${completed(progressKey(meta.id,i+1),q.proof,progress(progressKey(meta.id,i+1)))?`<span class="wb-complete" aria-label="${word('הושלם','Completed')}">✓</span> `:''}${renderText(L(q.prompt))}</a></li>`).join('')}</ol>
     ${references(group)}</section>`;
 }
 
-function questionPage(host, meta, group, n, subject) {
+function questionPage(host, meta, group, n, subject, context) {
   const q = group.questions[n-1];
   const next = n === meta.count ? nextStage(meta,subject) : null;
   const title = t('tp.problems', {n:meta.count});
@@ -74,9 +76,8 @@ function questionPage(host, meta, group, n, subject) {
     <p class="wb-prompt">${renderText(L(q.prompt))}</p>
     ${q.diagram ? `<img class="wb-graph" src="${new URL('../../curriculum/tank-volume.svg', import.meta.url)}" alt="${esc(L(q.diagram))}" width="540" height="270">` : ''}
     ${meta.id === '4-normal' ? zTable() : ''}
-    <label class="wb-label" for="wbDraft">${word('טיוטת הפתרון שלי', 'My solution draft')}</label>
-    <textarea id="wbDraft" rows="4" dir="auto" aria-describedby="wbMode"></textarea>
-    <p class="wb-meta" id="wbMode">${word('תרגול בבדיקה עצמית. אפשר להשוות את הטיוטה לפתרון המוסבר.', 'Self-check practice. Compare your draft with the worked solution.')}</p>
+    <div id="wbProof"></div>
+    <details class="lean-peek wb-scratch"><summary>${word('טיוטה חופשית','Scratch work')}</summary><label class="wb-label" for="wbDraft">${word('החישובים שלי','My working')}</label><textarea id="wbDraft" rows="4" dir="auto"></textarea></details>
     <details class="lean-peek wb-solution"><summary>${word('פתרון מוסבר','Worked solution')}</summary><p>${renderText(L(q.solution))}</p></details>
     </article>
     <nav class="wb-pager" aria-label="${word('מעבר בין שאלות','Question navigation')}">
@@ -89,12 +90,14 @@ function questionPage(host, meta, group, n, subject) {
   const field = host.querySelector('#wbDraft');
   const key = draftKey(meta, n);
   try { field.value = localStorage.getItem(key) || ''; } catch { /* Storage may be unavailable. */ }
+  field.closest('details').open=!!field.value;
   field.oninput = () => {
     try {
       if (field.value) localStorage.setItem(key, field.value);
       else localStorage.removeItem(key);
     } catch { /* The answer remains editable in memory. */ }
   };
+  mountCurriculumPlayer(host.querySelector('#wbProof'),meta,group,n,context);
 }
 
 function zTable() {
@@ -109,7 +112,7 @@ function zTable() {
     <tbody>${samples.map(([z,p]) => `<tr><th scope="row">${z}</th><td>${p}</td></tr>`).join('')}</tbody></table></details>`;
 }
 
-export async function mountPracticeBank(host, parts, active) {
+export async function mountPracticeBank(host, parts, context) {
   let subject = parts[1] === 'practice' ? null : parts[1];
   const path = parts.slice(2);
   if (!subject && ['geometry','analytic','mixed'].includes(path[0])) subject = path.shift();
@@ -128,7 +131,7 @@ export async function mountPracticeBank(host, parts, active) {
   }
   host.innerHTML = `<p class="wrap wb-page" role="status">${word('טוען שאלות…','Loading questions…')}</p>`;
   const book = await loadUnit(unit);
-  if (!active()) return;
-  if (n) questionPage(host, group, book[group.id], n, subject);
-  else host.innerHTML = groupPage(group, book[group.id], subject);
+  if (!context.active()) return;
+  if (n) questionPage(host, group, book[group.id], n, subject, context);
+  else host.innerHTML = groupPage(group, book[group.id], subject, context.progress);
 }

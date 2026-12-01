@@ -16,6 +16,7 @@
 import {citableGeometry, geometryList, appendixLabel} from './geometry-list.js';
 import {sheetByReason} from './sheet-formulas.js';
 import {listedReasonId} from './listed-checker.js';
+import {practiceReasons} from '../../curriculum/reasons.js';
 export const LEVELS = [3, 4, 5];
 export const MINISTRY = {
   page: 'https://pop.education.gov.il/tchumey_daat/matmatika/chativa-elyona/teaching-mathematics/new-curriculum/',
@@ -89,6 +90,7 @@ export const REASON_CURRICULUM = {
 };
 
 export const curriculumOf = (id) => REASON_CURRICULUM[id] || null;
+for (const [id,reason] of Object.entries(practiceReasons)) REASON_CURRICULUM[id] = C(reason.units);
 for (const entry of citableGeometry) {
   const id = listedReasonId(entry.id);
   REASON_CURRICULUM[id] ||= C(entry.units, entry.out.length ? {out:entry.out} : {});

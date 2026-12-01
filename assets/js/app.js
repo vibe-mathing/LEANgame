@@ -5,7 +5,7 @@ import { TOPICS, STAGES, REASONS, PROBLEMS, stageNumber, problemList, UNI_SITE, 
 import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-stages-1';
 import { practiceTopics } from '../../curriculum/catalog.js';
-import { unitJourneys } from './curriculum-journey.js';
+import { unitJourneys } from './curriculum-journey.js?v=curriculum-rows-1';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
@@ -187,8 +187,10 @@ function render() {
     document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
     after = root => {
       let active = true;
-      import('./curriculum-practice.js?v=school-journeys-1').then(module => {
-        if (active) return module.mountPracticeBank(root, route.parts, () => active);
+      import('./curriculum-practice.js?v=curriculum-rows-1').then(module => {
+        if (active) return module.mountPracticeBank(root, route.parts, {
+          active:()=>active, progress:key=>progress()[key]||{}, save:(key,data)=>saveProgress(null,null,data,key),
+        });
       }).catch(() => {
         if (active) root.innerHTML = `<p class="wrap" role="alert">${L({he:'טעינת התרגול נכשלה. אפשר לרענן ולנסות שוב.',en:'Practice could not be loaded. Refresh to try again.'})}</p>`;
       });

@@ -27,7 +27,18 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": "V(0), V(7) [L]",
+            "reason": "practice-graph",
+            "kind": "numbers",
+            "targets": [
+              "12",
+              "24"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -41,7 +52,35 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תחילת הקטע וסופו בדקות",
+              "en": "Start and end in minutes"
+            },
+            "reason": "practice-graph",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "משך הזמן בדקות",
+              "en": "Duration in minutes"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5-3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -55,7 +94,21 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמני הקריאה בדקות",
+              "en": "Times in minutes"
+            },
+            "reason": "practice-graph",
+            "kind": "set",
+            "targets": [
+              "2",
+              "7"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -69,7 +122,46 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "קצב ממוצע בליטרים לדקה",
+              "en": "Average rate in litres per minute"
+            },
+            "reason": "practice-slope",
+            "kind": "numbers",
+            "targets": [
+              "(18-30)/(9-5)"
+            ]
+          },
+          {
+            "label": {
+              "he": "משמעות הסימן",
+              "en": "Meaning of the sign"
+            },
+            "reason": "practice-interpret",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כמות המים עלתה בסך הכול",
+                "en": "Net gain of water"
+              },
+              {
+                "he": "הכמות נשארה קבועה",
+                "en": "Constant volume"
+              },
+              {
+                "he": "כמות המים ירדה בסך הכול",
+                "en": "Net loss of water"
+              }
+            ],
+            "correct": 2
+          }
+        ]
       },
       {
         "prompt": {
@@ -83,7 +175,38 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": "V(t)",
+            "reason": "practice-linear",
+            "kind": "expression",
+            "target": "12+6*t"
+          },
+          {
+            "label": {
+              "he": "האיבר הקבוע מתאר את",
+              "en": "The constant term gives the"
+            },
+            "reason": "practice-intercept",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "קצב המילוי",
+                "en": "Filling rate"
+              },
+              {
+                "he": "משך המילוי",
+                "en": "Filling time"
+              },
+              {
+                "he": "כמות המים ההתחלתית",
+                "en": "Initial volume"
+              }
+            ],
+            "correct": 2
+          }
+        ]
       },
       {
         "prompt": {
@@ -93,7 +216,26 @@
         "solution": {
           "he": "`T=9+4t, T(5)=29°`",
           "en": "`T=9+4t, T(5)=29°`"
-        }
+        },
+        "proof": [
+          {
+            "label": "T(t)",
+            "reason": "practice-linear",
+            "kind": "expression",
+            "target": "9+4*t"
+          },
+          {
+            "label": "T(5)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9+4*5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -103,7 +245,39 @@
         "solution": {
           "he": "ההפרש הוא 3 ק״מ. מסלול עוקף יכול להיות ארוך יותר.",
           "en": "The distance from home changed by 3 km. A detour could make the walk longer."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גודל השינוי במרחק מהבית בק״מ",
+              "en": "Magnitude of the change in distance from home in km"
+            },
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "5-2"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם אורך המסלול מוכרח להיות 3 ק״מ?",
+              "en": "Must the path length be 3 km?"
+            },
+            "reason": "practice-detour",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -113,7 +287,26 @@
         "solution": {
           "he": "`C=(F−32)/1.8=15°C` כאשר `F=59`.",
           "en": "`C=(F−32)/1.8=15°C` at `F=59`."
-        }
+        },
+        "proof": [
+          {
+            "label": "C(F)",
+            "reason": "practice-rearrange",
+            "kind": "expression",
+            "target": "(F-32)/1.8"
+          },
+          {
+            "label": "C(59)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(59-32)/1.8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -123,7 +316,29 @@
         "solution": {
           "he": "`b=2A/h−a=14−5=9 cm`",
           "en": "`b=2A/h−a=14−5=9 cm`"
-        }
+        },
+        "proof": [
+          {
+            "label": "b",
+            "reason": "practice-rearrange",
+            "kind": "expression",
+            "target": "2*A/h-a"
+          },
+          {
+            "label": {
+              "he": "אורך הבסיס b בס״מ",
+              "en": "Base b in cm"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2*42/6-5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -137,7 +352,50 @@
         "diagram": {
           "he": "גרף קווי של נפח המכל. נקודות השבירה לפי הסדר, בזמן בדקות ובנפח בליטרים: (0,12), (3,30), (5,30), (9,18).",
           "en": "Tank-volume line graph. Vertices in order, with time in minutes and volume in litres: (0,12), (3,30), (5,30), (9,18)."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "קריאה ממוצעת בדקות 4 ו־6",
+              "en": "Average of the readings at 4 and 6"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "(30+27)/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הקריאה בפועל בדקה 5",
+              "en": "Actual reading at minute 5"
+            },
+            "reason": "practice-graph",
+            "kind": "numbers",
+            "targets": [
+              "30"
+            ]
+          },
+          {
+            "label": {
+              "he": "מתי מיצוע הקצוות נותן את ערך האמצע?",
+              "en": "When does endpoint averaging give the midpoint value?"
+            },
+            "reason": "practice-linear",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "בקטע ישר",
+                "en": "On a straight segment"
+              },
+              {
+                "he": "בכל שני קטעים עוקבים",
+                "en": "Across any two adjacent segments"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ],
     "note": {
@@ -169,7 +427,26 @@
         "solution": {
           "he": "`C(n)=180+7n, C(32)=404 ₪`",
           "en": "`C(n)=180+7n, C(32)=404 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": "C(n)",
+            "reason": "practice-linear",
+            "kind": "expression",
+            "target": "180+7*n"
+          },
+          {
+            "label": "C(32)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "180+7*32"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -179,7 +456,31 @@
         "solution": {
           "he": "`m=(65−83)/3=−6, B(0)=83+12=95%`",
           "en": "`m=(65−83)/3=−6, B(0)=83+12=95%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שינוי באחוזים לשעה",
+              "en": "Change in percentage points per hour"
+            },
+            "reason": "practice-slope",
+            "kind": "numbers",
+            "targets": [
+              "(65-83)/(5-2)"
+            ]
+          },
+          {
+            "label": "B(0) [%]",
+            "reason": "practice-intercept",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "83-2*(-6)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -189,7 +490,34 @@
         "solution": {
           "he": "`28+2n<10+3n ⇒ n>18 ⇒ n≥19`",
           "en": "`28+2n<10+3n ⇒ n>18 ⇒ n≥19`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר המחברות בשוויון מחירים",
+              "en": "Notebook count at equal prices"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "(28-10)/(3-2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "המספר השלם הראשון שבו C זול יותר",
+              "en": "First whole count at which C is cheaper"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "19"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -199,7 +527,42 @@
         "solution": {
           "he": "ההפרש קבוע, `(120−3t)−(75−3t)=45`.",
           "en": "The gap stays constant, `(120−3t)−(75−3t)=45`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ההפרש בין הכמויות במ״ק",
+              "en": "Difference in volumes in cubic metres"
+            },
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "120-75"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הכמויות ישתוו?",
+              "en": "Will the volumes coincide?"
+            },
+            "reason": "practice-parallel",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -209,7 +572,37 @@
         "solution": {
           "he": "`m=(26−14)/6=2 ₪/L, b=14−2·4=6 ₪`",
           "en": "`m=(26−14)/6=2 ₪/L, b=14−2·4=6 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר לליטר",
+              "en": "Price per litre"
+            },
+            "reason": "practice-slope",
+            "also": [
+              "practice-unitRate"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(26-14)/(10-4)"
+            ]
+          },
+          {
+            "label": {
+              "he": "תשלום קבוע",
+              "en": "Fixed fee"
+            },
+            "reason": "practice-intercept",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "14-4*2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -219,7 +612,44 @@
         "solution": {
           "he": "`0<24−1.5t<9 ⇒ 10<t<16`",
           "en": "`0<24−1.5t<9 ⇒ 10<t<16`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שני קצות תחום הזמן בשעות, מהקטן לגדול",
+              "en": "Time interval endpoints in hours, lower then upper"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "(24-9)/1.5",
+              "24/1.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "אילו קצוות כלולים?",
+              "en": "Which endpoints are included?"
+            },
+            "reason": "practice-domain",
+            "kind": "choice",
+            "options": [
+              {
+                "he": "אף קצה",
+                "en": "Neither"
+              },
+              {
+                "he": "רק הקצה השמאלי",
+                "en": "Only the left endpoint"
+              },
+              {
+                "he": "שני הקצוות",
+                "en": "Both"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -229,7 +659,43 @@
         "solution": {
           "he": "שני השיפועים שונים, `6/2=3` לעומת `13/4=3.25`.",
           "en": "The slopes differ, `6/2=3` and `13/4=3.25`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השיפועים בשני הקטעים לפי הסדר",
+              "en": "Slopes on the two successive segments"
+            },
+            "reason": "practice-slope",
+            "kind": "numbers",
+            "targets": [
+              "(14-8)/(3-1)",
+              "(27-14)/(7-3)"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם המודל ליניארי?",
+              "en": "Is a single linear model exact?"
+            },
+            "reason": "practice-linear",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -239,7 +705,31 @@
         "solution": {
           "he": "`V(3)=62, t=3+(62−50)/2=9 min`",
           "en": "`V(3)=62, t=3+(62−50)/2=9 min`"
-        }
+        },
+        "proof": [
+          {
+            "label": "V(3) [L]",
+            "reason": "practice-linear",
+            "kind": "numbers",
+            "targets": [
+              "50+4*3"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן החזרה ל־50 ליטר מתחילת המילוי",
+              "en": "Minutes from the start until 50 litres again"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3+(62-50)/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -249,7 +739,31 @@
         "solution": {
           "he": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. השיפוע נשמר והחיתוך עולה ב־1.2.",
           "en": "`h=mt+b ⇒ h_old=mt+(b+1.2)`. The slope stays the same and the intercept increases by 1.2."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השיפוע החדש חלקי הישן, כאשר הישן שונה מאפס",
+              "en": "Ratio of new to old slope when the old slope is nonzero"
+            },
+            "reason": "practice-translation",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "התוספת לחיתוך עם ציר הגובה",
+              "en": "Increase in vertical intercept"
+            },
+            "reason": "practice-translation",
+            "kind": "numbers",
+            "targets": [
+              "1.2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -259,7 +773,34 @@
         "solution": {
           "he": "`18p+25≤250 ⇒ p≤12.5 ⇒ p=12, 250−241=9 ₪`",
           "en": "`18p+25≤250 ⇒ p≤12.5 ⇒ p=12, 250−241=9 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר מרבי שלם לערכה",
+              "en": "Highest whole-shekel kit price"
+            },
+            "reason": "practice-integer",
+            "kind": "numbers",
+            "targets": [
+              "12"
+            ]
+          },
+          {
+            "label": {
+              "he": "יתרת התקציב",
+              "en": "Money left"
+            },
+            "reason": "practice-budget",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "250-18*12-25"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -287,7 +828,34 @@
         "solution": {
           "he": "`(48−9)/3=13 ₪`",
           "en": "`(48−9)/3=13 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר שלוש המחברות",
+              "en": "Price of the three notebooks"
+            },
+            "reason": "practice-budget",
+            "kind": "numbers",
+            "targets": [
+              "48-9"
+            ]
+          },
+          {
+            "label": {
+              "he": "מחיר למחברת",
+              "en": "Price per notebook"
+            },
+            "reason": "practice-unitRate",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(48-9)/3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -297,7 +865,34 @@
         "solution": {
           "he": "`153/0.85=180 ₪`",
           "en": "`153/0.85=180 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "החלק מהמחיר המקורי ששולם",
+              "en": "Fraction of original price paid"
+            },
+            "reason": "practice-percent",
+            "kind": "numbers",
+            "targets": [
+              "1-15/100"
+            ]
+          },
+          {
+            "label": {
+              "he": "המחיר המקורי",
+              "en": "Original price"
+            },
+            "reason": "practice-rearrange",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "153/0.85"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -307,7 +902,34 @@
         "solution": {
           "he": "`(250−22)/38=6 h`",
           "en": "`(250−22)/38=6 h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שכר ללא נסיעות",
+              "en": "Pay before travel allowance"
+            },
+            "reason": "practice-budget",
+            "kind": "numbers",
+            "targets": [
+              "250-22"
+            ]
+          },
+          {
+            "label": {
+              "he": "שעות עבודה",
+              "en": "Hours worked"
+            },
+            "reason": "practice-unitRate",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(250-22)/38"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -317,7 +939,34 @@
         "solution": {
           "he": "`21·12−24·8=60 ₪`",
           "en": "`21·12−24·8=60 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הכנסות ממכירה",
+              "en": "Sales revenue"
+            },
+            "reason": "practice-unitRate",
+            "kind": "numbers",
+            "targets": [
+              "(24-3)*12"
+            ]
+          },
+          {
+            "label": {
+              "he": "רווח כולל",
+              "en": "Total profit"
+            },
+            "reason": "practice-profit",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "21*12-24*8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -327,7 +976,34 @@
         "solution": {
           "he": "`30(40−c)+18c=936 ⇒ c=22`",
           "en": "`30(40−c)+18c=936 ⇒ c=22`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הכנסה אילו כל הכרטיסים היו למבוגרים",
+              "en": "Revenue if every ticket were an adult ticket"
+            },
+            "reason": "practice-unitRate",
+            "kind": "numbers",
+            "targets": [
+              "40*30"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר כרטיסי הילדים",
+              "en": "Number of child tickets"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(40*30-936)/(30-18)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -337,7 +1013,34 @@
         "solution": {
           "he": "`0.75·1.20=0.90 ⇒ −10%`",
           "en": "`0.75·1.20=0.90 ⇒ −10%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גורם השינוי הכולל",
+              "en": "Overall multiplier"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "0.75*1.20"
+            ]
+          },
+          {
+            "label": {
+              "he": "שינוי באחוזים עם סימן",
+              "en": "Signed percentage change"
+            },
+            "reason": "practice-percent",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "100*(0.75*1.20-1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -347,7 +1050,34 @@
         "solution": {
           "he": "`(5−3)u=340, 8u=1,360 ₪`",
           "en": "`(5−3)u=340, 8u=1,360 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שווי יחידת יחס",
+              "en": "Value of one ratio unit"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "340/(5-3)"
+            ]
+          },
+          {
+            "label": {
+              "he": "סך הרווח",
+              "en": "Total profit"
+            },
+            "reason": "practice-ratio",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8*340/(5-3)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -357,7 +1087,35 @@
         "solution": {
           "he": "`18/0.75=24, 27/1.2=22.5`. האריזה הגדולה זולה ב־1.5 ₪ לק״ג.",
           "en": "The larger pack saves ₪1.50/kg since `18/0.75=24, 27/1.2=22.5`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מחיר לק״ג באריזה הקטנה ובגדולה",
+              "en": "Prices per kg, small then large"
+            },
+            "reason": "practice-unitRate",
+            "kind": "numbers",
+            "targets": [
+              "18/0.75",
+              "27/1.2"
+            ]
+          },
+          {
+            "label": {
+              "he": "החיסכון לק״ג באריזה הגדולה",
+              "en": "Savings per kg with the larger pack"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "24-22.5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -367,7 +1125,34 @@
         "solution": {
           "he": "`16n−560≥100 ⇒ n≥41.25 ⇒ n_min=42`",
           "en": "`16n−560≥100 ⇒ n≥41.25 ⇒ n_min=42`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "רווח לכרטיס לפני העלות הקבועה",
+              "en": "Contribution per ticket before fixed cost"
+            },
+            "reason": "practice-profit",
+            "kind": "numbers",
+            "targets": [
+              "24-8"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר מכירות מזערי",
+              "en": "Minimum sales count"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "42"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -377,7 +1162,46 @@
         "solution": {
           "he": "`0.12x>30 ⇒ x>250 ₪`. ב־250 ₪ ההנחות שוות.",
           "en": "`0.12x>30 ⇒ x>250 ₪`. At ₪250 the discounts tie."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסכום שבו ההנחות שוות",
+              "en": "Purchase amount where discounts tie"
+            },
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "30/0.12"
+            ]
+          },
+          {
+            "label": {
+              "he": "מתי עדיפה ההנחה באחוזים?",
+              "en": "When is the percentage discount better?"
+            },
+            "reason": "practice-inequality",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "מעל סכום השוויון",
+                "en": "Above the break-even amount"
+              },
+              {
+                "he": "מתחת לסכום השוויון",
+                "en": "Below the break-even amount"
+              },
+              {
+                "he": "בכל סכום",
+                "en": "At every amount"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       }
     ]
   },
@@ -405,7 +1229,35 @@
         "solution": {
           "he": "`A=x(18−x)=81−(x−9)² ⇒ 81 m²`",
           "en": "`A=x(18−x)=81−(x−9)² ⇒ 81 m²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השטח לפי צלע x",
+              "en": "Area in terms of side x"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "x*(18-x)"
+          },
+          {
+            "label": {
+              "he": "השטח המרבי במ״ר",
+              "en": "Maximum area in square metres"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "also": [
+              "practice-symmetry"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9^2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -415,7 +1267,33 @@
         "solution": {
           "he": "`A=x(32−2x)=128−2(x−8)² ⇒ 8 m × 16 m`",
           "en": "`A=x(32−2x)=128−2(x−8)² ⇒ 8 m × 16 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שטח לפי הצלע המאונכת לקיר x",
+              "en": "Area in terms of side x perpendicular to wall"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "x*(32-2*x)"
+          },
+          {
+            "label": {
+              "he": "הרוחב והאורך במטרים",
+              "en": "Width and length in metres"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8",
+              "16"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -425,7 +1303,32 @@
         "solution": {
           "he": "`150−x(20−x)=50+(x−10)² ⇒ 50 m²`",
           "en": "`150−x(20−x)=50+(x−10)² ⇒ 50 m²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השטח הנותר לפי x",
+              "en": "Unused area in terms of x"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "150-x*(20-x)"
+          },
+          {
+            "label": {
+              "he": "השטח שנותר לכל הפחות",
+              "en": "Least area remaining"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "150-10*10"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -435,7 +1338,33 @@
         "solution": {
           "he": "`A=[x²+(24−x)²]/16=(x−12)²/8+18 ⇒ 12 cm + 12 cm`",
           "en": "`A=[x²+(24−x)²]/16=(x−12)²/8+18 ⇒ 12 cm + 12 cm`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שטח כולל לפי אורך החלק הראשון x",
+              "en": "Total area in terms of first piece length x"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "(x^2+(24-x)^2)/16"
+          },
+          {
+            "label": {
+              "he": "אורכי החלקים בס״מ",
+              "en": "Piece lengths in cm"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "12",
+              "12"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -445,7 +1374,34 @@
         "solution": {
           "he": "`A=56.25−(x−7.5)² ⇒ 7·8=56 m²`",
           "en": "`A=56.25−(x−7.5)² ⇒ 7·8=56 m²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אורך צלע בנקודת הקיצון הרציפה",
+              "en": "Side at the continuous maximum"
+            },
+            "reason": "practice-vertex",
+            "kind": "numbers",
+            "targets": [
+              "15/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "השטח המרבי האפשרי במ״ר",
+              "en": "Greatest feasible area in square metres"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7*8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -455,7 +1411,32 @@
         "solution": {
           "he": "`A=x(14−x)/2=24.5−(x−7)²/2 ⇒ 24.5 cm²`",
           "en": "`A=x(14−x)/2=24.5−(x−7)²/2 ⇒ 24.5 cm²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השטח לפי ניצב x",
+              "en": "Area in terms of leg x"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "x*(14-x)/2"
+          },
+          {
+            "label": {
+              "he": "השטח המרבי בסמ״ר",
+              "en": "Maximum area in square centimetres"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7*7/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -465,7 +1446,32 @@
         "solution": {
           "he": "`3x+2y=48, A=x(48−3x)/2=96−1.5(x−8)² ⇒ 96 m²`",
           "en": "`3x+2y=48, A=x(48−3x)/2=96−1.5(x−8)² ⇒ 96 m²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השטח הכולל לפי x",
+              "en": "Total area in terms of x"
+            },
+            "reason": "practice-area",
+            "kind": "expression",
+            "target": "x*(48-3*x)/2"
+          },
+          {
+            "label": {
+              "he": "השטח המרבי במ״ר",
+              "en": "Maximum area in square metres"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8*(48-3*8)/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -475,7 +1481,34 @@
         "solution": {
           "he": "`A=49−(x−7)²`. בתחום הנתון x=5 הקרוב ביותר ל־7, ולכן השטח 45 מ״ר.",
           "en": "`A=49−(x−7)²`. The closest feasible x to 7 is 5, giving 45 m²."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אורך הצלע x במקסימום המותר",
+              "en": "Value of x at the feasible maximum"
+            },
+            "reason": "practice-domain",
+            "kind": "numbers",
+            "targets": [
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "השטח במ״ר",
+              "en": "Area in square metres"
+            },
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5*(14-5)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -485,7 +1518,42 @@
         "solution": {
           "he": "`A=2(x−5)²+50≥50>46`",
           "en": "`A=2(x−5)²+50≥50>46`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השטח הכולל המזערי בסמ״ר",
+              "en": "Minimum total area in square centimetres"
+            },
+            "reason": "practice-vertex",
+            "kind": "numbers",
+            "targets": [
+              "5^2+5^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם ייתכן שטח 46?",
+              "en": "Can the total equal 46?"
+            },
+            "reason": "practice-inequality",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -495,7 +1563,38 @@
         "solution": {
           "he": "`x(20−x)=100−(x−10)²≥96 ⇒ 8≤x≤12 m`",
           "en": "`x(20−x)=100−(x−10)²≥96 ⇒ 8≤x≤12 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x שבהם השטח 96",
+              "en": "Side lengths at which area equals 96"
+            },
+            "reason": "practice-equation",
+            "kind": "set",
+            "targets": [
+              "8",
+              "12"
+            ]
+          },
+          {
+            "label": {
+              "he": "התחום המותר במטרים",
+              "en": "Allowable interval in metres"
+            },
+            "reason": "practice-inequality",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              "8 < x < 12",
+              "x ≤ 8 or x ≥ 12",
+              "8 ≤ x ≤ 12"
+            ],
+            "correct": 2
+          }
+        ]
       }
     ]
   },
@@ -523,7 +1622,34 @@
         "solution": {
           "he": "`54/(45/60)=72 km/h`",
           "en": "`54/(45/60)=72 km/h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמן הנסיעה בשעות",
+              "en": "Travel time in hours"
+            },
+            "reason": "practice-convert",
+            "kind": "numbers",
+            "targets": [
+              "45/60"
+            ]
+          },
+          {
+            "label": {
+              "he": "מהירות בקמ״ש",
+              "en": "Speed in km/h"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "54/(45/60)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -533,7 +1659,35 @@
         "solution": {
           "he": "`3.6/4.8=0.75 h ⇒ 08:10+55 min=09:05`",
           "en": "`3.6/4.8=0.75 h ⇒ 08:10+55 min=09:05`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "משך ההליכה בדקות",
+              "en": "Walking time in minutes"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "60*3.6/4.8"
+            ]
+          },
+          {
+            "label": {
+              "he": "שעת החזרה להליכה, שעה ואז דקות",
+              "en": "Time walking resumes, hour then minutes"
+            },
+            "reason": "practice-clock",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9",
+              "5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -543,7 +1697,37 @@
         "solution": {
           "he": "`240+180−√(240²+180²)=420−300=120 m`",
           "en": "`240+180−√(240²+180²)=420−300=120 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אורך הקיצור במטרים",
+              "en": "Shortcut length in metres"
+            },
+            "reason": "practice-pythagoras",
+            "also": [
+              "practice-distance"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "sqrt(240^2+180^2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "החיסכון במטרים",
+              "en": "Distance saved in metres"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "240+180-300"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -553,7 +1737,34 @@
         "solution": {
           "he": "`24/(12/18+12/12)=14.4 km/h`",
           "en": "`24/(12/18+12/12)=14.4 km/h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמן הרכיבה הכולל בשעות",
+              "en": "Total cycling time in hours"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "12/18+12/12"
+            ]
+          },
+          {
+            "label": {
+              "he": "מהירות ממוצעת בקמ״ש",
+              "en": "Overall average speed in km/h"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "24/(12/18+12/12)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -563,7 +1774,34 @@
         "solution": {
           "he": "`7.2·25000 cm=1.8 km, 60·1.8/4.5=24 min`",
           "en": "`7.2·25000 cm=1.8 km, 60·1.8/4.5=24 min`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אורך המסלול בק״מ",
+              "en": "Route length in km"
+            },
+            "reason": "practice-scale",
+            "kind": "numbers",
+            "targets": [
+              "7.2*25000/100000"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן בדקות",
+              "en": "Time in minutes"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "60*1.8/4.5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -573,7 +1811,34 @@
         "solution": {
           "he": "`t=11/(5+6)=1 h, d=5 km`",
           "en": "`t=11/(5+6)=1 h, d=5 km`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמן עד המפגש בשעות",
+              "en": "Time to meeting in hours"
+            },
+            "reason": "practice-relative",
+            "kind": "numbers",
+            "targets": [
+              "11/(5+6)"
+            ]
+          },
+          {
+            "label": {
+              "he": "המרחק מנקודת היציאה של האיטי בק״מ",
+              "en": "Distance from slower runner’s start in km"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5*11/(5+6)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -583,7 +1848,34 @@
         "solution": {
           "he": "`4.5·420/18=105 m`",
           "en": "`4.5·420/18=105 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מהירות במטרים לשנייה",
+              "en": "Speed in metres per second"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "4.5/18"
+            ]
+          },
+          {
+            "label": {
+              "he": "מרחק בשבע דקות במטרים",
+              "en": "Distance in seven minutes in metres"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4.5*7*60/18"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -593,7 +1885,37 @@
         "solution": {
           "he": "`8/2=4 km/h, 8/2.25=32/9 km/h`",
           "en": "`8/2=4 km/h, 8/2.25=32/9 km/h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מהירות הליכה בקמ״ש",
+              "en": "Walking speed in km/h"
+            },
+            "reason": "practice-speed",
+            "also": [
+              "practice-unitRate"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8/(2.25-0.25)"
+            ]
+          },
+          {
+            "label": {
+              "he": "מהירות ממוצעת כולל העצירה",
+              "en": "Average speed including the stop"
+            },
+            "reason": "practice-speed",
+            "also": [
+              "practice-unitRate"
+            ],
+            "kind": "numbers",
+            "targets": [
+              "8/2.25"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -603,7 +1925,34 @@
         "solution": {
           "he": "`(27−9)/1.5=12 km/h`",
           "en": "`(27−9)/1.5=12 km/h`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מרחק שנותר בק״מ",
+              "en": "Remaining distance in km"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "27*(1-1/3)"
+            ]
+          },
+          {
+            "label": {
+              "he": "המהירות הדרושה בקמ״ש",
+              "en": "Required speed in km/h"
+            },
+            "reason": "practice-speed",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "18/(90/60)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -613,7 +1962,34 @@
         "solution": {
           "he": "`6·(20/60)=2 km, 2/(14−6)=0.25 h=15 min`",
           "en": "`6·(20/60)=2 km, 2/(14−6)=0.25 h=15 min`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יתרון הרץ בק״מ",
+              "en": "Runner’s head start in km"
+            },
+            "reason": "practice-speed",
+            "kind": "numbers",
+            "targets": [
+              "6*20/60"
+            ]
+          },
+          {
+            "label": {
+              "he": "זמן הרכיבה עד ההשגה בדקות",
+              "en": "Cycling time to catch up in minutes"
+            },
+            "reason": "practice-relative",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "60*2/(14-6)"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -649,7 +2025,32 @@
         "solution": {
           "he": "`mean=20/5=4, mode=3, median=3`",
           "en": "`mean=20/5=4, mode=3, median=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ממוצע",
+              "en": "Mean"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "(2+3+3+4+8)/5"
+            ]
+          },
+          {
+            "label": {
+              "he": "שכיח ואז חציון",
+              "en": "Mode then median"
+            },
+            "reason": "practice-orderedData",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -659,7 +2060,34 @@
         "solution": {
           "he": "`(4+3)/10=70%`",
           "en": "`(4+3)/10=70%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר המזמינים לפחות ספר אחד",
+              "en": "Number ordering at least one book"
+            },
+            "reason": "practice-frequency",
+            "kind": "numbers",
+            "targets": [
+              "4+3"
+            ]
+          },
+          {
+            "label": {
+              "he": "החלק מכלל המזמינים",
+              "en": "Proportion among all customers"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(4+3)/(3+4+3)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -669,7 +2097,34 @@
         "solution": {
           "he": "`4·14−10−15−16=15`",
           "en": "`4·14−10−15−16=15`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "סכום ארבע הקריאות",
+              "en": "Sum of the four readings"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "4*14"
+            ]
+          },
+          {
+            "label": {
+              "he": "הקריאה החסרה",
+              "en": "Missing reading"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4*14-10-15-16"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -679,7 +2134,34 @@
         "solution": {
           "he": "`(12·70+8·85)/20=76`",
           "en": "`(12·70+8·85)/20=76`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסכום הכולל",
+              "en": "Combined sum"
+            },
+            "reason": "practice-weighted",
+            "kind": "numbers",
+            "targets": [
+              "12*70+8*85"
+            ]
+          },
+          {
+            "label": {
+              "he": "הממוצע המשולב",
+              "en": "Combined mean"
+            },
+            "reason": "practice-weighted",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(12*70+8*85)/20"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -689,7 +2171,34 @@
         "solution": {
           "he": "`(51−15)/18=2`",
           "en": "`(51−15)/18=2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "השינוי בסכום",
+              "en": "Change in total"
+            },
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "51-15"
+            ]
+          },
+          {
+            "label": {
+              "he": "העלייה בממוצע",
+              "en": "Increase in mean"
+            },
+            "reason": "practice-mean",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(51-15)/18"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -699,7 +2208,33 @@
         "solution": {
           "he": "שני הממוצעים 6. הטווחים הם `8−4=4` ו־`7−5=2`.",
           "en": "Both means are 6. The ranges are `8−4=4` and `7−5=2`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הממוצעים לפי סדר המדגמים",
+              "en": "Means in sample order"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "6",
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "הטווחים לפי הסדר",
+              "en": "Ranges in sample order"
+            },
+            "reason": "practice-range",
+            "kind": "numbers",
+            "targets": [
+              "8-4",
+              "7-5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -709,7 +2244,34 @@
         "solution": {
           "he": "`μ=9, S=√[(4+4+4+4)/4]=2 kg`",
           "en": "`μ=9, S=√[(4+4+4+4)/4]=2 kg`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ממוצע המשקלים",
+              "en": "Mean mass"
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "(7+7+11+11)/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "סטיית התקן בק״ג",
+              "en": "Population standard deviation in kg"
+            },
+            "reason": "practice-sd",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "sqrt((4+4+4+4)/4)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -719,7 +2281,31 @@
         "solution": {
           "he": "הממוצע 38 דקות. כל סטייה מהממוצע נשמרת, ולכן סטיית התקן 4 דקות.",
           "en": "The new mean is 38 minutes. Deviations from the mean stay the same, so the standard deviation is 4."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ממוצע חדש בדקות",
+              "en": "New mean in minutes"
+            },
+            "reason": "practice-translation",
+            "kind": "numbers",
+            "targets": [
+              "32+6"
+            ]
+          },
+          {
+            "label": {
+              "he": "סטיית תקן חדשה",
+              "en": "New standard deviation"
+            },
+            "reason": "practice-translation",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -729,7 +2315,31 @@
         "solution": {
           "he": "`Me=1, μ=(9+2·6)/20=1.05`",
           "en": "`Me=1, μ=(9+2·6)/20=1.05`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "חציון",
+              "en": "Median"
+            },
+            "reason": "practice-orderedData",
+            "kind": "numbers",
+            "targets": [
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "ממוצע",
+              "en": "Mean"
+            },
+            "reason": "practice-weighted",
+            "kind": "numbers",
+            "targets": [
+              "(9+2*(20-5-9))/20"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -739,7 +2349,31 @@
         "solution": {
           "he": "בסדרה `2,2,2` הוספת 10 מעלה את הממוצע ל־4 והחציון נשאר 2.",
           "en": "Adding 10 to `2,2,2` raises the mean to 4 and leaves the median at 2."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "למדגם 2,2,2 הוסיפו 10. מה הממוצע החדש?",
+              "en": "Add 10 to the sample 2,2,2. Find the new mean."
+            },
+            "reason": "practice-mean",
+            "kind": "numbers",
+            "targets": [
+              "(2+2+2+10)/4"
+            ]
+          },
+          {
+            "label": {
+              "he": "החציון החדש בדוגמה הנגדית",
+              "en": "New median in this counterexample"
+            },
+            "reason": "practice-orderedData",
+            "kind": "numbers",
+            "targets": [
+              "2"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -775,7 +2409,34 @@
         "solution": {
           "he": "`(3+2)/10=1/2`",
           "en": "`(3+2)/10=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר החרוזים שאינם ירוקים",
+              "en": "Number of non-green beads"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "3+2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(3+2)/(5+3+2)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -785,7 +2446,34 @@
         "solution": {
           "he": "`(5+3−1)/15=7/15`",
           "en": "`(5+3−1)/15=7/15`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר התוצאות באיחוד",
+              "en": "Number of outcomes in the union"
+            },
+            "reason": "practice-union",
+            "kind": "numbers",
+            "targets": [
+              "5+3-1"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "7/15"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -795,7 +2483,34 @@
         "solution": {
           "he": "`(1,4),(2,3),(3,2),(4,1) ⇒ 4/36=1/9`",
           "en": "`(1,4),(2,3),(3,2),(4,1) ⇒ 4/36=1/9`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הזוגות הסדורים שסכומם 5",
+              "en": "Ordered pairs with sum 5"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4/36"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -805,7 +2520,34 @@
         "solution": {
           "he": "`[50−(28+21−9)]/50=1/5`",
           "en": "`[50−(28+21−9)]/50=1/5`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר המשתתפים באיחוד",
+              "en": "Number in the union"
+            },
+            "reason": "practice-union",
+            "kind": "numbers",
+            "targets": [
+              "28+21-9"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות לא להשתתף באף פעילות",
+              "en": "Probability of neither activity"
+            },
+            "reason": "practice-complement",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1-40/50"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -815,7 +2557,34 @@
         "solution": {
           "he": "`(2/6)(1/5)=1/15`",
           "en": "`(2/6)(1/5)=1/15`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי לכחול שני אחרי כחול ראשון",
+              "en": "Chance of a second blue after a first blue"
+            },
+            "reason": "practice-conditional",
+            "kind": "numbers",
+            "targets": [
+              "1/5"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסיכוי לשני כחולים",
+              "en": "Chance of two blues"
+            },
+            "reason": "practice-product",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(2/6)*(1/5)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -825,7 +2594,34 @@
         "solution": {
           "he": "`(90+120)/360=7/12`",
           "en": "`(90+120)/360=7/12`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "סכום הזוויות בשתי הגזרות הקטנות",
+              "en": "Angle covered by the two smaller sectors"
+            },
+            "reason": "practice-sum",
+            "kind": "numbers",
+            "targets": [
+              "90+120"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(90+120)/360"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -835,7 +2631,34 @@
         "solution": {
           "he": "`28/50=14/25`",
           "en": "`28/50=14/25`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר מביאי המים בשתי הכיתות",
+              "en": "Students bringing water in both classes together"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "18+10"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסתברות",
+              "en": "Probability"
+            },
+            "reason": "practice-probability",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(18+10)/(30+20)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -845,7 +2668,34 @@
         "solution": {
           "he": "`1−0.1²=0.99`",
           "en": "`1−0.1²=0.99`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי ששתי הנורות כושלות",
+              "en": "Probability both lamps fail"
+            },
+            "reason": "practice-independent",
+            "kind": "numbers",
+            "targets": [
+              "0.1^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הסיכוי שלפחות אחת פועלת",
+              "en": "Probability at least one works"
+            },
+            "reason": "practice-complement",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "1-0.1^2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -855,7 +2705,34 @@
         "solution": {
           "he": "`{8,10,12} ⇒ 3/6=1/2`",
           "en": "`{8,10,12} ⇒ 3/6=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הכרטיסים הזוגיים",
+              "en": "Number of even tickets"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "6"
+            ]
+          },
+          {
+            "label": {
+              "he": "ההסתברות המותנית",
+              "en": "Conditional probability"
+            },
+            "reason": "practice-conditional",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3/6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -865,7 +2742,34 @@
         "solution": {
           "he": "`6/(6+b)=0.4 ⇒ b=9`",
           "en": "`6/(6+b)=0.4 ⇒ b=9`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הסיכוי לאדום",
+              "en": "Chance of red"
+            },
+            "reason": "practice-complement",
+            "kind": "numbers",
+            "targets": [
+              "1-0.6"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הפתקים הכחולים",
+              "en": "Number of blue slips"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6/(1-0.6)-6"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -893,7 +2797,34 @@
         "solution": {
           "he": "`800·1.05²=882`",
           "en": "`800·1.05²=882`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גורם חודשי",
+              "en": "Monthly factor"
+            },
+            "reason": "practice-percent",
+            "kind": "numbers",
+            "targets": [
+              "1+5/100"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר השתילים כעבור חודשיים",
+              "en": "Seedlings after two months"
+            },
+            "reason": "practice-growth",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "800*1.05^2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -903,7 +2834,34 @@
         "solution": {
           "he": "`1−495/550=0.10=10%`",
           "en": "`1−495/550=0.10=10%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גורם שבועי",
+              "en": "Weekly factor"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "495/550"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחוז הירידה",
+              "en": "Percentage decrease"
+            },
+            "reason": "practice-percent",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "100*(1-495/550)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -913,7 +2871,34 @@
         "solution": {
           "he": "`432/1.2²=300`",
           "en": "`432/1.2²=300`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גורם הגידול בשנתיים",
+              "en": "Two-year factor"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "1.2^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "כמות התחלתית",
+              "en": "Initial quantity"
+            },
+            "reason": "practice-rearrange",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "432/1.2^2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -923,7 +2908,34 @@
         "solution": {
           "he": "`45·2⁴=720 g`",
           "en": "`45·2⁴=720 g`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר תקופות ההכפלה",
+              "en": "Number of doubling periods"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "12/3"
+            ]
+          },
+          {
+            "label": {
+              "he": "מסה בגרמים",
+              "en": "Mass in grams"
+            },
+            "reason": "practice-growth",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "45*2^4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -933,7 +2945,34 @@
         "solution": {
           "he": "`25·0.8³=12.8°`",
           "en": "`25·0.8³=12.8°`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "החלק שנשאר בכל שעה",
+              "en": "Fraction remaining per hour"
+            },
+            "reason": "practice-percent",
+            "kind": "numbers",
+            "targets": [
+              "1-0.2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הפרש הטמפרטורות כעבור שלוש שעות",
+              "en": "Temperature difference after three hours"
+            },
+            "reason": "practice-growth",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "25*0.8^3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -943,7 +2982,34 @@
         "solution": {
           "he": "`(1/2)³=1/8 ⇒ 3·2=6` שנים.",
           "en": "`(1/2)³=1/8 ⇒ 3·2=6` years."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר תקופות מחצית החיים",
+              "en": "Number of half-lives"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "הזמן בשנים",
+              "en": "Time in years"
+            },
+            "reason": "practice-scale",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2*3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -953,7 +3019,35 @@
         "solution": {
           "he": "`400·1.1²−(400+2·40)=4`",
           "en": "`400·1.1²−(400+2·40)=4`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האוכלוסיות כעבור שנתיים, תחילה בכפר הליניארי",
+              "en": "Populations after two years, linear village first"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "400+2*40",
+              "400*1.1^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הפער",
+              "en": "Gap"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "400*1.1^2-480"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -963,7 +3057,34 @@
         "solution": {
           "he": "`q³=0.729 ⇒ q=0.9 ⇒ 10%`",
           "en": "`q³=0.729 ⇒ q=0.9 ⇒ 10%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הגורם החודשי",
+              "en": "Monthly factor"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "0.9"
+            ]
+          },
+          {
+            "label": {
+              "he": "אחוז האובדן החודשי",
+              "en": "Monthly percentage loss"
+            },
+            "reason": "practice-percent",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "100*(1-0.9)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -973,7 +3094,34 @@
         "solution": {
           "he": "`(1000·1.1+100)·1.1=1320 ₪`",
           "en": "`(1000·1.1+100)·1.1=1320 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "היתרה אחרי ההפקדה בשנה הראשונה",
+              "en": "Balance after the first-year deposit"
+            },
+            "reason": "practice-budget",
+            "kind": "numbers",
+            "targets": [
+              "1000*1.1+100"
+            ]
+          },
+          {
+            "label": {
+              "he": "היתרה בסוף השנה השנייה",
+              "en": "Balance at end of year two"
+            },
+            "reason": "practice-growth",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(1000*1.1+100)*1.1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -983,7 +3131,35 @@
         "solution": {
           "he": "`128·0.75²=72, 128·0.75³=54 ⇒ n=3`",
           "en": "`128·0.75²=72, 128·0.75³=54 ⇒ n=3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "המסות אחרי שניים ושלושה מעברים בגרמים",
+              "en": "Masses after two and three passes in grams"
+            },
+            "reason": "practice-growth",
+            "kind": "numbers",
+            "targets": [
+              "128*0.75^2",
+              "128*0.75^3"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר המעברים הראשון המתאים",
+              "en": "First qualifying number of passes"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1011,7 +3187,34 @@
         "solution": {
           "he": "`h(0)=2 m`",
           "en": "`h(0)=2 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך t ברגע השיגור",
+              "en": "Value of t at launch"
+            },
+            "reason": "practice-intercept",
+            "kind": "numbers",
+            "targets": [
+              "0"
+            ]
+          },
+          {
+            "label": {
+              "he": "גובה השיגור במטרים",
+              "en": "Launch height in metres"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-5*0^2+15*0+2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1021,7 +3224,29 @@
         "solution": {
           "he": "`R=x(80−2x)=800−2(x−20)² ⇒ x=20 ₪`",
           "en": "`R=x(80−2x)=800−2(x−20)² ⇒ x=20 ₪`"
-        }
+        },
+        "proof": [
+          {
+            "label": "R(x)",
+            "reason": "practice-profit",
+            "kind": "expression",
+            "target": "x*(80-2*x)"
+          },
+          {
+            "label": {
+              "he": "המחיר שממקסם את ההכנסה",
+              "en": "Revenue-maximising price"
+            },
+            "reason": "practice-vertex",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "80/4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1031,7 +3256,35 @@
         "solution": {
           "he": "`x=±3 ⇒ width=6 m`",
           "en": "`x=±3 ⇒ width=6 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "חיתוכי הקרקע, ערכי x",
+              "en": "Ground intercepts, x-values"
+            },
+            "reason": "practice-equation",
+            "kind": "set",
+            "targets": [
+              "-3",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "הרוחב במטרים",
+              "en": "Width in metres"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3-(-3)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1041,7 +3294,34 @@
         "solution": {
           "he": "`(t−4)²≥0 ⇒ T_min=T(4)=7°`",
           "en": "`(t−4)²≥0 ⇒ T_min=T(4)=7°`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמן המינימום בדקות",
+              "en": "Time of minimum in minutes"
+            },
+            "reason": "practice-vertex",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "טמפרטורת המינימום",
+              "en": "Minimum temperature"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(4-4)^2+7"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1051,7 +3331,36 @@
         "solution": {
           "he": "`(n−18)²<81 ⇒ 9<n<27 ⇒ n=10,…,26`",
           "en": "`(n−18)²<81 ⇒ 9<n<27 ⇒ n=10,…,26`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הערכים שבהם הרווח אפס",
+              "en": "Zero-profit counts"
+            },
+            "reason": "practice-equation",
+            "kind": "set",
+            "targets": [
+              "9",
+              "27"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספרי המכירות השלמים הקטן והגדול עם רווח חיובי",
+              "en": "Smallest and largest whole sales counts with positive profit"
+            },
+            "reason": "practice-integer",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "10",
+              "26"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1061,7 +3370,35 @@
         "solution": {
           "he": "`(x−8)²=1 ⇒ x=7,9`",
           "en": "`(x−8)²=1 ⇒ x=7,9`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ריבוע ההפרש מהשעה 8",
+              "en": "Squared difference from 8"
+            },
+            "reason": "practice-rearrange",
+            "kind": "numbers",
+            "targets": [
+              "(18-16)/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "שעות היציאה האפשריות",
+              "en": "Possible departure hours"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "set",
+            "targets": [
+              "7",
+              "9"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1071,7 +3408,35 @@
         "solution": {
           "he": "`(x−1)(x−5)=0 ⇒ 5−1=4 m`",
           "en": "`(x−1)(x−5)=0 ⇒ 5−1=4 m`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי x בגובה 5",
+              "en": "Values of x at height 5"
+            },
+            "reason": "practice-equation",
+            "kind": "set",
+            "targets": [
+              "1",
+              "5"
+            ]
+          },
+          {
+            "label": {
+              "he": "המרחק האופקי במטרים",
+              "en": "Horizontal distance in metres"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5-1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1081,7 +3446,20 @@
         "solution": {
           "he": "ציר הסימטריה באמצע, `t=(2+8)/2=5`.",
           "en": "The axis of symmetry is halfway across, `t=(2+8)/2=5`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זמן השיא בשניות",
+              "en": "Time of peak in seconds"
+            },
+            "reason": "practice-symmetry",
+            "kind": "numbers",
+            "targets": [
+              "(2+8)/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1091,7 +3469,28 @@
         "solution": {
           "he": "`4a+50=42 ⇒ a=−2, S(6)=32`",
           "en": "`4a+50=42 ⇒ a=−2, S(6)=32`"
-        }
+        },
+        "proof": [
+          {
+            "label": "a",
+            "reason": "practice-equation",
+            "kind": "numbers",
+            "targets": [
+              "(42-50)/(1-3)^2"
+            ]
+          },
+          {
+            "label": "S(6)",
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "-2*(6-3)^2+50"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1101,7 +3500,34 @@
         "solution": {
           "he": "היום הקרוב ביותר ל־16 הוא 12, ובו `N=184`.",
           "en": "Day 12 is closest to 16 and gives `N=184`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "היום הקרוב ביותר לקודקוד בתחום",
+              "en": "Feasible day nearest the vertex"
+            },
+            "reason": "practice-domain",
+            "kind": "numbers",
+            "targets": [
+              "12"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הנרשמים",
+              "en": "Enrolment"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "200-(12-16)^2"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1129,7 +3555,46 @@
         "solution": {
           "he": "`x,y≥0, x+y≥12, y≥3; C=4(x+y)+3y≥57`. שוויון ב־`(9,3)`.",
           "en": "`x,y≥0, x+y≥12, y≥3; C=4(x+y)+3y≥57`, attained at `(9,3)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אילוצים כאשר y היא הכמות היקרה ושתי הכמויות אי־שליליות",
+              "en": "Constraints with y the dearer quantity and both amounts nonnegative"
+            },
+            "reason": "practice-constraints",
+            "kind": "choice",
+            "options": [
+              "x+y ≤ 12, y ≥ 3",
+              "x+y ≥ 12, y ≤ 3",
+              "x+y ≥ 12, y ≥ 3"
+            ],
+            "correct": 2
+          },
+          {
+            "label": "C(x,y)",
+            "reason": "practice-linear",
+            "kind": "expression",
+            "target": "4*x+7*y"
+          },
+          {
+            "label": {
+              "he": "x, y, עלות מזערית",
+              "en": "x, y, minimum cost"
+            },
+            "reason": "practice-optimize",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9",
+              "3",
+              "4*9+7*3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1139,7 +3604,40 @@
         "solution": {
           "he": "הנקודות `(6+t,0), t≥0` נותנות `12+2t` ללא חסם.",
           "en": "Points `(6+t,0), t≥0` give `12+2t` without bound."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך המטרה בנקודה (6+t,0) עבור t≥0",
+              "en": "Objective at (6+t,0) for t≥0"
+            },
+            "reason": "practice-sub",
+            "kind": "expression",
+            "target": "2*(6+t)"
+          },
+          {
+            "label": {
+              "he": "האם קיים מקסימום?",
+              "en": "Is there a maximum?"
+            },
+            "reason": "practice-unbounded",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "כן",
+                "en": "Yes"
+              },
+              {
+                "he": "לא",
+                "en": "No"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1149,7 +3647,35 @@
         "solution": {
           "he": "`5(x+y)−2y≥40−8=32` ב־`(4,4)`.",
           "en": "`5(x+y)−2y≥40−8=32` at `(4,4)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "נקודת המינימום (x,y)",
+              "en": "Minimizing point (x,y)"
+            },
+            "reason": "practice-optimize",
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "עלות מזערית",
+              "en": "Minimum cost"
+            },
+            "reason": "practice-sub",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5*4+3*4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1159,7 +3685,40 @@
         "solution": {
           "he": "`P_min=8, (x,y)=(2,y), y≥3`",
           "en": "`P_min=8, (x,y)=(2,y), y≥3`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך המינימום",
+              "en": "Minimum objective value"
+            },
+            "reason": "practice-optimize",
+            "kind": "numbers",
+            "targets": [
+              "4*2"
+            ]
+          },
+          {
+            "label": {
+              "he": "כל נקודות המינימום",
+              "en": "All minimizers"
+            },
+            "reason": "practice-constraints",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              "x=2, y≥3",
+              {
+                "he": "x=2, y=3 בלבד",
+                "en": "Only x=2, y=3"
+              },
+              "x≥2, y=3"
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -1169,7 +3728,35 @@
         "solution": {
           "he": "`3(x+y)≥24 ⇒ x+y≥8`. שוויון ב־`(4,4)`.",
           "en": "`3(x+y)≥24 ⇒ x+y≥8`, attained at `(4,4)`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "חסם תחתון ל־x+y",
+              "en": "Lower bound on x+y"
+            },
+            "reason": "practice-inequality",
+            "kind": "numbers",
+            "targets": [
+              "(12+12)/3"
+            ]
+          },
+          {
+            "label": {
+              "he": "נקודה שמשיגה את החסם (x,y)",
+              "en": "Point attaining the bound (x,y)"
+            },
+            "reason": "practice-intersection",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4",
+              "4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1179,7 +3766,34 @@
         "solution": {
           "he": "`8k=24 ⇒ k=3, P_max=24`",
           "en": "`8k=24 ⇒ k=3, P_max=24`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך המטרה ב־(0,4)",
+              "en": "Objective at (0,4)"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "6*4"
+            ]
+          },
+          {
+            "label": {
+              "he": "k עבור שוויון בשני הקודקודים",
+              "en": "k giving equal values at both vertices"
+            },
+            "reason": "practice-equation",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "24/8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1189,7 +3803,23 @@
         "solution": {
           "he": "`10p>40 ⇒ p>4`",
           "en": "`10p>40 ⇒ p>4`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערכי המטרה בשני הקצוות הם 10p ו־40. התנאי ליחידות",
+              "en": "Objective values at the two intercepts are 10p and 40. Condition for uniqueness"
+            },
+            "reason": "practice-optimize",
+            "kind": "choice",
+            "options": [
+              "p≥4",
+              "p<4",
+              "p>4"
+            ],
+            "correct": 2
+          }
+        ]
       },
       {
         "prompt": {
@@ -1199,7 +3829,51 @@
         "solution": {
           "he": "`b=8+15=23, 2·7+3·4=26>23`. הנקודה השנייה בחוץ.",
           "en": "`b=8+15=23, 2·7+3·4=26>23`. The second point is outside."
-        }
+        },
+        "proof": [
+          {
+            "label": "b",
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "2*4+3*5"
+            ]
+          },
+          {
+            "label": {
+              "he": "ערך אגף שמאל בנקודת הבדיקה",
+              "en": "Left side at the test point"
+            },
+            "reason": "practice-sub",
+            "kind": "numbers",
+            "targets": [
+              "2*7+3*4"
+            ]
+          },
+          {
+            "label": {
+              "he": "האם הנקודה אפשרית?",
+              "en": "Is the test point feasible?"
+            },
+            "reason": "practice-constraints",
+            "from": [
+              1,
+              2
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "לא",
+                "en": "No"
+              },
+              {
+                "he": "כן",
+                "en": "Yes"
+              }
+            ],
+            "correct": 0
+          }
+        ]
       },
       {
         "prompt": {
@@ -1209,7 +3883,35 @@
         "solution": {
           "he": "`0<k<2 ⇒ (x,y)=(6,0)`. במחיר שווה כל החלוקות של 6 יחידות מיטביות.",
           "en": "`0<k<2 ⇒ (x,y)=(6,0)`. At equal prices every split of 6 is optimal."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תחום k שבו רק רכישת x אופטימלית",
+              "en": "Range of k for buying only x to be uniquely optimal"
+            },
+            "reason": "practice-optimize",
+            "kind": "choice",
+            "options": [
+              "k>2",
+              "0<k<2",
+              "0<k≤2"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "הכמויות האופטימליות (x,y)",
+              "en": "Optimal quantities (x,y)"
+            },
+            "reason": "practice-constraints",
+            "kind": "numbers",
+            "targets": [
+              "6",
+              "0"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1219,7 +3921,32 @@
         "solution": {
           "he": "`3k+12≥15, 3k+12≥5k, 3k+12≥0 ⇒ 1≤k≤6`",
           "en": "`3k+12≥15, 3k+12≥5k, 3k+12≥0 ⇒ 1≤k≤6`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ערך המטרה ב־(3,4)",
+              "en": "Objective at (3,4)"
+            },
+            "reason": "practice-sub",
+            "kind": "expression",
+            "target": "3*k+12"
+          },
+          {
+            "label": {
+              "he": "תחום k, כולל שוויון",
+              "en": "Range of k including ties"
+            },
+            "reason": "practice-optimize",
+            "kind": "choice",
+            "options": [
+              "k≥6",
+              "1≤k≤6",
+              "1<k<6"
+            ],
+            "correct": 1
+          }
+        ]
       }
     ],
     "note": {
@@ -1259,7 +3986,20 @@
         "solution": {
           "he": "`80+0.5·8=84 g`",
           "en": "`80+0.5·8=84 g`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מסה בגרמים",
+              "en": "Mass in grams"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "80+0.5*8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1269,7 +4009,28 @@
         "solution": {
           "he": "`z=(34−40)/4=−1.5`",
           "en": "`z=(34−40)/4=−1.5`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הפרש מהממוצע",
+              "en": "Difference from the mean"
+            },
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "34-40"
+            ]
+          },
+          {
+            "label": "z",
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "(34-40)/4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1279,7 +4040,20 @@
         "solution": {
           "he": "`19%+15%=34%`",
           "en": "`19%+15%=34%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "האחוז בין הממוצע לסטיית תקן אחת מעליו",
+              "en": "Percentage from the mean to one SD above"
+            },
+            "reason": "practice-normal",
+            "kind": "numbers",
+            "targets": [
+              "19+15"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1289,7 +4063,35 @@
         "solution": {
           "he": "`−1.5≤z≤−0.5 ⇒ 9%+15%=24%`",
           "en": "`−1.5≤z≤−0.5 ⇒ 9%+15%=24%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ציוני התקן מהנמוך לגבוה",
+              "en": "Boundary z-scores in ascending order"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "(55-70)/10",
+              "(65-70)/10"
+            ]
+          },
+          {
+            "label": {
+              "he": "האחוז בתחום",
+              "en": "Percentage in the interval"
+            },
+            "reason": "practice-normal",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "9+15"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1299,7 +4101,34 @@
         "solution": {
           "he": "`800·(0.19+0.19)=304`",
           "en": "`800·(0.19+0.19)=304`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "החלק בטווח המרכזי",
+              "en": "Fraction in the central interval"
+            },
+            "reason": "practice-normal",
+            "kind": "numbers",
+            "targets": [
+              "0.19+0.19"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר המדידות הצפוי",
+              "en": "Expected count"
+            },
+            "reason": "practice-expected",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "800*0.38"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1309,7 +4138,31 @@
         "solution": {
           "he": "`z=1.5 ⇒ 5%+1.5%+0.5%=7%`",
           "en": "`z=1.5 ⇒ 5%+1.5%+0.5%=7%`"
-        }
+        },
+        "proof": [
+          {
+            "label": "z",
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "(27-24)/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "האחוז מעל הסף",
+              "en": "Percentage above the threshold"
+            },
+            "reason": "practice-normal",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5+1.5+0.5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1319,7 +4172,20 @@
         "solution": {
           "he": "`50%+19%+15%=84%`",
           "en": "`50%+19%+15%=84%`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "אחוז מעל הסף",
+              "en": "Percentage above threshold"
+            },
+            "reason": "practice-normal",
+            "kind": "numbers",
+            "targets": [
+              "50+19+15"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1329,7 +4195,34 @@
         "solution": {
           "he": "`S=(132−120)/1.5=8 s, 120−0.5·8=116 s`",
           "en": "`S=(132−120)/1.5=8 s, 120−0.5·8=116 s`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "סטיית תקן בשניות",
+              "en": "Standard deviation in seconds"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "(132-120)/1.5"
+            ]
+          },
+          {
+            "label": {
+              "he": "הגבול התחתון בשניות",
+              "en": "Lower boundary in seconds"
+            },
+            "reason": "practice-zscore",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "120-0.5*8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1339,7 +4232,37 @@
         "solution": {
           "he": "`z_A=12/8=1.5>z_B=5/5=1` ולכן א׳.",
           "en": "`z_A=12/8=1.5>z_B=5/5=1`, so A."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ציוני התקן במבחנים A ו־B",
+              "en": "Standard scores in tests A and B"
+            },
+            "reason": "practice-zscore",
+            "kind": "numbers",
+            "targets": [
+              "(72-60)/8",
+              "(77-72)/5"
+            ]
+          },
+          {
+            "label": {
+              "he": "המבחן שבו ההישג היחסי גבוה יותר",
+              "en": "Test with the higher relative performance"
+            },
+            "reason": "practice-compare",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              "B",
+              "A"
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1349,7 +4272,34 @@
         "solution": {
           "he": "`1.5%+0.5%=2% ⇒ z=−2 ⇒ 30−2·2=26 mm`",
           "en": "`1.5%+0.5%=2% ⇒ z=−2 ⇒ 30−2·2=26 mm`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "ציון התקן בגבול התחתון",
+              "en": "Standard score at the lower boundary"
+            },
+            "reason": "practice-normal",
+            "kind": "numbers",
+            "targets": [
+              "-2"
+            ]
+          },
+          {
+            "label": {
+              "he": "הגבול במ״מ",
+              "en": "Boundary in mm"
+            },
+            "reason": "practice-zscore",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "30-2*2"
+            ]
+          }
+        ]
       }
     ],
     "note": {
@@ -1381,7 +4331,34 @@
         "solution": {
           "he": "`25·16·30/1000=12 L`",
           "en": "`25·16·30/1000=12 L`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "נפח בסמ״ק",
+              "en": "Volume in cubic centimetres"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "25*16*30"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח בליטרים",
+              "en": "Volume in litres"
+            },
+            "reason": "practice-convert",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "25*16*30/1000"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1391,7 +4368,34 @@
         "solution": {
           "he": "`6a²=150 ⇒ a=5 ⇒ V=125 cm³`",
           "en": "`6a²=150 ⇒ a=5 ⇒ V=125 cm³`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "צלע הקובייה בס״מ",
+              "en": "Cube edge in cm"
+            },
+            "reason": "practice-surface",
+            "kind": "numbers",
+            "targets": [
+              "sqrt(150/6)"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח בסמ״ק",
+              "en": "Volume in cubic centimetres"
+            },
+            "reason": "practice-volume",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "5^3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1401,7 +4405,34 @@
         "solution": {
           "he": "`2πrh=48π cm²`",
           "en": "`2πrh=48π cm²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "היקף הבסיס בס״מ",
+              "en": "Base circumference in cm"
+            },
+            "reason": "practice-circumference",
+            "kind": "numbers",
+            "targets": [
+              "2*pi*3"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח העטיפה בסמ״ר",
+              "en": "Wrapped area in square centimetres"
+            },
+            "reason": "practice-surface",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2*pi*3*8"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1411,7 +4442,34 @@
         "solution": {
           "he": "`(6·8/2)·15=360 cm³`",
           "en": "`(6·8/2)·15=360 cm³`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שטח הבסיס בסמ״ר",
+              "en": "Base area in square centimetres"
+            },
+            "reason": "practice-area",
+            "kind": "numbers",
+            "targets": [
+              "6*8/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח המנסרה בסמ״ק",
+              "en": "Prism volume in cubic centimetres"
+            },
+            "reason": "practice-volume",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6*8*15/2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1421,7 +4479,34 @@
         "solution": {
           "he": "`V_cyl=3V_cone ⇒ V_cone=240/4=60 cm³`",
           "en": "`V_cyl=3V_cone ⇒ V_cone=240/4=60 cm³`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יחס נפח הגליל לנפח החרוט",
+              "en": "Cylinder volume divided by cone volume"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "נפח החרוט בסמ״ק",
+              "en": "Cone volume in cubic centimetres"
+            },
+            "reason": "practice-ratio",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "240/(3+1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1431,7 +4516,34 @@
         "solution": {
           "he": "`6·9+2·4·(6+9)=174 cm²`",
           "en": "`6·9+2·4·(6+9)=174 cm²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שטח ארבע הדפנות",
+              "en": "Area of the four walls"
+            },
+            "reason": "practice-surface",
+            "kind": "numbers",
+            "targets": [
+              "2*4*(6+9)"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח החומר הכולל",
+              "en": "Total material area"
+            },
+            "reason": "practice-surface",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "6*9+2*4*(6+9)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1441,7 +4553,34 @@
         "solution": {
           "he": "`(6/2)³=27`",
           "en": "`(6/2)³=27`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יחס הרדיוסים",
+              "en": "Ratio of radii"
+            },
+            "reason": "practice-ratio",
+            "kind": "numbers",
+            "targets": [
+              "6/2"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הכדורים",
+              "en": "Number of spheres"
+            },
+            "reason": "practice-volume",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "(6/2)^3"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1451,7 +4590,20 @@
         "solution": {
           "he": "`h=3V/B=540/45=12 cm`",
           "en": "`h=3V/B=540/45=12 cm`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גובה הפירמידה בס״מ",
+              "en": "Pyramid height in cm"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "3*180/45"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1461,7 +4613,34 @@
         "solution": {
           "he": "`12+3000/(40·25)=15 cm`",
           "en": "`12+3000/(40·25)=15 cm`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "תוספת עומק בס״מ",
+              "en": "Increase in depth in cm"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "3000/(40*25)"
+            ]
+          },
+          {
+            "label": {
+              "he": "עומק חדש בס״מ",
+              "en": "New depth in cm"
+            },
+            "reason": "practice-sum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "12+3000/(40*25)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1471,7 +4650,34 @@
         "solution": {
           "he": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`",
           "en": "`h₂/h₁=1/4, (2πr₂h₂)/(2πr₁h₁)=1/2`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "יחס הגבהים, שני חלקי ראשון",
+              "en": "Height ratio, second to first"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "1/2^2"
+            ]
+          },
+          {
+            "label": {
+              "he": "יחס שטחי המעטפת",
+              "en": "Ratio of lateral areas"
+            },
+            "reason": "practice-surface",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2/4"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1499,7 +4705,35 @@
         "solution": {
           "he": "`2+0+1+1+3+2=9`",
           "en": "`2+0+1+1+3+2=9`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר הקוביות בשתי השורות לפי הסדר",
+              "en": "Cube totals in the two rows in order"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "2+0+1",
+              "1+3+2"
+            ]
+          },
+          {
+            "label": {
+              "he": "סך כל הקוביות",
+              "en": "Total cube count"
+            },
+            "reason": "practice-sum",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3+6"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1509,7 +4743,22 @@
         "solution": {
           "he": "`[max(1,3),max(4,1),max(0,2)]=[3,4,2]`",
           "en": "`[max(1,3),max(4,1),max(0,2)]=[3,4,2]`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גבהי החזית משמאל לימין",
+              "en": "Front heights from left to right"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "4",
+              "2"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1519,7 +4768,22 @@
         "solution": {
           "he": "`[max(1,0,2),max(3,2,1),max(0,1,1)]=[2,3,1]`",
           "en": "`[max(1,0,2),max(3,2,1),max(0,1,1)]=[2,3,1]`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "גבהי הצד מלפנים לאחור",
+              "en": "Side heights from front to back"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "3",
+              "1"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1529,7 +4793,34 @@
         "solution": {
           "he": "`4·4=16 cm²`",
           "en": "`4·4=16 cm²`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר משבצות מאוכלסות",
+              "en": "Number of occupied cells"
+            },
+            "reason": "practice-footprint",
+            "kind": "numbers",
+            "targets": [
+              "4"
+            ]
+          },
+          {
+            "label": {
+              "he": "שטח ההיטל בסמ״ר",
+              "en": "Footprint in square centimetres"
+            },
+            "reason": "practice-area",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4*4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1539,7 +4830,46 @@
         "solution": {
           "he": "שניהם נשמרים. הגובה 2 עדיין מוסתר בהיטל על ידי גובה 3, וטביעת הרגל זהה.",
           "en": "Both stay the same. The new height 2 is below height 3 in its column, and the footprint is unchanged."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "הגובה המרבי בעמודה השמאלית אחרי ההוספה",
+              "en": "Maximum in the left column after the addition"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "איזה מבט השתנה?",
+              "en": "Which view changed?"
+            },
+            "reason": "practice-footprint",
+            "from": [
+              1
+            ],
+            "kind": "choice",
+            "options": [
+              {
+                "he": "רק מבט העל",
+                "en": "Top only"
+              },
+              {
+                "he": "אף אחד",
+                "en": "Neither"
+              },
+              {
+                "he": "רק החזית",
+                "en": "Front only"
+              }
+            ],
+            "correct": 1
+          }
+        ]
       },
       {
         "prompt": {
@@ -1549,7 +4879,38 @@
         "solution": {
           "he": "`[2,1]/[0,0]` ו־`[2,1]/[1,1]` נותנים אותו מבט עם 3 ו־5 קוביות.",
           "en": "`[2,1]/[0,0]` and `[2,1]/[1,1]` give the same view with 3 and 5 cubes."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "בחרו זוג תוכניות עם אותה חזית ומספר קוביות שונה",
+              "en": "Choose two plans with identical front views and different totals"
+            },
+            "reason": "practice-projection",
+            "kind": "choice",
+            "options": [
+              "[2,1]/[0,0] & [3,1]/[0,0]",
+              "[2,1]/[0,0] & [2,1]/[1,1]",
+              "[2,1]/[0,0] & [0,0]/[2,1]"
+            ],
+            "correct": 1
+          },
+          {
+            "label": {
+              "he": "מספר הקוביות בשתי התוכניות שבחרתם בהתאמה",
+              "en": "Cube totals in the chosen plans in order"
+            },
+            "reason": "practice-count",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "5"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1559,7 +4920,32 @@
         "solution": {
           "he": "`x=9−5=4, [2,4]`",
           "en": "`x=9−5=4, [2,4]`"
-        }
+        },
+        "proof": [
+          {
+            "label": "x",
+            "reason": "practice-difference",
+            "kind": "numbers",
+            "targets": [
+              "9-(2+1+2)"
+            ]
+          },
+          {
+            "label": {
+              "he": "גבהי החזית",
+              "en": "Front heights"
+            },
+            "reason": "practice-projection",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "4"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1569,7 +4955,34 @@
         "solution": {
           "he": "`2·2·3−(3+2+2+1)=4`",
           "en": "`2·2·3−(3+2+2+1)=4`"
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "מספר קוביות בגוש המלא",
+              "en": "Cube count in the solid block"
+            },
+            "reason": "practice-volume",
+            "kind": "numbers",
+            "targets": [
+              "2*2*3"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר קוביות להוספה",
+              "en": "Cubes to add"
+            },
+            "reason": "practice-difference",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "12-(3+2+2+1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1579,7 +4992,36 @@
         "solution": {
           "he": "כל שורה יכולה להגיע לכל היותר ל־`2+3+1`. משכפלים אותה ומקבלים 12.",
           "en": "Each row contributes at most `2+3+1`. Use that same row twice to attain 12."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "שורה שניתן לשכפל כדי להשיג את המקסימום",
+              "en": "Row to repeat to attain the maximum"
+            },
+            "reason": "practice-projection",
+            "kind": "numbers",
+            "targets": [
+              "2",
+              "3",
+              "1"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הקוביות המרבי",
+              "en": "Maximum cube count"
+            },
+            "reason": "practice-count",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "2*(2+3+1)"
+            ]
+          }
+        ]
       },
       {
         "prompt": {
@@ -1589,7 +5031,35 @@
         "solution": {
           "he": "ל־4 קוביות 24 פאות. יש 3 זוגות פאות במגע ו־3 פאות על הרצפה. `24−2·3−3=15`.",
           "en": "Four cubes have 24 faces. Three face pairs touch and three faces rest on the floor, giving `24−2·3−3=15`."
-        }
+        },
+        "proof": [
+          {
+            "label": {
+              "he": "זוגות פאות צמודות ואז פאות על הרצפה",
+              "en": "Pairs of touching faces, then faces on the floor"
+            },
+            "reason": "practice-count",
+            "kind": "numbers",
+            "targets": [
+              "3",
+              "3"
+            ]
+          },
+          {
+            "label": {
+              "he": "מספר הפאות הצבועות",
+              "en": "Painted faces"
+            },
+            "reason": "practice-surface",
+            "from": [
+              1
+            ],
+            "kind": "numbers",
+            "targets": [
+              "4*6-2*3-3"
+            ]
+          }
+        ]
       }
     ],
     "note": {

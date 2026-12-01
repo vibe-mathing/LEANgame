@@ -37,3 +37,27 @@
 .wb-sources ul { padding-inline: 2.25rem 1rem; }
 .wb-pager { display: flex; justify-content: space-between; gap: .9rem; flex-wrap: wrap; margin-top: 1.15rem; }
 .wb-page a:focus-visible, .wb-page summary:focus-visible, .wb-page textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.wb-proof { margin-block: 1.3rem 1.6rem; }
+.wb-proof table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wb-proof th, .wb-proof td { padding: .65rem .5rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line-2); }
+.wb-proof th { font-family: var(--font-ui); background: var(--card); }
+.wb-proof th:first-child { width: 55%; }
+.wb-row-label, .wb-row-result { display: block; font-size: .94rem; line-height: 1.45; }
+.wb-row-label { margin-bottom: .4rem; }
+.wb-row-number { font-weight: 700; }
+.wb-cites { color: var(--ink-2); display: block; margin-top: .25rem; }
+.wb-inputs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.wb-proof select, .wb-proof input { width: 100%; min-width: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .4rem; font: inherit; padding: .45rem; }
+.wb-proof select { white-space: normal; }
+.wb-proof input { flex: 1 1 3.3rem; font-family: var(--font-math); }
+.wb-proof :is(select,input):focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-row-result { margin-top: .3rem; }
+.wb-proof .wb-entry-help { color: var(--ink-2); font-size: .88rem; }
+.wb-proof tr[data-state="verified"] .wb-row-result, .wb-complete, .wb-verdict[data-state="verified"] { color: var(--green-ink,#287659); font-weight: 700; }
+.wb-proof tr[data-state="rejected"] .wb-row-result { color: var(--red-ink,#a43c2c); }
+.wb-proof button { margin-block-start: .65rem; }
+@media(max-width:600px) {
+  .wb-proof th:first-child { width: 51%; }
+  .wb-proof th, .wb-proof td { padding-inline: .25rem; }
+  .wb-proof input, .wb-proof select { font-size: 1rem; }
+}
