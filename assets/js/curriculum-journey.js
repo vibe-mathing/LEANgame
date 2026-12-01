@@ -55,7 +55,8 @@ function stageCard(group, index, subject, records) {
     <div class="stage-foot"><div class="pips">${pips}</div>
     <a class="btn btn-primary btn-small" href="${questionHref(group,firstDraft || firstOpen || 1,subject)}">${firstDraft ? word('המשיכו מהטיוטה','Resume draft') : t(finished===group.count?'tp.review':finished?'tp.continue':'tp.start')}</a>
     <a class="wb-card" href="${groupHref(group,subject)}">${word('רשימת השאלות','Question list')}</a>
-    ${group.examPracticeStart ? `<a href="${questionHref(group,group.examPracticeStart,subject)}">${word('הכנה ושאלה בסגנון הבגרות','Bagrut warm-up and exam-style question')}</a>` : ''}</div>
+    ${group.examPracticeStart ? `<a href="${questionHref(group,group.examPracticeStart,subject)}">${word('שאלת הכנה','Warm-up')}</a>
+    <a href="${questionHref(group,group.examPracticeStart+1,subject)}">${word('שאלה בסגנון הבגרות','Bagrut-style question')}</a>` : ''}</div>
     </div></article></li>`;
 }
 

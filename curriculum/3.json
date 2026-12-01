@@ -14,6 +14,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מקריאת השינוי בקטע אחד של גרף לחישוב שתי חציות של אותו גובה ומשך הזמן ביניהן.", "en": "Read the rate on one segment, then use two segments to find when the water crosses the same mark and how long it stays above it.", "questions": [3, 4]},
     "examExample": {"paper": "035172", "year": 2022, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35172.PDF#page=4"},
     "questions": [
       {
@@ -524,6 +525,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחילוץ מחיר קבוע ומחיר ליחידה מתוך שתי הצעות, להשוואת ספקים תחת מגבלת תקציב.", "en": "Recover a fixed fee and a unit price from two bills, then use that model to choose between two providers under a budget.", "questions": [3, 10]},
     "examExample": {"paper": "035172", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35172.PDF#page=4"},
     "questions": [
       {
@@ -1040,6 +1042,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחישוב מחיר לאחר הנחה להבחנה בין פדיון לרווח ולקביעת מחיר מכירה שעומד ביעד.", "en": "Calculate a discounted price, then distinguish revenue from profit and work backwards from a target profit.", "questions": [4, 9]},
     "examExample": {"paper": "035172", "year": 2025, "sitting": 6, "question": "6", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35172.PDF#page=4"},
     "questions": [
       {
@@ -1539,6 +1542,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהקשר בין צלעות בהיקף קבוע לבניית פונקציית שטח ולבחינת שינוי באילוץ.", "en": "Use a perimeter constraint to express one side in terms of another, then find how a new restriction changes the best design.", "questions": [2, 8]},
     "examExample": {"paper": "035172", "year": 2025, "sitting": 1, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35172.PDF#page=3"},
     "questions": [
       {
@@ -2026,6 +2030,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהמרת זמן הליכה לדקות להשוואת מסלולים שאורכיהם ומהירויות ההליכה בהם שונים.", "en": "Convert a walking time into minutes, then compare routes with different lengths and speeds.", "questions": [3, 9]},
     "examExample": {"paper": "035172", "year": 2022, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35172.PDF#page=4"},
     "questions": [
       {
@@ -2528,6 +2533,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "משחזור ערך חסר בעזרת הממוצע לשחזור שכיחות חסרה ובדיקת השפעת שינוי בנתונים.", "en": "Recover a missing observation from a mean, then use a mean to infer a missing frequency and investigate a change to the data.", "questions": [5, 9]},
     "examExample": {"paper": "035371", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35371.PDF#page=12"},
     "questions": [
       {
@@ -3028,6 +3034,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מעדכון תכולת הקופסה אחרי הגרלה לצירוף כמה סדרי הגרלה שמקיימים אותו מאורע.", "en": "Update the contents after a draw, then combine the possible draw orders that produce the same event.", "questions": [3, 5]},
     "examExample": {"paper": "035371", "year": 2025, "sitting": 6, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35371.PDF#page=6"},
     "questions": [
       {
@@ -3517,6 +3524,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מיישום חוזר של גורם שינוי לזיהוי החודש הראשון שבו כמות אחת עוברת כמות אחרת.", "en": "Apply a change factor repeatedly, then find the first month in which one collection overtakes another.", "questions": [7, 10]},
     "examExample": {"paper": "035371", "year": 2025, "sitting": 1, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35371.PDF#page=12"},
     "questions": [
       {
@@ -4017,6 +4025,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחישוב רוחב בחתך של פרבולה לבדיקת הרוחב בגובה הגג ומרווח הבטיחות משני הצדדים.", "en": "Find the width of one horizontal cross-section, then decide whether the opening leaves enough clearance on each side at roof height.", "questions": [3, 7]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=10"},
     "questions": [
       {
@@ -4505,6 +4514,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מביטוי מגבלת משאב אחת לבחירת תכנית ייצור המקיימת שתי מגבלות וממקסמת רווח.", "en": "Express one resource limit, then choose the most profitable production plan that meets two limits at once.", "questions": [1, 5]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=4"},
     "questions": [
       {
@@ -5066,6 +5076,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "ממדידת מרחק מהממוצע ביחידות של סטיית תקן להסקת סטיית התקן ושיעור התצפיות בשני הזנבות.", "en": "Measure a deviation in standard deviations, then recover the scale of a distribution and calculate the share in both tails.", "questions": [6, 8]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=8"},
     "questions": [
       {
@@ -5495,6 +5506,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מזיהוי הפאות שיש לצפות להבחנה בין שטח הציפוי לנפח המים במכל.", "en": "Identify which faces need lining, then distinguish the material needed to cover the tank from the volume of water it holds.", "questions": [6, 9]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "6", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=14"},
     "questions": [
       {
@@ -5949,6 +5961,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מקריאת גובה בכל עמודה במבט חזית לזיהוי תוספות שמשנות את המבנה ומשמרות את ההיטל.", "en": "Read the visible height of each column, then determine which additions to the building preserve its projection.", "questions": [3, 5]},
     "examExample": {"paper": "035372", "year": 2025, "sitting": 6, "question": "5", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35372.PDF#page=12"},
     "questions": [
       {

@@ -14,6 +14,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "ממציאת מנה וסכום אינסופי לזיהוי סדרות הנדסיות בתוך סדרה ולשחזור הסדרה מתוך סכומיהן.", "en": "Find a ratio and an infinite sum, then identify geometric subsequences and recover the original series from their sums.", "questions": [2, 8]},
     "examExample": {"paper": "035571", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35571.PDF#page=4"},
     "questions": [
       {
@@ -490,6 +491,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהצבה של n+1 בביטוי כללי לבניית צעד אינדוקציה ולהצבעה על המקום שבו משתמשים בהנחה.", "en": "Substitute n+1 into a formula, then build an induction step and identify exactly where it uses the hypothesis.", "questions": [2, 8]},
     "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "1א", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=2"},
     "questions": [
       {
@@ -1026,6 +1028,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחישוב בינומי לדגם ידוע לעדכון ההסתברויות לשני דגמים ולניבוי תוצאה נוספת באותו חיישן.", "en": "Calculate a binomial probability for a known model, then update the probabilities of two possible models before predicting another test on the same sensor.", "questions": [3, 8]},
     "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=5"},
     "questions": [
       {
@@ -1492,6 +1495,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהבחנה בין נקודה נייחת לנקודת קיצון למציאת פרמטר מתוך ערך קיצון ולספירת פתרונות.", "en": "Distinguish stationary points from extrema, then recover a parameter from an extremal value and count the solutions of a level equation.", "questions": [6, 10]},
     "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=8"},
     "questions": [
       {
@@ -2070,6 +2074,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהבחנה בין ערך של פונקציית הצטברות לנגזרת שלה לקישור בין מינימום, אפס וביטול שטחים מכוונים.", "en": "Distinguish accumulated value from instantaneous rate, then connect a minimum and a later zero to the cancellation of signed areas.", "questions": [2, 7]},
     "examExample": {"paper": "035571", "year": 2025, "sitting": 6, "question": "1ד", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.PDF#page=4"},
     "questions": [
       {
@@ -2557,6 +2562,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מספירת פתרונות למשוואה טריגונומטרית לבדיקת טענה לכל פרמטר, כולל מקרי הקצה.", "en": "Count solutions of one trigonometric equation, then test a claim about a parameter and settle the endpoint cases.", "questions": [2, 8]},
     "examExample": {"paper": "035571", "year": 2022, "sitting": 1, "question": "1ג", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35571.PDF#page=2"},
     "questions": [
       {
@@ -3104,6 +3110,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "משימוש בנגזרת בחקירת מנה לניתוח משיק ומספר חיתוכים בתחום לא חסום.", "en": "Use a derivative to find a stationary point, then combine tangency, monotonicity and a limit to count intersections on an unbounded domain.", "questions": [1, 8]},
     "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=4"},
     "questions": [
       {
@@ -3702,6 +3709,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מתיאור פרמטרי של ישר לבניית האנך ממקום נתון למישור ולבדיקת השפעת הזזה על נפח.", "en": "Track a point along a line, then construct a perpendicular to a plane and decide whether translating the apex changes the pyramid’s volume.", "questions": [5, 9]},
     "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=3"},
     "questions": [
       {
@@ -4230,6 +4238,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מפירוש כפל במספר מרוכב כסיבוב לחקירת המצולע שקודקודיו הם שורשי משוואה והשינוי בשטחו.", "en": "Interpret multiplication as a rotation, then investigate the polygon formed by roots and track its area under complex multiplication.", "questions": [5, 6]},
     "examExample": {"paper": "035572", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.PDF#page=3"},
     "questions": [
       {
@@ -4737,6 +4746,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מניסוח שוויון מרחקים ובדיקת הכיוון ההפוך להוכחת מקום גאומטרי עם הגבלה נוספת על הנקודות.", "en": "Express equality of distances and check the converse, then prove a locus and impose an additional restriction on its points.", "questions": [3, 5]},
     "examExample": {"paper": "035572", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35572.PDF#page=2"},
     "questions": [
       {

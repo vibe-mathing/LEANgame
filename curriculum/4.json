@@ -22,6 +22,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "משימוש בישר העובר בנקודת הממוצעים לבניית ישר רגרסיה, בדיקת תחזית ופירוש ניבוי מחוץ לטווח.", "en": "Use the point of means on a line, then fit a regression line, check a prediction against an observation and assess extrapolation.", "questions": [5, 10]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=3"},
     "questions": [
       {
@@ -498,6 +499,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "ממעבר מציון לתקן ולאחוז לשחזור הפרמטרים של התפלגות מתוך אחוזונים.", "en": "Convert a score to a z-score and a percentage, then reconstruct an unfamiliar distribution from its percentiles.", "questions": [4, 9]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=2"},
     "questions": [
       {
@@ -974,6 +976,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מבחירת קבוצת הייחוס לאחר שניתן מידע ועד להיפוך כיוון ההתניה בשאלה על שתי אוכלוסיות.", "en": "Identify the reference group after receiving information, then reverse the direction of conditioning in a mixed population.", "questions": [2, 8]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=4"},
     "questions": [
       {
@@ -1430,6 +1433,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "ממציאת אמצע ושיפוע מאונך לבניית מרכז מעגל חוסם ולבדיקת מיקומה של נקודה נוספת.", "en": "Find a midpoint and a perpendicular slope, then construct a circumcentre and locate another point relative to the circle.", "questions": [4, 8]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 6, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35471.PDF#page=4"},
     "questions": [
       {
@@ -1995,6 +1999,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחישוב גובה בעזרת שטח לזיהוי משולשים דומים בתוך השרטוט ולהעברת יחסי אורך ביניהם.", "en": "Calculate an altitude from area, then identify similar triangles in the figure and transfer length ratios between them.", "questions": [2, 9]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=5"},
     "questions": [
       {
@@ -2594,6 +2599,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "ממשמעות הנגזרת בנקודה לשימוש בסימן הנגזרת לאורך תחומים כדי להצדיק את מספר החיתוכים.", "en": "Use a derivative to find a local slope, then use its sign across intervals to justify a number of intersections.", "questions": [3, 7]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=6"},
     "questions": [
       {
@@ -3105,6 +3111,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהבחנה בין אינטגרל מסוים לשטח לחישוב חלקו של תת־אזור בשטח כלוא.", "en": "Distinguish signed integral from area, then determine the fraction of an enclosed region on one side of the axis.", "questions": [5, 7]},
     "examExample": {"paper": "035471", "year": 2025, "sitting": 1, "question": "7", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35471.PDF#page=6"},
     "questions": [
       {
@@ -3605,6 +3612,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "משחזור גורם שינוי יומי משתי מדידות להשוואת זמני הפריקה של שתי סוללות.", "en": "Recover a per-period factor from two readings, then compare two batteries discharging at different rates.", "questions": [1, 7]},
     "examExample": {"paper": "035472", "year": 2025, "sitting": 6, "question": "3", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35472.PDF#page=3"},
     "questions": [
       {
@@ -4138,6 +4146,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מחקירת פונקציה מעריכית פשוטה להצבה שממירה חקירה ריבועית בחזרה לערכי המשתנה המקורי.", "en": "Find features of a simple exponential, then use a substitution to investigate a quadratic and translate the results back to x.", "questions": [6, 9]},
     "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "4", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=4"},
     "questions": [
       {
@@ -4627,6 +4636,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מהבחנה בין הפקדה יחידה לסכום הפקדות לספירת מושבים בחלק נבחר של סדרת שורות.", "en": "Distinguish a single deposit from accumulated deposits, then count seats in a selected subset of rows.", "questions": [1, 2]},
     "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "1", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=2"},
     "questions": [
       {
@@ -5106,6 +5116,7 @@
         }
       ]
     },
+    "examPreparation": {"he": "מבחירת שני משולשים ישרי זווית במרחב לזיהוי ההיטל הדרוש לחישוב זווית בין כבל לרצפה.", "en": "Use two right triangles in space, then identify the projection needed to find the angle between a cable and the floor.", "questions": [1, 6]},
     "examExample": {"paper": "035472", "year": 2025, "sitting": 1, "question": "2", "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.PDF#page=2"},
     "questions": [
       {

@@ -6,7 +6,7 @@ import { MIXED_STAGE } from './mixed-stage.js';
 import { analyticCount, workbookCount } from '../../analytic/topics.js?v=analytic-stages-1';
 import { practiceTopics } from '../../curriculum/catalog.js?v=exam-practice-1';
 import { geometryStages, geometryQuestions, geometryMap, geometryHref } from './geometry-journey.js';
-import { unitJourneys } from './curriculum-journey.js?v=exam-practice-1';
+import { unitJourneys } from './curriculum-journey.js?v=exam-practice-2';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
 import * as geometryKernelInput from './geo.js';
 import { mountConclusion } from './proof-conclusion.js';
@@ -193,7 +193,7 @@ function render() {
     document.title = L({he:'תרגול לפי תוכנית הלימודים',en:'Curriculum practice'}) + ' · LEANgame';
     after = root => {
       let active = true;
-      import('./curriculum-practice.js?v=exam-practice-1').then(module => {
+      import('./curriculum-practice.js?v=exam-practice-2').then(module => {
         if (active) return module.mountPracticeBank(root, route.parts, {
           active:()=>active, progress:key=>progress()[key]||{}, save:(key,data)=>saveProgress(null,null,data,key),
         });

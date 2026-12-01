@@ -2,7 +2,7 @@ import { esc, L, t } from './i18n.js';
 import { copyAnswerAfter, fieldAnswer, namedAnswer, proofLine } from './copy-answer.js';
 import { warmup, writtenGuidance } from './study-plan.js';
 import { practiceTopics } from '../../curriculum/catalog.js?v=exam-practice-1';
-import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=exam-practice-1';
+import { home, groupHref, questionHref, draftKey, selfCheckDraftKey, subjectHref, subjectTitle, unitJourneys, nextStage } from './curriculum-journey.js?v=exam-practice-2';
 import { mountSelfCheck } from './curriculum-self-check.js?v=exam-practice-1';
 import { bindComparison, writtenReview } from './curriculum-written.js?v=curriculum-review-2';
 import { completed, progressKey } from './curriculum-credit.js';
@@ -51,7 +51,7 @@ function catalogPage(subject, unit, topics) {
 
 async function loadUnit(unit) {
   if (!unitBooks.has(unit)) {
-    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=exam-practice-1', import.meta.url));
+    const response = await fetch(new URL('../../curriculum/' + unit + '.json?v=exam-practice-2', import.meta.url));
     if (!response.ok) throw new Error('Workbook could not be loaded');
     unitBooks.set(unit, await response.json());
   }
@@ -66,6 +66,16 @@ function references(group) {
 function groupCrumbs(meta, subject) {
   return [link('#/hs', t('nav.allSubjects')), link(subjectHref(subject) + '/' + meta.unit,
     (subject ? subjectTitle(subject) : t('tp.journey')) + ' · ' + units(meta.unit))];
+}
+
+function preparationLinks(meta, group, subject) {
+  const prep = group.examPreparation;
+  const numbers = [meta.examPracticeStart, ...prep.questions];
+  return `<details class="lean-peek wb-preparation"><summary>${word('תרגילי הכנה לשאלה זו','Practice for this question')}</summary>
+    <p>${esc(L(prep))}</p><ul>${numbers.map(n => {
+      const label = word('שאלה ' + n, 'Question ' + n);
+      return `<li><a href="${esc(questionHref(meta,n,subject))}">${label} · ${renderText(L(group.questions[n-1].prompt))}</a></li>`;
+    }).join('')}</ul></details>`;
 }
 
 function groupPage(meta, group, subject, progress) {
@@ -100,6 +110,7 @@ function questionPage(host, meta, group, n, subject, context) {
     ${q.cubePlan ? cubePlan(q.cubePlan) : ''}
     ${q.image ? workbookImage(q.image) : q.diagram ? workbookImage({file:'tank-volume.svg',alt:q.diagram}) : ''}
     ${meta.id === '4-normal' && !examPair ? zTable() : ''}
+    ${n === meta.examPracticeStart + 1 && group.examPreparation ? preparationLinks(meta,group,subject) : ''}
     ${writtenGuidance(meta.id)}
     ${q.writtenReason ? `<section class="wb-self-check" aria-label="${word('תשובה סופית','Final answer')}"></section>
     <section class="wb-written">
