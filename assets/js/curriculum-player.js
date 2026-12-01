@@ -1,4 +1,4 @@
-import {esc,L} from './i18n.js';
+import {esc,L,t} from './i18n.js';
 import {practiceReasons} from '../../curriculum/reasons.js';
 import {blank,progressKey,restored,rowStamp,proofStamp,verifyRows} from './curriculum-lean.js?v=curriculum-rows-1';
 
@@ -44,12 +44,18 @@ export function mountCurriculumPlayer(host,meta,group,n,{active,progress,save}){
       <span class="wb-row-result"></span></td></tr>`).join('')}</tbody></table>
     ${rows.some(r=>r.kind!=='choice')?`<p class="wb-entry-help">${word('אפשר להזין שברים וביטויים כמו ‎3/4, ‎√2 ו־x^2. כשיש כמה שדות באותה שורה, ממלאים אותם לפי הסדר משמאל לימין.','Enter fractions and expressions such as 3/4, √2 and x^2. Fill multiple fields in a row from left to right.')}</p>`:''}
     <button type="submit" class="btn btn-primary">${word('בדיקה ב־Lean','Check with Lean')}</button>
-    <p role="status" class="wb-verdict" aria-live="polite"></p></form>`;
+    <div role="status" class="wb-verdict" aria-live="polite"></div></form>`;
   const form=host.querySelector('form'), trs=[...form.querySelectorAll('tbody tr')];
   const button=form.querySelector('button'),status=form.querySelector('[role=status]');
   let revision=0;
   function read(){return trs.map(tr=>({values:[...tr.querySelectorAll('[data-value]')].map(el=>el.value),reason:tr.querySelector('[data-reason]').value}));}
-  function note(state,message){status.dataset.state=state;status.textContent=message;}
+  function note(state,message){
+    status.dataset.state=state;
+    if(state==='verified' && meta.subject==='geometry'){
+      status.innerHTML=`<div class="solved"><div class="stamp on still"><span>${t('pp.solved.stamp')}</span></div>
+        <div class="solved-copy"><h3>${t('pp.solved.t')}</h3><p>${esc(message)}</p></div></div>`;
+    }else status.textContent=message;
+  }
   function mark(marks,current){
     trs.forEach((tr,i)=>{
       const entry=current[i],incomplete=!entry.reason||entry.values.some(s=>!s.trim());

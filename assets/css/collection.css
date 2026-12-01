@@ -19,7 +19,6 @@
 .mx-work textarea {resize:vertical;}
 .mx-work form {margin-block-start:1.2rem;}
 .mx-actions {display:flex;gap:.65rem;flex-wrap:wrap;margin-block:.85rem;align-items:center;}
-.mx-win {font-weight:700;padding-block:1rem;color:var(--green-ink,#14714d);}
 .mx-index ol {columns:2;column-gap:3rem;padding-inline-start:2.3rem;}
 .mx-index li {break-inside:avoid;padding:.4rem .25rem;}
 .mx-index a {color:inherit;}
