@@ -5,23 +5,38 @@ const quote = JSON.stringify;
 const tokens = text => text.match(/S△|S□|P_|[a-z]+(?:[A-Z][a-z]+)*|[A-Z]|[^A-Za-z]+/gu) || [];
 const isPoint = token => /^[A-Z]$/.test(token);
 const render = (text, env) => tokens(text).map(t => isPoint(t) ? env[t] : t).join('');
-const expression = text => '(' + tokens(text).map(t => isPoint(t) ? 'pt ' + quote(t) : quote(t)).join(' ++ ') + ')';
 
 export function exactFact(geo, claim) {
   if (!claim) return null;
   if (!['eq','ineq'].includes(claim.type)) return geo.claimKey(claim) || null;
   // Keep coefficients at their parsed precision. The game's six-decimal
   // comparison key is suitable for hints, but not for a proof premise.
-  const terms = new Map();
-  function add(key, value) { terms.set(key,(terms.get(key) || 0) + value); }
+  const terms = [];
+  function add(key,value) {
+    if (!Number.isFinite(value)) throw new RangeError('Non-finite coefficient');
+    const [mantissa, exp = '0'] = String(value).split('e');
+    const fraction = (mantissa.split('.')[1] || '').length;
+    terms.push([key, BigInt(mantissa.replace('.','')), Number(exp)-fraction]);
+  }
   for (const [side,sign] of [[claim.L,1],[claim.R,-1]]) {
+    if (!Number.isFinite(side.k) || side.terms.some(x=>!Number.isFinite(x.c))) return null;
     for (const {c,t} of side.terms) add(geo.termKey(t), sign*c);
     add('1',sign*side.k);
   }
-  const entries = [...terms].filter(([,x]) => x !== 0).sort(([a],[b]) => a < b ? -1 : 1);
-  if (!entries.length || entries.some(([,x]) => !Number.isFinite(x))) return null;
-  const direction = claim.type === 'eq' ? Math.sign(entries[0][1]) : claim.op === '<' ? -1 : 1;
-  return JSON.stringify([claim.type, ...entries.map(([k,x]) => [k,x*direction])]);
+  const scale = Math.min(...terms.map(t=>t[2]));
+  const totals = new Map();
+  for (const [key,n,power] of terms) totals.set(key,(totals.get(key)||0n)+n*10n**BigInt(power-scale));
+  const entries = [...totals].filter(([,x]) => x !== 0n).sort(([a],[b]) => a < b ? -1 : 1);
+  if (!entries.length) return claim.type==='eq' ? 'reflexive:'+JSON.stringify([...totals.keys()].sort()) : null;
+  // Nonzero multiples express the same equation. For inequalities only a
+  // positive multiple preserves the direction.
+  let gcd=0n;
+  for (const [,n] of entries) {
+    let b=n<0n?-n:n;
+    while(b) [gcd,b]=[b,gcd%b];
+  }
+  const reverse = claim.type === 'eq' ? entries[0][1]<0n : claim.op === '<';
+  return JSON.stringify([claim.type,...entries.map(([k,x])=>[k,String((reverse?-x:x)/gcd)])]);
 }
 
 export function curriculumApplication(geo,problem,row,referenced) {
@@ -49,21 +64,32 @@ export function curriculumApplication(geo,problem,row,referenced) {
   const roles = Object.keys(env).sort();
   const admissible = 'roles '+roles.join('');
   const locations = [admissible,...positions];
+  // Represent literal symbols and point slots separately. Matching small
+  // lists of naturals avoids reducing long UTF-8 string appends in WASM.
+  const literals = new Map();
+  function expression(text, substitution) {
+    const items = tokens(text).map(t => {
+      if (isPoint(t)) return substitution ? String(substitution[t].charCodeAt(0)-64) : 'pt '+(t.charCodeAt(0)-64);
+      if (!literals.has(t)) literals.set(t,27+literals.size);
+      return literals.get(t);
+    });
+    return '['+items.join(',')+']';
+  }
   const law = [...locations.map(s => 'D '+expression(s)), ...fields.map(s => 'F '+expression(s))].join(' → ');
-  const layout = locations.map(s => render(s,env));
-  const statute = 'private def selectedSchoolRule (F D : String → Prop) := ∀ (pt : String → String), '+law;
-  const notation = 'private def notationKey : String → String\n'+
-    [...dictionary].map(([s,k]) => '  | '+quote(s)+' => '+quote(k)).join('\n')+'\n  | s => "literal:" ++ s';
-  const binding = 'private def pointName : String → String\n'+roles.map(v =>
-    '  | '+quote(v)+' => '+quote(env[v])).join('\n')+'\n  | s => s';
-  const inputs = [...layout.map((s,i) => '(d'+i+' : D '+quote(s)+')'),
+  const layout = locations.map(s => expression(s,env));
+  const statute = '-- Curriculum rule: '+row.reason+'\nprivate def selectedSchoolRule (F D : List Nat → Prop) := ∀ (pt : Nat → Nat), '+law;
+  const readings = new Map(fields.map(s => [expression(s,env), dictionary.get(render(s,env))]));
+  const notation = 'private def notationKey : List Nat → String\n'+
+    [...readings].map(([s,k]) => '  | '+s+' => '+quote(k)).join('\n')+'\n  | _ => "unparsed"';
+  const binding = 'private def pointName : Nat → Nat\n'+roles.map(v =>
+    '  | '+(v.charCodeAt(0)-64)+' => '+(env[v].charCodeAt(0)-64)).join('\n')+'\n  | s => s';
+  const inputs = [...layout.map((s,i) => '(d'+i+' : D '+s+')'),
     ...cited.map((s,i) => '(h'+i+' : F '+quote(s)+')')];
   const args = [...layout.map((_,i) => 'd'+i), ...cited.map((_,i) => 'h'+i)];
-  const proof = 'theorem examGoal (F D : String → Prop) '+
+  const proof = 'theorem examGoal (F : String → Prop) (D : List Nat → Prop) '+
     '(law : selectedSchoolRule (fun s => F (notationKey s)) D) '+inputs.join(' ')+
     ' : F '+quote(actual)+' :=\n  law pointName '+args.join(' ');
   return {source:[statute,notation,binding,proof,'#print axioms examGoal'].join('\n\n'), core:true,
     // Local assumptions h0... only become usable after their own proofs pass.
     dependencies:order.map(n => n-1)};
 }
-

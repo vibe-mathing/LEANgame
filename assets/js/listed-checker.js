@@ -137,6 +137,14 @@ export function installListed(api) {
   }
   function apply(pattern, claim, refs, p, witness) {
     if (pattern.refs.length !== refs.length) return false;
+    const compatible = (text,c) => {
+      if (!text.includes('=')) return true;
+      if (c.type !== 'eq') return false;
+      if (!/\d/.test(text) && c.L.k !== c.R.k) return false;
+      if (/^∢[A-Z]{3}=\d+$/.test(text) && c.of !== 'ang') return false;
+      return true;
+    };
+    if (!compatible(pattern.goal,claim) || refs.some(r => !pattern.refs.some(s => compatible(s,r.claim)))) return false;
     const goals = [pattern.goal, ...pattern.refs];
     // Two triangles can share vertices, as can two chords of the same circle.
     // Each triangle and each chord still has distinct points of its own.
@@ -159,6 +167,7 @@ export function installListed(api) {
       return candidates.some((row) => {
         // Shapes of predicates and expressions rule out most candidates before binding.
         const c = row.claim;
+        if (!compatible(template,c)) return false;
         if (
           (template.includes('=') && c.type !== 'eq') ||
           (template.includes('⊥') && c.type !== 'perp') ||
@@ -167,6 +176,22 @@ export function installListed(api) {
           (template.includes('∼') && c.type !== 'sim')
         )
           return false;
+        if (template === '△ABC≅△DEF' || template === '△ABC∼△DEF') {
+          for (const [left,right] of [[c.P,c.Q],[c.Q,c.P]]) {
+            for (const permutation of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]) {
+              const points = [...permutation.map(k=>left[k]),...permutation.map(k=>right[k])];
+              const env2 = {...env};
+              if (![...'ABCDEF'].every((v,k)=>!env[v] || env[v] === points[k])) continue;
+              [...'ABCDEF'].forEach((v,k)=>{env2[v]=points[k];});
+              if ((groups.length ? groups : [Object.keys(env2).join('')]).some(group => {
+                const names = [...group].map(v=>env2[v]).filter(Boolean);
+                return new Set(names).size !== names.length;
+              })) continue;
+              if (resolve(i+1,env2,i ? unused.filter(x=>x!==row) : unused,i ? [...order,row.n] : order)) return true;
+            }
+          }
+          return false;
+        }
         const vars = letters(template);
         return bind(
           vars,

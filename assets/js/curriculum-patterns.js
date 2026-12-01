@@ -78,4 +78,3 @@ for (let n=3; n<=26; n++) {
   add('regular_incircle','אפשר לחסום מעגל במצולע '+vertices,['המצולע '+vertices+' משוכלל'],position);
   add('regular_circumcircle','אפשר לחסום את המצולע '+vertices+' במעגל',['המצולע '+vertices+' משוכלל'],position);
 }
-

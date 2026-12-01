@@ -52,4 +52,3 @@ for(const entry of citableGeometry) {
 if(process.env.CITATION_CASES) writeFileSync(process.env.CITATION_CASES,JSON.stringify(cases));
 console.log(cases.length+' of '+citableGeometry.length+' named rules',JSON.stringify(failures));
 assert.deepEqual(failures,[]);
-
