@@ -1,3 +1,4 @@
+import {mixedCertified} from './collection-credit.js';
 export const release='trig-kernel-1';
 // Only the first five mixed questions in each topic changed their assessed reasons.
 // Certificates for unchanged curriculum questions and free proofs remain valid.
@@ -12,6 +13,7 @@ export const freeStamp=(key,rows)=>JSON.stringify([proofRelease,key,rows.map(r=>
 export const freeCertified=(key,s)=>!!s?.solved && Array.isArray(s.rows) && s.kernelProof===freeStamp(key,s.rows);
 export function earned(key,record){
   if(!record?.solved)return false;
+  if(/^mixed-\d+$/.test(key))return mixedCertified(key.slice(6),record);
   if(/^L11-(?:[1-9]|10)$/.test(key))return freeCertified(key,record);
   if(!key.startsWith('trig-'))return true;
   return Array.isArray(record.rows)?freeCertified(key,record):independentCertified(key.slice(5),record);

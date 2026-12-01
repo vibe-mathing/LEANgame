@@ -1,14 +1,16 @@
 // Editable claim–reason proofs, including the case splits and verbal conclusions of a workbook.
 import { REASONS } from './data.js';
-import { checkProof, claimKey, parseClaim, prepareProblem } from './geo.js';
+import * as geometry from './geo.js';
+const {checkProof, exactFact, parseClaim, prepareProblem} = geometry;
 import { claimContext, drawingScale, holds, labelOffsets } from './qparse.js';
 
 export const format = 'leangame-proof-collection-v1';
 const text = (v, max = 1200) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 const indexes = (v, max) => Array.isArray(v) && new Set(v).size === v.length &&
   v.every(k => Number.isInteger(k) && k >= 1 && k <= max);
-const norm = s => String(s ?? '').normalize('NFC').trim().replace(/[\u200e\u200f\u2066-\u2069]/g, '')
+export const collectionText = s => String(s ?? '').normalize('NFC').trim().replace(/[\u200e\u200f\u2066-\u2069]/g, '')
   .replace(/[−–]/g, '-').replace(/∠/g, '∢').replace(/\s+/g, ' ');
+const norm=collectionText;
 
 export function validateQuestion(q) {
   const fail = message => { throw Error(`שאלה ${q?.n ?? '?'} · ${message}`); };
@@ -88,7 +90,7 @@ export function caseCaption(q,english) {
 }
 
 const compiled = new WeakMap();
-function rulesFor(q) {
+export function rulesFor(q) {
   if (compiled.has(q)) return compiled.get(q);
   const drawing = drawingFor(q);
   const ctx=claimContext(q.points,{segs:q.segments,circs:(q.circles||[]).map(([o,r])=>({o,r}))});
@@ -100,9 +102,11 @@ function rulesFor(q) {
     // Textual case distinctions retain their wording. The geometric parser recognises equivalent
     // angle names, reversed segments and sides of a single equation in purely mathematical rows.
     if (/^[A-Z0-9∢△≅∼∥⊥+\-*/·²√=<>≤≥():.°\s]+$/u.test(s) && s.length<160 &&
-        !/[;,:]/.test(s) && (s.match(/[=<>≤≥]/g)||[]).length<=1) {
+        !/[;,:]/.test(s) && (s.match(/[=<>≤≥]/g)||[]).length<=1 &&
+        !(s.match(/\d+(?:\.\d+)?/g)||[]).some(n=>n.replace('.','').length>12 || (n.split('.')[1]?.length||0)>9)) {
       const c=parseClaim(s,ctx);
-      if (c.ok && claimKey(c.claim)!=='eq:0') k='math:'+claimKey(c.claim);
+      const exact=c.ok && exactFact(geometry,c.claim,ctx);
+      if (exact && !exact.startsWith('reflexive:')) k='math:'+exact;
       else {
         const plain=s.replace(/\s/g,'');
         k=plain.includes('=')?plain.split('=').sort().join('='):plain;
@@ -126,7 +130,7 @@ export const schoolReasons=Object.fromEntries(Object.entries(REASONS)
 
 // A student can also introduce a geometric claim using the ordinary school checker. Only
 // explicitly cited, already established mathematical facts are passed to its selected rule.
-function schoolStep(comp,row,evidence) {
+export function schoolInference(comp,row,evidence) {
   const reason=schoolReasons[norm(row.reason)];
   if (!reason || ['given','from_diagram'].includes(reason) || reason.startsWith('cons_')) return false;
   const parsed=parseClaim(row.text,comp.ctx);
@@ -134,7 +138,7 @@ function schoolStep(comp,row,evidence) {
   const problem=prepareProblem({...comp.drawing,goal:row.text,givens:evidence.map(r=>({claim:r.text})),allowed:['given',reason]},'L11');
   const rows=evidence.map(r=>({text:r.text,refs:[],reason:'given'}));
   rows.push({text:row.text,reason,refs:evidence.map((_,i)=>i+1)});
-  return !!checkProof(problem,rows).results.at(-1)?.ok;
+  return checkProof(problem,rows).results.at(-1)?.ok ? {problem,rows,reason} : null;
 }
 
 export function assess(q,rows) {
@@ -148,7 +152,7 @@ export function assess(q,rows) {
       const justified=candidates.filter(rule=>rule.reason===norm(r.reason));
       const cited=new Set(r.refs.flatMap(n=>results[n-1].ids));
       ids=justified.filter(rule=>rule.needs.every(n=>cited.has(n)) && (!rule.needs.length ? !r.refs.length : true)).map(rule=>rule.id);
-      if (!ids.length && schoolStep(comp,r,r.refs.map(n=>rows[n-1]))) ids=candidates.map(rule=>rule.id);
+      if (!ids.length && schoolInference(comp,r,r.refs.map(n=>rows[n-1]))) ids=candidates.map(rule=>rule.id);
       else if (!ids.length) error=justified.length?'refs':candidates.length?'reason':'claim';
     }
     if (!error) ids.forEach(id=>reached.add(id));
@@ -159,4 +163,34 @@ export function assess(q,rows) {
 
 export function renumberAfterRemoval(rows,removed) {
   return rows.filter((_,i)=>i+1!==removed).map(r=>({...r,refs:r.refs.filter(n=>n!==removed).map(n=>n>removed?n-1:n)}));
+}
+
+// A shortcut proposes ordinary visible rows. It never supplies proof credit.
+// A skip can insert missing givens and one intermediate inference.
+export function assistedCollectionRows(q,before,entry,{skip=false,english=false}={}){
+  const comp=rulesFor(q), checked=assess(q,before), have=new Map();
+  checked.results.forEach((r,i)=>{if(r.ok)r.ids.forEach(id=>have.set(id,i+1));});
+  const literal=r=>[q.steps[r.id-1][0],q.en?.steps[r.id-1]?.[0]].some(s=>s && norm(s)===norm(entry.text));
+  const choices=comp.rules.filter(r=>r.key===comp.key(entry.text) && (!entry.reason || r.reason===norm(entry.reason)))
+    .sort((a,b)=>Number(literal(b))-Number(literal(a)));
+  for(const choice of choices){
+    const added=[],known=new Map(have);
+    let bridges=0;
+    function insert(id){
+      if(known.has(id))return true;
+      const [text,reason,needs]=q.steps[id-1];
+      if(!skip || (reason!=='נתון' && ++bridges>1) || !needs.every(insert))return false;
+      const translated=english&&q.en?q.en.steps[id-1]:[text,reason];
+      added.push({text:translated[0],reason:translated[1],refs:needs.map(n=>known.get(n)),skip:true});
+      known.set(id,before.length+added.length);
+      return true;
+    }
+    if(!choice.needs.every(insert))continue;
+    const wording=english && q.en?q.en.steps[choice.id-1][1]:q.steps[choice.id-1][1];
+    const last={text:entry.text,reason:entry.reason||wording,refs:entry.refs.length?entry.refs:choice.needs.map(n=>known.get(n)),
+      ...(skip?{skip:true}:{auto:true})};
+    const proposal=[...added,last];
+    if(assess(q,[...before,...proposal]).results.slice(before.length).every(r=>r.ok))return proposal;
+  }
+  return null;
 }

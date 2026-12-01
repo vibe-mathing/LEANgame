@@ -220,7 +220,7 @@ function render() {
     after=root=>{
       let alive=true,off;
       import('./collection-player.js').then(m=>{if(alive)off=m.mountCollectionRoute(root,route.n,{
-        progress:n=>progress()['mixed-'+n]||{},save:(n,v)=>saveProgress('mixed',n,v,'mixed-'+n),
+        progress:n=>progress()['mixed-'+n]||{},save:(n,v)=>saveProgress('mixed',n,v,'mixed-'+n),isSolved,
       });}).catch(e=>console.error('[mixed]',e));
       return ()=>{alive=false;off?.();};
     };
@@ -293,7 +293,7 @@ function mountBankProblem(root, route) {
       if(!alive)return;
       const q=validateQuestion(r.collectionProof),key='tq-'+r.meta.id;
       document.title=q.title+' · LEANgame';
-      mountCollectionQuestion(root,q,{saved:r.meta.draft?[]:progress()[key]?.rows,back:r.meta.back,preview:r.meta.draft,
+      off=mountCollectionQuestion(root,q,{saved:r.meta.draft?[]:progress()[key]?.rows,back:r.meta.back,preview:r.meta.draft,isSolved,
         onSave:(rows,solved)=>{if(r.meta.draft){if(solved)m.markDraftSolved(rows);}else saveProgress('L12',r.meta.id,{rows,solved},key);}});
       return;
     }
@@ -814,7 +814,7 @@ function bindTopic(root) {
     const saved = progress();
     const probs = questions.map(q => ({n: q.n, title: {he: q.title, en: q.en?.title || q.title}}));
     slot.outerHTML = stageCard(MIXED_STAGE, STAGES.length, probs, saved);
-    const additional = probs.filter(q => saved[pkey(MIXED_STAGE.id, q.n)]?.solved).length;
+    const additional = probs.filter(q => earned(pkey(MIXED_STAGE.id,q.n),saved[pkey(MIXED_STAGE.id,q.n)])).length;
     const list = problemList(), total = list.length + probs.length;
     const done = additional + list.filter(x => earned(pkey(x.stage,x.n),saved[pkey(x.stage,x.n)])).length;
     $('.progress-num b',root).textContent=String(done);

@@ -13,7 +13,9 @@
 .mx-table th,.mx-table td {padding:.5rem;text-align:start;vertical-align:top;border-block-end:1px solid var(--line,#aaa);}
 .mx-table tbody th {width:2.1rem;}
 .mx-table button {background:transparent;color:inherit;border:0;cursor:pointer;min-width:1.8rem;min-height:2rem;font-size:1.05rem;}
-.mx-table tr.is-error small {display:block;color:var(--red,#af392e);}
+.mx-table td small {display:block;}
+.mx-table tr.is-error small {color:var(--red,#af392e);}
+.mx-table tr.is-ok small {color:var(--green-ink,#14714d);}
 .mx-work label {display:grid;gap:.3rem;margin-block:.65rem;font-weight:600;}
 .mx-work input:not([type=checkbox]),.mx-work select,.mx-work textarea {font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line,#aaa);border-radius:.4rem;padding:.5rem;width:100%;min-width:0;}
 .mx-work textarea {resize:vertical;}
