@@ -1327,7 +1327,10 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
       const row = state.rows[i];
       const citation = (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (geometryKernelInput.isCurriculumReason(row.reason) && 'pending'));
       const waiting = r.ok && citation && !['verified','local'].includes(citation);
-      const pending=waiting || (trigTable && !trigMarks);
+      const pending=(waiting && citation === 'pending') || (trigTable && !trigMarks);
+      const citationMessage = !waiting || pending ? '' : citation === 'unsupported'
+        ? L({he:'אין עדיין תעודת Lean לצורת הכתיבה הזאת או לאחת האסמכתאות שלה.',en:'A Lean certificate is unavailable for this notation or one of its citations.'})
+        : L({he:'האסמכתאות שנבחרו אינן מוכיחות את השורה.',en:'The cited rows do not establish this claim.'});
       const rowOK=r.ok && !waiting && (!trigTable || trigMarks?.[i]===true);
       const cls = pending?'is-pending':rowOK?'ok':'bad';
       const claimHTML = r.parsed.ok ? mathSpan(variables.display(row, r.parsed.notation || fmtClaim(r.parsed.claim))) : `<span class="raw" dir="ltr">${esc(row.text)}</span>`;
@@ -1342,7 +1345,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level }) {
           <button type="button" class="mini" data-act="edit" aria-label="${t('pp.edit', { n: i + 1 })}">${icon('edit')}</button>
           <button type="button" class="mini" data-act="del" aria-label="${t('pp.delete', { n: i + 1 })}">${icon('trash')}</button>
         </span>
-        ${!r.ok ? `<p class="pmsg">${msgHTML(r.msg)}</p>` : ''}
+        ${!r.ok ? `<p class="pmsg">${msgHTML(r.msg)}</p>` : citationMessage ? `<p class="pmsg">${esc(citationMessage)}</p>` : ''}
         ${state.showLean && r.lean ? `<code class="plean${r.ok ? '' : ' is-err'}" dir="ltr">${leanHTML(r.lean)}</code>` : ''}
       </li>`;
     }).join('');
