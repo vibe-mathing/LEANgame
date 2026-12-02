@@ -155,6 +155,7 @@ body:has(.acct-me) .phone-accounts { display: none; }
   [data-phone-pane="diagram"] .notebook { padding: 0; }
   [data-phone-pane="diagram"] .notebook::before { display:none; }
   .pp[data-phone-pane] .composer { grid-template-columns: minmax(0,1fr); }
+  [data-proof-verification]:has([data-lean-state="verified"]) [data-android-proof], [data-android-proof]:not([href]) { display: none; }
   [data-phone-pane="diagram"] .composer { margin: 0; padding: 12px; border: 0; background: transparent; }
   .phone-feedback:not(:empty) { display:block; font-size:.9rem; font-weight:600; color:var(--ok); }
   .pp[data-phone-pane] .symkeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 4px; }

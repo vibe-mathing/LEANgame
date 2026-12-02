@@ -10,6 +10,7 @@ import { unitJourneys } from './curriculum-journey.js?v=workbook-sequence-1';
 import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js?v=explicit-refs-1';
 import * as geometryKernelInput from './geo.js?v=explicit-refs-1';
 import { mountConclusion } from './proof-conclusion.js';
+import { browserProofUrl, receivePhoneProof } from './android-proof.js';
 import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { problemReasons } from './problem-reasons.js';
 import { renderDiagram, claimToItems, provenMarks } from './diagram.js';
@@ -183,7 +184,12 @@ function currentRoute() {
 
 function render() {
   if (cleanup) { cleanup(); cleanup = null; }
+  receivePhoneProof(REASONS);
   renderChrome();
+  if (history.state?.phoneProofError && history.state.path === location.hash) {
+    app.textContent = L({he:'פתיחת עותק ההוכחה נכשלה. חזרו לטבלה באפליקציה ופתחו אותה שוב בדפדפן.',en:'Could not open the proof copy. Return to the app and open the proof in the browser again.'});
+    return;
+  }
   const route = currentRoute();
   let after = null;
   if (route.name === 'home') { app.innerHTML = viewHome(); after = bindHome; document.title = 'LEANgame · ' + t('brand.tag'); }
@@ -1018,12 +1024,23 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   earnReasons();
   // teacher question bank: progress under "tq-<id>"; the editor's preview saves nothing
   const pk = bank ? `tq-${bank.id}` : pkey(stage, n);
+  const transfer = history.state?.path === location.hash ? history.state : null;
+  const browserDraft = transfer?.phoneProof;
+  const copied = browserDraft ? JSON.parse(sessionStorage.getItem(browserDraft) || '{}') : null;
   const hintKey = bank?.bagrut && `bagrut.hints.${bank.bagrut.id}/${bank.bagrut.part}`;
   const trigTable=!bank && freeTrig(pk);
-  const solvedHere = () => trigTable?freeCertified(pk,progress()[pk]):!!progress()[pk]?.solved;
+  const solvedHere = () => copied ? !!copied.solved : trigTable?freeCertified(pk,progress()[pk]):!!progress()[pk]?.solved;
   const formulaDraft = bank?.bagrut && p.conclusion?.expressionAnswer?.formula &&
     `bagrut.formulaDraft.${bank.bagrut.id}/${bank.bagrut.part}`;
   const save = (data) => {
+    if (copied) {
+      Object.assign(copied,data);
+      sessionStorage.setItem(browserDraft,JSON.stringify(copied));
+      // Keep an existing, different browser proof even when the phone copy finishes.
+      const existing = progress()[pk];
+      if (data.solved && (!existing?.rows?.length || JSON.stringify(existing.rows) === JSON.stringify(data.rows))) saveProgress(stage,n,data,pk);
+      return;
+    }
     // the editor's preview saves no progress, but a solved proof unlocks publishing (qbank.js)
     if (bank && bank.draft) {
       if (hintKey && data.hints) store.set(hintKey, Math.max(store.get(hintKey, 0), data.hints));
@@ -1032,7 +1049,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     }
     saveProgress(stage, n, data, pk);
   };
-  const saved = formulaDraft ? store.get(formulaDraft,null) : bank && bank.draft ? null : progress()[pk];
+  const saved = copied || (formulaDraft ? store.get(formulaDraft,null) : bank && bank.draft ? null : progress()[pk]);
   const state = {
     rows: restoreReasonRows(saved?.rows || [], [p]),
     reason: null,
@@ -1234,9 +1251,23 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   } : geometryKernelInput;
   const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
   const examStatus = browserContext && document.createElement('div');
+  let androidProofLink, androidProofKey;
   if (schoolContext && !trigTable) {
     examStatus.dataset.proofVerification = '';
     $('#solved', root).before(examStatus);
+    if (/\bLEANgameApp\/\d/.test(navigator.userAgent)) {
+      const link = document.createElement('a');
+      link.className = 'btn btn-small';
+      link.dataset.androidProof = '';
+      link.textContent = L({he:'המשך עם ההוכחה שלי בדפדפן',en:'Continue with my proof in the browser'});
+      androidProofLink = link;
+      examStatus.append(link);
+    }
+    if (copied) {
+      const note = document.createElement('p');
+      note.textContent = L({he:'השורות הועתקו מהאפליקציה. Lean בודק אותן בדפדפן הזה.',en:'Your rows were copied from the app. Lean checks them in this browser.'});
+      $('#rows',root).closest('.ptable').before(note);
+    }
   }
   else if (examStatus) leanStatusEl.after(examStatus);
   const checkOnDevice = schoolContext && document.createElement('button');
@@ -1278,6 +1309,11 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   }
 
   function scheduleExam(key, local, force = false) {
+    if (androidProofLink && androidProofKey !== key) {
+      if (state.rows.length) androidProofLink.href = browserProofUrl(stage,n,unit,state.rows);
+      else androidProofLink.removeAttribute('href');
+      androidProofKey = key;
+    }
     if (examKey === key && !force) return;
     examKey = key;
     examDone = false;
@@ -1288,7 +1324,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     }
     const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
     const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
-    const route = new URL('../../../bagrut/assets/js/exam-lean.js', import.meta.url);
+    const route = new URL('../../../bagrut/assets/js/exam-lean.js?v=android-proof-1', import.meta.url);
     examJudge ??= import(route).then(m => m.examLean(proofGeometry, [browserContext], examStatus));
     examJudge.then(judge => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
@@ -1303,8 +1339,14 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
       examStatus.textContent = L({ he: 'בודק Lean לא נטען. אפשר לנסות שוב.', en: 'The Lean checker could not load. Try again.' });
       const retry = document.createElement('button');
       retry.textContent = L({he:'בדיקה חוזרת',en:'Retry check'});
-      retry.onclick = () => { examJudge = examKey = null; examStatus.replaceChildren(); scheduleExam(rowsKey(), checkProof(p, state.rows), true); };
+      retry.onclick = () => {
+        examJudge = examKey = null;
+        examStatus.replaceChildren();
+        if (androidProofLink) examStatus.append(androidProofLink);
+        scheduleExam(rowsKey(), checkProof(p, state.rows), true);
+      };
       examStatus.append(retry);
+      if (androidProofLink) examStatus.append(androidProofLink);
     });
   }
 
@@ -1358,7 +1400,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
       return;
     }
     if (formulaDraft) store.set(formulaDraft,{rows:state.rows,conclusion:conclusion.read()});
-    save({ rows: state.rows, solved: result.solvedAt >= 0 || (!examContext && solvedHere()) });
+    save({ rows: state.rows, solved: result.solvedAt >= 0 || (!copied && !examContext && solvedHere()) });
   }
 
   function renderRows() {
