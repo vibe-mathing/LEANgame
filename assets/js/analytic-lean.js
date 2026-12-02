@@ -6,7 +6,7 @@ const urls=new Map();
 let enginePromise,loadAttempt=0;
 export function loadEngine(){
   if(!enginePromise){
-    const url=new URL('../../../bagrut/assets/js/browser-lean.js',import.meta.url);
+    const url=new URL('../../../bagrut/assets/js/browser-lean.js?v=android-in-app-2',import.meta.url);
     if(loadAttempt)url.searchParams.set('retry',String(loadAttempt));
     enginePromise=import(url.href).catch(error=>{enginePromise=null;loadAttempt++;throw error;});
   }

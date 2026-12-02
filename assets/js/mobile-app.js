@@ -6,9 +6,9 @@
 
 import { getLang } from './i18n.js';
 
-// Keep in step with VERSION_CODE / VERSION_NAME in android-app/build.sh.
-export const APP_CODE = 3;
-export const APP_VERSION = '2.0';
+// Keep in step with the signed Android release in android-app/build.py.
+export const APP_CODE = 4;
+export const APP_VERSION = '2.1';
 const APP_FILE = `downloads/LEANgame.apk?v=${APP_VERSION}`;
 
 const ua = /\bLEANgameApp\/(\d+)/.exec(navigator.userAgent || '');
@@ -18,6 +18,7 @@ const iphone = ios === 'browser';
 const installTitle = iphone ? 'iphone' : androidBrowser ? 'title' : 'mobileTitle';
 export const IN_APP = !!ua || ios === 'app';
 const installed = ua ? Number(ua[1]) : 0;
+export const needsProofHandoff = installed > 0 && installed < 4;
 
 const S = {
   he: {

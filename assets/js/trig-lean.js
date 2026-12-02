@@ -67,7 +67,7 @@ function fetchLibrary(file,version=release){
   return libraries.get(key);
 }
 function loadRuntime(){
-  const url=new URL('../../../bagrut/assets/js/browser-lean.js',import.meta.url);
+  const url=new URL('../../../bagrut/assets/js/browser-lean.js?v=android-in-app-2',import.meta.url);
   if(attempt)url.searchParams.set('retry',String(attempt));
   return runtime??=import(url.href).catch(e=>{runtime=null;attempt++;throw e;});
 }

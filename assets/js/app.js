@@ -22,7 +22,7 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
   onToolsChange, realAdmin, viewAs, setViewAs, exerciseViewOptions, exerciseTrack, toolSettings, durationText, PROVED_IN, reasonEarned, provedInLabel } from './tools.js';
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js?v=ai-review-1';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
-import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
+import { appStrip, appFootLink, needsProofHandoff } from './mobile-app.js?v=android-2.1';
 import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=worked-table-1';
 import { earned } from './trig-credit.js?v=explicit-refs-1';
 import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js?v=explicit-refs-1';
@@ -1255,7 +1255,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   if (schoolContext && !trigTable) {
     examStatus.dataset.proofVerification = '';
     $('#solved', root).before(examStatus);
-    if (/\bLEANgameApp\/\d/.test(navigator.userAgent)) {
+    if (needsProofHandoff) {
       const link = document.createElement('a');
       link.className = 'btn btn-small';
       link.dataset.androidProof = '';
@@ -1324,7 +1324,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     }
     const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
     const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
-    const route = new URL('../../../bagrut/assets/js/exam-lean.js?v=android-proof-1', import.meta.url);
+    const route = new URL('../../../bagrut/assets/js/exam-lean.js?v=android-in-app-2', import.meta.url);
     examJudge ??= import(route).then(m => m.examLean(proofGeometry, [browserContext], examStatus));
     examJudge.then(judge => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
