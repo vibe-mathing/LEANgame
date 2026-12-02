@@ -48,6 +48,16 @@ for (const [fn, sides, numerator, denominator, reciprocal, rounded] of [
   assert.deepEqual(steps.map(row => row.reason), ['given', reason]);
   assert.deepEqual(checked(symbolic, definition, reason, [given(right)], [1]).rows.at(-1).refs, [1]);
   const known = [given(right), steps[1]];
+  const evidence = [...known, given(numerator), given(denominator)];
+  const explicit = refs => findTrigSubstitution(p, evidence, evidence.length, goal, reason, refs, true);
+  for (const refs of [[1], [1,3], [2,4], [3,4]]) assert.equal(explicit(refs), null);
+  for (const refs of [[1,3,4], [2,3,4]]) {
+    const result = explicit(refs);
+    assert.ok(result && checkProof(p, [...evidence,...result.rows]).results.every(row => row.ok));
+  }
+  const sheet = 'sheet_'+reason;
+  assert.ok(findTrigSubstitution(p,evidence,evidence.length,goal,sheet,[1,3,4],true));
+  assert.equal(findTrigSubstitution(p,evidence,evidence.length,goal,sheet,[1,3],true),null);
   assert.deepEqual(checked(p, goal, null, known, [2]).rows.map(row => row.reason), ['given', 'given', 'algebra']);
   const locked = { ...p, allowed: p.allowed.filter(id => id !== reason) };
   assert.equal(plan(locked, definition), null);
@@ -64,6 +74,17 @@ const area=prepareProblem(structuredClone(TRIG_QUESTIONS.find(q=>q.key==='trig-a
 const formula={text:'S△ABC=AB·AC·sin∢BAC/2',reason:'tri_area',refs:[]};
 const partial={text:'S△ABC=60sin∢BAC',reason:'algebra',refs:[1,2,4]};
 const start=[...area.givens.map(g=>given(g.claim)),formula];
+const sineRule = {text:'BC/sin∢BAC=AB/sin∢ACB',reason:'sheet_law_sines',refs:[]};
+assert(checkProof(area,[sineRule]).results[0].ok);
+assert.equal(checkProof(area,[{...sineRule,reason:'sheet_law_cosines'}]).results[0].ok,false);
+const cross = {...sineRule,text:'BC·sin∢ACB=AB·sin∢BAC'};
+assert(checkProof(area,[cross]).results[0].ok);
+assert.equal(checkProof(area,[{...cross,text:'BC·sin∢ABC=AB·sin∢BAC'}]).results[0].ok,false);
+const special = problem('BC=7',['AB=5','AC=8','∢BAC=60°']);
+const angleGivens = special.givens.map(g=>given(g.claim));
+const cosine = {text:'cos∢BAC=1/2',reason:'algebra',refs:[3]};
+assert(checkProof(special,[...angleGivens,cosine]).results.at(-1).ok);
+assert.equal(checkProof(special,[...angleGivens,{...cosine,refs:[2]}]).results.at(-1).ok,false);
 assert(checkProof(area,[...start,partial,{text:area.goal,reason:'algebra',refs:[3,5]}]).results.every(r=>r.ok));
 for(const invalid of [{...partial,refs:[1,4]},{...partial,text:'S△ABC=59sin∢BAC'}])
   assert.equal(checkProof(area,[...start,invalid]).results.at(-1).ok,false);

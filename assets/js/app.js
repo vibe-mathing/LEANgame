@@ -7,8 +7,8 @@ import { analyticCount, workbookCount } from '../../analytic/topics.js?v=subject
 import { practiceTopics } from '../../curriculum/catalog.js?v=workbook-sequence-1';
 import { geometryStages, geometryQuestions, geometryMap, geometryHref } from './geometry-journey.js';
 import { unitJourneys } from './curriculum-journey.js?v=workbook-sequence-1';
-import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js';
-import * as geometryKernelInput from './geo.js';
+import { checkProof, prepareProblem, restoreReasonRows, fmtClaim, leanTheorem, parseClaim, parseProofRow, expressionWitness, leanClaim, autoReason, oppositeAngleRow, liveFormat, renamedAngles, syncConstructions, claimKey, findReason } from './geo.js?v=explicit-refs-1';
+import * as geometryKernelInput from './geo.js?v=explicit-refs-1';
 import { mountConclusion } from './proof-conclusion.js';
 import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { problemReasons } from './problem-reasons.js';
@@ -23,14 +23,14 @@ import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, init
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
 import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=subject-exams-1';
-import { earned } from './trig-credit.js?v=subject-exams-1';
-import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js?v=trig-alternatives-2';
+import { earned } from './trig-credit.js?v=explicit-refs-1';
+import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js?v=explicit-refs-1';
 import { verify as verifyTrig } from './trig-lean.js?v=trig-alternatives-2';
 import { isPractice, isCurriculum, stageList, journeyItems, loadPractice, practiceHref, practiceCount, validExercise } from './trig-practice-model.js?v=subject-exams-1';
 import { topics as trigTopics } from './trig-catalog.js?v=subject-exams-1';
 import { mountConstructions } from './constructions-ui.js';
 import { building, addBuildPoint, buildSaid, dropBuild, backspace, findAddition, findTheoremAddition, findCalcBridge, findStraightSum } from './play-extras.js';
-import { findTrigSubstitution } from './trig-substitution.js';
+import { findTrigSubstitution } from './trig-substitution.js?v=explicit-refs-1';
 import { curriculumOf, inLevel, REASON_ALIASES, AAS_NAMES, STAGE_CURRICULUM, EXAM, TOPIC_LEVELS, LEVELS, MINISTRY } from './curriculum.js';
 import { appendixLabel } from './geometry-list.js';
 import { PX, DEV_SKIP, insertPick, newReasons, findSkip } from './play-extras.js';
@@ -1587,7 +1587,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
       const auto = a && p.allowed.includes(a.reason) ? { ...a, auto: true } : null;
       const withReason = reason => citeVariableGivens(p, [...prefix, { ...entry, ...reason }], prefix.length);
       const fits = reason => reason && checkProof(p, withReason(reason)).results.at(-1).ok;
-      const pick = keepInvalidCitation ? chosen : ([chosen, auto].find(fits) || chosen || auto);
+      const pick = keepInvalidCitation || (trigTable && chosen) ? chosen : ([chosen, auto].find(fits) || chosen || auto);
       if (!pick) { showMsg(`${icon('info')} ${t('pp.needReason')}`); reasonInput.focus(); return; }
       prefix = withReason(pick);
     }
@@ -1699,9 +1699,14 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
       // or a theorem that cites one row, from cited rows that give it by calculation (findCalcBridge),
       // or angles that fill a straight angle, with no reason or "straight angle" (findStraightSum)
       try {
-        val = findTrigSubstitution(p, state.rows, upto(), v, state.reason, refs)
-          || findStraightSum(p, state.rows, upto(), v, state.reason)
-          || (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v));
+        const explicit = trigTable && refs.length > 0;
+        val = findTrigSubstitution(p, state.rows, upto(), v, state.reason, refs, explicit);
+        if (!val && explicit) {
+          if (theorem) val = findCalcBridge(p, state.rows, upto(), v, theorem, refs);
+        } else if (!val) {
+          val = findStraightSum(p, state.rows, upto(), v, state.reason)
+            || (theorem ? findTheoremAddition(p, state.rows, upto(), v, theorem, refs) || findCalcBridge(p, state.rows, upto(), v, theorem, refs) : findAddition(p, state.rows, upto(), v));
+        }
       } catch (e) { console.warn('[addition]', e); }
       addMemo = { key, val };
     }
@@ -1785,10 +1790,12 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   }
   function pickReason(id) {
     state.reason = id;
-    state.refs = new Set();
-    if (id === 'algebra' || id === 'equi_angles') {
-      const auto = autoFor(id);
-      if (auto) state.refs = new Set(auto.refs);
+    if (!(trigTable && state.refs.size && REASONS[id]?.refs)) {
+      state.refs = new Set();
+      if (id === 'algebra' || id === 'equi_angles') {
+        const auto = autoFor(id);
+        if (auto) state.refs = new Set(auto.refs);
+      }
     }
     reasonInput.value = '';
     closeSugg();
@@ -1809,16 +1816,19 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   quickWrap.addEventListener('click', (e) => {
     const b = e.target.closest('.qchip');
     if (!b) return;
-    if (state.reason === b.dataset.r) { state.reason = null; state.refs = new Set(); renderComposerMeta(); updatePreview(); return; }
+    if (state.reason === b.dataset.r) { clearReason(); return; }
     pickReason(b.dataset.r);
   });
   renderQuick();
-  chosen.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-clear]')) return;
+  function clearReason() {
     state.reason = null;
-    state.refs = new Set();
+    if (!trigTable) state.refs = new Set();
     renderComposerMeta();
     updatePreview();
+  }
+  chosen.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-clear]')) return;
+    clearReason();
     reasonInput.focus();
   });
   reasonInput.addEventListener('compositionstart', () => { composingReason = true; });
@@ -1983,8 +1993,9 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
       const row = state.rows[i];
       state.editing = i;
       input.value = variables.display(row);
-      state.reason = row.auto ? null : row.reason;
-      state.refs = new Set(row.auto ? [] : row.refs);
+      const suggestAgain = row.auto && !trigTable;
+      state.reason = suggestAgain ? null : row.reason;
+      state.refs = new Set(suggestAgain ? [] : row.refs);
       updatePreview();
       renderRows();
       // on a phone the composer comes into view with the keyboard still closed

@@ -8,7 +8,7 @@ import { equivalentExpression, formulaCoefficient } from './parameter-formula.js
 
 import { REASONS, STAGES } from './data.js';
 import { getLang } from './i18n.js';
-import * as alg from './algebra.js';
+import * as alg from './algebra.js?v=explicit-refs-1';
 import { install as installMore, expandNames, moreClaim, moreAtom } from './geo-more.js';
 import { installListed, position } from './listed-checker.js?v=geometry-search-1';
 import { listedClaim } from './listed-claims.js';
@@ -2367,6 +2367,12 @@ export function checkProof(problem0, rows) {
       const cited=refs.map(r=>rows[r-1].text);
       res.ok = refs.every(r => !results[r-1].rounded) &&
         (checkSheetFormula(rid,expand(row.text),problem,cited.map(expand)) || checkSheetFormula(rid,row.text,problem,cited));
+      const theorem = sheetByReason.get(rid).reasonId;
+      if (!res.ok && claim.type === 'eq' && theorem && theorem !== 'tri_area' &&
+          CHECKS[theorem] && refs.every(r => !results[r-1].rounded)) {
+        const evidence = refs.map(r => ({n:r, claim:results[r-1].parsed.claim}));
+        res.ok = !!CHECKS[theorem](claim,evidence,problem).ok;
+      }
       // Device certificates are constructed in the exam player. Keep the
       // ordinary native proof sketch for statements its vocabulary can express.
       if (res.ok) res.lean = claim.type === 'formula'

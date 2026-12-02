@@ -195,6 +195,12 @@ export function follows(polys, target) {
   if (inSpan(pool, target) || inSpan(pool, clearDen(target))) return 'nonlinear';
   const known = derive(polys);
   if (!known.size) return false;
+  // The first use of a trig ratio may be in the conclusion itself. Only the
+  // cited equations supply the angle value.
+  for (const k of target.keys()) for (const atom of factorsOf(k).keys()) {
+    const value = trigValue(atom, known);
+    if (value != null && !known.has(atom)) known.set(atom, value);
+  }
   const subs = [];
   for (const p of polys) { const s = substitute(p, known); subs.push(s, clearDen(s)); }
   const t = substitute(target, known);

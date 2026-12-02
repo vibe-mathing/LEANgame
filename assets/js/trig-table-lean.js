@@ -1,4 +1,4 @@
-import { claimKey, parseClaim, termKey } from './geo.js';
+import { claimKey, parseClaim, termKey } from './geo.js?v=explicit-refs-1';
 import { expr } from './trig-lean.js?v=trig-alternatives-2';
 
 const list=xs=>'['+xs.join(', ')+']';
@@ -15,7 +15,7 @@ const figures={
   'trig-trails-cosine':['ABC'],'trig-chord-radius':['ABC'],'trig-area-to-sine':['ABC']
 };
 export const freeTrig=key=>Object.hasOwn(figures,key);
-export { freeCertified, freeStamp } from './trig-credit.js?v=trig-alternatives-2';
+export { freeCertified, freeStamp } from './trig-credit.js?v=explicit-refs-1';
 export function tableJob(p,rows){
   const key=p.key || `${p.stage}-${p.n}`;
   if(!freeTrig(key))throw Error('Unknown trigonometry diagram');
@@ -64,10 +64,12 @@ export function tableJob(p,rows){
     return '.invalid';
   }
   const wanted=new Set(rows.map(r=>r.reason)),rules=new Set();
-  const add=(reason,needs,gives)=>{
-    if(!wanted.has(reason))return;
+  const add=(reason,needs,gives,sheet=null)=>{
+    const reasons=[reason,sheet].filter(r=>r && wanted.has(r));
+    if(!reasons.length)return;
     const head=claim(gives), premises=needs.map(claim);
-    if(head!=='.invalid' && !premises.includes('.invalid'))rules.add(`⟨${id('reason:'+reason)},${list(premises)},${head}⟩`);
+    if(head!=='.invalid' && !premises.includes('.invalid'))
+      for(const r of reasons)rules.add(`⟨${id('reason:'+r)},${list(premises)},${head}⟩`);
   };
   for(const triangle of figures[key]){
     for(const a of triangle)for(const b of triangle) {
@@ -76,19 +78,22 @@ export function tableJob(p,rows){
       const angle='∢'+b+a+c, right='∢'+a+c+b+' = 90°',tri='S△'+triangle;
       add('perp_def',[a+c+' ⊥ '+b+c],right);
       add('perp_def',[right],a+c+' ⊥ '+b+c);
-      add('sin_def',[right],`sin${angle} = ${b+c}/${a+b}`);
-      add('cos_def',[right],`cos${angle} = ${a+c}/${a+b}`);
-      add('tan_def',[right],`tan${angle} = ${b+c}/${a+c}`);
+      add('sin_def',[right],`sin${angle} = ${b+c}/${a+b}`,'sheet_sin_def');
+      add('cos_def',[right],`cos${angle} = ${a+c}/${a+b}`,'sheet_cos_def');
+      add('tan_def',[right],`tan${angle} = ${b+c}/${a+c}`,'sheet_tan_def');
       add('pythagoras',[right],`${a+b}² = ${a+c}² + ${b+c}²`);
-      add('law_cosines',[],`${b+c}² = ${a+b}² + ${a+c}² − 2${a+b}·${a+c}·cos${angle}`);
-      add('law_sines',[],`${b+c}/sin${angle} = ${a+b}/sin∢${a+c+b}`);
-      add('tri_area',[],`${tri} = ${a+b}·${a+c}·sin${angle}/2`);
+      add('law_cosines',[],`${b+c}² = ${a+b}² + ${a+c}² − 2${a+b}·${a+c}·cos${angle}`,'sheet_law_cosines');
+      add('law_sines',[],`${b+c}/sin${angle} = ${a+b}/sin∢${a+c+b}`,'sheet_law_sines');
+      add('law_sines',[],`${b+c}·sin∢${a+c+b} = ${a+b}·sin${angle}`,'sheet_law_sines');
+      add('tri_area',[],`${tri} = ${a+b}·${a+c}·sin${angle}/2`,'sheet_area_sine');
       add('tri_area',[right],`${tri} = ${a+c}·${b+c}/2`);
       add('tri_area',[a+c+' ⊥ '+b+c],`${tri} = ${a+c}·${b+c}/2`);
       add('tri_sum',[],`${angle} + ∢${a+b+c} + ∢${a+c+b} = 180°`);
       for(const cfg of p.config||[]){
-        if(cfg.type==='circle' && [a,b,c].every(x=>cfg.on.includes(x)))for(const pt of cfg.on)
-          add('law_sines_2r',[],`${b+c}/sin${angle} = 2${cfg.o+pt}`);
+        if(cfg.type==='circle' && [a,b,c].every(x=>cfg.on.includes(x)))for(const pt of cfg.on) {
+          add('law_sines_2r',[],`${b+c}/sin${angle} = 2${cfg.o+pt}`,'sheet_law_sines_2r');
+          add('law_sines_2r',[],`${b+c} = 2${cfg.o+pt}·sin${angle}`,'sheet_law_sines_2r');
+        }
         if(cfg.type==='between' && [cfg.a,cfg.b].includes(b) && [cfg.a,cfg.b].includes(c))
           add('tri_area',[a+cfg.o+' ⊥ '+b+c],`${tri} = ${b+c}·${a+cfg.o}/2`);
       }

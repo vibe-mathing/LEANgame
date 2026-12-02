@@ -10,7 +10,7 @@ export const proofRelease='trig-alternatives-2';
 export const independentStamp=(key,rows,marks)=>JSON.stringify([examRevision(key)?proofRelease+"-exam-1":proofRelease,key,rows.map(r=>[r.text,r.reason,r.refs]),marks]);
 export const independentCertified=(key,s)=>!!s?.solved && Array.isArray(s.independentRows) && s.independentRows.length>0 &&
   s.independentProof===independentStamp(key,s.independentRows,Array(s.independentRows.length+1).fill(true));
-export const freeStamp=(key,rows)=>JSON.stringify([proofRelease,key,rows.map(r=>[r?.text,r?.reason||null,r?.refs||[],r?.cons||null])]);
+export const freeStamp=(key,rows)=>JSON.stringify(['trig-explicit-refs-1',key,rows.map(r=>[r?.text,r?.reason||null,r?.refs||[],r?.cons||null])]);
 export const freeCertified=(key,s)=>!!s?.solved && Array.isArray(s.rows) && s.kernelProof===freeStamp(key,s.rows);
 export function earned(key,record){
   if(!record?.solved)return false;
