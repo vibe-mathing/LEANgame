@@ -8,7 +8,7 @@ import { editCollectionDrawing } from './author.js';
 import { showFigure, resolveFigure } from './trig-drawing.js';
 import { exerciseSpec } from './trig-free-spec.js?v=subject-exams-1';
 import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
-import { label,w,practiceStyles } from './trig-practice-ui.js?v=subject-exams-1';
+import { label,w,practiceStyles } from './trig-practice-ui.js?v=worked-table-1';
 
 const blankText=()=>({he:'',en:''});
 const newStep=()=>({type:'number',ask:blankText(),value:''});

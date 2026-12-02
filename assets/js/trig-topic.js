@@ -127,11 +127,16 @@ export function bindTrig(root, level) {
 }
 
 export function trigSolution(p, name) {
-  return `<details class="lean-peek"><summary>${word('פתרון לדוגמה', 'Worked solution')}</summary>
-    <div class="trig-worked"><table><thead><tr><th>#</th><th>${t('pp.colClaim')}</th><th>${t('pp.colReason')}</th></tr></thead>
-      <tbody>${p.solution.map((row, i) => {
-        const claim = parseClaim(row.text, p).claim;
-        return `<tr><th scope="row">${i + 1}</th><td>${mathSpan(claim?.type === 'quad' ? fmtClaim(claim) : row.text)}</td>
-          <td>${esc(name(row.reason))}${row.refs.length ? ` <bdi>(${row.refs.join(', ')})</bdi>` : ''}</td></tr>`;
-      }).join('')}</tbody></table><p>${esc(L(p.source))}</p></div></details>`;
+  return workedTable(p.solution, text => {
+    const claim = parseClaim(text,p).claim;
+    return mathSpan(claim?.type === 'quad' ? fmtClaim(claim) : text);
+  }, name, esc(L(p.source)));
+}
+
+export function workedTable(rows, claimHTML, reasonName, noteHTML) {
+  return `<details class="lean-peek" data-worked-proof><summary>${L({he:'פתרון לדוגמה',en:'Worked solution'})}</summary>
+    <div class="trig-worked"><table><thead><tr><th scope="col">#</th><th scope="col">${t('pp.colClaim')}</th><th scope="col">${t('pp.colReason')}</th></tr></thead>
+    <tbody>${rows.map((row,i) => `<tr><th scope="row">${i+1}</th><td dir="auto">${claimHTML(row.text)}</td>
+      <td>${esc(reasonName(row.reason))}${row.refs.length ? ' <bdi dir="ltr">('+esc(row.refs.join(', '))+')</bdi>' : ''}</td></tr>`).join('')}</tbody></table>
+    ${noteHTML ? '<p>'+noteHTML+'</p>' : ''}</div></details>`;
 }

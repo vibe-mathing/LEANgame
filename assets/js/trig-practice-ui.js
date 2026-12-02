@@ -1,16 +1,17 @@
 import temml from '../vendor/temml/temml.mjs';
-import { getLang, esc, t } from './i18n.js';
+import { getLang, esc, t, mathSpan } from './i18n.js';
 import { icon } from './icons.js';
 import { copyAnswerAfter, namedAnswer, proofLine } from './copy-answer.js';
 import { numberValue } from './numeric-expression.js';
-import { correct, width, editorHref, proofAnswers } from './trig-practice-model.js?v=subject-exams-1';
+import { correct, width, editorHref, proofAnswers, exampleAnswer } from './trig-practice-model.js?v=subject-exams-1';
 import { guidedJob, verify } from './trig-lean.js?v=trig-alternatives-2';
 import { certified, stamp } from './trig-credit.js?v=subject-exams-1';
 import { isStaff } from './auth.js';
 import { showFigure } from './trig-drawing.js';
 import { exerciseSpec } from './trig-free-spec.js?v=subject-exams-1';
 import { prepareSpec } from './trig-free-model.js?v=trig-alternatives-2';
-import { mountIndependent } from './trig-free-ui.js?v=subject-exams-1';
+import { mountIndependent } from './trig-free-ui.js?v=worked-table-1';
+import { workedTable } from './trig-topic.js?v=worked-table-1';
 import { examExample } from './school-exam-examples.js';
 
 export const w = (he,en) => getLang() === 'he' ? he : en;
@@ -157,6 +158,17 @@ function answerText(step, answer) {
   return values.join(', ');
 }
 
+function proofClaimHTML(text) {
+  const symbols = part => part.replace(/(?<![a-z])pi(?![a-z])/gi,'π').replace(/\bsqrt(?=\()/g,'√').replace(/\*/g,'·');
+  if (text.includes('$')) return text.split(/(\$[^$\n]+\$)/g)
+    .map(part => part.startsWith('$') ? mathText(part) : esc(symbols(part))).join('');
+  return text.split('=').map(part => {
+    const plain = symbols(part.trim());
+    return /[א-ת]|[a-z]{4,}/i.test(plain)
+      ? `<bdi dir="auto">${esc(plain)}</bdi>` : mathSpan(plain);
+  }).join(' = ');
+}
+
 function questionFacts(q) {
   const prompt = label(q.prompt);
   // Split only at a sentence boundary. A one-sentence problem keeps all of
@@ -175,6 +187,15 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
   const answers = proofAnswers(q,saved);
   const key = builtin || JSON.stringify([q.topic,q.prompt,q.steps,...(q.independent?[q.independent]:[])]);
   const count = q.steps.length / 2;
+  const independent = builtin || q.independent;
+  const workedNote = mathText(label(q.worked));
+  // Paired questions created without an independent rubric have authored
+  // reasons, but no supporting row numbers in their saved format.
+  const guidedSolution = independent ? '' : workedTable(
+    q.steps.filter((_,i) => i%2 === 0).map((step,i) => {
+      const reason = q.steps[2*i+1];
+      return {text:label(step.ask)+' = '+answerText(step,exampleAnswer(step)),reason:label(reason.options[reason.correct]),refs:[]};
+    }),proofClaimHTML,name => name,workedNote);
   const complete = certified(key,saved) && saved.answers.length === q.steps.length;
   const partial = saved.rowCount;
   let checked = complete ? count : Number.isInteger(partial) && partial > 0 && partial < count &&
@@ -193,7 +214,7 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
         ${q.figure ? `<div class="diagram-card paper" id="diagram" data-figure><button type="button" class="dg-pin" aria-label="${w('הצמדת הסרטוט','Pin diagram')}" aria-pressed="true">${icon('pin')}</button></div>` : ''}
         ${questionFacts(q)}
         ${position?.group && position.n===position.m?`<p>${position.levels.map(u=>examExample('trig',position.group,u)).join(' · ')}</p>`:''}
-        <details class="lean-peek"><summary>${w('דרך פתרון','Worked solution')}</summary><p>${mathText(label(q.worked))}</p></details>
+        ${independent ? '<div data-worked-slot></div>' : guidedSolution}
         ${builtin && isStaff()?`<a href="${editorHref(builtin)}">${w('פתחו עותק בעורך השאלות','Open a copy in the question editor')}</a>`:''}
       </section>
       <section class="pp-proof"><div class="notebook paper">
@@ -225,9 +246,9 @@ function mountProofTable(root, q, {back, next, prev, position, nextMixed=false, 
       e.currentTarget.setAttribute('aria-pressed',String(!free));
     };
   }
-  if(builtin || q.independent) {
+  if(independent) {
     const spec=prepareSpec(builtin ? exerciseSpec(builtin,q) : q.independent,q);
-    return mountIndependent(root,q,spec,{key,saved,persist,onSolved,next,format:mathText,translate:w});
+    return mountIndependent(root,q,spec,{key,saved,persist,onSolved,next,format:mathText,formatClaim:proofClaimHTML,workedNote,translate:w});
   }
   function save() {
     persist?.({answers, rowDraftVersion:2, rowCount:checked, rowProof:checked > 0 ? stamp(key,answers.slice(0,checked*2)) : null,

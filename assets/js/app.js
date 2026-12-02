@@ -22,7 +22,7 @@ import { TOOLS, toolsReady, toolOpen, toolLockText, toolsAfter, fillGivens, find
 import { accountRoute, accountTitle, viewAccount, bindAccount, accountSlot, initAccounts } from './account.js?v=ai-review-1';
 import { syncProgress, isStaff as isStaffUser, onAuthChange } from './auth.js';
 import { appStrip, appFootLink } from './mobile-app.js?v=iphone';
-import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=subject-exams-1';
+import { trigRoot, trigMap, trigHref, mixedHref, trigList, trigRoute, viewTrig, bindTrig, trigSolution } from './trig-topic.js?v=worked-table-1';
 import { earned } from './trig-credit.js?v=explicit-refs-1';
 import { freeTrig, freeCertified, freeStamp, tableJob } from './trig-table-lean.js?v=explicit-refs-1';
 import { verify as verifyTrig } from './trig-lean.js?v=trig-alternatives-2';
@@ -246,7 +246,7 @@ window.addEventListener('hashchange', render);
 
 function mountTopicPractice(root,route) {
   let alive=true;
-  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=subject-exams-1')]).then(([all,ui])=>{
+  Promise.all([loadPractice(route.id),import('./trig-practice-ui.js?v=worked-table-1')]).then(([all,ui])=>{
     if(!alive) return;
     const core=isCurriculum(route.id) || !!route.via;
     const groups=core ? stageList(route.level) : trigTopics.filter(t=>!route.level || t.units.includes(route.level));
@@ -302,7 +302,7 @@ function mountBankProblem(root, route) {
       return;
     }
     if (isPractice(r.problem)) {
-      const ui=await import('./trig-practice-ui.js?v=subject-exams-1');
+      const ui=await import('./trig-practice-ui.js?v=worked-table-1');
       if (!alive) return;
       if (!validExercise(r.problem)) throw new Error('Invalid exercise');
       const key='tq-'+route.id, preview=!!r.meta.draft;

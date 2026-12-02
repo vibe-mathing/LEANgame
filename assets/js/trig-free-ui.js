@@ -5,14 +5,16 @@ import { proofAnswers } from './trig-practice-model.js?v=subject-exams-1';
 import { factName, factText, proofJob } from './trig-free-model.js?v=trig-alternatives-2';
 import { independentStamp } from './trig-credit.js?v=subject-exams-1';
 import { verify } from './trig-lean.js?v=trig-alternatives-2';
+import { workedProof } from './trig-worked.js';
+import { workedTable } from './trig-topic.js?v=worked-table-1';
 
-export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next,format,translate}) {
+export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next,format,formatClaim,workedNote,translate}) {
   const w=translate, lang=()=>document.documentElement.lang==='en'?'en':'he';
   const $=selector=>root.querySelector(selector);
   const form=$('#composer'), body=$('#rows'), score=$('[data-score]'), solved=$('#solved');
   const cols=$('.trig-proof thead tr');
   cols.lastElementChild.innerHTML=`<span class="sr">${w('פעולות','Actions')}</span>`;
-  const help=$('.pp-problem .lean-peek');
+  const help=$('[data-worked-slot]');
   const givenBox=document.createElement('details');
   givenBox.className='lean-peek trig-given-bank';
   givenBox.innerHTML=`<summary>${w('נתונים להוספה לטבלה','Add givens to the table')}</summary><div class="trig-given-buttons">
@@ -23,6 +25,9 @@ export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next
     {key:'define',he:'הגדרת גודל עזר',en:'Define an auxiliary quantity'},
     ...[...spec.reasons.values()].filter(r=>r.id!==2).sort((a,b)=>a[lang()].localeCompare(b[lang()],lang()))];
   const reasonName=key=>reasons.find(r=>r.key===key)?.[lang()]||key;
+  const model = workedProof(spec,lang());
+  help.innerHTML = model.length ? workedTable(model,formatClaim,reasonName,workedNote)
+    : `<details class="lean-peek"><summary>${w('פתרון לדוגמה','Worked solution')}</summary><p>${workedNote}</p></details>`;
   const options=reasons.map(r=>`<option value="${esc(r.key)}">${esc(r[lang()])}</option>`).join('');
   const quantities=spec.facts.filter(f=>f.step && f.step.type!=='choice').map(f=>factName(f,lang())).filter(n=>!n.includes('='));
   form.innerHTML=`<div class="cmp-head"><span class="cmp-row" data-row-label></span></div>
@@ -76,7 +81,7 @@ export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next
     body.innerHTML=rows.map((r,i)=>{
       const confirmed=marks[i] && !(changedEdit() && i>=editing);
       return `<tr data-proof-row="${i+1}" data-mark="${confirmed?'yes':marks[i]===false?'no':''}">
-        <th scope="row">${i+1}</th><td dir="auto">${esc(r.text)}</td>
+        <th scope="row">${i+1}</th><td dir="auto">${formatClaim(r.text)}</td>
         <td>${esc(reasonName(r.reason))} ${r.refs.length?`<bdi>(${r.refs.map(n=>n||'?').join(', ')})</bdi>`:''}
           ${confirmed?`<span class="trig-checked" aria-label="Lean">✓</span>`:''}</td>
         <td><button type="button" class="tool-btn" data-edit="${i}" aria-label="${w('עריכת שורה','Edit row')} ${i+1}">${icon('edit')}</button>
@@ -93,7 +98,7 @@ export function mountIndependent(root,q,spec,{key,saved={},persist,onSolved,next
     const limit=editing??rows.length;
     $('[data-row-label]').textContent=w('שורה ','Row ')+(limit+1);
     $('[data-cancel]').hidden=editing===null;
-    refsBox.innerHTML=rows.slice(0,limit).map((r,i)=>`<label class="refchip" title="${esc(r.text)}"><input type="checkbox" value="${i+1}" ${draft.refs.includes(i+1)?'checked':''}> ${i+1}</label>`).join('')||
+    refsBox.innerHTML=rows.slice(0,limit).map((r,i)=>`<label class="refchip" title="${esc(r.text)}"><input type="checkbox" value="${i+1}" ${draft.refs.includes(i+1)?'checked':''}><b>${i+1}</b><span>${formatClaim(r.text)}</span></label>`).join('')||
       `<small>${w('אפשר לצטט שורות אחרי הוספתן לטבלה.','Rows become available to cite once added to the table.')}</small>`;
     if(draft.refs.includes(0))refsBox.insertAdjacentHTML('beforeend',`<button class="tool-btn" type="button" data-clear-missing>${w('הסרת הפניות לשורות שנמחקו','Remove citations to deleted rows')}</button>`);
     if(focus)input.focus({preventScroll:true});
