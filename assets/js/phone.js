@@ -143,6 +143,14 @@ import { MIXED_STAGE } from './mixed-stage.js';
     const input = q('#claimInput'), rows = q('#rows'), composer = q('#composer');
     const diagram = q('#diagram'), solved = q('#solved');
     if ((!input && !pp.classList.contains('trig-player')) || !rows || !composer || !diagram || !solved) return null;
+    const verification = q('[data-proof-verification]');
+    function placeVerification() {
+      if (!verification) return;
+      if (phone.matches) composer.after(verification);
+      else solved.before(verification);
+    }
+    placeVerification();
+    phone.addEventListener('change', placeVerification);
     const question = location.hash;
     if (/^#\/hs\/geometry\/L\d+\/\d+$/.test(question)) sessionStorage.setItem('lg.phone.question', question);
     const source = q('.pp-bar .crumbs a:last-of-type');
@@ -267,6 +275,8 @@ import { MIXED_STAGE } from './mixed-stage.js';
         select('solution', false);
         bad.focus({preventScroll:true});
         bad.scrollIntoView({block:'center', behavior:'instant'});
+      } else if (rows.querySelector('.is-pending')) {
+        status.textContent = '';
       } else {
         status.textContent = tr('השורה נבדקה ונשמרה בהוכחה.', 'Row checked and saved in your proof.');
       }
@@ -276,6 +286,7 @@ import { MIXED_STAGE } from './mixed-stage.js';
       const count = rows.childElementCount;
       empty.hidden = count > 0;
       if (!solved.hidden && !wasSolved && phone.matches) {
+        status.textContent = '';
         select('solution', false);
         solved.scrollIntoView({block:'center', behavior:'instant'});
       }
@@ -285,7 +296,10 @@ import { MIXED_STAGE } from './mixed-stage.js';
     watcher.observe(rows, {childList:true});
     watcher.observe(solved, {attributes:true, attributeFilter:['hidden']});
     sync();
-    return { pp, question, select, view:() => view, dispose:() => watcher.disconnect() };
+    return { pp, question, select, view:() => view, dispose() {
+      watcher.disconnect();
+      phone.removeEventListener('change', placeVerification);
+    } };
   }
 
   function mount() {

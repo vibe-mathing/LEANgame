@@ -132,7 +132,7 @@ body:has(.acct-me) .phone-accounts { display: none; }
   .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-problem > :not(#diagram, .facts, .diagram-variables),
   .pp:is([data-phone-pane="solution"], [data-phone-pane="diagram"]) .pp-bar,
   [data-phone-pane="solution"] #diagram > button:not(.phone-diagram-toggle),
-  [data-phone-pane="diagram"] .notebook > :not(#composer) { display: none; }
+  [data-phone-pane="diagram"] .notebook > :not(#composer, [data-proof-verification]) { display: none; }
   .pp[data-phone-pane="solution"] #diagram { padding-bottom: 26px; }
   [data-phone-pane="solution"] #diagram .dg { height: clamp(84px, 14vh, 118px); max-height: none; }
   [data-phone-pane="diagram"] #diagram .dg { height: clamp(160px, 40vh, 370px); max-height: none; }

@@ -1226,9 +1226,18 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
   let examJudge, examKey, examDone = false, citationStates = [];
   let trigKey=null,trigMarks=null,trigTimer=0,trigGeneration=0,trigState='draft';
   const browserContext = examContext || schoolContext;
+  // Corresponding sides is a definition in the school picker. Its application
+  // still needs the certified congruence from the student's cited row.
+  const proofGeometry = schoolContext ? {
+    ...geometryKernelInput,
+    isCurriculumReason: id => id === 'cpct_side' || geometryKernelInput.isCurriculumReason(id),
+  } : geometryKernelInput;
   const useBrowserLean = () => !leanEnabled() || ['offline','unsupported'].includes(leanState());
   const examStatus = browserContext && document.createElement('div');
-  if (schoolContext && !trigTable) $('#solved', root).before(examStatus);
+  if (schoolContext && !trigTable) {
+    examStatus.dataset.proofVerification = '';
+    $('#solved', root).before(examStatus);
+  }
   else if (examStatus) leanStatusEl.after(examStatus);
   const checkOnDevice = schoolContext && document.createElement('button');
   if (checkOnDevice) {
@@ -1273,14 +1282,14 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     examKey = key;
     examDone = false;
     citationStates = [];
-    if (!state.rows.length || (schoolContext && local.solvedAt < 0 && !force && !state.rows.some(r => geometryKernelInput.isCurriculumReason(r.reason)))) {
+    if (!state.rows.length || (schoolContext && local.solvedAt < 0 && !force && !state.rows.some(r => proofGeometry.isCurriculumReason(r.reason)))) {
       examJudge?.then(judge => { if (rowsKey() === key) judge.reset(); }).catch(() => {});
       return;
     }
     const snapshot = state.rows.map(row => ({ ...row, refs: [...(row.refs || [])] }));
     const evidence = { proved: [local.solvedAt >= 0], checks: [local.results] };
     const route = new URL('../../../bagrut/assets/js/exam-lean.js', import.meta.url);
-    examJudge ??= import(route).then(m => m.examLean(geometryKernelInput, [browserContext], examStatus));
+    examJudge ??= import(route).then(m => m.examLean(proofGeometry, [browserContext], examStatus));
     examJudge.then(judge => {
       if (!examStatus.isConnected || rowsKey() !== key) return;
       return judge.check(snapshot, evidence, true, 0, ([done], states = []) => {
@@ -1380,7 +1389,7 @@ function bindProblem(root, { stage, n, problem: p, bank, trig, level, unit }) {
     const openGroups = new Set([...rowsEl.querySelectorAll('details[data-straight-group][open]')].map(el => el.dataset.straightGroup));
     rowsEl.innerHTML = results.map((r, i) => {
       const row = state.rows[i];
-      const citation = !trigTable && (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (geometryKernelInput.isCurriculumReason(row.reason) && 'pending'));
+      const citation = !trigTable && (examContext || (schoolContext && useBrowserLean())) && (citationStates[i] || (proofGeometry.isCurriculumReason(row.reason) && 'pending'));
       const waiting = r.ok && citation && !['verified','local'].includes(citation);
       const pending=(waiting && citation === 'pending') || (trigTable && !trigMarks);
       const citationMessage = !waiting || pending ? '' : citation === 'unsupported'
