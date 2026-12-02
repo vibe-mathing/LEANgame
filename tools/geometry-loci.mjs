@@ -1,4 +1,5 @@
 import { integerMidsegment } from './geometry-integer.mjs';
+import { coordinateModels } from './geometry-coordinate-models.mjs';
 
 // These families quantify over all positions, so a proof in one drawn figure
 // cannot settle them. Coordinates below are in axes along the base or walls.
@@ -254,6 +255,7 @@ function station({ separation: w, nearHeight: a, farHeight: b }) {
   );
 }
 const models = {
+  ...coordinateModels,
   isoscelesIntegerMidsegment: integerMidsegment,
   equalDiagonalRectangles: rectangle,
   crossedLadders: ladders,

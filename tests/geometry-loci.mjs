@@ -19,4 +19,12 @@ assert.deepEqual(solve('isoscelesIntegerMidsegment', { perimeter: 34 }).integerL
 assert.deepEqual(solve('isoscelesIntegerMidsegment', { perimeter: 24 }).integerLengths, [4, 5]);
 assert.equal(solveLocus({ family: 'rectangleDistances', distances: [5, 5, 5, 5] }).status, 'unsupported');
 assert.equal(solveLocus({ family: 'semicircleOpening', diameter: 8, area: 20 }).status, 'unsupported');
+assert.deepEqual(solve('rightTrapezoidMidline',{shortBase:4,longBase:7,slantedSide:5}),{height:'4',shortBaseStripArea:'(19 / 2)'});
+assert.equal(solve('parallelogramMidpointStrip',{}).areaRatio,'(1 / 2)');
+assert.deepEqual(solve('parallelogramDiagonals',{base:3,side:4,knownDiagonalSquared:25}),{angleCosine:'0',otherDiagonal:'5'});
+assert.deepEqual(solve('rectangleFold',{width:5,height:5}),{creaseOnBase:'5',creaseLength:'(Real.sqrt 50)'});
+assert.equal(solve('intersectingCircles',{firstRadius:5,secondRadius:5,separation:6}).chord,'8');
+assert.deepEqual(solve('externallyTangentWheels',{firstRadius:4,secondRadius:4}),{contactDistance:'8',area:'32'});
+assert.equal(solveLocus({family:'intersectingCircles',firstRadius:4,secondRadius:2,separation:2}).status,'unsupported');
+assert.equal(solveLocus({family:'rectangleFold',width:5,height:7}).status,'unsupported');
 console.log('Parameterized geometry models, changed inputs and domain checks passed.');
