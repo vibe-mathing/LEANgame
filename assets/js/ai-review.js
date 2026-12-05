@@ -1,5 +1,6 @@
 import { esc, getLang, L } from './i18n.js';
 import { authReady, currentUser, onAuthChange, reviewDatabase } from './auth.js';
+import { defaultModelId, findReviewModel, modelPreferencePath, reviewModels } from './ai-review-models.js';
 
 const say = (he, en) => L({ he, en });
 const sample = '#/hs/practice/3/graphs/7';
@@ -37,6 +38,8 @@ export async function mountReviewAdmin(root, users) {
     <label>${say('בדיקות ביום לחשבון','Reviews per account per day')} <select name="perStudent" class="adm-select">${[1,3,5,10,20].map(n => option(n,5)).join('')}</select></label>
     <label>${say('בדיקות ביום בכל האתר','Reviews per day across the site')} <select name="perDay" class="adm-select">${[5,10,25,50,100].map(n => option(n,25)).join('')}</select></label>
     <button class="btn btn-primary btn-small" disabled>${say('שמירת הגדרות','Save settings')}</button></form>
+    <div class="acct-actions"><label>${say('מודל לבדיקה','Review model')} <select class="adm-select" data-model disabled>
+    ${reviewModels.map(m => `<option value="${m.id}">${m.label}</option>`).join('')}</select></label></div>
     <div class="acct-actions"><label>${say('גישה לחשבון','Account access')} <select class="adm-select" data-target>
     ${users.map(u => `<option value="${esc(u.uid)}"${u.uid === me ? ' selected' : ''}>${esc(u.name)} (${esc(u.username)})</option>`).join('')}</select></label>
     <label><input data-grant type="checkbox" disabled> ${say('הרשאה לבדיקת תשובות ב־AI','Allow AI review for this account')}</label></div>
@@ -49,8 +52,25 @@ export async function mountReviewAdmin(root, users) {
     const { db, F } = await reviewDatabase();
     if (!root.isConnected) return;
     const config = F.doc(db, 'config', 'aiReview');
-    const cfg = (await F.getDocFromServer(config)).data() || {};
+    const modelRef = F.doc(db, modelPreferencePath);
+    const [configSnap, modelSnap] = await Promise.all([F.getDocFromServer(config), F.getDocFromServer(modelRef)]);
+    const cfg = configSnap.data() || {};
     if (!root.isConnected) return;
+    const modelPicker = root.querySelector('[data-model]');
+    let savedModel = modelSnap.exists() ? modelSnap.data().model : defaultModelId;
+    modelPicker.value = savedModel;
+    modelPicker.disabled = false;
+    modelPicker.onchange = async () => {
+      const model = findReviewModel(modelPicker.value);
+      if (!model) return;
+      modelPicker.disabled = true;
+      try {
+        await F.setDoc(modelRef, {model: model.id});
+        savedModel = model.id;
+        message.textContent = say('המודל לבדיקות הבאות הוא ', 'New reviews will use ') + model.label + '.';
+      } catch { modelPicker.value = savedModel; message.textContent = errorText(); }
+      finally { modelPicker.disabled = false; }
+    };
     form.elements.enabled.checked = cfg.enabled === true;
     form.elements.perStudent.value = cfg.perStudent || 5;
     form.elements.perDay.value = cfg.perDay || 25;
@@ -136,7 +156,10 @@ export async function mountReviewAnswer(root, group, number, writtenField) {
       const busy = ['pending','working'].includes(job?.state) && Date.now() - (job.createdAt?.toMillis() || 0) < 180000;
       const tooLong = field.value.trim().length > 2400;
       button.disabled = sending || busy || !workerOnline(pulse) || !field.value.trim() || tooLong || (same && job.state === 'done');
-      if (same && job.state === 'done' && verdicts[job.verdict]) status.textContent = say('נבדק ב־AI','AI review') + ' · ' + say(...verdicts[job.verdict]) + ' — ' + job.feedback;
+      if (same && job.state === 'done' && verdicts[job.verdict]) {
+        const model = findReviewModel(job.model);
+        status.textContent = [say('נבדק ב־AI','AI review'), model?.label, say(...verdicts[job.verdict])].filter(Boolean).join(' · ') + ' — ' + job.feedback;
+      }
       else if (tooLong) status.textContent = say('לבדיקת AI אפשר לשלוח עד 2,400 תווים.','AI review accepts up to 2,400 characters.');
       else if (busy) status.textContent = same ? say('הבקשה בבדיקה…','Review in progress…') : say('בדיקה קודמת עדיין בתהליך.','A previous review is still in progress.');
       else if (!workerOnline(pulse)) status.textContent = say('מחשב הבדיקה מנותק כרגע.','The review computer is currently offline.');

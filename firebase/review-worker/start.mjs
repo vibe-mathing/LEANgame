@@ -6,7 +6,8 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword, inMemoryPersistence, setPersistence } from 'firebase/auth';
 import { collection, doc, getDocFromServer, getFirestore, onSnapshot, query, serverTimestamp, setDoc, where } from 'firebase/firestore';
 import { FIREBASE_CONFIG } from '../../assets/js/firebase-config.js';
-import { MODEL, assessAnswer, processSubmission } from './reviewer.mjs';
+import { assessAnswer, processSubmission } from './reviewer.mjs';
+import { defaultModelId, findReviewModel, modelPreferencePath } from '../../assets/js/ai-review-models.js';
 
 async function ask(label, secret = false) {
   stdout.write(label);
@@ -40,14 +41,17 @@ async function main() {
   const owner = (await getDocFromServer(doc(db,'config','owner'))).data();
   if (!user || user.blocked || (user.role !== 'admin' && owner?.uid !== auth.currentUser.uid)) throw Error('Admin access required');
   const key = process.env.OPENAI_API_KEY?.trim() || (await ask('OpenAI project API key (hidden): ',true)).trim();
-  const ready = await fetch('https://api.openai.com/v1/models/' + MODEL, {
+  const preference = await getDocFromServer(doc(db,modelPreferencePath));
+  const model = findReviewModel(preference.exists() ? preference.data().model : defaultModelId);
+  if (!model) throw Error('Unknown review model');
+  const ready = await fetch('https://api.openai.com/v1/models/' + model.id, {
     headers:{Authorization:'Bearer ' + key}, signal:AbortSignal.timeout(15000),
   });
   if (!ready.ok) throw Error('OpenAI key/model check returned HTTP ' + ready.status);
   const pulse = () => setDoc(doc(db,'config','aiReviewWorker'),{seenAt:serverTimestamp()});
   await pulse();
   const timer = setInterval(() => pulse().catch(() => console.error('Firebase heartbeat failed.')),60000);
-  console.log('Review computer connected. Use the site admin page to enable the pilot and choose accounts. Ctrl+C stops this worker.');
+  console.log('Review computer connected. Current model: ' + model.label + '. Change the model in site administration. Ctrl+C stops this worker.');
   const pending = new Set();
   let running = false;
   async function drain() {
@@ -56,7 +60,7 @@ async function main() {
     try {
       for (const uid of pending) {
         pending.delete(uid);
-        try { await processSubmission(db,uid,(job,rubric) => assessAnswer(key,job,rubric)); }
+        try { await processSubmission(db,uid,(job,rubric,modelId) => assessAnswer(key,job,rubric,modelId)); }
         catch { console.error('Could not process a Firebase submission. Retrying the queue.'); setTimeout(() => { pending.add(uid); void drain(); },10000).unref(); }
       }
     } finally { running = false; }

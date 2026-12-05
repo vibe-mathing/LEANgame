@@ -7,6 +7,7 @@
 1. Open `start.cmd` in this folder in a checkout of the site on a Windows computer with Node.js 22 or later. Keep the accompanying `curriculum` folder. On first use the launcher installs the Firebase library.
 2. In the local window enter your LEANgame admin login and password, then the key for your OpenAI project. Password and key entry are hidden. The process keeps them in memory. The worker also accepts `OPENAI_API_KEY` from its environment.
 3. Open [site administration](https://vibe-mathing.github.io/LEANgame/#/admin). Under **AI review for open answers**, choose daily limits, select **Enable reviewer**, and save. Select your account and turn on **Allow AI review for this account**. You can grant or revoke individual accounts here.
+   Choose **Review model** to switch models. The selection saves immediately and applies to the next review the worker starts. The default is **GPT-6.2 Sol**. New reviews show which model assessed the answer.
 4. When the panel shows **Review computer connected**, open the [distance-from-home question](https://vibe-mathing.github.io/LEANgame/#/hs/practice/3/graphs/7). Expand **Quick answer check**, enter your reasoning and choose **Review my reasoning with AI**. Try “The distance from home fell by 3 km, but the walker could have taken a longer detour.” Edit the answer to submit a different argument.
 5. Clear an account’s permission to revoke access. To end the pilot, clear **Enable reviewer** and save. Press Ctrl+C in the local window to stop the worker. Saved access settings persist.
 
